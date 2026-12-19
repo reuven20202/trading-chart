@@ -119,8 +119,37 @@ def sunset(d):
     utc_min = 720 - 4 * (LON - ha) - eqt
     return dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=utc_min)
 
+_HEB = None
+def hebcal_windows():
+    """Candle-lighting -> havdalah windows (Shabbat and Yom Tov) for this week and next, from Hebcal."""
+    global _HEB
+    if _HEB is not None: return _HEB
+    _HEB = []
+    try:
+        items = []
+        for d in (0, 7):
+            day = (dt.datetime.now(IL) + dt.timedelta(days=d)).date()
+            j = get(f"https://www.hebcal.com/shabbat?cfg=json&latitude={LAT}&longitude={LON}&tzid=Asia/Jerusalem&b=30&M=on&i=on&gy={day.year}&gm={day.month}&gd={day.day}")
+            items += [x for x in j.get("items", []) if x.get("category") in ("candles", "havdalah")]
+        items = sorted({x["date"]: x for x in items}.values(), key=lambda x: x["date"])
+        start = None
+        for x in items:
+            t = dt.datetime.fromisoformat(x["date"])
+            if x["category"] == "candles" and start is None: start = t
+            elif x["category"] == "havdalah" and start is not None:
+                _HEB.append((start, t + dt.timedelta(minutes=10))); start = None
+    except Exception as e:
+        print("hebcal unavailable, using own Shabbat times:", type(e).__name__)
+    return _HEB
+
 def is_shabbat(now=None):
     now = now or dt.datetime.now(dt.timezone.utc)
+    w = hebcal_windows()
+    if w:
+        return any(a <= now < b for a, b in w)
+    return _own_shabbat(now)
+
+def _own_shabbat(now):
     loc = now.astimezone(IL)
     wd = loc.weekday()  # Mon=0 .. Fri=4, Sat=5
     if wd == 4:
@@ -153,104 +182,167 @@ def _send(text):
         print("telegram send failed:", type(e).__name__)
 
 
+# ---------- journal (scorecard) ----------
+JOURNAL = os.path.join(ROOT, "monitor", "journal.json")
+
+def jget(journal, jid):
+    return next((j for j in journal if j["id"] == jid), None)
+
+def iso(t):
+    return dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat(timespec="minutes")
+
+
 # ---------- main ----------
 def main():
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    before = json.dumps(state, sort_keys=True)
+    journal = json.load(open(JOURNAL, encoding="utf-8")) if os.path.exists(JOURNAL) else []
+    before = json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True)
     queued = state.pop("_queue", [])
     if queued and not is_shabbat():
-        _send("📬 שבוע טוב! התראות שהצטברו בשבת:")
+        _send("📬 שבוע טוב! התראות שהצטברו בשבת / בחג:")
         for t in queued: _send(t)
         queued = []
+
+    # scenarios from the current analyses
     live = set()
     for path in sorted(glob.glob(os.path.join(ROOT, "analysis", "*.json"))):
         if path.endswith("index.json"): continue
         a = json.load(open(path, encoding="utf-8"))
-        key, kind = a["key"], a.get("kind", "stock")
-        upd = dt.datetime.fromisoformat(a["updated"]).timestamp()
         for i, sc in enumerate(a.get("scenarios", [])):
             if not sc.get("entry") or not sc.get("entry_op"): continue
-            sid = f"{key}|{a['updated']}|{i}"; live.add(sid)
-            st = state.setdefault(sid, {"status": "waiting", "hit": [], "near": False})
-            if st["status"] in ("done", "stopped", "cancelled"): continue
-            tf = sc.get("entry_tf", "4h")
-            try:
-                closed, bars, price = crypto_data(key, tf) if kind == "crypto" else stock_data(a.get("symbol", key), tf)
-            except Exception as e:
-                print(f"{key}: data error {type(e).__name__}: {e}"); continue
-            E, S, T = float(sc["entry"]), float(sc.get("stop") or 0), [float(x) for x in sc.get("targets", [])]
-            above = sc["entry_op"] == "above"
-            bull = sc.get("side") == "bull"
-            link = f"{SITE}#{key}"
-            tfl = {"1d": "יומי", "4h": "4 שעות", "1h": "שעה", "15m": "15 דקות"}.get(tf, tf)
-            if st["status"] == "waiting":
-                fresh = [c for c in closed if c["t"] + TF_SEC.get(tf, 14400) > upd]
-                hit = next((c for c in fresh if (c["close"] > E if above else c["close"] < E)), None)
-                cancel = S and next((c for c in fresh if (c["close"] < S if above else c["close"] > S)), None)
-                if hit:
-                    st.update(status="triggered", trig_t=hit["t"], trig_price=hit["close"])
-                    if bull:
-                        P = hit["close"]; q = size(kind, P, S); st["qty"] = q
-                        T = [t for t in T if t > P]
-                        lines = [f"🟢 {key}: להיכנס עכשיו", f"קנייה: {fmt(P)}"]
-                        if q > 0:
-                            lines += [f"כמות: {qty_txt(kind, q)}"]
-                            lines += [f"יציאה ברווח: {fmt(t)} ({usd(pnl(kind, q, P, t))})" for t in T[:2]]
-                            lines += [f"יציאה בהפסד: {fmt(S)} ({usd(pnl(kind, q, P, S))})"]
-                            if T and pnl(kind, q, P, T[0]) < 2 * abs(pnl(kind, q, P, S)):
-                                lines.append("⚠️ יחס רווח-סיכון ליעד הראשון מתחת ל-2")
-                        else:
-                            lines += [f"יציאה ברווח: {fmt(T[0])}" if T else "", f"יציאה בהפסד: {fmt(S)}",
-                                      f"⚠️ לא עובר את הכללים: גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}"]
-                        send("\n".join(l for l in lines if l) + f"\n{link}")
+            sid = f"{a['key']}|{a['updated']}|{i}"; live.add(sid)
+            if sid not in state:
+                state[sid] = {"status": "waiting", "hit": [], "near": False, "sc": {
+                    "key": a["key"], "kind": a.get("kind", "stock"), "symbol": a.get("symbol", a["key"]),
+                    "published": a["updated"], "side": sc.get("side", "bull"), "title": sc.get("title", ""),
+                    "entry": float(sc["entry"]), "entry_op": sc["entry_op"], "entry_tf": sc.get("entry_tf", "4h"),
+                    "stop": float(sc.get("stop") or 0), "targets": [float(x) for x in sc.get("targets", [])]}}
+
+    # old analyses: waiting scenarios expire, open trades keep being followed
+    for sid in list(state):
+        if sid in live: continue
+        st = state[sid]
+        if st.get("status") == "triggered": continue
+        if st.get("status") == "waiting" and "sc" in st:
+            c = st["sc"]
+            journal.append({"id": sid, "key": c["key"], "kind": c["kind"], "side": c["side"], "published": c["published"],
+                            "entry": c["entry"], "stop": c["stop"], "t1": (c["targets"] or [None])[0], "outcome": "expired"})
+        del state[sid]
+
+    cache = {}
+    for sid, st in state.items():
+        if st["status"] in ("done", "stopped", "cancelled") or "sc" not in st: continue
+        c = st["sc"]; key, kind, tf = c["key"], c["kind"], c["entry_tf"]
+        try:
+            if (key, tf) not in cache:
+                cache[(key, tf)] = crypto_data(key, tf) if kind == "crypto" else stock_data(c["symbol"], tf)
+            closed, bars, price = cache[(key, tf)]
+        except Exception as e:
+            print(f"{key}: data error {type(e).__name__}: {e}"); continue
+        E, S, T = c["entry"], c["stop"], list(c["targets"])
+        above, bull = c["entry_op"] == "above", c["side"] == "bull"
+        upd = dt.datetime.fromisoformat(c["published"]).timestamp()
+        link = f"{SITE}#{key}"
+        tfl = {"1d": "יומי", "4h": "4 שעות", "1h": "שעה", "15m": "15 דקות"}.get(tf, tf)
+
+        if st["status"] == "waiting":
+            fresh = [x for x in closed if x["t"] + TF_SEC.get(tf, 14400) > upd]
+            hit = next((x for x in fresh if (x["close"] > E if above else x["close"] < E)), None)
+            cancel = S and next((x for x in fresh if (x["close"] < S if above else x["close"] > S)), None)
+            if hit:
+                P = hit["close"]
+                st.update(status="triggered", trig_t=hit["t"], trig_price=P)
+                q = size(kind, P, S) if bull else 0; st["qty"] = q
+                journal.append({"id": sid, "key": key, "kind": kind, "side": c["side"], "published": c["published"],
+                                "triggered": iso(hit["t"]), "entry": P, "stop": S, "t1": (T or [None])[0],
+                                "qty": q, "outcome": "open"})
+                if bull:
+                    T = [t for t in T if t > P]
+                    lines = [f"🟢 {key}: להיכנס עכשיו", f"קנייה: {fmt(P)}"]
+                    if q > 0:
+                        lines += [f"כמות: {qty_txt(kind, q)}"]
+                        lines += [f"יציאה ברווח: {fmt(t)} ({usd(pnl(kind, q, P, t))})" for t in T[:2]]
+                        lines += [f"יציאה בהפסד: {fmt(S)} ({usd(pnl(kind, q, P, S))})"]
+                        if T and pnl(kind, q, P, T[0]) < 2 * abs(pnl(kind, q, P, S)):
+                            lines.append("⚠️ יחס רווח-סיכון ליעד הראשון מתחת ל-2")
                     else:
-                        send(f"🔴 {key}: לצאת אם אתה בפנים\nנשבר {fmt(E)} (סגירה {fmt(hit['close'])})\n{link}")
-                elif cancel:
-                    st["status"] = "cancelled"
-                    send(f"⚪ {key}: לא להיכנס, התרחיש {'השורי' if bull else 'הדובי'} בוטל ({fmt(cancel['close'])})\n{link}")
-                elif not st["near"] and abs(price / E - 1) * 100 <= NEAR_PCT:
-                    st["near"] = True
-                    send(f"👀 {key}: קרוב ל{'כניסה' if bull else 'סימן יציאה'} ({fmt(price)})\n"
-                         f"{'כניסה' if bull else 'יציאה'} רק אם נר {tfl} נסגר {'מעל' if above else 'מתחת ל'}-{fmt(E)}\n{link}")
+                        lines += [f"יציאה ברווח: {fmt(T[0])}" if T else "", f"יציאה בהפסד: {fmt(S)}",
+                                  f"⚠️ לא עובר את הכללים: גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}"]
+                    send("\n".join(l for l in lines if l) + f"\n{link}")
+                else:
+                    send(f"🔴 {key}: לצאת אם אתה בפנים\nנשבר {fmt(E)} (סגירה {fmt(P)})\n{link}")
+            elif cancel:
+                st["status"] = "cancelled"
+                journal.append({"id": sid, "key": key, "kind": kind, "side": c["side"], "published": c["published"],
+                                "entry": E, "stop": S, "t1": (T or [None])[0], "outcome": "cancelled"})
+                send(f"⚪ {key}: לא להיכנס, התרחיש {'השורי' if bull else 'הדובי'} בוטל ({fmt(cancel['close'])})\n{link}")
+            elif not st["near"] and abs(price / E - 1) * 100 <= NEAR_PCT:
+                st["near"] = True
+                send(f"👀 {key}: קרוב ל{'כניסה' if bull else 'סימן יציאה'} ({fmt(price)})\n"
+                     f"{'כניסה' if bull else 'יציאה'} רק אם נר {tfl} נסגר {'מעל' if above else 'מתחת ל'}-{fmt(E)}\n{link}")
+            continue
+
+        # triggered: follow stop / targets on intrabar highs and lows since the trigger candle closed
+        P, q = st["trig_price"], st.get("qty", 0)
+        J = jget(journal, sid)
+        since = [b for b in bars if b["t"] >= st["trig_t"] + TF_SEC.get(tf, 14400)]
+        hi = max([b["high"] for b in since if b.get("high") is not None] + [price])
+        lo = min([b["low"] for b in since if b.get("low") is not None] + [price])
+        risk_pu = abs(P - S) or 1e-9
+        if bull:
+            T = [t for t in T if t > P]
+            stop_now = S
+            if st.get("moved_stop"):
+                stop_now = st["moved_stop"]
+                lo = min([b["low"] for b in bars if b["t"] >= st["stop_from"] and b.get("low") is not None] + [price])
+            # check the targets first only if the stop wasn't touched in this window
+            if stop_now and lo <= stop_now:
+                st["status"] = "stopped"
+                res = f" ({usd(pnl(kind, q, P, stop_now))})" if q else ""
+                send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(stop_now)} נגע{res}\n{link}")
+                if J and J["outcome"] == "open":
+                    J.update(outcome="loss", R=-1.0, exit=stop_now, closed=iso(NOW), pnl=round(pnl(kind, q, P, stop_now), 2) if q else None)
+                elif J:
+                    J["closed"] = iso(NOW)
                 continue
-            # triggered: follow stop / targets on intrabar highs and lows since the trigger
-            since = [b for b in bars if b["t"] >= st["trig_t"] + TF_SEC.get(tf, 14400)]
-            hi = max([b["high"] for b in since if b["high"] is not None] + [price])
-            lo = min([b["low"] for b in since if b["low"] is not None] + [price])
-            if bull:
-                T = [t for t in T if t > st["trig_price"]]
-                if st.get("moved_stop"):
-                    S = st["moved_stop"]
-                    lo = min([b["low"] for b in bars if b["t"] >= st["stop_from"] and b["low"] is not None] + [price])
-                if S and lo <= S:
-                    st["status"] = "stopped"
-                    q = st.get("qty", 0); P = st["trig_price"]
-                    res = f" ({usd(pnl(kind, q, P, S))})" if q else ""
-                    send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(S)} נגע{res}\n{link}")
-                    continue
-                for n, t in enumerate(T, 1):
-                    if t not in st["hit"] and hi >= t:
-                        st["hit"].append(t)
-                        q = st.get("qty", 0); P = st["trig_price"]
-                        res = f" ({usd(pnl(kind, q, P, t))})" if q else ""
-                        tail = (f"\nאפשר להשאיר חלק ליעד {fmt(T[n])}, סטופ לכניסה {fmt(P)}" if n < len(T) else "")
-                        send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(t)} הושג{res}{tail}\n{link}")
-                        if n < len(T) and not st.get("moved_stop"):
-                            st["moved_stop"], st["stop_from"] = st["trig_price"], NOW
-                if len(st["hit"]) == len(T) and T: st["status"] = "done"
-            else:
-                for n, t in enumerate(T, 1):
-                    if t not in st["hit"] and lo <= t:
-                        st["hit"].append(t)
-                        send(f"📉 {key}: ירד ל-{fmt(t)} (יעד דובי {n})\n{link}")
-                if (len(st["hit"]) == len(T) and T) or (S and hi >= S): st["status"] = "done"
-    # drop states of old analyses
-    for k in list(state):
-        if k not in live: del state[k]
+            for n, t in enumerate(T, 1):
+                if t not in st["hit"] and hi >= t:
+                    st["hit"].append(t)
+                    res = f" ({usd(pnl(kind, q, P, t))})" if q else ""
+                    tail = (f"\nאפשר להשאיר חלק ליעד {fmt(T[n])}, סטופ לכניסה {fmt(P)}" if n < len(T) else "")
+                    send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(t)} הושג{res}{tail}\n{link}")
+                    if J and J["outcome"] == "open":
+                        J.update(outcome="win", R=round((t - P) / risk_pu, 2), exit=t, closed=iso(NOW),
+                                 pnl=round(pnl(kind, q, P, t), 2) if q else None)
+                    if J: J["best_target"] = n
+                    if n < len(T) and not st.get("moved_stop"):
+                        st["moved_stop"], st["stop_from"] = P, NOW
+            if T and len(st["hit"]) == len(T): st["status"] = "done"
+            if not T and J and J["outcome"] == "open":  # trigger closed above every target
+                J.update(outcome="win", R=0.0, exit=P, closed=iso(NOW)); st["status"] = "done"
+        else:
+            T = [t for t in T if t < P]
+            if not T and J and J["outcome"] == "open":
+                J.update(outcome="win", R=0.0, exit=P, closed=iso(NOW)); st["status"] = "done"
+            for n, t in enumerate(T, 1):
+                if t not in st["hit"] and lo <= t:
+                    st["hit"].append(t)
+                    send(f"📉 {key}: ירד ל-{fmt(t)} (יעד דובי {n})\n{link}")
+                    if J and J["outcome"] == "open":
+                        J.update(outcome="win", R=round((P - t) / risk_pu, 2), exit=t, closed=iso(NOW))
+                    if J: J["best_target"] = n
+            if S and hi >= S and J and J["outcome"] == "open":
+                J.update(outcome="loss", R=-1.0, exit=S, closed=iso(NOW))
+            if (T and len(st["hit"]) == len(T)) or (S and hi >= S): st["status"] = "done"
+
+    # finished scenarios of old analyses can go
+    for sid in list(state):
+        if sid not in live and state[sid].get("status") != "triggered": del state[sid]
     if queued or QUEUE:
         state["_queue"] = queued + QUEUE
-    if json.dumps(state, sort_keys=True) != before:
+    if json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True) != before:
         json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
+        json.dump(journal, open(JOURNAL, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print("state changed")
 
 

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>ציונים · הגרף של ראובן</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:980px;margin:0 auto;padding:12px}
+.back{color:var(--mute);text-decoration:none;font-size:14px}
+h1{font-size:28px;line-height:1.15;margin:10px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:28px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.card h2{font-size:17px;margin:0 0 10px}
+.bars{display:grid;gap:8px}
+.br{display:grid;grid-template-columns:90px minmax(0,1fr) 120px;gap:8px;align-items:center;font-size:14px}
+.br .t{height:12px;background:#222837;border-radius:6px;overflow:hidden}
+.br .t i{display:block;height:100%;background:var(--up)}
+.br .v{direction:ltr;text-align:left;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:start}
+th{color:var(--mute);font-weight:500}
+td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+.pill{padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.win{background:#123d36;color:#5ee0cf}.loss{background:#4a1b1b;color:#ff8a87}.open{background:#1b2540;color:#9db4ff}.skip{background:#2b2f3a;color:#c7cdd8}
+.empty{color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td.n{text-align:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="./">← חזרה לגרף</a>
+  <h1 id="title">ציונים: כמה הניתוחים מדויקים</h1>
+  <p class="sub" id="sub">כל תרחיש שהטריגר שלו הופעל נמדד: האם המחיר הגיע קודם ליעד הראשון (הצלחה) או לסטופ (כישלון).</p>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="card"><h2>לפי סוג</h2><div class="bars" id="split"></div></div>
+  <div class="card"><h2>עסקאות פתוחות</h2><div id="openList"></div></div>
+  <div class="card"><h2>כל התוצאות</h2>
+    <table class="stack"><thead><tr><th>סמל</th><th>כיוון</th><th>תאריך</th><th>כניסה</th><th>יציאה</th><th>R</th><th>$ נטו</th><th>תוצאה</th></tr></thead><tbody id="rows"></tbody></table>
+  </div>
+  <div class="card">
+    <h2>איך מחשבים</h2>
+    <p class="empty">R הוא כמה הרווחת ביחס למה שסיכנת: 1R = הרווח שווה לסיכון עד הסטופ. הצלחה = המחיר הגיע ליעד הראשון לפני הסטופ, כישלון = הסטופ קודם (‎-1R). "$ נטו" מחושב לפי הכללים שלך (סיכון $20, עמלות) לתרחישים שורים שעברו את הכללים. תרחיש דובי נמדד כאילו היה עסקת שורט, כדי לבדוק אם סימן היציאה היה נכון. תרחישים שלא הופעלו (בוטלו או הוחלפו בניתוח חדש) לא נכנסים לאחוז ההצלחה.</p>
+    <p class="empty">צריך לפחות 20 עד 30 עסקאות סגורות כדי שהמספרים יגידו משהו. מעט עסקאות = הרבה מזל.</p>
+  </div>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f = p => p == null ? '—' : p >= 1000 ? Math.round(p).toLocaleString('en-US') : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
+const usd = v => v == null ? '—' : (v >= 0 ? '+' : '-') + '$' + Math.abs(v).toFixed(2);
+const day = s => s ? new Date(s).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }) : '';
+fetch('monitor/journal.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []).then(J => {
+  const closed = J.filter(j => j.outcome === 'win' || j.outcome === 'loss');
+  const open = J.filter(j => j.outcome === 'open');
+  const skipped = J.filter(j => j.outcome === 'cancelled' || j.outcome === 'expired');
+  const wins = closed.filter(j => j.outcome === 'win').length;
+  const sumR = closed.reduce((a, j) => a + (j.R || 0), 0);
+  const money = closed.filter(j => j.pnl != null).reduce((a, j) => a + j.pnl, 0);
+  const rate = closed.length ? Math.round(wins / closed.length * 100) : null;
+  const kp = [
+    [closed.length, 'עסקאות שנסגרו'],
+    [rate == null ? '—' : rate + '%', 'אחוז הצלחה'],
+    [closed.length ? (sumR / closed.length).toFixed(2) + 'R' : '—', 'R ממוצע לעסקה'],
+    [closed.length ? (sumR >= 0 ? '+' : '') + sumR.toFixed(1) + 'R' : '—', 'סה"כ R'],
+    [closed.some(j => j.pnl != null) ? usd(money) : '—', 'רווח/הפסד נטו (לפי הכללים)'],
+    [open.length + ' / ' + skipped.length, 'פתוחות / לא הופעלו'],
+  ];
+  $('kpis').innerHTML = kp.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  if (closed.length) $('title').textContent = rate >= 50 ? `${rate}% הצלחה ב-${closed.length} עסקאות` : `${rate}% הצלחה ב-${closed.length} עסקאות: עדיין לא שיטה מוכחת`;
+  const grp = (name, pred) => { const c = closed.filter(pred), w = c.filter(j => j.outcome === 'win').length, r = c.reduce((a, j) => a + (j.R || 0), 0);
+    const pct = c.length ? w / c.length * 100 : 0;
+    return `<div class="br"><span>${name}</span><div class="t"><i style="width:${pct}%"></i></div><span class="v">${c.length ? Math.round(pct) + '% · ' + (r / c.length).toFixed(2) + 'R · n=' + c.length : 'אין עדיין'}</span></div>`; };
+  $('split').innerHTML = [grp('קריפטו', j => j.kind === 'crypto'), grp('מניות', j => j.kind === 'stock'), grp('שורי', j => j.side === 'bull'), grp('דובי', j => j.side === 'bear')].join('');
+  $('openList').innerHTML = open.length ? open.map(j => `<div class="lv"><span>${esc(j.key)} · ${j.side === 'bull' ? 'שורי' : 'דובי'} · מ-${esc(day(j.triggered))}</span><span class="p">${esc(f(j.entry))} · סטופ ${esc(f(j.stop))} · יעד ${esc(f(j.t1))}</span></div>`).join('') : '<p class="empty">אין עסקאות פתוחות כרגע.</p>';
+  const rows = [...J].reverse().filter(j => j.outcome !== 'expired');
+  $('rows').innerHTML = rows.length ? rows.map(j => {
+    const cls = { win: 'win', loss: 'loss', open: 'open' }[j.outcome] || 'skip';
+    const lbl = { win: 'הצלחה', loss: 'סטופ', open: 'פתוחה', cancelled: 'בוטל' }[j.outcome] || j.outcome;
+    return `<tr><td data-l="סמל">${esc(j.key)}</td><td data-l="כיוון">${j.side === 'bull' ? 'שורי' : 'דובי'}</td><td data-l="תאריך">${esc(day(j.triggered || j.published))}</td><td data-l="כניסה" class="n">${esc(f(j.entry))}</td><td data-l="יציאה" class="n">${esc(f(j.exit))}</td><td data-l="R" class="n">${j.R == null ? '—' : esc(j.R.toFixed(2))}</td><td data-l="$ נטו" class="n">${esc(usd(j.pnl))}</td><td data-l="תוצאה"><span class="pill ${cls}">${esc(lbl)}</span></td></tr>`;
+  }).join('') : '<tr><td colspan="8" class="empty">עוד אין תוצאות. הן יתחילו להצטבר מהטריגר הראשון שיופעל.</td></tr>';
+});
+}
+</script>
+</body>
+</html>
