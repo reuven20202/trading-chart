@@ -83,3 +83,11 @@ button.sm{min-height:32px;padding:2px 10px;font-size:13px}
 dialog h3{font-size:14px;margin:14px 0 0;color:var(--mute)}
 
 .scoreLink{display:grid;place-items:center;width:44px;height:40px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:18px}
+
+.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-bottom:10px}
+.ask select{background:#1b1f29;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;min-height:40px}
+.ask button{background:linear-gradient(135deg,#7c4dff,#2962ff)}
+.ask button:disabled{opacity:.5;cursor:default}
+.askStatus{border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:14px;background:#1b2540;color:#c9d6ff}
+.askStatus.ok{background:#123d36;color:#5ee0cf}.askStatus.err{background:#4a1b1b;color:#ff8a87}
+dialog label{margin-top:8px}

@@ -229,7 +229,7 @@ async function load(raw, tfId) {
   if (location.hash !== '#' + sym.key) history.replaceState(null, '', '#' + sym.key);
   $('symTitle').textContent = sym.display; $('lastPrice').textContent = '…'; $('chg').textContent = '';
   $('askCmd').textContent = 'נתח ' + sym.key;
-  renderTf(); renderWatch(); msg('');
+  renderTf(); renderWatch(); msg(''); try { watchPending(); } catch {}
   try {
     let bars;
     if (sym.kind === 'crypto') bars = (await bnHistory(sym.binance, tf)).bars;
@@ -415,7 +415,7 @@ $('searchForm').addEventListener('submit', e => {
   $('symInput').value = ''; $('symInput').blur(); load(s.key);
 });
 $('settingsBtn').onclick = () => {
-  $('tdKey').value = store.get('tdKey', '');
+  $('tdKey').value = store.get('tdKey', ''); $('ghToken').value = store.get('ghToken', '');
   const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sComm').value = r.comm; $('sFee').value = r.fee; $('sMinRR').value = r.minRR;
   $('settings').showModal();
 };
@@ -423,6 +423,7 @@ $('settings').addEventListener('close', () => {
   if ($('settings').returnValue === 'save') {
     const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
     store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), comm: n('sComm', 4.9), fee: n('sFee', 0.1), minRR: n('sMinRR', 2) });
+    store.set('ghToken', $('ghToken').value.trim());
     const old = store.get('tdKey', ''), k = $('tdKey').value.trim(); store.set('tdKey', k);
     if (state.sym && k !== old) load(state.sym.key); else if (!$('plan').hidden) calcPlan();
   }
@@ -497,6 +498,49 @@ function restorePlan() {
   const p = state.sym && store.get('plan_' + state.sym.key, null);
   if (p && state.bars.length) openPlan(p);
 }
+
+// ---------- "נתח עכשיו": GitHub Actions -> Claude routine ----------
+const REPO = 'reuven20202/trading-chart';
+function askMsg(t, cls) { const el = $('askStatus'); el.hidden = !t; el.className = 'askStatus ' + (cls || ''); el.textContent = t || ''; }
+let askPoll = null;
+function watchPending() {
+  clearInterval(askPoll);
+  const p = state.sym && store.get('ask_' + state.sym.key, null);
+  const btn = $('askBtn');
+  if (!p) { btn.disabled = false; askMsg(''); return; }
+  const age = (Date.now() - p.at) / 60000;
+  if (age > 25) { localStorage.removeItem('ask_' + state.sym.key); btn.disabled = false; askMsg('לא התקבל ניתוח חדש תוך 25 דקות. אפשר לנסות שוב, או לבדוק את ההודעה מ-Claude בצ\'אט.', 'err'); return; }
+  btn.disabled = true;
+  askMsg(`🧠 Claude מנתח את ${state.sym.key} עכשיו… בדרך כלל 5 עד 10 דקות (עברו ${Math.floor(age)}). אפשר לסגור את האתר: תקבל הודעה כשהניתוח מוכן.`);
+  const key = state.sym.key, gen = state.gen;
+  askPoll = setInterval(async () => {
+    if (gen !== state.gen) return clearInterval(askPoll);
+    try {
+      const r = await fetch(`analysis/${encodeURIComponent(key)}.json?v=${Date.now()}`);
+      if (r.ok) { const a = await r.json(); if (Date.parse(a.updated) > p.at - 60000) {
+        clearInterval(askPoll); localStorage.removeItem('ask_' + key); $('askBtn').disabled = false;
+        askMsg('✅ הניתוח החדש מוכן ומוצג על הגרף.', 'ok'); loadIndex(); loadAnalysis(key, state.gen); return; } }
+    } catch {}
+    watchPending();
+  }, 30000);
+}
+$('askBtn').onclick = async () => {
+  if (!state.sym) return;
+  const tok = store.get('ghToken', '');
+  if (!tok) { askMsg('צריך להגדיר פעם אחת טוקן גיטהאב: לחץ על ⚙ והדבק אותו.', 'err'); return; }
+  const key = state.sym.key, style = $('askStyle').value;
+  $('askBtn').disabled = true; askMsg('שולח את הבקשה…');
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/analyze-now.yml/dispatches`, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs: { symbol: key, style } }),
+    });
+    if (r.status === 204) { store.set('ask_' + key, { at: Date.now(), style }); watchPending(); return; }
+    const why = r.status === 401 ? 'טוקן הגיטהאב לא תקין או שפג תוקפו.' : (r.status === 403 || r.status === 404) ? 'לטוקן אין הרשאת Actions (Read and write) למאגר trading-chart.' : 'שגיאה ' + r.status + '.';
+    askMsg('הבקשה לא נשלחה: ' + why, 'err'); $('askBtn').disabled = false;
+  } catch { askMsg('הבקשה לא נשלחה: אין חיבור לאינטרנט?', 'err'); $('askBtn').disabled = false; }
+};
 
 renderToggles();
 loadIndex();

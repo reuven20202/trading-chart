@@ -43,6 +43,15 @@
   </section>
 
   <aside class="panel" id="panel">
+    <div class="ask">
+      <select id="askStyle" aria-label="סוג ניתוח">
+        <option value="swing">סווינג (ימים עד שבועות)</option>
+        <option value="day">מסחר יומי</option>
+        <option value="long">טווח ארוך (חודשים)</option>
+      </select>
+      <button id="askBtn">🧠 נתח עכשיו עם Claude</button>
+    </div>
+    <div id="askStatus" class="askStatus" hidden></div>
     <div id="anaEmpty" class="empty">
       <h2>עוד אין ניתוח לסמל הזה</h2>
       <p>כתוב ל-Claude בצ'אט: <b id="askCmd">נתח BTC</b><br>הניתוח, הקווים והרמות יופיעו כאן ועל הגרף.</p>
@@ -93,6 +102,10 @@
       <input id="tdKey" type="password" autocomplete="off" placeholder="הדבק כאן את המפתח">
     </label>
     <p class="hint">המפתח נשמר רק בדפדפן הזה, לא בקוד ולא בגיטהאב. בלי מפתח רואים רק קריפטו חי.</p>
+    <label>טוקן גיטהאב (לכפתור "נתח עכשיו")
+      <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_...">
+    </label>
+    <p class="hint">נשמר רק בדפדפן הזה. מאפשר לאתר להפעיל את הניתוח של Claude.</p>
     <h3>כללי ניהול סיכונים (לתוכנית העסקה)</h3>
     <div class="pgrid">
       <label>גודל חשבון ($)<input id="sAcct" type="number" step="any" inputmode="decimal"></label>
