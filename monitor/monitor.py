@@ -11,7 +11,8 @@ Runs every 15 minutes from .github/workflows/monitor.yml.
 Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Without them it only prints (dry run).
 State: monitor/state.json (committed back by the workflow when it changes).
 """
-import json, os, sys, time, glob, urllib.request, urllib.parse, datetime as dt
+import json, os, sys, time, glob, math, urllib.request, urllib.parse, datetime as dt
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "monitor", "state.json")
@@ -72,8 +73,43 @@ def stock_data(sym, tf):
     return closed, bars, float(price)
 
 
+# ---------- Shabbat (Rehovot): no messages from candle lighting Friday until 40 min after sunset Saturday ----------
+LAT, LON, IL = 31.894, 34.811, ZoneInfo("Asia/Jerusalem")
+
+def sunset(d):
+    """Approximate local sunset (NOAA algorithm) for date d in Rehovot, as an aware datetime."""
+    n = d.timetuple().tm_yday
+    g = 2 * math.pi / 365 * (n - 1)
+    eqt = 229.18 * (0.000075 + 0.001868 * math.cos(g) - 0.032077 * math.sin(g) - 0.014615 * math.cos(2 * g) - 0.040849 * math.sin(2 * g))
+    dec = 0.006918 - 0.399912 * math.cos(g) + 0.070257 * math.sin(g) - 0.006758 * math.cos(2 * g) + 0.000907 * math.sin(2 * g) - 0.002697 * math.cos(3 * g) + 0.00148 * math.sin(3 * g)
+    lat = math.radians(LAT)
+    ha = math.degrees(math.acos(math.cos(math.radians(90.833)) / (math.cos(lat) * math.cos(dec)) - math.tan(lat) * math.tan(dec)))
+    utc_min = 720 - 4 * (LON - ha) - eqt
+    return dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=utc_min)
+
+def is_shabbat(now=None):
+    now = now or dt.datetime.now(dt.timezone.utc)
+    loc = now.astimezone(IL)
+    wd = loc.weekday()  # Mon=0 .. Fri=4, Sat=5
+    if wd == 4:
+        return now >= sunset(loc.date()) - dt.timedelta(minutes=30)   # candle lighting margin
+    if wd == 5:
+        return now < sunset(loc.date()) + dt.timedelta(minutes=50)    # after havdalah
+    return False
+
+QUEUE = []
+
+
 # ---------- telegram ----------
 def send(text):
+    if is_shabbat():
+        print("SHABBAT, queued:\n" + text + "\n")
+        QUEUE.append(text)
+        return
+    _send(text)
+
+
+def _send(text):
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     print("ALERT:\n" + text + "\n")
     if not tok or not chat or "--dry" in sys.argv:
@@ -89,6 +125,11 @@ def send(text):
 def main():
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
     before = json.dumps(state, sort_keys=True)
+    queued = state.pop("_queue", [])
+    if queued and not is_shabbat():
+        _send("📬 שבוע טוב! התראות שהצטברו בשבת:")
+        for t in queued: _send(t)
+        queued = []
     live = set()
     for path in sorted(glob.glob(os.path.join(ROOT, "analysis", "*.json"))):
         if path.endswith("index.json"): continue
@@ -165,6 +206,8 @@ def main():
     # drop states of old analyses
     for k in list(state):
         if k not in live: del state[k]
+    if queued or QUEUE:
+        state["_queue"] = queued + QUEUE
     if json.dumps(state, sort_keys=True) != before:
         json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
         print("state changed")

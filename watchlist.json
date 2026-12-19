@@ -1,0 +1,5 @@
+{
+ "_note": "Symbols Claude analyzes automatically every morning (Sun-Fri). On Sundays only crypto is analyzed.",
+ "crypto": ["BTC", "ETH"],
+ "stocks": ["TSLA", "NVDA"]
+}
