@@ -1,0 +1,93 @@
+{
+ "symbol": "NVDA",
+ "cik": 1045810,
+ "company": "NVIDIA CORP",
+ "source": "SEC EDGAR XBRL company facts",
+ "fetched": "2026-12-19T18:45+00:00",
+ "quarters": [
+  {
+   "end": "2018-04-29",
+   "revenue": 3207000000,
+   "net_income": 1244000000,
+   "eps_diluted": 1.98,
+   "gross_margin_pct": 64.5,
+   "operating_margin_pct": 40.4
+  },
+  {
+   "end": "2018-07-29",
+   "revenue": 3123000000,
+   "net_income": 1101000000,
+   "eps_diluted": 1.76,
+   "gross_margin_pct": 63.2,
+   "operating_margin_pct": 37.0
+  },
+  {
+   "end": "2018-10-28",
+   "revenue": 3181000000,
+   "net_income": 1230000000,
+   "eps_diluted": 1.97,
+   "gross_margin_pct": 60.4,
+   "operating_margin_pct": 33.3
+  },
+  {
+   "end": "2019-01-27",
+   "revenue": 2205000000,
+   "net_income": 567000000,
+   "eps_diluted": 0.92,
+   "gross_margin_pct": 54.7,
+   "operating_margin_pct": 13.3,
+   "revenue_yoy_pct": -24.3,
+   "eps_diluted_yoy_pct": -48.3,
+   "net_income_yoy_pct": -49.3
+  },
+  {
+   "end": "2019-04-28",
+   "revenue": 2220000000,
+   "net_income": 394000000,
+   "eps_diluted": 0.64,
+   "gross_margin_pct": 58.4,
+   "operating_margin_pct": 16.1,
+   "revenue_yoy_pct": -30.8,
+   "eps_diluted_yoy_pct": -67.7,
+   "net_income_yoy_pct": -68.3
+  },
+  {
+   "end": "2019-07-28",
+   "revenue": 2579000000,
+   "net_income": 552000000,
+   "eps_diluted": 0.9,
+   "gross_margin_pct": 59.8,
+   "operating_margin_pct": 22.1,
+   "revenue_yoy_pct": -17.4,
+   "eps_diluted_yoy_pct": -48.9,
+   "net_income_yoy_pct": -49.9
+  },
+  {
+   "end": "2019-10-27",
+   "revenue": 3014000000,
+   "net_income": 899000000,
+   "eps_diluted": 1.45,
+   "gross_margin_pct": 63.6,
+   "operating_margin_pct": 30.8,
+   "revenue_yoy_pct": -5.2,
+   "eps_diluted_yoy_pct": -26.4,
+   "net_income_yoy_pct": -26.9
+  },
+  {
+   "end": "2020-01-26",
+   "revenue": 3105000000,
+   "net_income": 950000000,
+   "eps_diluted": 1.53,
+   "gross_margin_pct": 64.9,
+   "operating_margin_pct": 31.9,
+   "revenue_yoy_pct": 40.8,
+   "eps_diluted_yoy_pct": 66.3,
+   "net_income_yoy_pct": 67.5
+  }
+ ],
+ "ttm": {
+  "revenue": 10918000000,
+  "net_income": 2795000000,
+  "eps_diluted": 4.52
+ }
+}
