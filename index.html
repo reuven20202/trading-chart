@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>הגרף של ראובן</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <form id="searchForm" class="search" autocomplete="off">
+    <input id="symInput" placeholder="סמל: BTC, ETH, TSLA, NVDA…" aria-label="סמל">
+    <button type="submit">פתח</button>
+  </form>
+  <div class="quote">
+    <b id="symTitle">—</b>
+    <span id="lastPrice" class="price">—</span>
+    <span id="chg" class="chg"></span>
+    <span id="live" class="live" title="מצב חיבור">●</span>
+  </div>
+  <button id="settingsBtn" class="icon" aria-label="הגדרות">⚙</button>
+</header>
+
+<nav class="chips" id="watch"></nav>
+
+<div class="bar">
+  <div class="seg" id="tfs"></div>
+  <div class="seg" id="toggles"></div>
+</div>
+
+<main class="layout">
+  <section class="chartWrap">
+    <div id="chart"></div>
+    <div id="legend" class="legend"></div>
+    <div id="msg" class="msg" hidden></div>
+  </section>
+
+  <aside class="panel" id="panel">
+    <div id="anaEmpty" class="empty">
+      <h2>עוד אין ניתוח לסמל הזה</h2>
+      <p>כתוב ל-Claude בצ'אט: <b id="askCmd">נתח BTC</b><br>הניתוח, הקווים והרמות יופיעו כאן ועל הגרף.</p>
+    </div>
+    <div id="ana" hidden>
+      <div class="anaHead">
+        <div id="biasBadge" class="badge"></div>
+        <div class="meta" id="anaMeta"></div>
+      </div>
+      <h2 id="headline"></h2>
+      <div class="meter"><span id="meterFill"></span></div>
+      <div class="meterLbl"><span>דובי</span><span>ניטרלי</span><span>שורי</span></div>
+      <h3>תרחישים</h3>
+      <div id="scenarios" class="scen"></div>
+      <h3>רמות מפתח</h3>
+      <div id="levels" class="lvls"></div>
+      <div id="sections"></div>
+      <p class="disc">ניתוח טכני לימודי, לא המלצת השקעה. אף אחד לא יודע בוודאות לאן המחיר ילך.</p>
+    </div>
+
+    <details class="alerts">
+      <summary>התראות מחיר</summary>
+      <form id="alertForm" class="row">
+        <input id="alertPrice" type="number" step="any" inputmode="decimal" placeholder="מחיר">
+        <button type="submit">הוסף</button>
+      </form>
+      <ul id="alertList"></ul>
+      <p class="hint">ההתראה מצלצלת כשהאתר פתוח. להתראות כשהוא סגור, קבע אותן גם באפליקציית TradingView.</p>
+    </details>
+  </aside>
+</main>
+
+<dialog id="settings">
+  <form method="dialog" id="settingsForm">
+    <h2>הגדרות</h2>
+    <label>מפתח Twelve Data (למניות)
+      <input id="tdKey" type="password" autocomplete="off" placeholder="הדבק כאן את המפתח">
+    </label>
+    <p class="hint">המפתח נשמר רק בדפדפן הזה, לא בקוד ולא בגיטהאב. בלי מפתח רואים רק קריפטו חי.</p>
+    <div class="row end">
+      <button value="cancel" class="ghost">ביטול</button>
+      <button value="save" id="saveSettings">שמור</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · נתונים: Binance, Twelve Data</footer>
+
+<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

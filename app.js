@@ -1,0 +1,422 @@
+/* הגרף של ראובן — live charts (Binance / Twelve Data) + Claude's analysis overlay */
+(() => {
+'use strict';
+const LW = window.LightweightCharts;
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+// ---------- symbols ----------
+const CRYPTO = ['BTC','ETH','SOL','XRP','BNB','ADA','DOGE','AVAX','DOT','LINK','POL','LTC','TRX','SHIB','TON','SUI','PEPE','NEAR','ATOM','UNI','ARB','OP','APT','XLM','BCH','HBAR','FIL','INJ','RNDR','RENDER','WIF','BONK','SEI','TIA','FET'];
+const ALIAS = {'ביטקוין':'BTC','אתריום':'ETH','סולנה':'SOL','ריפל':'XRP','דוג':'DOGE','טסלה':'TSLA','אפל':'AAPL','אנבידיה':'NVDA','מיקרוסופט':'MSFT','אמזון':'AMZN','גוגל':'GOOGL','מטא':'META','נטפליקס':'NFLX','פלנטיר':'PLTR','אסאנדפי':'SPY','נאסדק':'QQQ'};
+const DEFAULT_WATCH = ['BTC','ETH','SOL','TSLA','NVDA','AAPL','SPY','QQQ'];
+
+function resolve(raw) {
+  let s = (raw || '').trim();
+  s = (ALIAS[s] || s).toUpperCase().replace(/[^A-Z0-9.\-^]/g, '');
+  if (!s) return null;
+  if (s.endsWith('USDT')) s = s.slice(0, -4);
+  if (s.endsWith('-USD')) s = s.slice(0, -4);
+  if (CRYPTO.includes(s)) return { key: s, kind: 'crypto', display: s + '/USDT', binance: s + 'USDT' };
+  return { key: s, kind: 'stock', display: s, td: s };
+}
+
+// ---------- timeframes ----------
+const TFS = [
+  { id: '1m', label: '1m', bn: '1m', td: '1min', sec: 60 },
+  { id: '5m', label: '5m', bn: '5m', td: '5min', sec: 300 },
+  { id: '15m', label: '15m', bn: '15m', td: '15min', sec: 900 },
+  { id: '1h', label: '1H', bn: '1h', td: '1h', sec: 3600 },
+  { id: '4h', label: '4H', bn: '4h', td: '4h', sec: 14400 },
+  { id: '1d', label: '1D', bn: '1d', td: '1day', sec: 86400 },
+  { id: '1w', label: '1W', bn: '1w', td: '1week', sec: 604800 },
+];
+const IND = [
+  { id: 'ema', label: 'EMA' }, { id: 'bb', label: 'BB' }, { id: 'vol', label: 'Vol' },
+  { id: 'rsi', label: 'RSI' }, { id: 'macd', label: 'MACD' }, { id: 'ana', label: 'ניתוח' },
+];
+
+const state = {
+  sym: null, tf: store.get('tf', '4h'),
+  on: store.get('ind', { ema: true, bb: false, vol: true, rsi: true, macd: false, ana: true }),
+  bars: [], ws: null, poll: null, gen: 0, analysis: null, index: {},
+  watch: store.get('watch', DEFAULT_WATCH),
+};
+
+// ---------- chart ----------
+const C = { up: '#26a69a', dn: '#ef5350', ink: '#c7cdd8', grid: '#1f2430' };
+const chart = LW.createChart($('chart'), {
+  autoSize: true,
+  layout: { background: { color: '#161a22' }, textColor: C.ink, fontFamily: 'Heebo, system-ui, sans-serif', panes: { separatorColor: '#2a3040' } },
+  grid: { vertLines: { color: C.grid }, horzLines: { color: C.grid } },
+  rightPriceScale: { borderColor: '#2a3040' },
+  timeScale: { borderColor: '#2a3040', timeVisible: true, secondsVisible: false, rightOffset: 8 },
+  crosshair: { mode: LW.CrosshairMode.Normal },
+  localization: { locale: 'he-IL' },
+});
+const candles = chart.addSeries(LW.CandlestickSeries, {
+  upColor: C.up, downColor: C.dn, borderUpColor: C.up, borderDownColor: C.dn, wickUpColor: C.up, wickDownColor: C.dn,
+});
+let ind = {};       // indicator series
+let ana = { lines: [], series: [], markers: null };
+
+// ---------- math ----------
+function emaArr(v, n) { const k = 2 / (n + 1); const o = []; let p; v.forEach((x, i) => { p = i === 0 ? x : x * k + p * (1 - k); o.push(i < n - 1 ? null : p); }); return o; }
+function rsiArr(c, n = 14) {
+  const o = [null]; let g = 0, l = 0;
+  for (let i = 1; i < c.length; i++) {
+    const d = c[i] - c[i - 1], up = Math.max(d, 0), dn = Math.max(-d, 0);
+    if (i <= n) { g += up / n; l += dn / n; o.push(i < n ? null : 100 - 100 / (1 + g / (l || 1e-12))); }
+    else { g = (g * (n - 1) + up) / n; l = (l * (n - 1) + dn) / n; o.push(100 - 100 / (1 + g / (l || 1e-12))); }
+  }
+  return o;
+}
+function bbArr(c, n = 20, k = 2) {
+  const u = [], m = [], d = [];
+  for (let i = 0; i < c.length; i++) {
+    if (i < n - 1) { u.push(null); m.push(null); d.push(null); continue; }
+    const s = c.slice(i - n + 1, i + 1), mean = s.reduce((a, b) => a + b, 0) / n;
+    const sd = Math.sqrt(s.reduce((a, b) => a + (b - mean) ** 2, 0) / n);
+    m.push(mean); u.push(mean + k * sd); d.push(mean - k * sd);
+  }
+  return { u, m, d };
+}
+const toLine = (vals) => state.bars.map((b, i) => vals[i] == null ? { time: b.time } : { time: b.time, value: vals[i] });
+
+// ---------- indicators ----------
+function clearInd() { Object.values(ind).forEach(s => { try { chart.removeSeries(s); } catch {} }); ind = {}; }
+function buildInd() {
+  clearInd();
+  let pane = 1;
+  const add = (key, type, opt, p = 0) => (ind[key] = chart.addSeries(type, Object.assign({ priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, opt), p));
+  if (state.on.ema) {
+    add('e20', LW.LineSeries, { color: '#ffca28', lineWidth: 1 });
+    add('e50', LW.LineSeries, { color: '#42a5f5', lineWidth: 1 });
+    add('e200', LW.LineSeries, { color: '#ab47bc', lineWidth: 2 });
+  }
+  if (state.on.bb) {
+    add('bbu', LW.LineSeries, { color: '#78909c', lineWidth: 1, lineStyle: 2 });
+    add('bbd', LW.LineSeries, { color: '#78909c', lineWidth: 1, lineStyle: 2 });
+  }
+  if (state.on.vol) {
+    add('vol', LW.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' } });
+    chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+  }
+  if (state.on.rsi) {
+    add('rsi', LW.LineSeries, { color: '#ce93d8', lineWidth: 1, lastValueVisible: true }, pane);
+    ind.rsi.createPriceLine({ price: 70, color: '#ef535088', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
+    ind.rsi.createPriceLine({ price: 30, color: '#26a69a88', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
+    pane++;
+  }
+  if (state.on.macd) {
+    add('mh', LW.HistogramSeries, {}, pane);
+    add('m', LW.LineSeries, { color: '#42a5f5', lineWidth: 1 }, pane);
+    add('ms', LW.LineSeries, { color: '#ff9100', lineWidth: 1 }, pane);
+    pane++;
+  }
+  try { const ps = chart.panes(); for (let i = 1; i < ps.length; i++) ps[i].setHeight(110); } catch {}
+  updInd();
+}
+function updInd() {
+  const b = state.bars; if (!b.length) return;
+  const c = b.map(x => x.close);
+  if (ind.e20) { ind.e20.setData(toLine(emaArr(c, 20))); ind.e50.setData(toLine(emaArr(c, 50))); ind.e200.setData(toLine(emaArr(c, 200))); }
+  if (ind.bbu) { const k = bbArr(c); ind.bbu.setData(toLine(k.u)); ind.bbd.setData(toLine(k.d)); }
+  if (ind.vol) ind.vol.setData(b.map(x => ({ time: x.time, value: x.volume, color: x.close >= x.open ? '#26a69a55' : '#ef535055' })));
+  if (ind.rsi) ind.rsi.setData(toLine(rsiArr(c)));
+  if (ind.m) {
+    const e12 = emaArr(c, 12), e26 = emaArr(c, 26);
+    const m = c.map((_, i) => e12[i] != null && e26[i] != null ? e12[i] - e26[i] : null);
+    const first = m.findIndex(v => v != null);
+    const sig = Array(c.length).fill(null);
+    if (first >= 0) emaArr(m.slice(first), 9).forEach((v, i) => sig[first + i] = v);
+    ind.m.setData(toLine(m)); ind.ms.setData(toLine(sig));
+    ind.mh.setData(b.map((x, i) => m[i] == null || sig[i] == null ? { time: x.time } : { time: x.time, value: m[i] - sig[i], color: m[i] - sig[i] >= 0 ? '#26a69a99' : '#ef535099' }));
+  }
+}
+
+// ---------- data: Binance ----------
+const BN_REST = ['https://api.binance.com', 'https://data-api.binance.vision'];
+const BN_WS = ['wss://stream.binance.com:9443/ws/', 'wss://data-stream.binance.vision/ws/'];
+async function bnHistory(sym, tf) {
+  let lastErr;
+  for (const base of BN_REST) {
+    try {
+      const r = await fetch(`${base}/api/v3/klines?symbol=${sym}&interval=${tf.bn}&limit=1000`);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      return { bars: j.map(k => ({ time: k[0] / 1000, open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] })), base };
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr;
+}
+function bnStream(sym, tf, gen, i = 0) {
+  if (i >= BN_WS.length) { setLive('off'); return; }
+  const ws = new WebSocket(`${BN_WS[i]}${sym.toLowerCase()}@kline_${tf.bn}`);
+  let opened = false;
+  state.ws = ws;
+  ws.onopen = () => { opened = true; setLive('on'); };
+  ws.onmessage = ev => {
+    if (gen !== state.gen) return;
+    const k = JSON.parse(ev.data).k; if (!k) return;
+    tick({ time: k.t / 1000, open: +k.o, high: +k.h, low: +k.l, close: +k.c, volume: +k.v });
+  };
+  ws.onclose = () => {
+    if (gen !== state.gen) return;
+    setLive('off');
+    setTimeout(() => gen === state.gen && bnStream(sym, tf, gen, opened ? i : i + 1), opened ? 3000 : 500);
+  };
+}
+
+// ---------- data: Twelve Data ----------
+async function tdFetch(sym, tf, size) {
+  const key = store.get('tdKey', '');
+  if (!key) throw new Error('NOKEY');
+  const r = await fetch(`https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym)}&interval=${tf.td}&outputsize=${size}&timezone=UTC&order=ASC&apikey=${encodeURIComponent(key)}`);
+  const j = await r.json();
+  if (j.status === 'error') throw new Error(j.message || 'Twelve Data error');
+  return (j.values || []).map(v => ({
+    time: Date.parse(v.datetime.length > 10 ? v.datetime.replace(' ', 'T') + 'Z' : v.datetime + 'T00:00:00Z') / 1000,
+    open: +v.open, high: +v.high, low: +v.low, close: +v.close, volume: +(v.volume || 0),
+  }));
+}
+function tdPoll(sym, tf, gen) {
+  const every = tf.sec >= 86400 ? 300000 : 60000;   // free plan: 800 requests/day
+  state.poll = setInterval(async () => {
+    if (gen !== state.gen || document.hidden) return;
+    try { (await tdFetch(sym, tf, 3)).forEach(tick); setLive('poll'); } catch { setLive('off'); }
+  }, every);
+}
+
+// ---------- live updates ----------
+let rafPending = false;
+function tick(bar) {
+  const b = state.bars, last = b[b.length - 1];
+  if (!last || bar.time > last.time) b.push(bar);
+  else if (bar.time === last.time) b[b.length - 1] = bar;
+  else return;
+  candles.update(bar);
+  checkAlerts(bar.close);
+  showQuote();
+  if (!rafPending) { rafPending = true; setTimeout(() => { rafPending = false; updInd(); drawAnalysisLines(); }, 1000); }
+}
+function setLive(m) { const el = $('live'); el.className = 'live ' + (m === 'on' ? 'on' : m === 'poll' ? 'poll' : ''); el.title = m === 'on' ? 'חי' : m === 'poll' ? 'מתעדכן כל דקה' : 'לא מחובר'; }
+function showQuote() {
+  const b = state.bars; if (!b.length) return;
+  const last = b[b.length - 1].close;
+  const dayAgo = b[0].time + 0 <= b[b.length - 1].time - 86400 ? (b.findLast(x => x.time <= b[b.length - 1].time - 86400) || b[0]).close : b[0].close;
+  const ch = (last / dayAgo - 1) * 100;
+  $('lastPrice').textContent = fmt(last);
+  $('chg').textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '% (24h)';
+  $('chg').className = 'chg ' + (ch >= 0 ? 'up' : 'dn');
+  document.title = `${state.sym.key} ${fmt(last)} · הגרף של ראובן`;
+}
+const fmt = p => p == null || isNaN(p) ? '—' : p >= 1000 ? p.toLocaleString('en-US', { maximumFractionDigits: 2 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
+
+// ---------- load ----------
+function msg(t) { const m = $('msg'); m.hidden = !t; m.textContent = t || ''; }
+async function load(raw, tfId) {
+  const sym = resolve(raw); if (!sym) return;
+  if (tfId) state.tf = tfId;
+  const tf = TFS.find(t => t.id === state.tf) || TFS[4];
+  state.gen++; const gen = state.gen;
+  if (state.ws) { try { state.ws.onclose = null; state.ws.close(); } catch {} state.ws = null; }
+  clearInterval(state.poll);
+  state.sym = sym; store.set('last', sym.key); store.set('tf', state.tf);
+  if (location.hash !== '#' + sym.key) history.replaceState(null, '', '#' + sym.key);
+  $('symTitle').textContent = sym.display; $('lastPrice').textContent = '…'; $('chg').textContent = '';
+  $('askCmd').textContent = 'נתח ' + sym.key;
+  renderTf(); renderWatch(); msg('');
+  try {
+    let bars;
+    if (sym.kind === 'crypto') bars = (await bnHistory(sym.binance, tf)).bars;
+    else bars = await tdFetch(sym.td, tf, 1000);
+    if (gen !== state.gen) return;
+    if (!bars.length) throw new Error('אין נתונים לסמל הזה');
+    state.bars = bars;
+    candles.setData(bars);
+    candles.applyOptions({ priceFormat: { type: 'price', precision: bars[bars.length - 1].close < 1 ? 6 : 2, minMove: bars[bars.length - 1].close < 1 ? 0.000001 : 0.01 } });
+    buildInd(); showQuote();
+    chart.timeScale().setVisibleLogicalRange({ from: bars.length - 160, to: bars.length + 6 });
+    if (sym.kind === 'crypto') bnStream(sym.binance, tf, gen); else { setLive('poll'); tdPoll(sym.td, tf, gen); }
+  } catch (e) {
+    if (gen !== state.gen) return;
+    state.bars = []; candles.setData([]); clearInd(); setLive('off');
+    if (e.message === 'NOKEY') msg('כדי לראות מניות חיות צריך מפתח Twelve Data. לחץ על ⚙ והדבק אותו. ' + (state.analysis ? '' : ''));
+    else msg('לא הצלחתי לטעון נתונים: ' + e.message);
+  }
+  loadAnalysis(sym.key, gen);
+}
+
+// ---------- analysis overlay ----------
+async function loadIndex() {
+  try { const r = await fetch('analysis/index.json?v=' + Date.now()); if (r.ok) (await r.json()).forEach(x => state.index[x.key] = x); } catch {}
+  renderWatch();
+}
+async function loadAnalysis(key, gen) {
+  clearAnalysis(); state.analysis = null;
+  try {
+    const r = await fetch(`analysis/${encodeURIComponent(key)}.json?v=${Date.now()}`);
+    if (!r.ok) throw 0;
+    const a = await r.json();
+    if (gen !== state.gen) return;
+    state.analysis = a;
+  } catch { if (gen === state.gen) { $('ana').hidden = true; $('anaEmpty').hidden = false; } return; }
+  renderPanel(state.analysis);
+  drawAnalysis();
+}
+function clearAnalysis() {
+  ana.lines.forEach(l => { try { candles.removePriceLine(l); } catch {} });
+  ana.series.forEach(s => { try { chart.removeSeries(s); } catch {} });
+  if (ana.markers) ana.markers.setMarkers([]);
+  ana = { lines: [], series: [], markers: ana.markers };
+}
+function drawAnalysis() {
+  clearAnalysis();
+  const a = state.analysis; if (!a || !state.on.ana || !state.bars.length) return;
+  (a.levels || []).forEach(l => ana.lines.push(candles.createPriceLine({
+    price: l.price, color: l.type === 'resistance' ? '#ef5350' : l.type === 'support' ? '#26a69a' : '#90a4ae',
+    lineWidth: l.type === 'fib' ? 1 : 2, lineStyle: l.type === 'fib' ? 3 : 2, axisLabelVisible: true, title: l.label || '',
+  })));
+  const lastC = state.bars[state.bars.length - 1].close;
+  (a.trendlines || []).filter(t => Math.abs(t.p2 / lastC - 1) < 0.15).forEach(t => {
+    const s = chart.addSeries(LW.LineSeries, { color: t.color || (t.kind === 'support' ? '#00e5ff' : '#ff9100'), lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, autoscaleInfoProvider: () => null });
+    s._t = t; ana.series.push(s);
+  });
+  drawAnalysisLines();
+  const times = state.bars.map(b => b.time);
+  const snap = t => { if (t <= times[0]) return null; let lo = 0, hi = times.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (times[m] <= t) lo = m; else hi = m - 1; } return times[lo]; };
+  const mk = (a.markers || []).map(m => ({ time: snap(m.time), position: m.position || 'aboveBar', color: m.color || '#ffca28', shape: m.shape || 'circle', text: m.text || '' })).filter(m => m.time != null).sort((x, y) => x.time - y.time);
+  if (!ana.markers) ana.markers = LW.createSeriesMarkers(candles, mk); else ana.markers.setMarkers(mk);
+}
+function drawAnalysisLines() {
+  ana.series.forEach(s => {
+    const t = s._t, slope = (t.p2 - t.p1) / (t.t2 - t.t1);
+    const pts = state.bars.filter(b => b.time >= t.t1).map(b => ({ time: b.time, value: t.p1 + slope * (b.time - t.t1) }));
+    s.setData(pts);
+  });
+}
+function renderPanel(a) {
+  $('anaEmpty').hidden = true; $('ana').hidden = false;
+  const bias = a.bias || 'neutral';
+  const bb = $('biasBadge');
+  bb.className = 'badge ' + (bias === 'bullish' ? 'bull' : bias === 'bearish' ? 'bear' : 'neu');
+  bb.textContent = { bullish: 'נטייה שורית', bearish: 'נטייה דובית', neutral: 'ניטרלי' }[bias] + (a.bias_strength != null ? ` · ${a.bias_strength}%` : '');
+  const when = a.updated ? new Date(a.updated) : null;
+  $('anaMeta').textContent = `עודכן ${when ? when.toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }) : ''} · מחיר בזמן הניתוח ${fmt(a.price)}`;
+  $('headline').textContent = a.headline || '';
+  const score = a.score == null ? 50 : Math.max(0, Math.min(100, a.score));
+  $('meterFill').style.left = score + '%';
+  const sc = $('scenarios'); sc.textContent = '';
+  (a.scenarios || []).forEach(s => {
+    const d = document.createElement('div'); d.className = 'sc ' + (s.side === 'bull' ? 'bull' : s.side === 'bear' ? 'bear' : '');
+    const t = document.createElement('b'); t.textContent = s.title; d.append(t);
+    [['טריגר', s.trigger], ['יעדים', (s.targets || []).map(fmt).join(' ← ')], ['ביטול', s.invalidation], ['', s.text]].forEach(([k, v]) => {
+      if (!v) return; const p = document.createElement('div'); p.className = k ? 'k' : '';
+      p.textContent = k ? `${k}: ${v}` : v; d.append(p);
+    });
+    sc.append(d);
+  });
+  const lv = $('levels'); lv.textContent = '';
+  (a.levels || []).filter(l => l.type !== 'fib').sort((x, y) => y.price - x.price).forEach(l => {
+    const d = document.createElement('div'); d.className = 'lv ' + (l.type === 'resistance' ? 'res' : 'sup');
+    const n = document.createElement('span'); n.textContent = l.label || (l.type === 'resistance' ? 'התנגדות' : 'תמיכה');
+    const p = document.createElement('span'); p.className = 'p'; p.textContent = fmt(l.price);
+    d.append(n, p); lv.append(d);
+  });
+  const ss = $('sections'); ss.textContent = '';
+  (a.sections || []).forEach(s => {
+    const w = document.createElement('div'); w.className = 'sect';
+    const h = document.createElement('h3'); h.textContent = s.title; w.append(h);
+    if (s.items) { const ul = document.createElement('ul'); s.items.forEach(i => { const li = document.createElement('li'); li.textContent = i; ul.append(li); }); w.append(ul); }
+    (s.body || '').split('\n').filter(Boolean).forEach(par => { const p = document.createElement('p'); p.textContent = par; w.append(p); });
+    ss.append(w);
+  });
+}
+
+// ---------- alerts ----------
+function alertKey() { return 'alerts_' + state.sym.key; }
+function renderAlerts() {
+  const ul = $('alertList'); ul.textContent = '';
+  store.get(alertKey(), []).forEach((a, i) => {
+    const li = document.createElement('li'); const s = document.createElement('span');
+    s.textContent = `${a.dir === 'up' ? '↑ מעל' : '↓ מתחת'} ${fmt(a.price)}${a.hit ? ' · הופעלה' : ''}`;
+    const x = document.createElement('button'); x.textContent = 'מחק';
+    x.onclick = () => { const l = store.get(alertKey(), []); l.splice(i, 1); store.set(alertKey(), l); renderAlerts(); };
+    li.append(s, x); ul.append(li);
+  });
+}
+let audio;
+function beep() { try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(); o.connect(g); g.connect(audio.destination); o.frequency.value = 880; g.gain.value = 0.15; o.start(); o.stop(audio.currentTime + 0.4); } catch {} }
+function checkAlerts(price) {
+  if (!state.sym) return;
+  const l = store.get(alertKey(), []); let changed = false;
+  l.forEach(a => {
+    if (a.hit) return;
+    if ((a.dir === 'up' && price >= a.price) || (a.dir === 'down' && price <= a.price)) {
+      a.hit = true; changed = true; beep();
+      const t = `${state.sym.key} ${a.dir === 'up' ? 'עלה מעל' : 'ירד מתחת'} ${fmt(a.price)}`;
+      try { if (Notification.permission === 'granted') new Notification('התראת מחיר', { body: t }); } catch {}
+      msg('🔔 ' + t);
+    }
+  });
+  if (changed) { store.set(alertKey(), l); renderAlerts(); }
+}
+$('alertForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const p = parseFloat($('alertPrice').value); if (!p || !state.bars.length) return;
+  const last = state.bars[state.bars.length - 1].close;
+  const l = store.get(alertKey(), []); l.push({ price: p, dir: p > last ? 'up' : 'down' }); store.set(alertKey(), l);
+  $('alertPrice').value = ''; renderAlerts();
+  try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch {}
+});
+
+// ---------- UI ----------
+function renderTf() {
+  const w = $('tfs'); w.textContent = '';
+  TFS.forEach(t => { const b = document.createElement('button'); b.textContent = t.label; b.className = t.id === state.tf ? 'on' : ''; b.onclick = () => load(state.sym.key, t.id); w.append(b); });
+}
+function renderToggles() {
+  const w = $('toggles'); w.textContent = '';
+  IND.forEach(t => {
+    const b = document.createElement('button'); b.textContent = t.label; b.className = state.on[t.id] ? 'on' : '';
+    b.onclick = () => { state.on[t.id] = !state.on[t.id]; store.set('ind', state.on); renderToggles(); if (t.id === 'ana') drawAnalysis(); else { buildInd(); } };
+    w.append(b);
+  });
+}
+function renderWatch() {
+  const w = $('watch'); w.textContent = '';
+  const keys = [...new Set([...state.watch, ...Object.keys(state.index)])];
+  keys.forEach(k => {
+    const b = document.createElement('button'); b.textContent = k;
+    b.className = state.sym && state.sym.key === k ? 'on' : '';
+    const ix = state.index[k];
+    if (ix) { const d = document.createElement('span'); d.className = 'dot'; d.style.background = ix.bias === 'bullish' ? '#26a69a' : ix.bias === 'bearish' ? '#ef5350' : '#9aa3b2'; d.title = 'יש ניתוח'; b.append(d); }
+    b.onclick = () => load(k);
+    w.append(b);
+  });
+}
+$('searchForm').addEventListener('submit', e => {
+  e.preventDefault(); const s = resolve($('symInput').value); if (!s) return;
+  if (!state.watch.includes(s.key)) { state.watch.push(s.key); store.set('watch', state.watch); }
+  $('symInput').value = ''; $('symInput').blur(); load(s.key);
+});
+$('settingsBtn').onclick = () => { $('tdKey').value = store.get('tdKey', ''); $('settings').showModal(); };
+$('settings').addEventListener('close', () => {
+  if ($('settings').returnValue === 'save') { store.set('tdKey', $('tdKey').value.trim()); if (state.sym) load(state.sym.key); }
+});
+window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (k && (!state.sym || k !== state.sym.key)) load(decodeURIComponent(k)); });
+chart.subscribeCrosshairMove(p => {
+  const el = $('legend'); el.textContent = '';
+  const d = p && p.seriesData && p.seriesData.get(candles); if (!d) return;
+  [['O', d.open], ['H', d.high], ['L', d.low], ['C', d.close]].forEach(([k, v]) => { const i = document.createElement('i'); i.textContent = `${k} ${fmt(v)}`; el.append(i); });
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden && state.sym && state.sym.kind === 'crypto' && (!state.ws || state.ws.readyState > 1)) load(state.sym.key); });
+
+renderToggles();
+loadIndex();
+load(decodeURIComponent(location.hash.slice(1)) || store.get('last', 'BTC'));
+setInterval(() => { if (state.sym && !document.hidden) { loadIndex(); loadAnalysis(state.sym.key, state.gen); } }, 5 * 60 * 1000);
+})();
