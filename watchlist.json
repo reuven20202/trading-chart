@@ -1,5 +1,5 @@
 {
- "_note": "Symbols Claude analyzes automatically every morning (Sun-Fri). On Sundays only crypto is analyzed.",
+ "_note": "Symbols Claude analyzes automatically every day at 14:40 Israel time, Sunday-Thursday (Shabbat-observant: no Friday/Saturday runs). Keep it short: each symbol takes a few minutes.",
  "crypto": ["BTC", "ETH"],
  "stocks": ["TSLA", "NVDA"]
 }
