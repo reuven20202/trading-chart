@@ -267,6 +267,7 @@ async function loadAnalysis(key, gen) {
   } catch { if (gen === state.gen) { $('ana').hidden = true; $('anaEmpty').hidden = false; } return; }
   renderPanel(state.analysis);
   drawAnalysis();
+  restorePlan();
 }
 function clearAnalysis() {
   ana.lines.forEach(l => { try { candles.removePriceLine(l); } catch {} });
@@ -318,6 +319,15 @@ function renderPanel(a) {
       if (!v) return; const p = document.createElement('div'); p.className = k ? 'k' : '';
       p.textContent = k ? `${k}: ${v}` : v; d.append(p);
     });
+    if (s.entry && s.stop && s.side === 'bull') {
+      const btn = document.createElement('button'); btn.className = 'sm act'; btn.textContent = 'תוכנית עסקה ←';
+      btn.onclick = () => openPlan({ entry: s.entry, stop: s.stop, target: (s.targets || [])[0], targets: s.targets || [] });
+      d.append(btn);
+    } else if (s.entry && s.side === 'bear') {
+      const p = document.createElement('div'); p.className = 'k';
+      p.textContent = `אם אתה בעסקה לונג: סגירה ${s.entry_op === 'below' ? 'מתחת ל' : 'מעל '}-${fmt(s.entry)} היא סימן יציאה.`;
+      d.append(p);
+    }
     sc.append(d);
   });
   const lv = $('levels'); lv.textContent = '';
@@ -404,9 +414,18 @@ $('searchForm').addEventListener('submit', e => {
   if (!state.watch.includes(s.key)) { state.watch.push(s.key); store.set('watch', state.watch); }
   $('symInput').value = ''; $('symInput').blur(); load(s.key);
 });
-$('settingsBtn').onclick = () => { $('tdKey').value = store.get('tdKey', ''); $('settings').showModal(); };
+$('settingsBtn').onclick = () => {
+  $('tdKey').value = store.get('tdKey', '');
+  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sComm').value = r.comm; $('sFee').value = r.fee; $('sMinRR').value = r.minRR;
+  $('settings').showModal();
+};
 $('settings').addEventListener('close', () => {
-  if ($('settings').returnValue === 'save') { store.set('tdKey', $('tdKey').value.trim()); if (state.sym) load(state.sym.key); }
+  if ($('settings').returnValue === 'save') {
+    const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
+    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), comm: n('sComm', 4.9), fee: n('sFee', 0.1), minRR: n('sMinRR', 2) });
+    const old = store.get('tdKey', ''), k = $('tdKey').value.trim(); store.set('tdKey', k);
+    if (state.sym && k !== old) load(state.sym.key); else if (!$('plan').hidden) calcPlan();
+  }
 });
 window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (k && (!state.sym || k !== state.sym.key)) load(decodeURIComponent(k)); });
 chart.subscribeCrosshairMove(p => {
@@ -415,6 +434,69 @@ chart.subscribeCrosshairMove(p => {
   [['O', d.open], ['H', d.high], ['L', d.low], ['C', d.close]].forEach(([k, v]) => { const i = document.createElement('i'); i.textContent = `${k} ${fmt(v)}`; el.append(i); });
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.sym && state.sym.kind === 'crypto' && (!state.ws || state.ws.readyState > 1)) load(state.sym.key); });
+
+// ---------- risk settings + trade plan ----------
+const RISK_DEF = { acct: 1000, riskPct: 2, comm: 4.9, fee: 0.1, minRR: 2 };
+const risk = () => Object.assign({}, RISK_DEF, store.get('risk', {}));
+let planLines = [];
+function clearPlanLines() { planLines.forEach(l => { try { candles.removePriceLine(l); } catch {} }); planLines = []; }
+function openPlan(p) {
+  const r = risk();
+  $('pEntry').value = p.entry; $('pStop').value = p.stop; $('pTarget').value = p.target || '';
+  $('pRisk').value = p.risk || +(r.acct * r.riskPct / 100).toFixed(2);
+  $('plan').hidden = false; $('plan').dataset.targets = JSON.stringify(p.targets || []);
+  calcPlan(); $('plan').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function calcPlan() {
+  if (!state.sym) return;
+  const r = risk(), crypto = state.sym.kind === 'crypto';
+  const E = +$('pEntry').value, S = +$('pStop').value, T = +$('pTarget').value, R = +$('pRisk').value;
+  const out = $('pOut'); out.textContent = '';
+  const row = (k, v) => { const d = document.createElement('div'); d.className = 'row2'; const a = document.createElement('span'); a.textContent = k; const b = document.createElement('span'); b.textContent = v; d.append(a, b); out.append(d); };
+  const verdict = (ok, t) => { const d = document.createElement('div'); d.className = 'verdict ' + (ok ? 'ok' : 'bad'); d.textContent = t; out.append(d); };
+  clearPlanLines();
+  if (!(E > 0 && S > 0)) return;
+  if (S >= E) { verdict(false, 'בעסקת לונג הסטופ חייב להיות מתחת למחיר הכניסה.'); return; }
+  const feeOf = (price, q) => crypto ? price * q * r.fee / 100 : r.comm;
+  let q;
+  if (crypto) q = R / ((E - S) + (E + S) * r.fee / 100);
+  else q = Math.floor((R - 2 * r.comm) / (E - S));
+  let capped = false;
+  const maxQ = crypto ? r.acct / (E * (1 + r.fee / 100)) : Math.floor((r.acct - r.comm) / E);
+  if (q > maxQ) { q = maxQ; capped = true; }
+  if (crypto) q = Math.floor(q * 1e6) / 1e6;
+  const fq = v => crypto ? v.toFixed(6).replace(/0+$/, '').replace(/\.$/, '') : String(v);
+  planLines.push(candles.createPriceLine({ price: E, color: '#2962ff', lineWidth: 2, lineStyle: 0, title: 'כניסה' }));
+  planLines.push(candles.createPriceLine({ price: S, color: '#ff1744', lineWidth: 2, lineStyle: 0, title: 'סטופ' }));
+  if (T > 0) planLines.push(candles.createPriceLine({ price: T, color: '#00e676', lineWidth: 2, lineStyle: 0, title: 'יעד' }));
+  store.set('plan_' + state.sym.key, { entry: E, stop: S, target: T, risk: R, targets: JSON.parse($('plan').dataset.targets || '[]') });
+  if (!(q > 0)) {
+    const one = (E - S) + (crypto ? 0 : 2 * r.comm);
+    verdict(false, crypto ? 'הסיכון קטן מדי לעסקה הזו.' : `הסיכון לא מספיק אפילו למניה אחת: מניה אחת מסכנת ${fmt(one)}$ כולל עמלות.`);
+    return;
+  }
+  const loss = (E - S) * q + feeOf(E, q) + feeOf(S, q);
+  row(crypto ? 'כמות' : 'מספר מניות', fq(q));
+  row('שווי הפוזיציה', `${fmt(E * q)}$ (${(E * q / r.acct * 100).toFixed(0)}% מהחשבון)`);
+  row('הפסד אם הסטופ נוגע (נטו)', `-${loss.toFixed(2)}$`);
+  let rr = null;
+  const tg = [...new Set([T, ...JSON.parse($('plan').dataset.targets || '[]')].filter(x => x > E))].sort((a, b) => a - b);
+  tg.forEach((t, i) => {
+    const prof = (t - E) * q - feeOf(E, q) - feeOf(t, q), x = prof / loss;
+    if (t === T || (rr == null && !(T > 0))) rr = x;
+    row(`רווח ביעד ${fmt(t)} (נטו)`, `${prof >= 0 ? '+' : ''}${prof.toFixed(2)}$ · ${x.toFixed(2)}R`);
+  });
+  if (capped) verdict(false, 'הכמות הוגבלה לגודל החשבון: אי אפשר לקנות יותר ממה שיש לך.');
+  if (rr != null && rr < r.minRR) verdict(false, `יחס סיכוי-סיכון ${rr.toFixed(2)} נמוך מהמינימום שלך (${r.minRR}). לפי הכללים שלך, לא נכנסים.`);
+  else if (rr != null) verdict(true, `עוברת את הכללים: סיכון ${loss.toFixed(2)}$, יחס ${rr.toFixed(2)}R. כניסה רק כשהטריגר מתקיים בסגירת נר.`);
+}
+['pEntry', 'pStop', 'pTarget', 'pRisk'].forEach(id => $(id).addEventListener('input', calcPlan));
+$('planClear').onclick = () => { clearPlanLines(); $('plan').hidden = true; try { localStorage.removeItem('plan_' + state.sym.key); } catch {} };
+function restorePlan() {
+  clearPlanLines(); $('plan').hidden = true;
+  const p = state.sym && store.get('plan_' + state.sym.key, null);
+  if (p && state.bars.length) openPlan(p);
+}
 
 renderToggles();
 loadIndex();

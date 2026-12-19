@@ -1,0 +1,16 @@
+name: Test Telegram alert
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send a test message
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=✅ ההתראות של הגרף של ראובן מחוברות. מעכשיו תקבל כאן התראות כניסה ויציאה.")
+          echo "Telegram answered HTTP $code"
+          [ "$code" = "200" ]

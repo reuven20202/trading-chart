@@ -68,3 +68,16 @@ dialog label{display:grid;gap:6px;font-weight:700}
 .foot{text-align:center;color:var(--mute);font-size:12px;padding:6px 12px calc(14px + env(safe-area-inset-bottom))}
 .foot a{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.plan{margin-top:10px;border:1px solid #2962ff66;border-radius:10px;padding:10px;background:#141b2e}
+.planHead{display:flex;justify-content:space-between;align-items:center}
+button.sm{min-height:32px;padding:2px 10px;font-size:13px}
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.pgrid label{display:grid;gap:4px;font-size:13px;color:var(--mute);font-weight:500}
+.pout{margin-top:10px;display:grid;gap:4px;font-size:14px}
+.pout .row2{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:3px 0}
+.pout .row2 span:last-child{direction:ltr;font-weight:700;font-variant-numeric:tabular-nums}
+.verdict{border-radius:8px;padding:8px 10px;font-weight:700;margin-top:6px}
+.verdict.ok{background:#123d36;color:#5ee0cf}.verdict.bad{background:#4a1b1b;color:#ff8a87}
+.sc .act{margin-top:8px}
+dialog h3{font-size:14px;margin:14px 0 0;color:var(--mute)}

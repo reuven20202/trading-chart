@@ -56,6 +56,17 @@
       <div class="meterLbl"><span>דובי</span><span>ניטרלי</span><span>שורי</span></div>
       <h3>תרחישים</h3>
       <div id="scenarios" class="scen"></div>
+      <div id="plan" class="plan" hidden>
+        <div class="planHead"><b>תוכנית עסקה</b><button id="planClear" class="ghost sm">נקה מהגרף</button></div>
+        <div class="pgrid">
+          <label>כניסה<input id="pEntry" type="number" step="any" inputmode="decimal"></label>
+          <label>סטופ<input id="pStop" type="number" step="any" inputmode="decimal"></label>
+          <label>יעד<input id="pTarget" type="number" step="any" inputmode="decimal"></label>
+          <label>סיכון מקסימלי ($)<input id="pRisk" type="number" step="any" inputmode="decimal"></label>
+        </div>
+        <div id="pOut" class="pout"></div>
+        <p class="hint">החישוב כולל עמלות לפי ההגדרות (⚙). סיכון = ההפסד אם הסטופ נוגע, כולל עמלות.</p>
+      </div>
       <h3>רמות מפתח</h3>
       <div id="levels" class="lvls"></div>
       <div id="sections"></div>
@@ -81,6 +92,14 @@
       <input id="tdKey" type="password" autocomplete="off" placeholder="הדבק כאן את המפתח">
     </label>
     <p class="hint">המפתח נשמר רק בדפדפן הזה, לא בקוד ולא בגיטהאב. בלי מפתח רואים רק קריפטו חי.</p>
+    <h3>כללי ניהול סיכונים (לתוכנית העסקה)</h3>
+    <div class="pgrid">
+      <label>גודל חשבון ($)<input id="sAcct" type="number" step="any" inputmode="decimal"></label>
+      <label>סיכון לעסקה (%)<input id="sRiskPct" type="number" step="any" inputmode="decimal"></label>
+      <label>עמלה למניות לכל צד ($)<input id="sComm" type="number" step="any" inputmode="decimal"></label>
+      <label>עמלת קריפטו לכל צד (%)<input id="sFee" type="number" step="any" inputmode="decimal"></label>
+      <label>יחס סיכוי-סיכון מינימלי<input id="sMinRR" type="number" step="any" inputmode="decimal"></label>
+    </div>
     <div class="row end">
       <button value="cancel" class="ghost">ביטול</button>
       <button value="save" id="saveSettings">שמור</button>
