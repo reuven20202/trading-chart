@@ -116,7 +116,8 @@ function buildInd() {
     add('ms', LW.LineSeries, { color: '#ff9100', lineWidth: 1 }, pane);
     pane++;
   }
-  try { const ps = chart.panes(); for (let i = 1; i < ps.length; i++) ps[i].setHeight(110); } catch {}
+  const sizePanes = () => { try { const ps = chart.panes(), h = $('chart').clientHeight, sub = Math.max(90, Math.round(h * 0.17)); for (let i = 1; i < ps.length; i++) ps[i].setHeight(sub); } catch {} };
+  sizePanes(); requestAnimationFrame(sizePanes); setTimeout(sizePanes, 300);
   updInd();
 }
 function updInd() {
