@@ -46,7 +46,7 @@ def series(facts, tags, unit):
             elif 350 <= d <= 380: fy[r["end"]] = (r["start"], r["val"])
         for end, (start, val) in fy.items():
             if end in q: continue
-            inside = [v for e, (s, v) in q.items() if s >= start and e < end]
+            inside = [v for e, (s, v) in q.items() if s and s >= start and e < end]
             if len(inside) == 3 and unit == "USD":
                 q[end] = (None, val - sum(inside))
         if q:
