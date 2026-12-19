@@ -1,1 +1,89 @@
-{}
+{
+ "BTC|2026-12-19T17:07:14+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 48700.0,
+   "entry_op": "above",
+   "entry_tf": "4h",
+   "key": "BTC",
+   "kind": "crypto",
+   "published": "2026-12-19T17:07:14+00:00",
+   "side": "bull",
+   "stop": 46080.0,
+   "symbol": "BTC-USD",
+   "targets": [
+    51015.0,
+    58012.0
+   ],
+   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05d4\u05de\u05e9\u05da \u05d4\u05ea\u05d9\u05e7\u05d5\u05df"
+  },
+  "status": "waiting"
+ },
+ "BTC|2026-12-19T17:07:14+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 46080.0,
+   "entry_op": "below",
+   "entry_tf": "4h",
+   "key": "BTC",
+   "kind": "crypto",
+   "published": "2026-12-19T17:07:14+00:00",
+   "side": "bear",
+   "stop": 49300.0,
+   "symbol": "BTC-USD",
+   "targets": [
+    44650.0,
+    42485.0,
+    40864.0
+   ],
+   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05d3\u05d5\u05d1\u05d9: \u05d4\u05de\u05d2\u05de\u05d4 \u05d4\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d7\u05d5\u05d6\u05e8\u05ea"
+  },
+  "status": "waiting"
+ },
+ "TSLA|2026-12-19T17:27:25+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 396.0,
+   "entry_op": "above",
+   "entry_tf": "1d",
+   "key": "TSLA",
+   "kind": "stock",
+   "published": "2026-12-19T17:27:25+00:00",
+   "side": "bull",
+   "stop": 384.5,
+   "symbol": "TSLA",
+   "targets": [
+    412.0,
+    431.7,
+    445.6
+   ],
+   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05e2\u05dc 396"
+  },
+  "status": "waiting"
+ },
+ "TSLA|2026-12-19T17:27:25+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 386.0,
+   "entry_op": "below",
+   "entry_tf": "4h",
+   "key": "TSLA",
+   "kind": "stock",
+   "published": "2026-12-19T17:27:25+00:00",
+   "side": "bear",
+   "stop": 415.0,
+   "symbol": "TSLA",
+   "targets": [
+    377.5,
+    366.8,
+    345.5
+   ],
+   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05d3\u05d5\u05d1\u05d9: \u05d3\u05d7\u05d9\u05d9\u05d4 \u05de\u05d4\u05d4\u05ea\u05e0\u05d2\u05d3\u05d5\u05ea"
+  },
+  "status": "waiting"
+ }
+}
