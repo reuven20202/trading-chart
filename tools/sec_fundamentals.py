@@ -34,8 +34,17 @@ def days(a, b):
 
 
 def series(facts, tags, unit):
-    """Quarterly values by period end: 3-month entries, plus Q4 derived as FY minus the three quarters."""
+    """Quarterly values by period end: 3-month entries, plus Q4 derived as FY minus the three quarters.
+    Companies switch tags over the years, so every tag is read and merged (earlier tags in the list win)."""
+    merged = {}
     for tag in tags:
+        for e, v in _series_one(facts, tag, unit).items():
+            merged.setdefault(e, v)
+    return dict(sorted(merged.items()))
+
+
+def _series_one(facts, tag, unit):
+    for _ in (0,):
         node = facts.get("us-gaap", {}).get(tag)
         if not node or unit not in node.get("units", {}): continue
         rows = [r for r in node["units"][unit] if r.get("start") and r.get("form") in ("10-Q", "10-K", "10-Q/A", "10-K/A")]
@@ -49,8 +58,7 @@ def series(facts, tags, unit):
             inside = [v for e, (s, v) in q.items() if s and s >= start and e < end]
             if len(inside) == 3 and unit == "USD":
                 q[end] = (None, val - sum(inside))
-        if q:
-            return {e: v for e, (_, v) in sorted(q.items())}
+        return {e: v for e, (_, v) in sorted(q.items())}
     return {}
 
 
