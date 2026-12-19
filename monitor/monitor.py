@@ -29,7 +29,7 @@ def get(url):
 
 
 def fmt(p):
-    return f"{p:,.2f}" if p >= 1 else f"{p:.6g}"
+    return f"{p:,.0f}" if p >= 1000 else f"{p:,.2f}" if p >= 1 else f"{p:.6g}"
 
 
 # ---------- data ----------
@@ -71,6 +71,38 @@ def stock_data(sym, tf):
             if last and NOW < k + step and not session_over: continue
             closed.append({"t": k, "close": groups[k][-1]["close"]})
     return closed, bars, float(price)
+
+
+# ---------- sizing (rules.json) ----------
+RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_side": 4.9, "crypto_fee_pct_per_side": 0.1}
+try:
+    RULES.update(json.load(open(os.path.join(ROOT, "rules.json"))))
+except Exception:
+    pass
+
+def size(kind, E, S):
+    """Quantity that risks at most RULES.risk_usd at the stop, fees included, capped by the account."""
+    if S <= 0 or S >= E: return 0
+    if kind == "crypto":
+        f = RULES["crypto_fee_pct_per_side"] / 100
+        q = RULES["risk_usd"] / ((E - S) + (E + S) * f)
+        q = min(q, RULES["account"] / (E * (1 + f)))
+        return math.floor(q * 1e6) / 1e6
+    c = RULES["stock_commission_per_side"]
+    q = math.floor((RULES["risk_usd"] - 2 * c) / (E - S))
+    return max(0, min(q, math.floor((RULES["account"] - c) / E)))
+
+def pnl(kind, q, E, X):
+    if kind == "crypto":
+        f = RULES["crypto_fee_pct_per_side"] / 100
+        return (X - E) * q - (E + X) * q * f
+    return (X - E) * q - 2 * RULES["stock_commission_per_side"]
+
+def usd(v):
+    return f"{'+' if v >= 0 else '-'}${abs(v):,.2f}"
+
+def qty_txt(kind, q):
+    return f"{q:.6f}".rstrip("0").rstrip(".") if kind == "crypto" else f"{int(q)} מניות" if q != 1 else "מניה אחת"
 
 
 # ---------- Shabbat (Rehovot): no messages from candle lighting Friday until 40 min after sunset Saturday ----------
@@ -158,42 +190,51 @@ def main():
                 if hit:
                     st.update(status="triggered", trig_t=hit["t"], trig_price=hit["close"])
                     if bull:
-                        send(f"🟢 {key}: טריגר כניסה הופעל\n"
-                             f"נר {tfl} נסגר ב-{fmt(hit['close'])}, מעל {fmt(E)}.\n"
-                             f"לפי התוכנית: סטופ {fmt(S)} · יעדים {' / '.join(fmt(t) for t in T)}\n"
-                             f"לפני כניסה: בדוק נפח, ובדוק בתוכנית העסקה באתר שהעסקה עוברת את הכללים שלך.\n{link}")
+                        P = hit["close"]; q = size(kind, P, S); st["qty"] = q
+                        T = [t for t in T if t > P]
+                        lines = [f"🟢 {key}: להיכנס עכשיו", f"קנייה: {fmt(P)}"]
+                        if q > 0:
+                            lines += [f"כמות: {qty_txt(kind, q)}"]
+                            lines += [f"יציאה ברווח: {fmt(t)} ({usd(pnl(kind, q, P, t))})" for t in T[:2]]
+                            lines += [f"יציאה בהפסד: {fmt(S)} ({usd(pnl(kind, q, P, S))})"]
+                            if T and pnl(kind, q, P, T[0]) < 2 * abs(pnl(kind, q, P, S)):
+                                lines.append("⚠️ יחס רווח-סיכון ליעד הראשון מתחת ל-2")
+                        else:
+                            lines += [f"יציאה ברווח: {fmt(T[0])}" if T else "", f"יציאה בהפסד: {fmt(S)}",
+                                      f"⚠️ לא עובר את הכללים: גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}"]
+                        send("\n".join(l for l in lines if l) + f"\n{link}")
                     else:
-                        send(f"🔴 {key}: התרחיש הדובי הופעל\n"
-                             f"נר {tfl} נסגר ב-{fmt(hit['close'])}, {'מעל' if above else 'מתחת ל'}-{fmt(E)}.\n"
-                             f"אם אתה בעסקת לונג: זה סימן יציאה לפי הניתוח.\n"
-                             f"יעדים למטה: {' / '.join(fmt(t) for t in T)}\n{link}")
+                        send(f"🔴 {key}: לצאת אם אתה בפנים\nנשבר {fmt(E)} (סגירה {fmt(hit['close'])})\n{link}")
                 elif cancel:
                     st["status"] = "cancelled"
-                    send(f"⚪ {key}: {sc.get('title', 'התרחיש')} בוטל לפני שהופעל\n"
-                         f"נר {tfl} נסגר ב-{fmt(cancel['close'])}. אל תיכנס לפיו. אפשר לבקש מ-Claude ניתוח חדש.\n{link}")
+                    send(f"⚪ {key}: לא להיכנס, התרחיש {'השורי' if bull else 'הדובי'} בוטל ({fmt(cancel['close'])})\n{link}")
                 elif not st["near"] and abs(price / E - 1) * 100 <= NEAR_PCT:
                     st["near"] = True
-                    send(f"👀 {key} מתקרב לטריגר: {fmt(price)} (הטריגר {fmt(E)}, {'מעל' if above else 'מתחת'}).\n"
-                         f"הכניסה רק אחרי סגירת נר {tfl} מעבר לרמה. עוד לא.\n{link}")
+                    send(f"👀 {key}: קרוב ל{'כניסה' if bull else 'סימן יציאה'} ({fmt(price)})\n"
+                         f"{'כניסה' if bull else 'יציאה'} רק אם נר {tfl} נסגר {'מעל' if above else 'מתחת ל'}-{fmt(E)}\n{link}")
                 continue
             # triggered: follow stop / targets on intrabar highs and lows since the trigger
             since = [b for b in bars if b["t"] >= st["trig_t"] + TF_SEC.get(tf, 14400)]
             hi = max([b["high"] for b in since if b["high"] is not None] + [price])
             lo = min([b["low"] for b in since if b["low"] is not None] + [price])
             if bull:
+                T = [t for t in T if t > st["trig_price"]]
                 if st.get("moved_stop"):
                     S = st["moved_stop"]
                     lo = min([b["low"] for b in bars if b["t"] >= st["stop_from"] and b["low"] is not None] + [price])
                 if S and lo <= S:
                     st["status"] = "stopped"
-                    send(f"⛔ {key}: הסטופ {fmt(S)} נגע (נמוך {fmt(lo)}).\n{'לפי התוכנית: יוצאים בנקודת הכניסה, בלי הפסד (חוץ מעמלות).' if st.get('moved_stop') else 'לפי התוכנית: יוצאים. הפסד קטן ומתוכנן הוא חלק מהמשחק.'}\n{link}")
+                    q = st.get("qty", 0); P = st["trig_price"]
+                    res = f" ({usd(pnl(kind, q, P, S))})" if q else ""
+                    send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(S)} נגע{res}\n{link}")
                     continue
                 for n, t in enumerate(T, 1):
                     if t not in st["hit"] and hi >= t:
                         st["hit"].append(t)
-                        extra = (f"לפי התוכנית: לממש חלק ולהזיז את הסטופ לנקודת הכניסה ({fmt(st['trig_price'])})."
-                                 if n < len(T) else "זה היעד האחרון בתוכנית: לממש.")
-                        send(f"🎯 {key}: יעד {n} ({fmt(t)}) הושג! מחיר גבוה {fmt(hi)}.\n{extra}\n{link}")
+                        q = st.get("qty", 0); P = st["trig_price"]
+                        res = f" ({usd(pnl(kind, q, P, t))})" if q else ""
+                        tail = (f"\nאפשר להשאיר חלק ליעד {fmt(T[n])}, סטופ לכניסה {fmt(P)}" if n < len(T) else "")
+                        send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(t)} הושג{res}{tail}\n{link}")
                         if n < len(T) and not st.get("moved_stop"):
                             st["moved_stop"], st["stop_from"] = st["trig_price"], NOW
                 if len(st["hit"]) == len(T) and T: st["status"] = "done"
@@ -201,7 +242,7 @@ def main():
                 for n, t in enumerate(T, 1):
                     if t not in st["hit"] and lo <= t:
                         st["hit"].append(t)
-                        send(f"📉 {key}: התרחיש הדובי הגיע ליעד {n} ({fmt(t)}). נמוך {fmt(lo)}.\n{link}")
+                        send(f"📉 {key}: ירד ל-{fmt(t)} (יעד דובי {n})\n{link}")
                 if (len(st["hit"]) == len(T) and T) or (S and hi >= S): st["status"] = "done"
     # drop states of old analyses
     for k in list(state):

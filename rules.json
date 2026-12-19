@@ -1,0 +1,7 @@
+{
+ "_note": "Reuven's demo-account rules, used by the Telegram alerts to size trades and compute profit/loss.",
+ "account": 1000,
+ "risk_usd": 20,
+ "stock_commission_per_side": 4.9,
+ "crypto_fee_pct_per_side": 0.1
+}
