@@ -44,7 +44,8 @@ def crypto_data(sym, tf):
 
 def stock_data(sym, tf):
     q = urllib.parse.quote(sym)
-    j = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?interval=60m&range=5d")["chart"]["result"][0]
+    iv = "15m" if tf == "15m" else "60m"
+    j = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?interval={iv}&range=5d")["chart"]["result"][0]
     meta = j["meta"]; ts = j["timestamp"]; qq = j["indicators"]["quote"][0]
     bars = [{"t": t, "high": h, "low": l, "close": c} for t, h, l, c in zip(ts, qq["high"], qq["low"], qq["close"]) if c is not None]
     price = meta.get("regularMarketPrice") or bars[-1]["close"]

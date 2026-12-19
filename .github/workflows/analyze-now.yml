@@ -1,0 +1,44 @@
+name: Analyze now (Claude)
+on:
+  workflow_dispatch:
+    inputs:
+      symbol:
+        description: "Ticker or coin, e.g. TSLA or BTC"
+        required: true
+      style:
+        description: "swing | day | long"
+        required: false
+        default: "swing"
+concurrency:
+  group: analyze-${{ github.event.inputs.symbol }}
+  cancel-in-progress: false
+jobs:
+  fire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ask Claude to analyze
+        env:
+          SYMBOL: ${{ github.event.inputs.symbol }}
+          STYLE: ${{ github.event.inputs.style }}
+          ROUTINE_FIRE_URL: ${{ secrets.ROUTINE_FIRE_URL }}
+          ROUTINE_FIRE_TOKEN: ${{ secrets.ROUTINE_FIRE_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.request
+          sym = os.environ.get("SYMBOL", "").strip().upper()
+          style = os.environ.get("STYLE", "swing").strip().lower()
+          if not re.fullmatch(r"[A-Z0-9.^=-]{1,15}", sym): sys.exit(f"bad symbol")
+          if style not in ("swing", "day", "long"): style = "swing"
+          url, tok = os.environ.get("ROUTINE_FIRE_URL", ""), os.environ.get("ROUTINE_FIRE_TOKEN", "")
+          if not url or not tok: sys.exit("ROUTINE_FIRE_URL / ROUTINE_FIRE_TOKEN secrets are missing")
+          req = urllib.request.Request(url, method="POST",
+              data=json.dumps({"text": f"SYMBOL={sym} STYLE={style}"}).encode(),
+              headers={"Authorization": "Bearer " + tok, "anthropic-version": "2023-06-01",
+                       "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json"})
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  print("Claude session started:", json.load(r).get("type"))
+          except urllib.error.HTTPError as e:
+              sys.exit(f"routine fire failed: HTTP {e.code}")
+          PY
