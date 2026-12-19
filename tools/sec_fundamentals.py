@@ -56,7 +56,7 @@ def _series_one(facts, tag, unit):
         for end, (start, val) in fy.items():
             if end in q: continue
             inside = [v for e, (s, v) in q.items() if s and s >= start and e < end]
-            if len(inside) == 3 and unit == "USD":
+            if len(inside) == 3:  # Q4 = FY minus Q1-Q3 (approximate for EPS)
                 q[end] = (None, val - sum(inside))
         return {e: v for e, (_, v) in sorted(q.items())}
     return {}
