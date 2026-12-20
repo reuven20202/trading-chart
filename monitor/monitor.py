@@ -75,7 +75,8 @@ def stock_data(sym, tf):
 
 
 # ---------- sizing (rules.json) ----------
-RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_side": 4.9, "crypto_fee_pct_per_side": 0.1}
+RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_side": 4.9, "crypto_fee_pct_per_side": 0.1,
+         "max_consecutive_losses": 2, "pause_hours_after_streak": 24, "max_weekly_loss_usd": 60}
 try:
     RULES.update(json.load(open(os.path.join(ROOT, "rules.json"))))
 except Exception:
@@ -183,6 +184,28 @@ def _send(text):
         print("telegram send failed:", type(e).__name__)
 
 
+def discipline_pause(journal):
+    """Return a Hebrew reason to skip new entries (drawdown circuit breaker), or None."""
+    closed = sorted([j for j in journal if j.get("outcome") in ("win", "loss") and j.get("side") == "bull" and j.get("closed")],
+                    key=lambda j: j["closed"])
+    streak, last_close = 0, None
+    for j in reversed(closed):
+        if j["outcome"] != "loss": break
+        streak += 1; last_close = last_close or j["closed"]
+    n = int(RULES.get("max_consecutive_losses", 2))
+    if n and streak >= n and last_close:
+        until = dt.datetime.fromisoformat(last_close) + dt.timedelta(hours=float(RULES.get("pause_hours_after_streak", 24)))
+        if dt.datetime.now(dt.timezone.utc) < until:
+            return f"{streak} הפסדים ברצף. הפסקה עד {until.astimezone(IL).strftime('%d/%m %H:%M')}"
+    loc = dt.datetime.now(IL)
+    week_start = (loc - dt.timedelta(days=(loc.weekday() + 1) % 7)).replace(hour=0, minute=0, second=0, microsecond=0)
+    wk = sum(j.get("pnl") or 0 for j in closed if dt.datetime.fromisoformat(j["closed"]) >= week_start)
+    lim = float(RULES.get("max_weekly_loss_usd", 0) or 0)
+    if lim and wk <= -lim:
+        return f"הפסד שבועי של ${abs(wk):.0f} (המגבלה ${lim:.0f}). הפסקה עד יום ראשון"
+    return None
+
+
 # ---------- journal (scorecard) ----------
 JOURNAL = os.path.join(ROOT, "monitor", "journal.json")
 
@@ -230,6 +253,8 @@ def main():
                             "entry": c["entry"], "stop": c["stop"], "t1": (c["targets"] or [None])[0], "outcome": "expired"})
         del state[sid]
 
+    pause = discipline_pause(journal)
+    if pause: print("discipline pause:", pause)
     cache = {}
     for sid, st in state.items():
         if st["status"] in ("done", "stopped", "cancelled") or "sc" not in st: continue
@@ -257,7 +282,11 @@ def main():
                 journal.append({"id": sid, "key": key, "kind": kind, "side": c["side"], "published": c["published"],
                                 "triggered": iso(hit["t"]), "entry": P, "stop": S, "t1": (T or [None])[0],
                                 "qty": q, "outcome": "open"})
-                if bull:
+                if bull and pause:
+                    jj = jget(journal, sid)
+                    if jj: jj["discipline_pause"] = True
+                    send(f"🟡 {key}: הטריגר הופעל ({fmt(P)}), אבל לפי כללי המשמעת לא נכנסים עכשיו\n{pause}\n{link}")
+                elif bull:
                     T = [t for t in T if t > P]
                     lines = [f"🟢 {key}: להיכנס עכשיו", f"קנייה: {fmt(P)}"]
                     if q > 0:
