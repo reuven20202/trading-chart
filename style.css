@@ -84,7 +84,8 @@ dialog h3{font-size:14px;margin:14px 0 0;color:var(--mute)}
 
 .scoreLink{display:grid;place-items:center;width:44px;height:40px;background:var(--card);border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:18px}
 
-.ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-bottom:10px}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:10px}
+.ask button{grid-column:1/-1}
 .ask select{background:#1b1f29;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:14px;min-height:40px}
 .ask button{background:linear-gradient(135deg,#7c4dff,#2962ff)}
 .ask button:disabled{opacity:.5;cursor:default}

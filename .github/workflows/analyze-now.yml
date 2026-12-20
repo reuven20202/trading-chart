@@ -9,6 +9,10 @@ on:
         description: "swing | day | long"
         required: false
         default: "swing"
+      depth:
+        description: "quick | full"
+        required: false
+        default: "quick"
 concurrency:
   group: analyze-${{ github.event.inputs.symbol }}
   cancel-in-progress: false
@@ -21,6 +25,7 @@ jobs:
         env:
           SYMBOL: ${{ github.event.inputs.symbol }}
           STYLE: ${{ github.event.inputs.style }}
+          DEPTH: ${{ github.event.inputs.depth }}
           ROUTINE_FIRE_URL: ${{ secrets.ROUTINE_FIRE_URL }}
           ROUTINE_FIRE_TOKEN: ${{ secrets.ROUTINE_FIRE_TOKEN }}
         run: |
@@ -30,10 +35,12 @@ jobs:
           style = os.environ.get("STYLE", "swing").strip().lower()
           if not re.fullmatch(r"[A-Z0-9.^=-]{1,15}", sym): sys.exit(f"bad symbol")
           if style not in ("swing", "day", "long"): style = "swing"
+          depth = os.environ.get("DEPTH", "quick").strip().lower()
+          if depth not in ("quick", "full"): depth = "quick"
           url, tok = os.environ.get("ROUTINE_FIRE_URL", ""), os.environ.get("ROUTINE_FIRE_TOKEN", "")
           if not url or not tok: sys.exit("ROUTINE_FIRE_URL / ROUTINE_FIRE_TOKEN secrets are missing")
           req = urllib.request.Request(url, method="POST",
-              data=json.dumps({"text": f"SYMBOL={sym} STYLE={style}"}).encode(),
+              data=json.dumps({"text": f"SYMBOL={sym} STYLE={style} DEPTH={depth}"}).encode(),
               headers={"Authorization": "Bearer " + tok, "anthropic-version": "2023-06-01",
                        "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json"})
           try:

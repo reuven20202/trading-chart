@@ -638,7 +638,7 @@ function watchPending() {
   const age = (Date.now() - p.at) / 60000;
   if (age > 25) { localStorage.removeItem('ask_' + state.sym.key); btn.disabled = false; askMsg('לא התקבל ניתוח חדש תוך 25 דקות. אפשר לנסות שוב, או לבדוק את ההודעה מ-Claude בצ\'אט.', 'err'); return; }
   btn.disabled = true;
-  askMsg(`🧠 Claude מנתח את ${state.sym.key} עכשיו… בדרך כלל 5 עד 10 דקות (עברו ${Math.floor(age)}). אפשר לסגור את האתר: תקבל הודעה כשהניתוח מוכן.`);
+  askMsg(`🧠 Claude מנתח את ${state.sym.key} עכשיו (${p.depth === 'full' ? 'ניתוח מלא' : 'ניתוח מהיר'})… בדרך כלל ${p.depth === 'full' ? '5 עד 10' : '3 עד 5'} דקות (עברו ${Math.floor(age)}). אפשר לסגור את האתר: תקבל הודעה כשהניתוח מוכן.`);
   const key = state.sym.key, gen = state.gen;
   askPoll = setInterval(async () => {
     if (gen !== state.gen) return clearInterval(askPoll);
@@ -655,20 +655,21 @@ $('askBtn').onclick = async () => {
   if (!state.sym) return;
   const tok = store.get('ghToken', '');
   if (!tok) { askMsg('צריך להגדיר פעם אחת טוקן גיטהאב: לחץ על ⚙ והדבק אותו.', 'err'); return; }
-  const key = state.sym.key, style = $('askStyle').value;
+  const key = state.sym.key, style = $('askStyle').value, depth = $('askDepth').value; store.set('askDepth', depth);
   $('askBtn').disabled = true; askMsg('שולח את הבקשה…');
   try {
     const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/analyze-now.yml/dispatches`, {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: 'main', inputs: { symbol: key, style } }),
+      body: JSON.stringify({ ref: 'main', inputs: { symbol: key, style, depth } }),
     });
-    if (r.status === 204) { store.set('ask_' + key, { at: Date.now(), style }); watchPending(); return; }
+    if (r.status === 204) { store.set('ask_' + key, { at: Date.now(), style, depth }); watchPending(); return; }
     const why = r.status === 401 ? 'טוקן הגיטהאב לא תקין או שפג תוקפו.' : (r.status === 403 || r.status === 404) ? 'לטוקן אין הרשאת Actions (Read and write) למאגר trading-chart.' : 'שגיאה ' + r.status + '.';
     askMsg('הבקשה לא נשלחה: ' + why, 'err'); $('askBtn').disabled = false;
   } catch { askMsg('הבקשה לא נשלחה: אין חיבור לאינטרנט?', 'err'); $('askBtn').disabled = false; }
 };
 
+try { $('askDepth').value = store.get('askDepth', 'quick'); } catch {}
 renderToggles();
 loadIndex();
 load(decodeURIComponent(location.hash.slice(1)) || store.get('last', 'BTC'));
