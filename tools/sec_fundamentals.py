@@ -7,6 +7,7 @@ SEC requires a User-Agent that identifies the requester. It is read ONLY from th
 SEC_USER_AGENT environment variable (a GitHub secret); it is never written to the repo.
 """
 import json, os, sys, time, urllib.request, datetime as dt
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "data", "fundamentals")
@@ -62,6 +63,48 @@ def _series_one(facts, tag, unit):
     return {}
 
 
+def get_text(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept-Encoding": "identity"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.read().decode("utf-8", "replace")
+
+
+def insiders(cik, days_back=90, max_filings=40):
+    """Open-market insider purchases (code P) and sales (code S) from Form 4 filings in the last N days."""
+    sub = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")["filings"]["recent"]
+    cutoff = (dt.date.today() - dt.timedelta(days=days_back)).isoformat()
+    buys, sells, people_buy, people_sell, filings = [], [], set(), set(), 0
+    for form, date, acc, doc in zip(sub["form"], sub["filingDate"], sub["accessionNumber"], sub["primaryDocument"]):
+        if date < cutoff: break
+        if form != "4" or filings >= max_filings: continue
+        filings += 1
+        try:
+            xml = get_text(f"https://www.sec.gov/Archives/edgar/data/{cik}/{acc.replace('-', '')}/{doc.split('/')[-1]}")
+            root = ET.fromstring(xml)
+        except Exception:
+            continue
+        name = (root.findtext(".//reportingOwner/reportingOwnerId/rptOwnerName") or "").strip()
+        title = (root.findtext(".//reportingOwner/reportingOwnerRelationship/officerTitle") or "").strip()
+        if not title and (root.findtext(".//reportingOwner/reportingOwnerRelationship/isDirector") or "").strip() in ("1", "true"):
+            title = "Director"
+        for t in root.findall(".//nonDerivativeTable/nonDerivativeTransaction"):
+            code = (t.findtext("transactionCoding/transactionCode") or "").strip()
+            try:
+                sh = float(t.findtext("transactionAmounts/transactionShares/value") or 0)
+                px = float(t.findtext("transactionAmounts/transactionPricePerShare/value") or 0)
+            except ValueError:
+                continue
+            row = {"date": date, "name": name, "title": title, "shares": sh, "price": px, "value_usd": round(sh * px)}
+            if code == "P": buys.append(row); people_buy.add(name)
+            elif code == "S": sells.append(row); people_sell.add(name)
+        time.sleep(0.12)
+    return {"days": days_back, "form4_checked": filings,
+            "open_market_buys": len(buys), "buyers": len(people_buy), "buy_value_usd": sum(r["value_usd"] for r in buys),
+            "open_market_sells": len(sells), "sellers": len(people_sell), "sell_value_usd": sum(r["value_usd"] for r in sells),
+            "largest_buys": sorted(buys, key=lambda r: -r["value_usd"])[:3],
+            "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."}
+
+
 def build(sym, cik):
     facts = get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik:010d}.json")
     f = facts.get("facts", {})
@@ -111,9 +154,14 @@ def main():
             print(f"{sym}: not an SEC filer (ETF, index or foreign company?), skipped"); continue
         try:
             d = build(sym, cik)
+            try:
+                d["insiders"] = insiders(cik)
+            except Exception as e:
+                d["insiders"] = {"error": f"{type(e).__name__}: {e}"}
             json.dump(d, open(os.path.join(OUT, sym + ".json"), "w"), indent=1)
             last = d["quarters"][-1] if d["quarters"] else {}
-            print(f"{sym}: {len(d['quarters'])} quarters, last {last.get('end')} revenue {last.get('revenue')} yoy {last.get('revenue_yoy_pct')}%")
+            ins = d.get("insiders", {})
+            print(f"{sym}: {len(d['quarters'])} quarters, last {last.get('end')} revenue {last.get('revenue')} yoy {last.get('revenue_yoy_pct')}% | insiders 90d: {ins.get('open_market_buys')} buys / {ins.get('open_market_sells')} sells ({ins.get('form4_checked')} Form 4) {ins.get('error','')}")
         except Exception as e:
             print(f"{sym}: failed {type(e).__name__}: {e}")
         time.sleep(0.3)  # SEC fair-access: well under 10 requests/second
