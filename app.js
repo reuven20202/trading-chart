@@ -455,6 +455,21 @@ function hi(text, q) {
   const i = text.toLowerCase().indexOf(q.toLowerCase());
   return i < 0 ? esc(text) : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
 }
+// logos: stocks from FMP → Parqet, crypto from cryptocurrency-icons; letter badge if none load
+function logoSrcs(it) {
+  const s = encodeURIComponent(it.s);
+  if (it.t === 'C') return [`https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/${it.s.toLowerCase()}.svg`, `https://assets.coincap.io/assets/icons/${it.s.toLowerCase()}@2x.png`];
+  return [`https://assets.parqet.com/logos/symbol/${s}?format=png`, `https://financialmodelingprep.com/image-stock/${s}.png`];
+}
+function logoHtml(it) {
+  const src = logoSrcs(it);
+  return `<span class="lg" data-l="${esc(it.s.replace(/[^A-Z0-9]/g, '').slice(0, 2))}"><img alt="" loading="lazy" referrerpolicy="no-referrer" src="${esc(src[0])}" data-alt="${esc(src.slice(1).join('|'))}"></span>`;
+}
+document.addEventListener('error', e => {
+  const img = e.target; if (!(img instanceof HTMLImageElement) || !img.closest('.lg')) return;
+  const rest = (img.dataset.alt || '').split('|').filter(Boolean);
+  if (rest.length) { img.dataset.alt = rest.slice(1).join('|'); img.src = rest[0]; } else img.remove();
+}, true);
 function renderSugg(q, header) {
   const ul = $('sugg'); ul.innerHTML = '';
   const qt = (q || '').trim();
@@ -470,7 +485,7 @@ function renderSugg(q, header) {
     if (i === SEARCH.act) { li.className = 'act'; li.setAttribute('aria-selected', 'true'); }
     const tag = it.t === 'C' ? '<span class="tg c">קריפטו</span>' : it.t === 'E' ? '<span class="tg e">ETF</span>' : it.ex ? `<span class="tg">${esc(it.ex)}</span>` : '<span class="tg">מניה</span>';
     const dot = state.index[it.s] ? ' 🧠' : '';
-    li.innerHTML = `<span class="sy">${hi(it.s, qt.toUpperCase())}${dot}</span><span class="nm">${hi(it.h ? it.h + ' · ' + it.n : it.n, qt)}</span>${tag}`;
+    li.innerHTML = logoHtml(it) + `<span class="sy">${hi(it.s, qt.toUpperCase())}${dot}</span><span class="nm">${hi(it.h ? it.h + ' · ' + it.n : it.n, qt)}</span>${tag}`;
     li.addEventListener('pointerdown', e => { e.preventDefault(); pick(it); });
     ul.append(li);
   });
