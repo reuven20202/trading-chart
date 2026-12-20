@@ -636,9 +636,9 @@ function watchPending() {
   const btn = $('askBtn');
   if (!p) { btn.disabled = false; askMsg(''); return; }
   const age = (Date.now() - p.at) / 60000;
-  if (age > 15) { localStorage.removeItem('ask_' + state.sym.key); btn.disabled = false; askMsg('לא התקבל ניתוח חדש תוך 15 דקות. אפשר לנסות שוב.', 'err'); return; }
+  if (age > 25) { localStorage.removeItem('ask_' + state.sym.key); btn.disabled = false; askMsg('לא התקבל ניתוח חדש תוך 25 דקות. אפשר לנסות שוב.', 'err'); return; }
   btn.disabled = true;
-  askMsg(`🧠 מנתח את ${state.sym.key} ברקע (${p.depth === 'full' ? 'מלא' : 'מהיר'})… בדרך כלל 1 עד 3 דקות (עברו ${Math.floor(age)}). אפשר לסגור את האתר: תקבל הודעה בטלגרם כשמוכן.`);
+  askMsg(`🧠 Claude מנתח את ${state.sym.key} ברקע (${p.depth === 'full' ? 'מלא' : 'מהיר'})… בדרך כלל ${p.depth === 'full' ? '5 עד 10' : '3 עד 5'} דקות (עברו ${Math.floor(age)}). אפשר לסגור את האתר.`);
   const key = state.sym.key, gen = state.gen;
   askPoll = setInterval(async () => {
     if (gen !== state.gen) return clearInterval(askPoll);
