@@ -3,13 +3,13 @@
  "cik": 1318605,
  "company": "Tesla, Inc.",
  "source": "SEC EDGAR XBRL company facts",
- "fetched": "2026-12-19T18:46+00:00",
+ "fetched": "2026-12-20T04:49+00:00",
  "quarters": [
   {
    "end": "2024-12-31",
    "revenue": 25707000000,
    "net_income": 2128000000,
-   "eps_diluted": null,
+   "eps_diluted": 0.6100000000000001,
    "gross_margin_pct": 16.3,
    "operating_margin_pct": 6.2
   },
@@ -44,10 +44,11 @@
    "end": "2025-12-31",
    "revenue": 24901000000,
    "net_income": 840000000,
-   "eps_diluted": null,
+   "eps_diluted": 0.24,
    "gross_margin_pct": 20.1,
    "operating_margin_pct": 5.7,
    "revenue_yoy_pct": -3.1,
+   "eps_diluted_yoy_pct": -60.7,
    "net_income_yoy_pct": -60.5
   },
   {
@@ -87,6 +88,18 @@
  "ttm": {
   "revenue": 103570000000,
   "net_income": 3218000000,
-  "eps_diluted": null
+  "eps_diluted": 0.91
+ },
+ "insiders": {
+  "days": 90,
+  "form4_checked": 4,
+  "open_market_buys": 0,
+  "buyers": 0,
+  "buy_value_usd": 0,
+  "open_market_sells": 3,
+  "sellers": 2,
+  "sell_value_usd": 13079828,
+  "largest_buys": [],
+  "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."
  }
 }
