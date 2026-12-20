@@ -22,7 +22,7 @@
  },
  "BTC|2026-12-19T17:07:14+00:00|1": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
    "entry": 46080.0,
    "entry_op": "below",
