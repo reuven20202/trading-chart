@@ -409,10 +409,122 @@ function renderWatch() {
     w.append(b);
   });
 }
-$('searchForm').addEventListener('submit', e => {
-  e.preventDefault(); const s = resolve($('symInput').value); if (!s) return;
+// ---------- advanced search (autocomplete over every US stock/ETF + crypto) ----------
+const SEARCH = { list: null, loading: null, items: [], act: -1, timer: 0, remoteGen: 0 };
+const HEB_BY_SYM = Object.fromEntries(Object.entries(ALIAS).map(([h, s]) => [s, h]));
+function loadSymbols() {
+  if (SEARCH.list) return Promise.resolve(SEARCH.list);
+  if (!SEARCH.loading) SEARCH.loading = fetch('data/symbols.json').then(r => r.ok ? r.json() : []).catch(() => []).then(rows => {
+    const crypto = CRYPTO.filter(c => c !== 'RNDR').map(c => [c, (HEB_BY_SYM[c] || '') + ' קריפטו', 'C']);
+    const seen = new Set(crypto.map(r => r[0]));
+    SEARCH.list = crypto.concat(rows.filter(r => !seen.has(r[0]))).map(r => ({ s: r[0], n: r[1] || '', t: r[2], ln: (r[1] || '').toLowerCase(), h: HEB_BY_SYM[r[0]] || '' }));
+    return SEARCH.list;
+  });
+  return SEARCH.loading;
+}
+function scoreItem(it, qU, qL) {
+  if (it.s === qU) return 0;
+  if (it.h && it.h.startsWith(qL)) return 0.5;
+  if (it.s.startsWith(qU)) return 1 + it.s.length / 10;
+  if (qL.length >= 2) {
+    if (it.ln.startsWith(qL)) return 2 + it.ln.length / 200;
+    const i = it.ln.indexOf(qL);
+    if (i > 0 && /[\s.,&(-]/.test(it.ln[i - 1])) return 3 + it.ln.length / 200;
+    if (qL.length >= 3 && i > 0) return 4;
+  }
+  return -1;
+}
+function searchLocal(q) {
+  const qL = q.trim().toLowerCase(), qU = qL.toUpperCase().replace(/\s+/g, '');
+  if (!qL || !SEARCH.list) return [];
+  const aliasSym = ALIAS[q.trim()];
+  const out = [];
+  for (const it of SEARCH.list) {
+    let sc = aliasSym === it.s ? -1 : scoreItem(it, qU, qL);
+    if (sc < 0 && aliasSym !== it.s) continue;
+    if (it.t === 'C' && sc >= 1) sc -= 0.3;               // crypto slightly preferred on ticker matches
+    if (DEFAULT_WATCH.includes(it.s) || state.watch.includes(it.s)) sc -= 0.2;
+    out.push([sc, it]);
+  }
+  out.sort((a, b) => a[0] - b[0] || a[1].s.length - b[1].s.length);
+  return out.slice(0, 14).map(x => x[1]);
+}
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function hi(text, q) {
+  if (!q) return esc(text);
+  const i = text.toLowerCase().indexOf(q.toLowerCase());
+  return i < 0 ? esc(text) : esc(text.slice(0, i)) + '<mark>' + esc(text.slice(i, i + q.length)) + '</mark>' + esc(text.slice(i + q.length));
+}
+function renderSugg(q, header) {
+  const ul = $('sugg'); ul.innerHTML = '';
+  const qt = (q || '').trim();
+  if (header) { const h = document.createElement('li'); h.className = 'hd'; h.textContent = header; ul.append(h); }
+  if (!SEARCH.items.length) {
+    if (!qt) { closeSugg(); return; }
+    const li = document.createElement('li'); li.className = 'none';
+    li.textContent = SEARCH.list ? `לא נמצא "${qt}". לחץ "פתח" כדי לנסות בכל זאת.` : 'טוען רשימת מניות…';
+    ul.append(li);
+  }
+  SEARCH.items.forEach((it, i) => {
+    const li = document.createElement('li'); li.setAttribute('role', 'option'); li.id = 'sg' + i;
+    if (i === SEARCH.act) { li.className = 'act'; li.setAttribute('aria-selected', 'true'); }
+    const tag = it.t === 'C' ? '<span class="tg c">קריפטו</span>' : it.t === 'E' ? '<span class="tg e">ETF</span>' : it.ex ? `<span class="tg">${esc(it.ex)}</span>` : '<span class="tg">מניה</span>';
+    const dot = state.index[it.s] ? ' 🧠' : '';
+    li.innerHTML = `<span class="sy">${hi(it.s, qt.toUpperCase())}${dot}</span><span class="nm">${hi(it.h ? it.h + ' · ' + it.n : it.n, qt)}</span>${tag}`;
+    li.addEventListener('pointerdown', e => { e.preventDefault(); pick(it); });
+    ul.append(li);
+  });
+  ul.hidden = false; $('symInput').setAttribute('aria-expanded', 'true');
+  $('symInput').setAttribute('aria-activedescendant', SEARCH.act >= 0 ? 'sg' + SEARCH.act : '');
+  const a = ul.querySelector('.act'); if (a) a.scrollIntoView({ block: 'nearest' });
+}
+function closeSugg() { $('sugg').hidden = true; $('symInput').setAttribute('aria-expanded', 'false'); SEARCH.act = -1; }
+function showRecent() {
+  const rec = store.get('recent', []);
+  const lookup = s => (SEARCH.list || []).find(x => x.s === s) || { s, n: '', t: CRYPTO.includes(s) ? 'C' : 'S', h: HEB_BY_SYM[s] || '' };
+  SEARCH.items = rec.slice(0, 8).map(lookup); SEARCH.act = -1;
+  if (SEARCH.items.length) renderSugg('', 'חיפושים אחרונים'); else closeSugg();
+}
+async function searchRemote(q, gen) {  // fallback for symbols not in the US list (OTC etc.)
+  try {
+    const key = store.get('tdKey', '');
+    const r = await fetch(`https://api.twelvedata.com/symbol_search?symbol=${encodeURIComponent(q)}&outputsize=20${key ? '&apikey=' + encodeURIComponent(key) : ''}`);
+    const j = await r.json(); if (gen !== SEARCH.remoteGen) return;
+    const have = new Set(SEARCH.items.map(x => x.s));
+    const extra = (j.data || []).filter(d => d.country === 'United States' && !have.has(d.symbol))
+      .slice(0, 8).map(d => ({ s: d.symbol, n: d.instrument_name, t: /ETF/i.test(d.instrument_type) ? 'E' : 'S', ex: d.exchange, h: '' }));
+    if (extra.length) { SEARCH.items = SEARCH.items.concat(extra); renderSugg(q); }
+  } catch {}
+}
+async function onType() {
+  const q = $('symInput').value;
+  if (!q.trim()) { showRecent(); return; }
+  if (!SEARCH.list) { SEARCH.items = []; renderSugg(q); await loadSymbols(); if ($('symInput').value !== q) return; }
+  SEARCH.items = searchLocal(q); SEARCH.act = SEARCH.items.length ? 0 : -1; renderSugg(q);
+  clearTimeout(SEARCH.timer); const gen = ++SEARCH.remoteGen;
+  if (SEARCH.items.length < 4 && q.trim().length >= 2) SEARCH.timer = setTimeout(() => searchRemote(q.trim(), gen), 350);
+}
+function pick(it) {
+  const s = resolve(it.s); if (!s) return;
+  const rec = store.get('recent', []).filter(x => x !== s.key); rec.unshift(s.key); store.set('recent', rec.slice(0, 10));
   if (!state.watch.includes(s.key)) { state.watch.push(s.key); store.set('watch', state.watch); }
-  $('symInput').value = ''; $('symInput').blur(); load(s.key);
+  $('symInput').value = ''; closeSugg(); $('symInput').blur(); load(s.key);
+}
+$('symInput').addEventListener('input', onType);
+$('symInput').addEventListener('focus', () => { loadSymbols(); onType(); });
+$('symInput').addEventListener('blur', () => setTimeout(closeSugg, 150));
+$('symInput').addEventListener('keydown', e => {
+  const n = SEARCH.items.length; if ($('sugg').hidden || !n) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); SEARCH.act = (SEARCH.act + 1) % n; renderSugg($('symInput').value); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); SEARCH.act = (SEARCH.act - 1 + n) % n; renderSugg($('symInput').value); }
+  else if (e.key === 'Escape') { closeSugg(); }
+});
+$('searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = $('symInput').value.trim(); if (!q) return;
+  const exact = SEARCH.items.find(x => x.s === q.toUpperCase());
+  const chosen = SEARCH.act >= 0 && !$('sugg').hidden ? SEARCH.items[SEARCH.act] : null;
+  pick(exact || chosen || { s: q });
 });
 $('settingsBtn').onclick = () => {
   $('tdKey').value = store.get('tdKey', ''); $('ghToken').value = store.get('ghToken', '');

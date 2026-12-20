@@ -15,7 +15,12 @@
 <body>
 <header class="top">
   <form id="searchForm" class="search" autocomplete="off">
-    <input id="symInput" placeholder="סמל: BTC, ETH, TSLA, NVDA…" aria-label="סמל">
+    <div class="sbox">
+      <input id="symInput" type="search" enterkeyhint="search" autocapitalize="characters" autocorrect="off" spellcheck="false"
+        placeholder="🔍 חפש מניה, ETF או קריפטו — סמל או שם חברה" aria-label="חיפוש סמל"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
+      <ul id="sugg" class="sugg" role="listbox" hidden></ul>
+    </div>
     <button type="submit">פתח</button>
   </form>
   <div class="quote">

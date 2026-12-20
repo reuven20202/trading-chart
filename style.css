@@ -91,3 +91,17 @@ dialog h3{font-size:14px;margin:14px 0 0;color:var(--mute)}
 .askStatus{border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:14px;background:#1b2540;color:#c9d6ff}
 .askStatus.ok{background:#123d36;color:#5ee0cf}.askStatus.err{background:#4a1b1b;color:#ff8a87}
 dialog label{margin-top:8px}
+
+/* ---------- advanced search / autocomplete ---------- */
+.sbox{position:relative;flex:1;min-width:0}
+.sbox input[type=search]{-webkit-appearance:none;appearance:none}
+.sugg{position:absolute;top:calc(100% + 6px);inset-inline:0;z-index:50;margin:0;padding:4px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px #000a;max-height:min(60vh,440px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sugg li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer;min-height:44px}
+.sugg li.act,.sugg li:hover{background:#1b2540}
+.sugg .sy{font-weight:800;direction:ltr;min-width:64px;text-align:left}
+.sugg .nm{flex:1;min-width:0;color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;direction:ltr;text-align:right}
+.sugg .tg{font-size:11px;padding:1px 7px;border-radius:20px;border:1px solid var(--line);color:var(--mute);flex:none}
+.sugg .tg.c{color:var(--warn);border-color:#ffb30066}.sugg .tg.e{color:#7aa2ff;border-color:#2962ff66}
+.sugg .hd{min-height:0;padding:6px 10px 2px;font-size:12px;color:var(--mute);cursor:default;background:none!important}
+.sugg .none{color:var(--mute);cursor:default;background:none!important;font-size:13px}
+.sugg mark{background:none;color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-underline-offset:3px}
