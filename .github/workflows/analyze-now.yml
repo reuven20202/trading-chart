@@ -1,4 +1,4 @@
-name: Analyze now (Claude)
+name: Analyze now
 on:
   workflow_dispatch:
     inputs:
@@ -13,39 +13,38 @@ on:
         description: "quick | full"
         required: false
         default: "quick"
+permissions:
+  contents: write
 concurrency:
-  group: analyze-${{ github.event.inputs.symbol }}
+  group: analyze-now
   cancel-in-progress: false
 jobs:
-  fire:
+  analyze:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 12
     steps:
-      - name: Ask Claude to analyze
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -q pandas numpy matplotlib
+      - name: Analyze (data tools + Gemini + checks)
         env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          MPLBACKEND: Agg
           SYMBOL: ${{ github.event.inputs.symbol }}
           STYLE: ${{ github.event.inputs.style }}
           DEPTH: ${{ github.event.inputs.depth }}
-          ROUTINE_FIRE_URL: ${{ secrets.ROUTINE_FIRE_URL }}
-          ROUTINE_FIRE_TOKEN: ${{ secrets.ROUTINE_FIRE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 tools/gemini_analyze.py "$SYMBOL" "$STYLE" "$DEPTH"
+      - name: Publish
         run: |
-          python3 - <<'PY'
-          import json, os, re, sys, urllib.request
-          sym = os.environ.get("SYMBOL", "").strip().upper()
-          style = os.environ.get("STYLE", "swing").strip().lower()
-          if not re.fullmatch(r"[A-Z0-9.^=-]{1,15}", sym): sys.exit(f"bad symbol")
-          if style not in ("swing", "day", "long"): style = "swing"
-          depth = os.environ.get("DEPTH", "quick").strip().lower()
-          if depth not in ("quick", "full"): depth = "quick"
-          url, tok = os.environ.get("ROUTINE_FIRE_URL", ""), os.environ.get("ROUTINE_FIRE_TOKEN", "")
-          if not url or not tok: sys.exit("ROUTINE_FIRE_URL / ROUTINE_FIRE_TOKEN secrets are missing")
-          req = urllib.request.Request(url, method="POST",
-              data=json.dumps({"text": f"SYMBOL={sym} STYLE={style} DEPTH={depth}"}).encode(),
-              headers={"Authorization": "Bearer " + tok, "anthropic-version": "2023-06-01",
-                       "anthropic-beta": "experimental-cc-routine-2026-04-01", "Content-Type": "application/json"})
-          try:
-              with urllib.request.urlopen(req, timeout=30) as r:
-                  print("Claude session started:", json.load(r).get("type"))
-          except urllib.error.HTTPError as e:
-              sys.exit(f"routine fire failed: HTTP {e.code}")
-          PY
+          git config user.name "analyze-now"
+          git config user.email "actions@users.noreply.github.com"
+          git add analysis
+          git commit -m "Analysis: ${{ github.event.inputs.symbol }} (button)" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && break; sleep 5; done

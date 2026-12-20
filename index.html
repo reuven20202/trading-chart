@@ -58,8 +58,8 @@
         <option value="quick">⚡ מהיר (חצי מהצריכה)</option>
         <option value="full">🔬 מלא (כל הכלים)</option>
       </select>
-      <button id="askBtn">🧠 נתח עכשיו עם Claude</button>
-      <p class="hint" style="grid-column:1/-1;margin:0">פותח צ'אט עם Claude והבקשה כבר כתובה. רק ללחוץ שלח.</p>
+      <button id="askBtn">🧠 נתח עכשיו</button>
+      <p class="hint" style="grid-column:1/-1;margin:0">רץ ברקע (1 עד 3 דקות), בחינם. התוצאה מופיעה כאן ובטלגרם.</p>
     </div>
     <div id="askStatus" class="askStatus" hidden></div>
     <div id="anaEmpty" class="empty">
@@ -112,6 +112,10 @@
       <input id="tdKey" type="password" autocomplete="off" placeholder="הדבק כאן את המפתח">
     </label>
     <p class="hint">המפתח נשמר רק בדפדפן הזה, לא בקוד ולא בגיטהאב. בלי מפתח רואים רק קריפטו חי.</p>
+    <label>טוקן גיטהאב (לכפתור "נתח עכשיו")
+      <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_...">
+    </label>
+    <p class="hint">נשמר רק בדפדפן הזה. מאפשר לאתר להפעיל את הניתוח ברקע.</p>
     <h3>כללי ניהול סיכונים (לתוכנית העסקה)</h3>
     <div class="pgrid">
       <label>גודל חשבון ($)<input id="sAcct" type="number" step="any" inputmode="decimal"></label>
