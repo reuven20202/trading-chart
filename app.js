@@ -42,7 +42,8 @@ const state = {
   sym: null, tf: store.get('tf', '4h'),
   on: store.get('ind', { ema: true, bb: false, vol: true, rsi: true, macd: false, ana: true }),
   bars: [], ws: null, poll: null, gen: 0, analysis: null, index: {},
-  watch: store.get('watch', DEFAULT_WATCH),
+  // favorites (⭐): his own list, kept in this browser. First time: start from the old chips bar so nothing disappears.
+  favs: store.get('favs', null) || store.get('watch', DEFAULT_WATCH),
 };
 
 // ---------- chart ----------
@@ -399,16 +400,53 @@ function renderToggles() {
 }
 function renderWatch() {
   const w = $('watch'); w.textContent = '';
-  const keys = [...new Set([...state.watch, ...Object.keys(state.index)])];
-  keys.forEach(k => {
-    const b = document.createElement('button'); b.textContent = k;
-    b.className = state.sym && state.sym.key === k ? 'on' : '';
+  const chip = (k, fav) => {
+    const b = document.createElement('button');
+    b.className = (state.sym && state.sym.key === k ? 'on ' : '') + (fav ? 'favChip' : '');
+    b.textContent = (fav ? '★ ' : '') + k;
     const ix = state.index[k];
     if (ix) { const d = document.createElement('span'); d.className = 'dot'; d.style.background = ix.bias === 'bullish' ? '#26a69a' : ix.bias === 'bearish' ? '#ef5350' : '#9aa3b2'; d.title = 'יש ניתוח'; b.append(d); }
     b.onclick = () => load(k);
     w.append(b);
-  });
+  };
+  if (!state.favs.length) {
+    const h = document.createElement('span'); h.className = 'favHint'; h.textContent = 'אין עדיין מועדפים: פתח סמל ולחץ על ☆ ליד המחיר';
+    w.append(h);
+  }
+  state.favs.forEach(k => chip(k, true));
+  // symbols Claude analyzed that aren't favorites, after a divider
+  const rest = Object.keys(state.index).filter(k => !state.favs.includes(k));
+  if (rest.length) {
+    const sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = 'נותחו:'; w.append(sep);
+    rest.forEach(k => chip(k, false));
+  }
+  renderFav();
 }
+// ---------- favorites (⭐) ----------
+function renderFav() {
+  const b = $('favBtn'); if (!b) return;
+  const on = !!state.sym && state.favs.includes(state.sym.key);
+  b.textContent = on ? '★' : '☆';
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const t = on ? 'הסר מהמועדפים' : 'הוסף למועדפים';
+  b.title = t; b.setAttribute('aria-label', t);
+}
+let toastT = 0;
+function toast(t) {
+  let el = $('toast');
+  if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); }
+  el.textContent = t; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1800);
+}
+$('favBtn').onclick = () => {
+  if (!state.sym) return;
+  const k = state.sym.key, was = state.favs.includes(k);
+  state.favs = was ? state.favs.filter(x => x !== k) : [k, ...state.favs];   // newest first
+  store.set('favs', state.favs);
+  renderWatch();
+  toast(was ? `${k} הוסר מהמועדפים` : `⭐ ${k} נוסף למועדפים`);
+};
 // ---------- advanced search (autocomplete over every US stock/ETF + crypto) ----------
 const SEARCH = { list: null, loading: null, items: [], act: -1, timer: 0, remoteGen: 0 };
 const HEB_BY_SYM = Object.fromEntries(Object.entries(ALIAS).map(([h, s]) => [s, h]));
@@ -443,7 +481,7 @@ function searchLocal(q) {
     let sc = aliasSym === it.s ? -1 : scoreItem(it, qU, qL);
     if (sc < 0 && aliasSym !== it.s) continue;
     if (it.t === 'C' && sc >= 1) sc -= 0.3;               // crypto slightly preferred on ticker matches
-    if (DEFAULT_WATCH.includes(it.s) || state.watch.includes(it.s)) sc -= 0.2;
+    if (DEFAULT_WATCH.includes(it.s) || state.favs.includes(it.s)) sc -= 0.2;
     out.push([sc, it]);
   }
   out.sort((a, b) => a[0] - b[0] || a[1].s.length - b[1].s.length);
@@ -522,7 +560,6 @@ async function onType() {
 function pick(it) {
   const s = resolve(it.s); if (!s) return;
   const rec = store.get('recent', []).filter(x => x !== s.key); rec.unshift(s.key); store.set('recent', rec.slice(0, 10));
-  if (!state.watch.includes(s.key)) { state.watch.push(s.key); store.set('watch', state.watch); }
   $('symInput').value = ''; closeSugg(); $('symInput').blur(); load(s.key);
 }
 $('symInput').addEventListener('input', onType);
