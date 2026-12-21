@@ -46,17 +46,43 @@ const state = {
   favs: store.get('favs', null) || store.get('watch', DEFAULT_WATCH),
 };
 
+// ---------- icons (self-hosted sprite in index.html) ----------
+function icon(name, cls) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'ic' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true');
+  const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#i-' + name); s.append(u); return s;
+}
+
+// ---------- theme: dark (default) / light / auto ----------
+const THEME = {
+  dark: { bg: '#161a22', ink: '#c7cdd8', grid: '#1f2430', border: '#2a3040', page: '#0f1115' },
+  light: { bg: '#ffffff', ink: '#3a4250', grid: '#eef1f5', border: '#d9dee7', page: '#f3f5f9' },
+};
+const themePref = () => store.get('theme', 'dark');
+const themeNow = () => { const t = themePref(); return t === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : (t === 'light' ? 'light' : 'dark'); };
+const chartLook = T => ({
+  layout: { background: { color: T.bg }, textColor: T.ink, panes: { separatorColor: T.border } },
+  grid: { vertLines: { color: T.grid }, horzLines: { color: T.grid } },
+  rightPriceScale: { borderColor: T.border }, timeScale: { borderColor: T.border },
+});
+function applyTheme() {
+  const t = themeNow(), T = THEME[t];
+  document.documentElement.setAttribute('data-theme', t);
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', T.page);
+  try { chart.applyOptions(chartLook(T)); } catch {}   // chart exists from the first call on
+}
+try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (themePref() === 'auto') applyTheme(); }); } catch {}
+
 // ---------- chart ----------
-const C = { up: '#26a69a', dn: '#ef5350', ink: '#c7cdd8', grid: '#1f2430' };
+const C = { up: '#26a69a', dn: '#ef5350' };
 const chart = LW.createChart($('chart'), {
   autoSize: true,
-  layout: { background: { color: '#161a22' }, textColor: C.ink, fontFamily: 'Heebo, system-ui, sans-serif', panes: { separatorColor: '#2a3040' } },
-  grid: { vertLines: { color: C.grid }, horzLines: { color: C.grid } },
-  rightPriceScale: { borderColor: '#2a3040' },
-  timeScale: { borderColor: '#2a3040', timeVisible: true, secondsVisible: false, rightOffset: 8 },
+  layout: { fontFamily: 'Heebo, system-ui, sans-serif' },
+  timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 8 },
   crosshair: { mode: LW.CrosshairMode.Normal },
   localization: { locale: 'he-IL' },
 });
+applyTheme();
 const candles = chart.addSeries(LW.CandlestickSeries, {
   upColor: C.up, downColor: C.dn, borderUpColor: C.up, borderDownColor: C.dn, wickUpColor: C.up, wickDownColor: C.dn,
 });
@@ -216,14 +242,15 @@ function showQuote() {
   const dayAgo = b[0].time + 0 <= b[b.length - 1].time - 86400 ? (b.findLast(x => x.time <= b[b.length - 1].time - 86400) || b[0]).close : b[0].close;
   const ch = (last / dayAgo - 1) * 100;
   $('lastPrice').textContent = fmt(last);
-  $('chg').textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '% (24h)';
+  const cg = $('chg'); cg.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '% ';
+  const h = document.createElement('small'); h.textContent = '24h'; cg.append(h);
   $('chg').className = 'chg ' + (ch >= 0 ? 'up' : 'dn');
   document.title = `${state.sym.key} ${fmt(last)} · הגרף של ראובן`;
 }
 const fmt = p => p == null || isNaN(p) ? '—' : p >= 1000 ? p.toLocaleString('en-US', { maximumFractionDigits: 2 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
 
 // ---------- load ----------
-function msg(t) { const m = $('msg'); m.hidden = !t; m.textContent = t || ''; }
+function msg(t, info) { const m = $('msg'); m.hidden = !t; m.className = 'msg' + (info ? ' info' : ''); m.textContent = t || ''; }
 async function load(raw, tfId) {
   const sym = resolve(raw); if (!sym) return;
   if (tfId) state.tf = tfId;
@@ -233,7 +260,9 @@ async function load(raw, tfId) {
   clearInterval(state.poll);
   state.sym = sym; store.set('last', sym.key); store.set('tf', state.tf);
   if (location.hash !== '#' + sym.key) history.replaceState(null, '', '#' + sym.key);
-  $('symTitle').textContent = sym.display; $('lastPrice').textContent = '…'; $('chg').textContent = '';
+  const st = $('symTitle'); st.textContent = sym.key;
+  if (sym.kind === 'crypto') { const pr = document.createElement('small'); pr.textContent = '/USDT'; st.append(pr); }
+  $('lastPrice').textContent = '…'; $('chg').textContent = '';
   $('askCmd').textContent = 'נתח ' + sym.key;
   renderTf(); renderWatch(); msg(''); setLive('wait'); try { watchPending(); } catch {}
   try {
@@ -245,13 +274,13 @@ async function load(raw, tfId) {
     state.bars = bars;
     candles.setData(bars);
     candles.applyOptions({ priceFormat: { type: 'price', precision: bars[bars.length - 1].close < 1 ? 6 : 2, minMove: bars[bars.length - 1].close < 1 ? 0.000001 : 0.01 } });
-    buildInd(); showQuote();
+    buildInd(); showQuote(); try { fitChart(); } catch {}
     chart.timeScale().setVisibleLogicalRange({ from: bars.length - 160, to: bars.length + 6 });
     if (sym.kind === 'crypto') bnStream(sym.binance, tf, gen); else { setLive('poll'); tdPoll(sym.td, tf, gen); }
   } catch (e) {
     if (gen !== state.gen) return;
     state.bars = []; candles.setData([]); clearInd(); setLive('off');
-    if (e.message === 'NOKEY') msg('כדי לראות מניות חיות צריך מפתח Twelve Data. לחץ על ⚙ והדבק אותו. ' + (state.analysis ? '' : ''));
+    if (e.message === 'NOKEY') msg('כדי לראות מניות חיות צריך מפתח Twelve Data. לחץ על כפתור ההגדרות (גלגל השיניים למעלה) והדבק אותו.');
     else msg('לא הצלחתי לטעון נתונים: ' + e.message);
   }
   loadAnalysis(sym.key, gen);
@@ -327,7 +356,7 @@ function renderPanel(a) {
     });
     if (s.entry && s.stop && s.side === 'bull') {
       const btn = document.createElement('button'); btn.className = 'sm act'; btn.textContent = 'תוכנית עסקה ←';
-      btn.onclick = () => openPlan({ entry: s.entry, stop: s.stop, target: (s.targets || [])[0], targets: s.targets || [] });
+      btn.onclick = () => openPlan({ entry: s.entry, stop: s.stop, target: (s.targets || [])[0], targets: s.targets || [] }, true);
       d.append(btn);
     } else if (s.entry && s.side === 'bear') {
       const p = document.createElement('div'); p.className = 'k';
@@ -376,7 +405,7 @@ function checkAlerts(price) {
       a.hit = true; changed = true; beep();
       const t = `${state.sym.key} ${a.dir === 'up' ? 'עלה מעל' : 'ירד מתחת'} ${fmt(a.price)}`;
       try { if (Notification.permission === 'granted') new Notification('התראת מחיר', { body: t }); } catch {}
-      msg('🔔 ' + t);
+      msg('התראת מחיר: ' + t, true);
     }
   });
   if (changed) { store.set(alertKey(), l); renderAlerts(); }
@@ -408,7 +437,8 @@ function renderWatch() {
   const chip = (k, fav) => {
     const b = document.createElement('button');
     b.className = (state.sym && state.sym.key === k ? 'on ' : '') + (fav ? 'favChip' : '');
-    b.textContent = (fav ? '★ ' : '') + k;
+    if (fav) b.append(icon('star', 'sm'));
+    b.append(document.createTextNode(k));
     const ix = state.index[k];
     if (ix) {
       // bias shown by shape AND color (not color alone): ▲ bullish, ▼ bearish, ● neutral
@@ -420,7 +450,7 @@ function renderWatch() {
     w.append(b);
   };
   if (!state.favs.length) {
-    const h = document.createElement('span'); h.className = 'favHint'; h.textContent = 'אין עדיין מועדפים: פתח סמל ולחץ על ☆ ליד המחיר';
+    const h = document.createElement('span'); h.className = 'favHint'; h.textContent = 'אין עדיין מועדפים: פתח סמל ולחץ על הכוכב ליד המחיר';
     w.append(h);
   }
   state.favs.forEach(k => chip(k, true));
@@ -431,12 +461,12 @@ function renderWatch() {
     rest.forEach(k => chip(k, false));
   }
   renderFav();
+  try { fitChart(); } catch {}
 }
 // ---------- favorites (⭐) ----------
 function renderFav() {
   const b = $('favBtn'); if (!b) return;
   const on = !!state.sym && state.favs.includes(state.sym.key);
-  b.textContent = on ? '★' : '☆';
   b.classList.toggle('on', on);
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
   const t = on ? 'הסר מהמועדפים' : 'הוסף למועדפים';
@@ -455,7 +485,7 @@ $('favBtn').onclick = () => {
   state.favs = was ? state.favs.filter(x => x !== k) : [k, ...state.favs];   // newest first
   store.set('favs', state.favs);
   renderWatch();
-  toast(was ? `${k} הוסר מהמועדפים` : `⭐ ${k} נוסף למועדפים`);
+  toast(was ? `${k} הוסר מהמועדפים` : `${k} נוסף למועדפים`);
 };
 // ---------- advanced search (autocomplete over every US stock/ETF + crypto) ----------
 const SEARCH = { list: null, loading: null, items: [], act: -1, timer: 0, remoteGen: 0 };
@@ -532,8 +562,8 @@ function renderSugg(q, header) {
     const li = document.createElement('li'); li.setAttribute('role', 'option'); li.id = 'sg' + i;
     if (i === SEARCH.act) { li.className = 'act'; li.setAttribute('aria-selected', 'true'); }
     const tag = it.t === 'C' ? '<span class="tg c">קריפטו</span>' : it.t === 'E' ? '<span class="tg e">ETF</span>' : it.ex ? `<span class="tg">${esc(it.ex)}</span>` : '<span class="tg">מניה</span>';
-    const dot = state.index[it.s] ? ' 🧠' : '';
-    li.innerHTML = logoHtml(it) + `<span class="sy">${hi(it.s, qt.toUpperCase())}${dot}</span><span class="nm">${hi(it.h ? it.h + ' · ' + it.n : it.n, qt)}</span>${tag}`;
+    const done = state.index[it.s] ? '<span class="tg a">נותח</span>' : '';
+    li.innerHTML = logoHtml(it) + `<span class="sy">${hi(it.s, qt.toUpperCase())}</span><span class="nm">${hi(it.h ? it.h + ' · ' + it.n : it.n, qt)}</span>${done}${tag}`;
     li.addEventListener('pointerdown', e => { e.preventDefault(); pick(it); });
     ul.append(li);
   });
@@ -590,6 +620,7 @@ $('searchForm').addEventListener('submit', e => {
 });
 $('settingsBtn').onclick = () => {
   $('tdKey').value = store.get('tdKey', ''); $('ghToken').value = store.get('ghToken', '');
+  $('themeSel').value = themePref();
   const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sComm').value = r.comm; $('sFee').value = r.fee; $('sMinRR').value = r.minRR;
   $('settings').showModal();
 };
@@ -598,6 +629,7 @@ $('settings').addEventListener('close', () => {
     const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
     store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), comm: n('sComm', 4.9), fee: n('sFee', 0.1), minRR: n('sMinRR', 2) });
     store.set('ghToken', $('ghToken').value.trim());
+    store.set('theme', $('themeSel').value); applyTheme();
     const old = store.get('tdKey', ''), k = $('tdKey').value.trim(); store.set('tdKey', k);
     if (state.sym && k !== old) load(state.sym.key); else if (!$('plan').hidden) calcPlan();
   }
@@ -615,20 +647,25 @@ const RISK_DEF = { acct: 1000, riskPct: 2, comm: 4.9, fee: 0.1, minRR: 2 };
 const risk = () => Object.assign({}, RISK_DEF, store.get('risk', {}));
 let planLines = [];
 function clearPlanLines() { planLines.forEach(l => { try { candles.removePriceLine(l); } catch {} }); planLines = []; }
-function openPlan(p) {
+function openPlan(p, byTap) {
   const r = risk();
   $('pEntry').value = p.entry; $('pStop').value = p.stop; $('pTarget').value = p.target || '';
   $('pRisk').value = p.risk || +(r.acct * r.riskPct / 100).toFixed(2);
   $('plan').hidden = false; $('plan').dataset.targets = JSON.stringify(p.targets || []);
-  calcPlan(); $('plan').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  calcPlan();
+  if (byTap) { if (isPhone()) setTab('plan'); else $('plan').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 }
 function calcPlan() {
   if (!state.sym) return;
   const r = risk(), crypto = state.sym.kind === 'crypto';
   const E = +$('pEntry').value, S = +$('pStop').value, T = +$('pTarget').value, R = +$('pRisk').value;
   const out = $('pOut'); out.textContent = '';
-  const row = (k, v) => { const d = document.createElement('div'); d.className = 'row2'; const a = document.createElement('span'); a.textContent = k; const b = document.createElement('span'); b.textContent = v; d.append(a, b); out.append(d); };
-  const verdict = (ok, t) => { const d = document.createElement('div'); d.className = 'verdict ' + (ok ? 'ok' : 'bad'); d.textContent = t; out.append(d); };
+  // the decision goes on top, then the risk/reward bar, then the numbers
+  const top = document.createElement('div'), rows = document.createElement('div');
+  top.style.display = rows.style.display = 'grid'; top.style.gap = '6px'; rows.style.gap = '4px';
+  out.append(top, rows);
+  const row = (k, v) => { const d = document.createElement('div'); d.className = 'row2'; const a = document.createElement('span'); a.textContent = k; const b = document.createElement('span'); b.textContent = v; d.append(a, b); rows.append(d); };
+  const verdict = (ok, t) => { const d = document.createElement('div'); d.className = 'verdict ' + (ok ? 'ok' : 'bad'); d.setAttribute('role', 'status'); d.append(icon(ok ? 'check' : 'alert')); const sp = document.createElement('span'); sp.textContent = t; d.append(sp); top.append(d); };
   clearPlanLines();
   if (!(E > 0 && S > 0)) return;
   if (S >= E) { verdict(false, 'בעסקת לונג הסטופ חייב להיות מתחת למחיר הכניסה.'); return; }
@@ -661,9 +698,26 @@ function calcPlan() {
     if (t === T || (rr == null && !(T > 0))) rr = x;
     row(`רווח ביעד ${fmt(t)} (נטו)`, `${prof >= 0 ? '+' : ''}${prof.toFixed(2)}$ · ${x.toFixed(2)}R`);
   });
+  if (T > E) top.append(rrBar(E, S, T, rr));
   if (capped) verdict(false, 'הכמות הוגבלה לגודל החשבון: אי אפשר לקנות יותר ממה שיש לך.');
   if (rr != null && rr < r.minRR) verdict(false, `יחס סיכוי-סיכון ${rr.toFixed(2)} נמוך מהמינימום שלך (${r.minRR}). לפי הכללים שלך, לא נכנסים.`);
   else if (rr != null) verdict(true, `עוברת את הכללים: סיכון ${loss.toFixed(2)}$, יחס ${rr.toFixed(2)}R. כניסה רק כשהטריגר מתקיים בסגירת נר.`);
+}
+// risk vs reward at a glance: red = distance to the stop, green = distance to the target
+function rrBar(E, S, T, rr) {
+  const w = document.createElement('div'); w.className = 'rr';
+  w.setAttribute('aria-label', `סטופ ${fmt(S)}, כניסה ${fmt(E)}, יעד ${fmt(T)}`);
+  const tr = document.createElement('div'); tr.className = 'track';
+  const span = T - S, rk = Math.max(8, Math.min(92, (E - S) / span * 100));
+  const a = document.createElement('i'); a.className = 'risk'; a.style.width = rk + '%';
+  const m = document.createElement('i'); m.className = 'entry';
+  const b = document.createElement('i'); b.className = 'rew'; b.style.flex = '1';
+  tr.append(a, m, b);
+  const lb = document.createElement('div'); lb.className = 'lbl';
+  [['סטופ', S], ['כניסה', E], ['יעד', T]].forEach(([k, v]) => { const s = document.createElement('span'); s.textContent = k + ' '; const bb = document.createElement('b'); bb.textContent = fmt(v); s.append(bb); lb.append(s); });
+  w.append(tr, lb);
+  if (rr != null) { const r = document.createElement('div'); r.className = 'ratio'; r.textContent = `על כל 1$ סיכון, ${rr.toFixed(2)}$ רווח אפשרי (אחרי עמלות)`; w.append(r); }
+  return w;
 }
 ['pEntry', 'pStop', 'pTarget', 'pRisk'].forEach(id => $(id).addEventListener('input', calcPlan));
 $('planClear').onclick = () => { clearPlanLines(); $('plan').hidden = true; try { localStorage.removeItem('plan_' + state.sym.key); } catch {} };
@@ -685,7 +739,7 @@ function watchPending() {
   const age = (Date.now() - p.at) / 60000;
   if (age > 25) { localStorage.removeItem('ask_' + state.sym.key); btn.disabled = false; askMsg('לא התקבל ניתוח חדש תוך 25 דקות. אפשר לנסות שוב.', 'err'); return; }
   btn.disabled = true;
-  askMsg(`🧠 Claude מנתח את ${state.sym.key} ברקע (${p.depth === 'full' ? 'מלא' : 'מהיר'})… בדרך כלל ${p.depth === 'full' ? '5 עד 10' : '3 עד 5'} דקות (עברו ${Math.floor(age)}). אפשר לסגור את האתר.`);
+  askMsg(`Claude מנתח את ${state.sym.key} ברקע (${p.depth === 'full' ? 'מלא' : 'מהיר'})… בדרך כלל ${p.depth === 'full' ? '5 עד 10' : '3 עד 5'} דקות (עברו ${Math.floor(age)}). אפשר לסגור את האתר.`);
   const key = state.sym.key, gen = state.gen;
   askPoll = setInterval(async () => {
     if (gen !== state.gen) return clearInterval(askPoll);
@@ -693,7 +747,7 @@ function watchPending() {
       const r = await fetch(`analysis/${encodeURIComponent(key)}.json?v=${Date.now()}`);
       if (r.ok) { const a = await r.json(); if (Date.parse(a.updated) > p.at - 60000) {
         clearInterval(askPoll); localStorage.removeItem('ask_' + key); $('askBtn').disabled = false;
-        askMsg('✅ הניתוח החדש מוכן ומוצג על הגרף.', 'ok'); loadIndex(); loadAnalysis(key, state.gen); return; } }
+        askMsg('הניתוח החדש מוכן ומוצג על הגרף.', 'ok'); loadIndex(); loadAnalysis(key, state.gen); return; } }
     } catch {}
     watchPending();
   }, 30000);
@@ -701,7 +755,7 @@ function watchPending() {
 $('askBtn').onclick = async () => {
   if (!state.sym) return;
   const tok = store.get('ghToken', '');
-  if (!tok) { askMsg('צריך להגדיר פעם אחת טוקן גיטהאב: לחץ על ⚙ והדבק אותו.', 'err'); return; }
+  if (!tok) { askMsg('צריך להגדיר פעם אחת טוקן גיטהאב: לחץ על כפתור ההגדרות (גלגל השיניים למעלה) והדבק אותו.', 'err'); return; }
   const key = state.sym.key, style = $('askStyle').value, depth = $('askDepth').value; store.set('askDepth', depth);
   $('askBtn').disabled = true; askMsg('שולח את הבקשה…');
   try {
@@ -715,6 +769,37 @@ $('askBtn').onclick = async () => {
     askMsg('הבקשה לא נשלחה: ' + why, 'err'); $('askBtn').disabled = false;
   } catch { askMsg('הבקשה לא נשלחה: אין חיבור לאינטרנט?', 'err'); $('askBtn').disabled = false; }
 };
+
+// ---------- phone: bottom tabs (chart / analysis / plan) ----------
+const phoneMQ = matchMedia('(max-width: 900px)');
+function isPhone() { return phoneMQ.matches; }
+function setTab(t) {
+  document.body.dataset.tab = t; store.set('tab', t);
+  document.querySelectorAll('[data-tab-btn]').forEach(b => b.setAttribute('aria-selected', b.dataset.tabBtn === t ? 'true' : 'false'));
+  if (isPhone()) window.scrollTo(0, 0);
+  fitChart();
+}
+document.querySelectorAll('[data-tab-btn]').forEach(b => b.onclick = () => setTab(b.dataset.tabBtn));
+// on the phone the chart fills the screen down to the tabs, so nothing needs scrolling
+function fitChart() {
+  const el = $('chart');
+  if (!isPhone() || document.body.dataset.tab !== 'chart') { el.style.height = ''; return; }
+  const top = el.getBoundingClientRect().top + window.scrollY;
+  const tabs = document.querySelector('.tabs'), th = tabs ? tabs.getBoundingClientRect().height : 0;
+  el.style.height = Math.max(340, Math.round(window.innerHeight - top - th - 14)) + 'px';
+}
+window.addEventListener('resize', fitChart);
+try { phoneMQ.addEventListener('change', fitChart); } catch {}
+try { document.fonts.ready.then(fitChart); } catch {}
+// plan tab: show a hint when there is no plan, and a dot on the tab when there is one
+function syncPlanState() {
+  const has = !$('ana').hidden && !$('plan').hidden;
+  $('planEmpty').hidden = has; document.body.classList.toggle('has-plan', has);
+}
+new MutationObserver(syncPlanState).observe($('ana'), { attributes: true, attributeFilter: ['hidden'] });
+new MutationObserver(syncPlanState).observe($('plan'), { attributes: true, attributeFilter: ['hidden'] });
+syncPlanState();
+setTab(['chart', 'ana', 'plan'].includes(store.get('tab', 'chart')) ? store.get('tab', 'chart') : 'chart');
 
 try { $('askDepth').value = store.get('askDepth', 'quick'); } catch {}
 renderToggles();
