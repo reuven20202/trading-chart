@@ -1,1 +1,26 @@
-[]
+[
+ {
+  "id": "BTC|2026-12-19T17:07:14+00:00|0",
+  "key": "BTC",
+  "kind": "crypto",
+  "side": "bull",
+  "published": "2026-12-19T17:07:14+00:00",
+  "entry": 48700.0,
+  "stop": 46080.0,
+  "t1": 51015.0,
+  "outcome": "cancelled"
+ },
+ {
+  "id": "BTC|2026-12-19T17:07:14+00:00|1",
+  "key": "BTC",
+  "kind": "crypto",
+  "side": "bear",
+  "published": "2026-12-19T17:07:14+00:00",
+  "triggered": "2026-12-21T00:00+00:00",
+  "entry": 45580.63,
+  "stop": 49300.0,
+  "t1": 44650.0,
+  "qty": 0,
+  "outcome": "open"
+ }
+]

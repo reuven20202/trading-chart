@@ -18,11 +18,12 @@
    ],
    "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05d4\u05de\u05e9\u05da \u05d4\u05ea\u05d9\u05e7\u05d5\u05df"
   },
-  "status": "waiting"
+  "status": "cancelled"
  },
  "BTC|2026-12-19T17:07:14+00:00|1": {
   "hit": [],
   "near": true,
+  "qty": 0,
   "sc": {
    "entry": 46080.0,
    "entry_op": "below",
@@ -40,7 +41,9 @@
    ],
    "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05d3\u05d5\u05d1\u05d9: \u05d4\u05de\u05d2\u05de\u05d4 \u05d4\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d7\u05d5\u05d6\u05e8\u05ea"
   },
-  "status": "waiting"
+  "status": "triggered",
+  "trig_price": 45580.63,
+  "trig_t": 1797811200.0
  },
  "TSLA|2026-12-19T17:27:25+00:00|0": {
   "hit": [],
