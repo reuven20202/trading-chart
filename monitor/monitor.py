@@ -3,11 +3,15 @@
 Watches the scenarios in analysis/*.json and sends Telegram alerts:
   👀 price is getting close to an entry trigger
   🟢 entry trigger fired (a candle CLOSED beyond the level on the scenario's timeframe)
+     ...unless the price already ran more than FRESH_R x risk past it (🟡 "don't chase"; 🟢 again if it comes back)
   🎯 a target was reached  /  ⛔ the stop was hit  (after the trigger)
   🔴 bearish scenario fired (exit warning for long positions)
   ⚪ scenario cancelled before it triggered
 
-Runs every 15 minutes from .github/workflows/monitor.yml.
+Runs from .github/workflows/monitor.yml, started every 15 minutes by a Cloudflare Worker (cloudflare/alerts-cron.js),
+with GitHub's own schedule as a slower backup. Runs never overlap (concurrency group) and always read the newest state.
+Shabbat / Yom Tov: alerts are queued and sent after havdalah; queued "enter now" alerts are re-checked against
+the live price first (⏸ if it's no longer a good entry), and heads-ups from Shabbat are dropped.
 Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Without them it only prints (dry run).
 State: monitor/state.json (committed back by the workflow when it changes).
 """
@@ -164,10 +168,12 @@ QUEUE = []
 
 
 # ---------- telegram ----------
-def send(text):
+def send(text, sid=None, typ="info"):
+    """Send now, or queue it for after Shabbat / Yom Tov.
+    typ: entry (long entry), near (heads-up), target, stop, exit_warn (bearish), cancel, info."""
     if is_shabbat():
         print("SHABBAT, queued:\n" + text + "\n")
-        QUEUE.append(text)
+        QUEUE.append({"text": text, "sid": sid, "type": typ, "t": NOW})
         return
     _send(text)
 
@@ -206,6 +212,64 @@ def discipline_pause(journal):
     return None
 
 
+# ---------- freshness: is "enter now" still true at the live price? ----------
+FRESH_R = 0.25  # don't chase: a long entry is still OK only up to entry + 0.25 x (entry - stop)
+
+def entry_check(st, price):
+    """(ok, reason in Hebrew, highest price still OK for entry or None) for a triggered long scenario."""
+    c = st["sc"]
+    P = st.get("trig_price", c["entry"])
+    S = st.get("moved_stop") or c["stop"]
+    status = st.get("status")
+    if status == "stopped": return False, "הסטופ כבר נגע", None
+    if status == "done": return False, "היעדים כבר הושגו", None
+    if status != "triggered": return False, "התרחיש כבר לא פעיל", None
+    if st.get("hit"): return False, f"היעד הראשון ({fmt(st['hit'][0])}) כבר הושג", None
+    if S and price <= S: return False, f"המחיר עכשיו {fmt(price)}, כבר בסטופ ({fmt(S)}) או מתחתיו", None
+    limit = P + FRESH_R * (P - S) if S and S < P else P * 1.01
+    if price > limit:
+        return False, f"המחיר כבר {fmt(price)}, רחוק מדי מנקודת הכניסה", limit
+    return True, "", limit
+
+
+def data_for(c, cache):
+    k = (c["key"], c["entry_tf"])
+    if k not in cache:
+        cache[k] = crypto_data(c["key"], c["entry_tf"]) if c["kind"] == "crypto" else stock_data(c["symbol"], c["entry_tf"])
+    return cache[k]
+
+
+def release_queue(queued, state, cache):
+    """After Shabbat: send what was queued, re-checking every "enter now" against the live price."""
+    _send("📬 שבוע טוב! מה שקרה בשבת / בחג:")
+    entry_sids = {q.get("sid") for q in queued if isinstance(q, dict) and q.get("type") == "entry"}
+    for q in queued:
+        if not isinstance(q, dict):  # old format (plain text)
+            _send(q); continue
+        when = dt.datetime.fromtimestamp(q.get("t", NOW), IL).strftime("%d/%m %H:%M")
+        sid, typ = q.get("sid"), q.get("type", "info")
+        if typ == "near": continue                                   # a heads-up from yesterday means nothing now
+        if typ in ("target", "stop") and sid in entry_sids: continue  # summed up with its entry below
+        if typ != "entry":
+            _send(f"🕯 מהשבת ({when}):\n{q['text']}"); continue
+        st = state.get(sid)
+        if not st or "sc" not in st:
+            print("queued entry with no state, dropped:", sid); continue
+        c = st["sc"]; link = f"{SITE}#{c['key']}"
+        try:
+            price = data_for(c, cache)[2]
+        except Exception as e:
+            print(f"{c['key']}: data error {type(e).__name__}")
+            _send(f"🕯 מהשבת ({when}):\n{q['text']}\n⚠️ לא הצלחתי לבדוק את המחיר עכשיו. בדוק בגרף לפני כניסה"); continue
+        ok, why, lim = entry_check(st, price)
+        if ok:
+            _send(f"🕯 מהשבת ({when}), ועדיין רלוונטי:\n{q['text']}\nהמחיר עכשיו {fmt(price)}, עדיין קרוב לכניסה")
+        else:
+            st["stale"] = True
+            extra = f"\nכניסה רק אם המחיר יחזור עד {fmt(lim)}, סטופ {fmt(st.get('moved_stop') or c['stop'])}" if lim else ""
+            _send(f"⏸ {c['key']}: טריגר כניסה הופעל בשבת ({when}), לא להיכנס עכשיו\n{why}{extra}\n{link}")
+
+
 # ---------- journal (scorecard) ----------
 JOURNAL = os.path.join(ROOT, "monitor", "journal.json")
 
@@ -222,9 +286,9 @@ def main():
     journal = json.load(open(JOURNAL, encoding="utf-8")) if os.path.exists(JOURNAL) else []
     before = json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True)
     queued = state.pop("_queue", [])
+    cache = {}
     if queued and not is_shabbat():
-        _send("📬 שבוע טוב! התראות שהצטברו בשבת / בחג:")
-        for t in queued: _send(t)
+        release_queue(queued, state, cache)
         queued = []
 
     # scenarios from the current analyses
@@ -255,14 +319,11 @@ def main():
 
     pause = discipline_pause(journal)
     if pause: print("discipline pause:", pause)
-    cache = {}
     for sid, st in state.items():
         if st["status"] in ("done", "stopped", "cancelled") or "sc" not in st: continue
         c = st["sc"]; key, kind, tf = c["key"], c["kind"], c["entry_tf"]
         try:
-            if (key, tf) not in cache:
-                cache[(key, tf)] = crypto_data(key, tf) if kind == "crypto" else stock_data(c["symbol"], tf)
-            closed, bars, price = cache[(key, tf)]
+            closed, bars, price = data_for(c, cache)
         except Exception as e:
             print(f"{key}: data error {type(e).__name__}: {e}"); continue
         E, S, T = c["entry"], c["stop"], list(c["targets"])
@@ -286,6 +347,12 @@ def main():
                     jj = jget(journal, sid)
                     if jj: jj["discipline_pause"] = True
                     send(f"🟡 {key}: הטריגר הופעל ({fmt(P)}), אבל לפי כללי המשמעת לא נכנסים עכשיו\n{pause}\n{link}")
+                elif bull and not is_shabbat() and not entry_check(st, price)[0]:
+                    # the trigger candle closed, but the price already ran away (or fell to the stop): don't chase
+                    _, why, lim = entry_check(st, price)
+                    st["stale"] = True
+                    extra = f"\nכניסה רק אם המחיר יחזור עד {fmt(lim)}, סטופ {fmt(S)}" if lim else ""
+                    send(f"🟡 {key}: הטריגר הופעל, אבל לא להיכנס עכשיו\nנר {tfl} נסגר ב-{fmt(P)}, ו{why}{extra}\n{link}")
                 elif bull:
                     T = [t for t in T if t > P]
                     lines = [f"🟢 {key}: להיכנס עכשיו", f"קנייה: {fmt(P)}"]
@@ -298,18 +365,18 @@ def main():
                     else:
                         lines += [f"יציאה ברווח: {fmt(T[0])}" if T else "", f"יציאה בהפסד: {fmt(S)}",
                                   f"⚠️ לא עובר את הכללים: גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}"]
-                    send("\n".join(l for l in lines if l) + f"\n{link}")
+                    send("\n".join(l for l in lines if l) + f"\n{link}", sid, "entry")
                 else:
-                    send(f"🔴 {key}: לצאת אם אתה בפנים\nנשבר {fmt(E)} (סגירה {fmt(P)})\n{link}")
+                    send(f"🔴 {key}: לצאת אם אתה בפנים\nנשבר {fmt(E)} (סגירה {fmt(P)})\n{link}", sid, "exit_warn")
             elif cancel:
                 st["status"] = "cancelled"
                 journal.append({"id": sid, "key": key, "kind": kind, "side": c["side"], "published": c["published"],
                                 "entry": E, "stop": S, "t1": (T or [None])[0], "outcome": "cancelled"})
-                send(f"⚪ {key}: לא להיכנס, התרחיש {'השורי' if bull else 'הדובי'} בוטל ({fmt(cancel['close'])})\n{link}")
+                send(f"⚪ {key}: לא להיכנס, התרחיש {'השורי' if bull else 'הדובי'} בוטל ({fmt(cancel['close'])})\n{link}", sid, "cancel")
             elif not st["near"] and abs(price / E - 1) * 100 <= NEAR_PCT:
                 st["near"] = True
                 send(f"👀 {key}: קרוב ל{'כניסה' if bull else 'סימן יציאה'} ({fmt(price)})\n"
-                     f"{'כניסה' if bull else 'יציאה'} רק אם נר {tfl} נסגר {'מעל' if above else 'מתחת ל'}-{fmt(E)}\n{link}")
+                     f"{'כניסה' if bull else 'יציאה'} רק אם נר {tfl} נסגר {'מעל' if above else 'מתחת ל'}-{fmt(E)}\n{link}", sid, "near")
             continue
 
         # triggered: follow stop / targets on intrabar highs and lows since the trigger candle closed
@@ -322,6 +389,7 @@ def main():
         if bull:
             T = [t for t in T if t > P]
             stop_now = S
+            quiet = bool(st.get("stale"))  # he was told not to enter: no "exit" messages for a trade he isn't in
             if st.get("moved_stop"):
                 stop_now = st["moved_stop"]
                 lo = min([b["low"] for b in bars if b["t"] >= st["stop_from"] and b.get("low") is not None] + [price])
@@ -329,18 +397,26 @@ def main():
             if stop_now and lo <= stop_now:
                 st["status"] = "stopped"
                 res = f" ({usd(pnl(kind, q, P, stop_now))})" if q else ""
-                send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(stop_now)} נגע{res}\n{link}")
+                if not quiet: send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(stop_now)} נגע{res}\n{link}", sid, "stop")
                 if J and J["outcome"] == "open":
                     J.update(outcome="loss", R=-1.0, exit=stop_now, closed=iso(NOW), pnl=round(pnl(kind, q, P, stop_now), 2) if q else None)
                 elif J:
                     J["closed"] = iso(NOW)
                 continue
+            if st.get("stale") and not is_shabbat():
+                ok, _, lim = entry_check(st, price)
+                if ok:
+                    st.pop("stale", None)
+                    send(f"🟢 {key}: המחיר חזר לאזור הכניסה ({fmt(price)})\nאפשר להיכנס עד {fmt(lim)}, סטופ {fmt(stop_now)}" +
+                         (f", יעד {fmt(T[0])}" if T else "") + f"\n{link}", sid, "entry")
+                elif st.get("hit") or not lim:
+                    st.pop("stale", None)  # target already reached: the chance is gone
             for n, t in enumerate(T, 1):
                 if t not in st["hit"] and hi >= t:
                     st["hit"].append(t)
                     res = f" ({usd(pnl(kind, q, P, t))})" if q else ""
                     tail = (f"\nאפשר להשאיר חלק ליעד {fmt(T[n])}, סטופ לכניסה {fmt(P)}" if n < len(T) else "")
-                    send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(t)} הושג{res}{tail}\n{link}")
+                    if not quiet: send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(t)} הושג{res}{tail}\n{link}", sid, "target")
                     if J and J["outcome"] == "open":
                         J.update(outcome="win", R=round((t - P) / risk_pu, 2), exit=t, closed=iso(NOW),
                                  pnl=round(pnl(kind, q, P, t), 2) if q else None)
@@ -357,7 +433,7 @@ def main():
             for n, t in enumerate(T, 1):
                 if t not in st["hit"] and lo <= t:
                     st["hit"].append(t)
-                    send(f"📉 {key}: ירד ל-{fmt(t)} (יעד דובי {n})\n{link}")
+                    send(f"📉 {key}: ירד ל-{fmt(t)} (יעד דובי {n})\n{link}", sid, "target")
                     if J and J["outcome"] == "open":
                         J.update(outcome="win", R=round((P - t) / risk_pu, 2), exit=t, closed=iso(NOW))
                     if J: J["best_target"] = n

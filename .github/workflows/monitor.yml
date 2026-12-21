@@ -1,7 +1,9 @@
 name: Trade alerts
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # Backup only. The Cloudflare Worker "trading-chart-alerts" (cloudflare/alerts-cron.js) starts this
+    # workflow on time every 15 minutes; GitHub's own schedule often runs 30-60 minutes late.
+    - cron: "7,37 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -14,6 +16,8 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # always the newest state.json, so a queued run never re-sends an alert
       - name: Check scenarios and send Telegram alerts
         env:
           PYTHONDONTWRITEBYTECODE: "1"
