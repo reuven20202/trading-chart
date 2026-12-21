@@ -204,7 +204,12 @@ function tick(bar) {
   showQuote();
   if (!rafPending) { rafPending = true; setTimeout(() => { rafPending = false; updInd(); drawAnalysisLines(); }, 1000); }
 }
-function setLive(m) { const el = $('live'); el.className = 'live ' + (m === 'on' ? 'on' : m === 'poll' ? 'poll' : ''); el.title = m === 'on' ? 'חי' : m === 'poll' ? 'מתעדכן כל דקה' : 'לא מחובר'; }
+function setLive(m) {
+  // status in words, not only by the dot's color
+  const el = $('live'); el.className = 'live ' + (m === 'on' ? 'on' : m === 'poll' ? 'poll' : '');
+  el.textContent = '● ' + (m === 'on' ? 'חי' : m === 'poll' ? 'כל דקה' : m === 'wait' ? 'מתחבר' : 'מנותק');
+  el.title = m === 'on' ? 'חי' : m === 'poll' ? 'מתעדכן כל דקה' : 'לא מחובר';
+}
 function showQuote() {
   const b = state.bars; if (!b.length) return;
   const last = b[b.length - 1].close;
@@ -230,7 +235,7 @@ async function load(raw, tfId) {
   if (location.hash !== '#' + sym.key) history.replaceState(null, '', '#' + sym.key);
   $('symTitle').textContent = sym.display; $('lastPrice').textContent = '…'; $('chg').textContent = '';
   $('askCmd').textContent = 'נתח ' + sym.key;
-  renderTf(); renderWatch(); msg(''); try { watchPending(); } catch {}
+  renderTf(); renderWatch(); msg(''); setLive('wait'); try { watchPending(); } catch {}
   try {
     let bars;
     if (sym.kind === 'crypto') bars = (await bnHistory(sym.binance, tf)).bars;
@@ -405,7 +410,12 @@ function renderWatch() {
     b.className = (state.sym && state.sym.key === k ? 'on ' : '') + (fav ? 'favChip' : '');
     b.textContent = (fav ? '★ ' : '') + k;
     const ix = state.index[k];
-    if (ix) { const d = document.createElement('span'); d.className = 'dot'; d.style.background = ix.bias === 'bullish' ? '#26a69a' : ix.bias === 'bearish' ? '#ef5350' : '#9aa3b2'; d.title = 'יש ניתוח'; b.append(d); }
+    if (ix) {
+      // bias shown by shape AND color (not color alone): ▲ bullish, ▼ bearish, ● neutral
+      const [sym, cls, word] = ix.bias === 'bullish' ? ['▲', 'up', 'נטייה שורית'] : ix.bias === 'bearish' ? ['▼', 'dn', 'נטייה דובית'] : ['●', 'neu', 'ניטרלי'];
+      const d = document.createElement('span'); d.className = 'bias ' + cls; d.textContent = sym; d.setAttribute('aria-hidden', 'true'); b.append(d);
+      b.title = `${k}: ${word}`; b.setAttribute('aria-label', `${k}${fav ? ', מועדף' : ''}, ${word}`);
+    }
     b.onclick = () => load(k);
     w.append(b);
   };
