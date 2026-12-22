@@ -24,7 +24,7 @@
    "title": "\u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea \u05e9\u05d9\u05d0 \u05d4\u05d9\u05d5\u05dd"
   },
   "stale": true,
-  "status": "triggered",
+  "status": "stopped",
   "stop_from": 1797953438.4266376,
   "trig_price": 343.25,
   "trig_t": 1797949800
@@ -77,49 +77,48 @@
   "trig_price": 45580.63,
   "trig_t": 1797811200.0
  },
- "BTC|2026-12-22T13:33:04+00:00|0": {
+ "BTC|2026-12-22T15:31:55+00:00|0": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
-   "entry": 45720.0,
+   "entry": 45560.0,
    "entry_op": "above",
-   "entry_tf": "15m",
+   "entry_tf": "1h",
    "key": "BTC",
    "kind": "crypto",
-   "published": "2026-12-22T13:33:04+00:00",
+   "published": "2026-12-22T15:31:55+00:00",
    "side": "bull",
-   "stop": 45430.0,
+   "stop": 45100.0,
    "symbol": "BTC-USD",
    "targets": [
-    46195.0,
-    46460.0,
-    47135.0
+    46074.0,
+    47134.0
    ],
-   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05e2\u05dc \u05e7\u05d5 \u05d4\u05de\u05d2\u05de\u05d4 \u05d4\u05d9\u05d5\u05e8\u05d3"
+   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05d4\u05de\u05e9\u05d5\u05dc\u05e9 \u05dc\u05de\u05e2\u05dc\u05d4"
   },
-  "status": "cancelled"
+  "status": "waiting"
  },
- "BTC|2026-12-22T13:33:04+00:00|1": {
+ "BTC|2026-12-22T15:31:55+00:00|1": {
   "hit": [],
   "near": false,
   "sc": {
-   "entry": 44760.0,
+   "entry": 45050.0,
    "entry_op": "below",
-   "entry_tf": "15m",
+   "entry_tf": "1h",
    "key": "BTC",
    "kind": "crypto",
-   "published": "2026-12-22T13:33:04+00:00",
+   "published": "2026-12-22T15:31:55+00:00",
    "side": "bear",
-   "stop": 45130.0,
+   "stop": 45560.0,
    "symbol": "BTC-USD",
    "targets": [
-    44445.0,
-    44175.0,
-    43720.0
+    44605.0,
+    44370.0,
+    43721.0
    ],
-   "title": "\u05e9\u05d1\u05d9\u05e8\u05ea \u05ea\u05de\u05d9\u05db\u05d5\u05ea 45,126 \u05d5-44,780"
+   "title": "\u05e9\u05d1\u05d9\u05e8\u05ea \u05d4\u05de\u05e9\u05d5\u05dc\u05e9 \u05dc\u05de\u05d8\u05d4 \u2014 \u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd"
   },
-  "status": "cancelled"
+  "status": "waiting"
  },
  "IREN|2026-12-22T04:09:14+00:00|0": {
   "hit": [],
