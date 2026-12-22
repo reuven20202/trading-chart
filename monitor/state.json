@@ -80,6 +80,7 @@
  "BTC|2026-12-22T15:31:55+00:00|0": {
   "hit": [],
   "near": true,
+  "qty": 0.021926,
   "sc": {
    "entry": 45560.0,
    "entry_op": "above",
@@ -96,7 +97,9 @@
    ],
    "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05d4\u05de\u05e9\u05d5\u05dc\u05e9 \u05dc\u05de\u05e2\u05dc\u05d4"
   },
-  "status": "waiting"
+  "status": "triggered",
+  "trig_price": 45562.22,
+  "trig_t": 1797951600.0
  },
  "BTC|2026-12-22T15:31:55+00:00|1": {
   "hit": [],
@@ -118,7 +121,7 @@
    ],
    "title": "\u05e9\u05d1\u05d9\u05e8\u05ea \u05d4\u05de\u05e9\u05d5\u05dc\u05e9 \u05dc\u05de\u05d8\u05d4 \u2014 \u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd"
   },
-  "status": "waiting"
+  "status": "cancelled"
  },
  "IREN|2026-12-22T04:09:14+00:00|0": {
   "hit": [],
@@ -139,11 +142,12 @@
    ],
    "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea \u05d4\u05d4\u05ea\u05e0\u05d2\u05d3\u05d5\u05ea \u05d1-4 \u05e9\u05e2\u05d5\u05ea"
   },
-  "status": "waiting"
+  "status": "cancelled"
  },
  "IREN|2026-12-22T04:09:14+00:00|1": {
   "hit": [],
   "near": true,
+  "qty": 0,
   "sc": {
    "entry": 12.6,
    "entry_op": "below",
@@ -161,7 +165,9 @@
    ],
    "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05d3\u05d5\u05d1\u05d9: \u05d4\u05de\u05d2\u05de\u05d4 \u05d4\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d7\u05d5\u05d6\u05e8\u05ea (\u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4)"
   },
-  "status": "waiting"
+  "status": "triggered",
+  "trig_price": 12.219900131225586,
+  "trig_t": 1797940800
  },
  "SOL|2026-12-22T13:07:11+00:00|0": {
   "hit": [],

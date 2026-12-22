@@ -165,5 +165,53 @@
   "stop": 342.2,
   "t1": 338.55,
   "outcome": "cancelled"
+ },
+ {
+  "id": "BTC|2026-12-22T15:31:55+00:00|0",
+  "key": "BTC",
+  "kind": "crypto",
+  "side": "bull",
+  "published": "2026-12-22T15:31:55+00:00",
+  "triggered": "2026-12-22T15:00+00:00",
+  "entry": 45562.22,
+  "stop": 45100.0,
+  "t1": 46074.0,
+  "qty": 0.021926,
+  "outcome": "open"
+ },
+ {
+  "id": "BTC|2026-12-22T15:31:55+00:00|1",
+  "key": "BTC",
+  "kind": "crypto",
+  "side": "bear",
+  "published": "2026-12-22T15:31:55+00:00",
+  "entry": 45050.0,
+  "stop": 45560.0,
+  "t1": 44605.0,
+  "outcome": "cancelled"
+ },
+ {
+  "id": "IREN|2026-12-22T04:09:14+00:00|0",
+  "key": "IREN",
+  "kind": "stock",
+  "side": "bull",
+  "published": "2026-12-22T04:09:14+00:00",
+  "entry": 14.6,
+  "stop": 13.8,
+  "t1": 16.74,
+  "outcome": "cancelled"
+ },
+ {
+  "id": "IREN|2026-12-22T04:09:14+00:00|1",
+  "key": "IREN",
+  "kind": "stock",
+  "side": "bear",
+  "published": "2026-12-22T04:09:14+00:00",
+  "triggered": "2026-12-22T12:00+00:00",
+  "entry": 12.219900131225586,
+  "stop": 13.9,
+  "t1": 11.2,
+  "qty": 0,
+  "outcome": "open"
  }
 ]
