@@ -36,7 +36,7 @@ whole plan), say so at the top and fail the bull plan, or shorten it to exit bef
 Think it through carefully. Every scenario MUST include "entry", "entry_op" ("above"/"below"), "entry_tf"
 ("15m"/"1h"/"4h"/"1d", matching the trigger text; long style uses "1d"), "stop", "targets" (nearest first).
 Bull = long plan; bear = exit warning for longs. His rules (rules.json): $1,000 account, $20 risk incl. commissions,
-stocks $4.90 per side, crypto 0.1% per side, minimum reward:risk 2: say plainly whether the bull plan passes.
+stocks $0 commission, crypto 0.1% per side, minimum reward:risk 2: say plainly whether the bull plan passes.
 Put the style in the headline (סווינג / מסחר יומי / טווח ארוך). Never say a price will go up or down; give bias,
 triggers, invalidation and honest historical odds (near 50% = no edge). Not investment advice.
 

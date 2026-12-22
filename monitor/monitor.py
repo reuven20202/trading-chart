@@ -79,7 +79,7 @@ def stock_data(sym, tf):
 
 
 # ---------- sizing (rules.json) ----------
-RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_side": 4.9, "crypto_fee_pct_per_side": 0.1,
+RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_side": 0, "crypto_fee_pct_per_side": 0.1,
          "max_consecutive_losses": 2, "pause_hours_after_streak": 24, "max_weekly_loss_usd": 60}
 try:
     RULES.update(json.load(open(os.path.join(ROOT, "rules.json"))))

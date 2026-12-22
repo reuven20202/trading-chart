@@ -814,7 +814,7 @@ $('settingsBtn').onclick = () => {
 $('settings').addEventListener('close', () => {
   if ($('settings').returnValue === 'save') {
     const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
-    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), comm: n('sComm', 4.9), fee: n('sFee', 0.1), minRR: n('sMinRR', 2) });
+    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), comm: n('sComm', 0), fee: n('sFee', 0.1), minRR: n('sMinRR', 2) });
     store.set('ghToken', $('ghToken').value.trim());
     store.set('theme', $('themeSel').value); applyTheme();
     const old = store.get('tdKey', ''), k = $('tdKey').value.trim(); store.set('tdKey', k);
@@ -831,7 +831,9 @@ chart.subscribeCrosshairMove(p => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.sym && state.sym.kind === 'crypto' && (!state.ws || state.ws.readyState > 1)) load(state.sym.key); });
 
 // ---------- risk settings + trade plan ----------
-const RISK_DEF = { acct: 1000, riskPct: 2, comm: 4.9, fee: 0.1, minRR: 2 };
+const RISK_DEF = { acct: 1000, riskPct: 2, comm: 0, fee: 0.1, minRR: 2 };
+// Dec 22, 2026: his broker's stock commission is now 0; update the old 4.90 saved in this browser, once
+if (!store.get('comm0', false)) { const r = store.get('risk', null); if (r && r.comm === 4.9) store.set('risk', { ...r, comm: 0 }); store.set('comm0', true); }
 const risk = () => Object.assign({}, RISK_DEF, store.get('risk', {}));
 let planLines = [];
 function clearPlanLines() { planLines.forEach(l => { try { candles.removePriceLine(l); } catch {} }); planLines = []; }
