@@ -42,27 +42,6 @@
   },
   "status": "waiting"
  },
- "BTC|2026-12-19T17:07:14+00:00|0": {
-  "hit": [],
-  "near": false,
-  "sc": {
-   "entry": 48700.0,
-   "entry_op": "above",
-   "entry_tf": "4h",
-   "key": "BTC",
-   "kind": "crypto",
-   "published": "2026-12-19T17:07:14+00:00",
-   "side": "bull",
-   "stop": 46080.0,
-   "symbol": "BTC-USD",
-   "targets": [
-    51015.0,
-    58012.0
-   ],
-   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05d4\u05de\u05e9\u05da \u05d4\u05ea\u05d9\u05e7\u05d5\u05df"
-  },
-  "status": "cancelled"
- },
  "BTC|2026-12-19T17:07:14+00:00|1": {
   "hit": [
    44650.0
@@ -89,6 +68,48 @@
   "status": "triggered",
   "trig_price": 45580.63,
   "trig_t": 1797811200.0
+ },
+ "BTC|2026-12-22T10:55:33+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 45920.0,
+   "entry_op": "above",
+   "entry_tf": "1h",
+   "key": "BTC",
+   "kind": "crypto",
+   "published": "2026-12-22T10:55:33+00:00",
+   "side": "bull",
+   "stop": 45390.0,
+   "symbol": "BTC-USD",
+   "targets": [
+    46170.0,
+    47130.0
+   ],
+   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea \u05d4\u05e7\u05d5 \u05d4\u05d9\u05d5\u05e8\u05d3"
+  },
+  "status": "waiting"
+ },
+ "BTC|2026-12-22T10:55:33+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 44600.0,
+   "entry_op": "below",
+   "entry_tf": "15m",
+   "key": "BTC",
+   "kind": "crypto",
+   "published": "2026-12-22T10:55:33+00:00",
+   "side": "bear",
+   "stop": 44900.0,
+   "symbol": "BTC-USD",
+   "targets": [
+    44370.0,
+    44000.0
+   ],
+   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05d3\u05d5\u05d1\u05d9: \u05e9\u05d1\u05d9\u05e8\u05ea \u05d4\u05ea\u05de\u05d9\u05db\u05d4 \u05d4\u05e2\u05d5\u05dc\u05d4 (\u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4)"
+  },
+  "status": "cancelled"
  },
  "IREN|2026-12-22T04:09:14+00:00|0": {
   "hit": [],
