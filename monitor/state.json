@@ -1,4 +1,46 @@
 {
+ "AAPL|2026-12-22T05:48:47+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 344.6,
+   "entry_op": "above",
+   "entry_tf": "4h",
+   "key": "AAPL",
+   "kind": "stock",
+   "published": "2026-12-22T05:48:47+00:00",
+   "side": "bull",
+   "stop": 339.3,
+   "symbol": "AAPL",
+   "targets": [
+    355.5,
+    360.0
+   ],
+   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05e2\u05dc 344.6"
+  },
+  "status": "waiting"
+ },
+ "AAPL|2026-12-22T05:48:47+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 335.0,
+   "entry_op": "below",
+   "entry_tf": "4h",
+   "key": "AAPL",
+   "kind": "stock",
+   "published": "2026-12-22T05:48:47+00:00",
+   "side": "bear",
+   "stop": 342.5,
+   "symbol": "AAPL",
+   "targets": [
+    329.4,
+    324.8
+   ],
+   "title": "\u05e9\u05d1\u05d9\u05e8\u05d4 \u05de\u05ea\u05d7\u05ea \u05dc-335"
+  },
+  "status": "waiting"
+ },
  "BTC|2026-12-19T17:07:14+00:00|0": {
   "hit": [],
   "near": false,
