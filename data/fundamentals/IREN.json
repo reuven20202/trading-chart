@@ -1,0 +1,105 @@
+{
+ "symbol": "IREN",
+ "cik": 1878848,
+ "company": "IREN Limited",
+ "source": "SEC EDGAR XBRL company facts",
+ "fetched": "2026-12-22T04:07+00:00",
+ "quarters": [
+  {
+   "end": "2024-12-31",
+   "revenue": 116144000,
+   "net_income": -21888000,
+   "eps_diluted": -0.1,
+   "gross_margin_pct": 72.2,
+   "operating_margin_pct": 14.9
+  },
+  {
+   "end": "2025-03-31",
+   "revenue": 144823000,
+   "net_income": -16144000,
+   "eps_diluted": -0.07,
+   "gross_margin_pct": 71.0,
+   "operating_margin_pct": 20.2
+  },
+  {
+   "end": "2025-06-30",
+   "revenue": 187292000,
+   "net_income": 176676000,
+   "eps_diluted": 0.8300000000000001,
+   "gross_margin_pct": 71.8,
+   "operating_margin_pct": 9.6
+  },
+  {
+   "end": "2025-09-30",
+   "revenue": 7000000,
+   "net_income": 385000000,
+   "eps_diluted": 1.08,
+   "gross_margin_pct": -1057.1,
+   "operating_margin_pct": -1085.7,
+   "revenue_yoy_pct": -86.7,
+   "eps_diluted_yoy_pct": 500.0,
+   "net_income_yoy_pct": 844.6
+  },
+  {
+   "end": "2025-12-31",
+   "revenue": 184692000,
+   "net_income": -155407000,
+   "eps_diluted": -0.52,
+   "gross_margin_pct": 64.4,
+   "operating_margin_pct": -63.0,
+   "revenue_yoy_pct": 59.0,
+   "eps_diluted_yoy_pct": -420.0,
+   "net_income_yoy_pct": -610.0
+  },
+  {
+   "end": "2026-03-31",
+   "revenue": 144795000,
+   "net_income": -247827000,
+   "eps_diluted": -0.74,
+   "gross_margin_pct": 72.4,
+   "operating_margin_pct": -161.3,
+   "revenue_yoy_pct": -0.0,
+   "eps_diluted_yoy_pct": -957.1,
+   "net_income_yoy_pct": -1435.1
+  },
+  {
+   "end": "2026-06-30",
+   "revenue": 370520000,
+   "net_income": -684387000,
+   "eps_diluted": -2.04,
+   "gross_margin_pct": 91.1,
+   "operating_margin_pct": -167.5,
+   "revenue_yoy_pct": 97.8,
+   "eps_diluted_yoy_pct": -345.8,
+   "net_income_yoy_pct": -487.4
+  },
+  {
+   "end": "2026-09-30",
+   "revenue": 200000000,
+   "net_income": -263000000,
+   "eps_diluted": -0.66,
+   "gross_margin_pct": 77.0,
+   "operating_margin_pct": -93.0,
+   "revenue_yoy_pct": 2757.1,
+   "eps_diluted_yoy_pct": -161.1,
+   "net_income_yoy_pct": -168.3
+  }
+ ],
+ "ttm": {
+  "revenue": 900007000,
+  "net_income": -1350621000,
+  "eps_diluted": -3.96
+ },
+ "insiders": {
+  "days": 90,
+  "form4_checked": 0,
+  "open_market_buys": 0,
+  "buyers": 0,
+  "buy_value_usd": 0,
+  "open_market_sells": 0,
+  "sellers": 0,
+  "sell_value_usd": 0,
+  "largest_buys": [],
+  "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."
+ }
+}
