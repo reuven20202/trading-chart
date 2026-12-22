@@ -1,0 +1,105 @@
+{
+ "symbol": "AAPL",
+ "cik": 320193,
+ "company": "Apple Inc.",
+ "source": "SEC EDGAR XBRL company facts",
+ "fetched": "2026-12-22T11:56+00:00",
+ "quarters": [
+  {
+   "end": "2024-12-28",
+   "revenue": 124300000000,
+   "net_income": 36330000000,
+   "eps_diluted": 2.4,
+   "gross_margin_pct": 46.9,
+   "operating_margin_pct": 34.5
+  },
+  {
+   "end": "2025-03-29",
+   "revenue": 95359000000,
+   "net_income": 24780000000,
+   "eps_diluted": 1.65,
+   "gross_margin_pct": 47.1,
+   "operating_margin_pct": 31.0
+  },
+  {
+   "end": "2025-06-28",
+   "revenue": 94036000000,
+   "net_income": 23434000000,
+   "eps_diluted": 1.57,
+   "gross_margin_pct": 46.5,
+   "operating_margin_pct": 30.0
+  },
+  {
+   "end": "2025-09-27",
+   "revenue": 102466000000,
+   "net_income": 27466000000,
+   "eps_diluted": 1.8399999999999999,
+   "gross_margin_pct": 47.2,
+   "operating_margin_pct": 31.6,
+   "revenue_yoy_pct": 7.9,
+   "eps_diluted_yoy_pct": 89.7,
+   "net_income_yoy_pct": 86.4
+  },
+  {
+   "end": "2025-12-27",
+   "revenue": 143756000000,
+   "net_income": 42097000000,
+   "eps_diluted": 2.84,
+   "gross_margin_pct": 48.2,
+   "operating_margin_pct": 35.4,
+   "revenue_yoy_pct": 15.7,
+   "eps_diluted_yoy_pct": 18.3,
+   "net_income_yoy_pct": 15.9
+  },
+  {
+   "end": "2026-03-28",
+   "revenue": 111184000000,
+   "net_income": 29578000000,
+   "eps_diluted": 2.01,
+   "gross_margin_pct": 49.3,
+   "operating_margin_pct": 32.3,
+   "revenue_yoy_pct": 16.6,
+   "eps_diluted_yoy_pct": 21.8,
+   "net_income_yoy_pct": 19.4
+  },
+  {
+   "end": "2026-06-27",
+   "revenue": 109417000000,
+   "net_income": 29789000000,
+   "eps_diluted": 2.02,
+   "gross_margin_pct": 50.1,
+   "operating_margin_pct": 32.6,
+   "revenue_yoy_pct": 16.4,
+   "eps_diluted_yoy_pct": 28.7,
+   "net_income_yoy_pct": 27.1
+  },
+  {
+   "end": "2026-09-26",
+   "revenue": 114477000000,
+   "net_income": 30711000000,
+   "eps_diluted": 2.110000000000001,
+   "gross_margin_pct": 47.9,
+   "operating_margin_pct": 31.1,
+   "revenue_yoy_pct": 11.7,
+   "eps_diluted_yoy_pct": 14.7,
+   "net_income_yoy_pct": 11.8
+  }
+ ],
+ "ttm": {
+  "revenue": 478834000000,
+  "net_income": 132175000000,
+  "eps_diluted": 8.98
+ },
+ "insiders": {
+  "days": 90,
+  "form4_checked": 28,
+  "open_market_buys": 0,
+  "buyers": 0,
+  "buy_value_usd": 0,
+  "open_market_sells": 38,
+  "sellers": 8,
+  "sell_value_usd": 169976571,
+  "largest_buys": [],
+  "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."
+ }
+}
