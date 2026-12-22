@@ -47,6 +47,49 @@
   "trig_price": 45580.63,
   "trig_t": 1797811200.0
  },
+ "IREN|2026-12-22T04:09:14+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 14.6,
+   "entry_op": "above",
+   "entry_tf": "4h",
+   "key": "IREN",
+   "kind": "stock",
+   "published": "2026-12-22T04:09:14+00:00",
+   "side": "bull",
+   "stop": 13.8,
+   "symbol": "IREN",
+   "targets": [
+    16.74,
+    17.18
+   ],
+   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea \u05d4\u05d4\u05ea\u05e0\u05d2\u05d3\u05d5\u05ea \u05d1-4 \u05e9\u05e2\u05d5\u05ea"
+  },
+  "status": "waiting"
+ },
+ "IREN|2026-12-22T04:09:14+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 12.6,
+   "entry_op": "below",
+   "entry_tf": "4h",
+   "key": "IREN",
+   "kind": "stock",
+   "published": "2026-12-22T04:09:14+00:00",
+   "side": "bear",
+   "stop": 13.9,
+   "symbol": "IREN",
+   "targets": [
+    11.2,
+    11.0,
+    9.52
+   ],
+   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05d3\u05d5\u05d1\u05d9: \u05d4\u05de\u05d2\u05de\u05d4 \u05d4\u05d2\u05d3\u05d5\u05dc\u05d4 \u05d7\u05d5\u05d6\u05e8\u05ea (\u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4)"
+  },
+  "status": "waiting"
+ },
  "TSLA|2026-12-19T17:27:25+00:00|0": {
   "hit": [],
   "near": true,
