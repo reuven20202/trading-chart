@@ -75,12 +75,19 @@ try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () 
 
 // ---------- chart ----------
 const C = { up: '#26a69a', dn: '#ef5350' };
+// chart times in Israel time (summer/winter clock handled by the browser). Daily and weekly bars are dates, not hours.
+const ilFmt = o => { const f = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23', ...o }); return t => f.format(new Date(t * 1000)); };
+const IL = {
+  time: ilFmt({ hour: '2-digit', minute: '2-digit' }), day: ilFmt({ day: 'numeric' }), month: ilFmt({ month: 'short' }), year: ilFmt({ year: 'numeric' }),
+  date: ilFmt({ day: '2-digit', month: '2-digit', year: '2-digit' }),
+};
 const chart = LW.createChart($('chart'), {
   autoSize: true,
   layout: { fontFamily: 'Heebo, system-ui, sans-serif' },
-  timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 8 },
+  timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 8,
+    tickMarkFormatter: (t, type) => type === LW.TickMarkType.Year ? IL.year(t) : type === LW.TickMarkType.Month ? IL.month(t) : type === LW.TickMarkType.DayOfMonth ? IL.day(t) : IL.time(t) },
   crosshair: { mode: LW.CrosshairMode.Normal },
-  localization: { locale: 'he-IL' },
+  localization: { locale: 'he-IL', timeFormatter: t => state.tf === '1d' || state.tf === '1w' ? IL.date(t) : IL.date(t) + ' ' + IL.time(t) },
 });
 applyTheme();
 const candles = chart.addSeries(LW.CandlestickSeries, {
