@@ -10,7 +10,7 @@
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261221-3">
+<link rel="stylesheet" href="style.css?v=20261222-4">
 <style>
 .wrap{max-width:980px;margin:0 auto;padding:12px}
 .back{color:var(--mute);text-decoration:none;font-size:15px;display:inline-flex;align-items:center;min-height:44px}
@@ -34,7 +34,10 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .pill{padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
 .win{background:var(--ok-bg);color:var(--ok-ink)}.loss{background:var(--bad-bg);color:var(--bad-ink)}.open{background:var(--sel);color:var(--info-ink)}.skip{background:var(--neu-bg);color:var(--neu-ink)}
 .empty{color:var(--mute)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td.n{text-align:start}}
+.wrap .sm{min-height:44px;font-size:14px;white-space:nowrap}
+.undo:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sel);border-radius:12px;padding:6px 12px;margin-bottom:10px}
+#delList .lv,#openList .lv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}.stack td.n{direction:rtl;text-align:start}.stack td.act{padding-inline-start:0}.stack td.act::before{display:none}.stack td.act .sm{width:100%}}
 </style>
 </head>
 <body>
@@ -43,16 +46,20 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   <h1 id="title">ציונים: כמה הניתוחים מדויקים</h1>
   <p class="sub" id="sub">כל תרחיש שהטריגר שלו הופעל נמדד: האם המחיר הגיע קודם ליעד הראשון (הצלחה) או לסטופ (כישלון).</p>
 
+  <div id="undo" class="undo" role="status"></div>
   <div class="kpis" id="kpis"></div>
+  <p class="sub" id="allLine" style="margin-top:10px" hidden></p>
 
   <div class="card"><h2>לפי סוג</h2><div class="bars" id="split"></div></div>
   <div class="card"><h2>עסקאות פתוחות</h2><div id="openList"></div></div>
   <div class="card"><h2>כל התוצאות</h2>
-    <table class="stack"><thead><tr><th>סמל</th><th>כיוון</th><th>תאריך</th><th>כניסה</th><th>יציאה</th><th>R</th><th>$ נטו</th><th>תוצאה</th></tr></thead><tbody id="rows"></tbody></table>
+    <p class="empty">לא נכנסת לעסקה? מחק אותה והיא לא תיספר. עסקה שנכנסת אליה והפסידה, השאר, אחרת אחוז ההצלחה לא יהיה אמיתי.</p>
+    <table class="stack"><thead><tr><th>סמל</th><th>כיוון</th><th>תאריך</th><th>כניסה</th><th>יציאה</th><th>R</th><th>$ נטו</th><th>תוצאה</th><th></th></tr></thead><tbody id="rows"></tbody></table>
   </div>
+  <div class="card" id="delCard" hidden><h2 id="delTitle"></h2><div id="delList"></div></div>
   <div class="card">
     <h2>איך מחשבים</h2>
-    <p class="empty">R הוא כמה הרווחת ביחס למה שסיכנת: 1R = הרווח שווה לסיכון עד הסטופ. הצלחה = המחיר הגיע ליעד הראשון לפני הסטופ, כישלון = הסטופ קודם (‎-1R). "$ נטו" מחושב לפי הכללים שלך (סיכון $20, עמלות) לתרחישים שורים שעברו את הכללים. תרחיש דובי נמדד כאילו היה עסקת שורט, כדי לבדוק אם סימן היציאה היה נכון. תרחישים שלא הופעלו (בוטלו או הוחלפו בניתוח חדש) לא נכנסים לאחוז ההצלחה.</p>
+    <p class="empty">R הוא כמה הרווחת ביחס למה שסיכנת: 1R = הרווח שווה לסיכון עד הסטופ. הצלחה = המחיר הגיע ליעד הראשון לפני הסטופ, כישלון = הסטופ קודם (‎-1R). "$ נטו" מחושב לפי הכללים שלך (סיכון $20, עמלות) לתרחישים שורים שעברו את הכללים. תרחיש דובי נמדד כאילו היה עסקת שורט, כדי לבדוק אם סימן היציאה היה נכון. תרחישים שלא הופעלו (בוטלו או הוחלפו בניתוח חדש) לא נכנסים לאחוז ההצלחה. המחיקות נשמרות רק בדפדפן הזה, ולא משנות את התראות הטלגרם.</p>
     <p class="empty">צריך לפחות 20 עד 30 עסקאות סגורות כדי שהמספרים יגידו משהו. מעט עסקאות = הרבה מזל.</p>
   </div>
 </div>
@@ -63,7 +70,20 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const f = p => p == null ? '—' : p >= 1000 ? Math.round(p).toLocaleString('en-US') : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
 const usd = v => v == null ? '—' : (v >= 0 ? '+' : '-') + '$' + Math.abs(v).toFixed(2);
 const day = s => s ? new Date(s).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }) : '';
-fetch('monitor/journal.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []).then(J => {
+// trades he didn't take: removed from every number here, kept only in this browser, and can be restored
+let ALL = [], last = null;
+const gone = () => { try { return new Set(JSON.parse(localStorage.getItem('notTaken')) || []); } catch { return new Set(); } };
+const setGone = g => { try { localStorage.setItem('notTaken', JSON.stringify([...g])); } catch {} render(); };
+const what = j => `${j.key} ${j.side === 'bull' ? 'שורי' : 'דובי'} מ-${day(j.triggered || j.published)}`;
+const delBtn = j => `<button type="button" class="ghost sm" data-del="${esc(j.id)}" aria-label="מחק: ${esc(what(j))}">לא נכנסתי, מחק</button>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-del],[data-back]'); if (!b) return;
+  const g = gone();
+  if (b.dataset.del) { g.add(b.dataset.del); last = b.dataset.del; } else { g.delete(b.dataset.back); last = null; }
+  setGone(g);
+});
+function render() {
+  const g = gone(), J = ALL.filter(j => !g.has(j.id)), del = ALL.filter(j => g.has(j.id));
   const closed = J.filter(j => j.outcome === 'win' || j.outcome === 'loss');
   const open = J.filter(j => j.outcome === 'open');
   const skipped = J.filter(j => j.outcome === 'cancelled' || j.outcome === 'expired');
@@ -80,19 +100,29 @@ fetch('monitor/journal.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).ca
     [open.length + ' / ' + skipped.length, 'פתוחות / לא הופעלו'],
   ];
   $('kpis').innerHTML = kp.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-  if (closed.length) $('title').textContent = rate >= 50 ? `${rate}% הצלחה ב-${closed.length} עסקאות` : `${rate}% הצלחה ב-${closed.length} עסקאות: עדיין לא שיטה מוכחת`;
+  if (closed.length) { const n = closed.length === 1 ? 'בעסקה אחת' : `ב-${closed.length} עסקאות`; $('title').textContent = `${rate}% הצלחה ${n}` + (rate < 50 ? ': עדיין לא שיטה מוכחת' : ''); }
+  else $('title').textContent = 'אין עדיין עסקאות שלך שנסגרו';
+  const ac = ALL.filter(j => j.outcome === 'win' || j.outcome === 'loss');
+  $('allLine').hidden = !del.length;
+  $('allLine').textContent = ac.length ? `לשם השוואה, כל הניתוחים כולל אלה שמחקת: ${Math.round(ac.filter(j => j.outcome === 'win').length / ac.length * 100)}% הצלחה, ${ac.length} שנסגרו.` : '';
+  const lj = del.find(j => j.id === last);
+  $('undo').innerHTML = lj ? `<span>נמחק: ${esc(what(lj))}</span><button type="button" class="ghost sm" data-back="${esc(lj.id)}">בטל</button>` : '';
+  $('delCard').hidden = !del.length;
+  $('delTitle').textContent = `עסקאות שמחקת (${del.length})`;
+  $('delList').innerHTML = del.map(j => `<div class="lv"><span>${esc(what(j))}</span><button type="button" class="ghost sm" data-back="${esc(j.id)}">שחזר</button></div>`).join('');
   const grp = (name, pred) => { const c = closed.filter(pred), w = c.filter(j => j.outcome === 'win').length, r = c.reduce((a, j) => a + (j.R || 0), 0);
     const pct = c.length ? w / c.length * 100 : 0;
     return `<div class="br"><span>${name}</span><div class="t"><i style="width:${pct}%"></i></div><span class="v">${c.length ? Math.round(pct) + '% · ' + (r / c.length).toFixed(2) + 'R · n=' + c.length : 'אין עדיין'}</span></div>`; };
   $('split').innerHTML = [grp('קריפטו', j => j.kind === 'crypto'), grp('מניות', j => j.kind === 'stock'), grp('שורי', j => j.side === 'bull'), grp('דובי', j => j.side === 'bear')].join('');
-  $('openList').innerHTML = open.length ? open.map(j => `<div class="lv"><span>${esc(j.key)} · ${j.side === 'bull' ? 'שורי' : 'דובי'} · מ-${esc(day(j.triggered))}</span><span class="p">${esc(f(j.entry))} · סטופ ${esc(f(j.stop))} · יעד ${esc(f(j.t1))}</span></div>`).join('') : '<p class="empty">אין עסקאות פתוחות כרגע.</p>';
+  $('openList').innerHTML = open.length ? open.map(j => `<div class="lv"><span>${esc(j.key)} · ${j.side === 'bull' ? 'שורי' : 'דובי'} · מ-${esc(day(j.triggered))}</span><span class="p">${esc(f(j.entry))} · סטופ ${esc(f(j.stop))} · יעד ${esc(f(j.t1))}</span>${delBtn(j)}</div>`).join('') : '<p class="empty">אין עסקאות פתוחות כרגע.</p>';
   const rows = [...J].reverse().filter(j => j.outcome !== 'expired');
   $('rows').innerHTML = rows.length ? rows.map(j => {
     const cls = { win: 'win', loss: 'loss', open: 'open' }[j.outcome] || 'skip';
     const lbl = { win: 'הצלחה', loss: 'סטופ', open: 'פתוחה', cancelled: 'בוטל' }[j.outcome] || j.outcome;
-    return `<tr><td data-l="סמל">${esc(j.key)}</td><td data-l="כיוון">${j.side === 'bull' ? 'שורי' : 'דובי'}</td><td data-l="תאריך">${esc(day(j.triggered || j.published))}</td><td data-l="כניסה" class="n">${esc(f(j.entry))}</td><td data-l="יציאה" class="n">${esc(f(j.exit))}</td><td data-l="R" class="n">${j.R == null ? '—' : esc(j.R.toFixed(2))}</td><td data-l="$ נטו" class="n">${esc(usd(j.pnl))}</td><td data-l="תוצאה"><span class="pill ${cls}">${esc(lbl)}</span></td></tr>`;
-  }).join('') : '<tr><td colspan="8" class="empty">עוד אין תוצאות. הן יתחילו להצטבר מהטריגר הראשון שיופעל.</td></tr>';
-});
+    return `<tr><td data-l="סמל">${esc(j.key)}</td><td data-l="כיוון">${j.side === 'bull' ? 'שורי' : 'דובי'}</td><td data-l="תאריך">${esc(day(j.triggered || j.published))}</td><td data-l="כניסה" class="n"><bdi dir="ltr">${esc(f(j.entry))}</bdi></td><td data-l="יציאה" class="n"><bdi dir="ltr">${esc(f(j.exit))}</bdi></td><td data-l="R" class="n"><bdi dir="ltr">${j.R == null ? '—' : esc(j.R.toFixed(2))}</bdi></td><td data-l="$ נטו" class="n"><bdi dir="ltr">${esc(usd(j.pnl))}</bdi></td><td data-l="תוצאה"><span class="pill ${cls}">${esc(lbl)}</span></td><td class="act">${delBtn(j)}</td></tr>`;
+  }).join('') : '<tr><td colspan="9" class="empty">עוד אין תוצאות. הן יתחילו להצטבר מהטריגר הראשון שיופעל.</td></tr>';
+}
+fetch('monitor/journal.json?v=' + Date.now()).then(r => r.ok ? r.json() : []).catch(() => []).then(j => { ALL = j; render(); });
 }
 </script>
 </body>
