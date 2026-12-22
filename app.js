@@ -1,4 +1,4 @@
-/* הגרף של ראובן — live charts (Binance / Twelve Data) + Claude's analysis overlay */
+/* הגרף של ראובן — live charts (Binance / Finnhub / Twelve Data) + Claude's analysis overlay */
 (() => {
 'use strict';
 const LW = window.LightweightCharts;
@@ -165,6 +165,29 @@ function updInd() {
   }
 }
 
+// ---------- NYSE clock (regular session, New York time, holidays and 13:00 early closes from nyse.com) ----------
+const NYSE_OFF = ['2026-12-25','2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'];
+const NYSE_EARLY = ['2026-12-24','2027-11-26'];
+const NY = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+let nyCache = { min: -1 };
+function session(ms) {   // everything in UTC seconds; `day` = the New York date at 00:00Z, the way daily bars are stamped
+  const min = Math.floor(ms / 60000);
+  if (nyCache.min === min) return nyCache;
+  const p = {}; NY.formatToParts(min * 60000).forEach(x => p[x.type] = +x.value);
+  const off = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - min * 60000;
+  const day = Date.UTC(p.year, p.month - 1, p.day), iso = new Date(day).toISOString().slice(0, 10), dow = new Date(day).getUTCDay();
+  const open = (day - off) / 1000 + 9.5 * 3600, close = (day - off) / 1000 + (NYSE_EARLY.includes(iso) ? 13 : 16) * 3600;
+  nyCache = { min, day: day / 1000, dow, open, close, trading: dow > 0 && dow < 6 && !NYSE_OFF.includes(iso) };
+  return nyCache;
+}
+const inSession = ms => { const s = session(ms); return s.trading && ms / 1000 >= s.open && ms / 1000 < s.close; };
+function stockBucket(ms, tf) {   // the start time of the bar a trade belongs to (bars are anchored to 09:30 New York)
+  const s = session(ms);
+  if (tf.id === '1d') return s.day;
+  if (tf.id === '1w') return s.day - ((s.dow + 6) % 7) * 86400;
+  return s.open + Math.floor((ms / 1000 - s.open) / tf.sec) * tf.sec;
+}
+
 // ---------- data: Binance ----------
 const BN_REST = ['https://api.binance.com', 'https://data-api.binance.vision'];
 const BN_WS = ['wss://stream.binance.com:9443/ws/', 'wss://data-stream.binance.vision/ws/'];
@@ -180,25 +203,43 @@ async function bnHistory(sym, tf) {
   }
   throw lastErr;
 }
-function bnStream(sym, tf, gen, i = 0) {
-  if (i >= BN_WS.length) { setLive('off'); return; }
-  const ws = new WebSocket(`${BN_WS[i]}${sym.toLowerCase()}@kline_${tf.bn}`);
-  let opened = false;
+// three streams on one socket: every trade (price the moment it happens), the official candle, and the exact 24h change
+let bnHost = 0;   // the address that worked last, tried first
+function bnStream(sym, tf, gen, i = bnHost, again = false) {
+  if (i >= BN_WS.length) i = 0;
+  const s = sym.toLowerCase();
+  const ws = new WebSocket(`${BN_WS[i]}${s}@aggTrade/${s}@kline_${tf.bn}/${s}@ticker`);
+  let opened = false, seen = Date.now(), dead = false;
   state.ws = ws;
-  ws.onopen = () => { opened = true; setLive('on'); };
-  ws.onmessage = ev => {
-    if (gen !== state.gen) return;
-    const k = JSON.parse(ev.data).k; if (!k) return;
-    tick({ time: k.t / 1000, open: +k.o, high: +k.h, low: +k.l, close: +k.c, volume: +k.v });
-  };
-  ws.onclose = () => {
+  const watch = setInterval(() => { if (Date.now() - seen > (opened ? 20000 : 6000)) drop(); }, 2000);   // a phone can kill a socket silently
+  const drop = () => {
+    if (dead) return; dead = true; clearInterval(watch); try { ws.onmessage = null; ws.close(); } catch {}
     if (gen !== state.gen) return;
     setLive('off');
-    setTimeout(() => gen === state.gen && bnStream(sym, tf, gen, opened ? i : i + 1), opened ? 3000 : 500);
+    setTimeout(() => gen === state.gen && bnStream(sym, tf, gen, opened ? i : i + 1, true), opened ? 1000 : 2000);
   };
+  ws.onopen = async () => {
+    opened = true; bnHost = i;
+    if (!again) return;
+    try { const h = await bnHistory(sym, tf); if (gen === state.gen) mergeBars(h.bars); } catch {}   // fill what was missed while disconnected
+  };
+  ws.onmessage = ev => {
+    if (gen !== state.gen) { dead = true; clearInterval(watch); ws.close(); return; }
+    seen = Date.now();
+    const d = JSON.parse(ev.data);
+    if (d.e === 'aggTrade') {
+      const last = state.bars[state.bars.length - 1], p = +d.p, t = d.T / 1000;
+      state.tradeAt = d.T; setLive('on');
+      if (last && t >= last.time && t < last.time + tf.sec) tick({ ...last, high: Math.max(last.high, p), low: Math.min(last.low, p), close: p });
+    } else if (d.e === 'kline') {
+      const k = d.k; state.tradeAt = d.E; setLive('on');
+      tick({ time: k.t / 1000, open: +k.o, high: +k.h, low: +k.l, close: +k.c, volume: +k.v });
+    } else if (d.e === '24hrTicker') { state.ch24 = +d.P; }
+  };
+  ws.onclose = drop; ws.onerror = drop;
 }
 
-// ---------- data: Twelve Data ----------
+// ---------- data: Twelve Data (official candles) ----------
 async function tdFetch(sym, tf, size) {
   const key = store.get('tdKey', '');
   if (!key) throw new Error('NOKEY');
@@ -210,75 +251,214 @@ async function tdFetch(sym, tf, size) {
     open: +v.open, high: +v.high, low: +v.low, close: +v.close, volume: +(v.volume || 0),
   }));
 }
+// 4 seconds after each minute ends, replace the candles built from live trades with the official ones.
+// Only while the market is open (plus 10 minutes for the closing auction): free plan is 800 requests/day.
 function tdPoll(sym, tf, gen) {
-  const every = tf.sec >= 86400 ? 300000 : 60000;   // free plan: 800 requests/day
-  state.poll = setInterval(async () => {
-    if (gen !== state.gen || document.hidden) return;
-    try { (await tdFetch(sym, tf, 3)).forEach(tick); setLive('poll'); } catch { setLive('off'); }
-  }, every);
+  const every = tf.sec >= 86400 && store.get('fhKey', '') ? 300000 : 60000;
+  const next = () => { state.poll = setTimeout(run, every - (Date.now() % every) + 4000); };
+  const run = async () => {
+    if (gen !== state.gen) return;
+    const s = session(Date.now()), now = Date.now() / 1000;
+    if (!document.hidden && s.trading && now >= s.open && now < s.close + 600) {
+      try { const rows = await tdFetch(sym, tf, 50); if (gen !== state.gen) return; mergeBars(rows); state.tdOk = true; }
+      catch { if (gen !== state.gen) return; state.tdOk = false; }
+    }
+    stockLive(); next();
+  };
+  state.tdOk = true; stockLive(); next();
+}
+
+// ---------- data: Finnhub (every stock trade, live) ----------
+const FH = { open: false, recent: [], odd: null, pc: null, pcDay: 0 };
+async function fhQuote(sym) {
+  const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}&token=${encodeURIComponent(store.get('fhKey', ''))}`);
+  if (r.status === 401 || r.status === 403) throw new Error('BADKEY');
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function fhStart(sym, tf, gen) {
+  Object.assign(FH, { open: false, recent: [], odd: null, pc: null, pcDay: 0 });
+  if (!store.get('fhKey', '')) return;
+  const quote = async () => {   // previous close, and the price itself whenever the socket is down
+    try {
+      const q = await fhQuote(sym); if (gen !== state.gen) return true;
+      if (q.pc && inSession(Date.now())) { FH.pc = q.pc; FH.pcDay = session(Date.now()).day; }
+      if (!FH.open && q.c && q.t) fhTrade(q.c, q.t * 1000, 0, tf);
+      return true;
+    } catch (e) {
+      if (e.message === 'BADKEY' && gen === state.gen) { msg('מפתח Finnhub לא תקין, ולכן המניות מתעדכנות רק פעם בדקה. בדוק אותו בהגדרות.'); stockLive(); return false; }
+      return true;
+    }
+  };
+  quote().then(ok => {
+    if (!ok || gen !== state.gen) return;
+    fhSocket(sym, tf, gen, 0);
+    state.fhTimer = setInterval(() => {
+      if (document.hidden || !inSession(Date.now())) return stockLive();
+      if (!FH.open || FH.pcDay !== session(Date.now()).day) quote();
+      stockLive();
+    }, 5000);
+  });
+}
+function fhSocket(sym, tf, gen, fails) {
+  if (gen !== state.gen) return;
+  const ws = new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(store.get('fhKey', ''))}`);
+  state.ws = ws;
+  ws.onopen = () => { FH.open = true; ws.send(JSON.stringify({ type: 'subscribe', symbol: sym })); stockLive(); };
+  ws.onmessage = ev => {
+    if (gen !== state.gen) { ws.close(); return; }
+    const d = JSON.parse(ev.data); if (d.type !== 'trade') return;
+    fails = 0;
+    (d.data || []).filter(x => x.s === sym && x.p > 0).sort((a, b) => a.t - b.t).forEach(x => fhTrade(x.p, x.t, x.v || 0, tf));
+  };
+  ws.onclose = () => {
+    if (gen !== state.gen) return;
+    FH.open = false; stockLive();
+    if (document.hidden) return;   // resume() reconnects when he comes back; two open devices don't fight over the key
+    state.fhRetry = setTimeout(() => fhSocket(sym, tf, gen, fails + 1), Math.min(60000, 1000 * 2 ** fails));
+  };
+}
+function fhTrade(p, ms, v, tf) {
+  if (!inSession(ms)) {           // before the open / after the close: shown next to the status, never drawn as a candle
+    if (!state.ext || ms > state.ext.ms) state.ext = { p, ms };
+    return stockLive();
+  }
+  const b = state.bars, last = b[b.length - 1]; if (!last) return;
+  // a single print more than 1% away from the previous trade must be confirmed by the next one (filters bad prints)
+  const prev = FH.recent.length ? FH.recent[FH.recent.length - 1].p : null;
+  if (prev && Math.abs(p / prev - 1) > 0.01 && !(FH.odd && Math.abs(p / FH.odd - 1) < 0.005)) { FH.odd = p; return; }
+  FH.odd = null;
+  const t = stockBucket(ms, tf); if (t < last.time) return;
+  FH.recent.push({ p, ms, t }); while (FH.recent[0].ms < ms - 90000) FH.recent.shift();
+  state.tradeAt = ms;
+  if (t > last.time) tick({ time: t, open: p, high: p, low: p, close: p, volume: v });
+  else tick({ ...last, high: Math.max(last.high, p), low: Math.min(last.low, p), close: p, volume: last.volume + v });
+  stockLive();
+}
+function stockLive() {
+  if (!state.sym || state.sym.kind !== 'stock') return;
+  if (!inSession(Date.now())) return setLive('closed');
+  if (store.get('fhKey', '') && (FH.open || Date.now() - (state.tradeAt || 0) < 20000)) return setLive('on');
+  setLive(state.tdOk ? 'poll' : 'off');
 }
 
 // ---------- live updates ----------
-let rafPending = false;
+let rafPending = false, flushPending = false, dirty = null, tickHi = -Infinity, tickLo = Infinity;
 function tick(bar) {
   const b = state.bars, last = b[b.length - 1];
   if (!last || bar.time > last.time) b.push(bar);
   else if (bar.time === last.time) b[b.length - 1] = bar;
   else return;
-  candles.update(bar);
-  checkAlerts(bar.close);
+  dirty = dirty == null ? bar.time : Math.min(dirty, bar.time);
+  tickHi = Math.max(tickHi, bar.close); tickLo = Math.min(tickLo, bar.close);
+  if (!flushPending) { flushPending = true; setTimeout(flush, 80); }   // many trades a second: draw at most ~12 times
+}
+function flush() {
+  flushPending = false; if (dirty == null || !state.bars.length) return;
+  let i = state.bars.length - 1; while (i > 0 && state.bars[i - 1].time >= dirty) i--;
+  for (; i < state.bars.length; i++) candles.update(state.bars[i]);
+  const h = tickHi, l = tickLo; dirty = null; tickHi = -Infinity; tickLo = Infinity;
+  checkAlerts(h); if (l !== h) checkAlerts(l);
   showQuote();
   if (!rafPending) { rafPending = true; setTimeout(() => { rafPending = false; updInd(); drawAnalysisLines(); }, 1000); }
 }
+// official candles replace ours; a trade newer than the official data stays on top of them
+function mergeBars(rows) {
+  if (!rows.length || !state.bars.length) return;
+  const old = state.bars, R = { ...rows[rows.length - 1] }, rec = state.sym.kind === 'stock' ? FH.recent.filter(x => x.t === R.time && x.ms > Date.now() - 90000) : [];
+  if (rec.length) { R.high = Math.max(R.high, ...rec.map(x => x.p)); R.low = Math.min(R.low, ...rec.map(x => x.p)); R.close = rec[rec.length - 1].p; }
+  state.bars = old.filter(x => x.time < rows[0].time).concat(rows.slice(0, -1), [R], old.filter(x => x.time > R.time));
+  const ts = chart.timeScale(), range = ts.getVisibleLogicalRange(), added = state.bars.length - old.length;
+  const atEdge = range && range.to >= old.length - 1;
+  candles.setData(state.bars);
+  if (range) ts.setVisibleLogicalRange(atEdge ? { from: range.from + added, to: range.to + added } : range);
+  dirty = null; tickHi = -Infinity; tickLo = Infinity;
+  checkAlerts(R.close); showQuote(); updInd(); drawAnalysisLines();
+}
 function setLive(m) {
-  // status in words, not only by the dot's color
-  const el = $('live'); el.className = 'live ' + (m === 'on' ? 'on' : m === 'poll' ? 'poll' : '');
-  el.textContent = '● ' + (m === 'on' ? 'חי' : m === 'poll' ? 'כל דקה' : m === 'wait' ? 'מתחבר' : 'מנותק');
-  el.title = m === 'on' ? 'חי' : m === 'poll' ? 'מתעדכן כל דקה' : 'לא מחובר';
+  // status in words, not only by the dot's color; "live" also shows the time of the last trade
+  const el = $('live'), on = m === 'on', at = on && state.tradeAt ? new Date(state.tradeAt).toLocaleTimeString('he-IL', { hour12: false }) : '';
+  const ext = m === 'closed' && state.ext && Date.now() - state.ext.ms < 3600000 ? ` · מחוץ לשעות ${fmt(state.ext.p)}` : '';
+  const t = '● ' + (on ? 'חי ' + at : m === 'poll' ? 'כל דקה' : m === 'wait' ? 'מתחבר' : m === 'closed' ? 'השוק סגור' + ext : 'מנותק');
+  if (el.textContent === t) return;
+  el.className = 'live ' + (on ? 'on' : m === 'poll' ? 'poll' : ''); el.textContent = t;
+  el.title = on ? 'חי. השעה היא של העסקה האחרונה' : m === 'poll' ? 'מתעדכן כל דקה. למחיר חי הוסף מפתח Finnhub בהגדרות' : m === 'closed' ? 'המסחר בארה"ב סגור' : 'לא מחובר';
+}
+// back to the page / back online: reconnect and fill the gap at once, instead of showing an old price
+let hiddenAt = 0;
+function resume() { if (state.sym && !document.hidden) load(state.sym.key, null, true); }
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (Date.now() - hiddenAt > 5000 || !state.ws || state.ws.readyState > 1) resume();
+});
+window.addEventListener('online', resume);
+
+function changePct() {   // crypto: rolling 24h from Binance. stocks: since the previous close, like every broker shows it
+  const b = state.bars, L = b[b.length - 1];
+  if (state.sym.kind === 'crypto') {
+    return state.ch24 != null ? [state.ch24, '24h'] : null;   // arrives within a second of connecting
+  }
+  if (FH.pc && FH.pcDay === session(Date.now()).day) return [(L.close / FH.pc - 1) * 100, 'היום'];
+  if (state.tf === '1w') return b.length > 1 ? [(L.close / b[b.length - 2].close - 1) * 100, 'השבוע'] : null;
+  const start = state.tf === '1d' ? L.time : session(L.time * 1000).open;   // last bar before the current trading day
+  const p = b.findLast(x => x.time < start);
+  if (p) return [(L.close / p.close - 1) * 100, 'היום'];
+  return null;
 }
 function showQuote() {
   const b = state.bars; if (!b.length) return;
-  const last = b[b.length - 1].close;
-  const dayAgo = b[0].time + 0 <= b[b.length - 1].time - 86400 ? (b.findLast(x => x.time <= b[b.length - 1].time - 86400) || b[0]).close : b[0].close;
-  const ch = (last / dayAgo - 1) * 100;
+  const last = b[b.length - 1].close, r = changePct(), cg = $('chg');
   $('lastPrice').textContent = fmt(last);
-  const cg = $('chg'); cg.textContent = (ch >= 0 ? '+' : '') + ch.toFixed(2) + '% ';
-  const h = document.createElement('small'); h.textContent = '24h'; cg.append(h);
-  $('chg').className = 'chg ' + (ch >= 0 ? 'up' : 'dn');
+  cg.textContent = '';
+  if (r) {
+    cg.textContent = (r[0] >= 0 ? '+' : '') + r[0].toFixed(2) + '% ';
+    const h = document.createElement('small'); h.textContent = r[1]; cg.append(h);
+    cg.className = 'chg ' + (r[0] >= 0 ? 'up' : 'dn');
+  }
   document.title = `${state.sym.key} ${fmt(last)} · הגרף של ראובן`;
 }
 const fmt = p => p == null || isNaN(p) ? '—' : p >= 1000 ? p.toLocaleString('en-US', { maximumFractionDigits: 2 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
 
 // ---------- load ----------
+let fhHint = false;
 function msg(t, info) { const m = $('msg'); m.hidden = !t; m.className = 'msg' + (info ? ' info' : ''); m.textContent = t || ''; }
-async function load(raw, tfId) {
+async function load(raw, tfId, keep) {   // keep = same symbol, just reconnecting: don't blank or move the chart
   const sym = resolve(raw); if (!sym) return;
   if (tfId) state.tf = tfId;
   const tf = TFS.find(t => t.id === state.tf) || TFS[4];
   state.gen++; const gen = state.gen;
   if (state.ws) { try { state.ws.onclose = null; state.ws.close(); } catch {} state.ws = null; }
-  clearInterval(state.poll);
+  clearTimeout(state.poll); clearInterval(state.fhTimer); clearTimeout(state.fhRetry);
+  dirty = null; tickHi = -Infinity; tickLo = Infinity;
+  if (!keep) { state.ch24 = null; state.tradeAt = 0; state.ext = null; }
   state.sym = sym; store.set('last', sym.key); store.set('tf', state.tf);
   if (location.hash !== '#' + sym.key) history.replaceState(null, '', '#' + sym.key);
   const st = $('symTitle'); st.textContent = sym.key;
   if (sym.kind === 'crypto') { const pr = document.createElement('small'); pr.textContent = '/USDT'; st.append(pr); }
-  $('lastPrice').textContent = '…'; $('chg').textContent = '';
+  if (!keep) { $('lastPrice').textContent = '…'; $('chg').textContent = ''; }
   $('askCmd').textContent = 'נתח ' + sym.key;
-  renderTf(); renderWatch(); msg(''); setLive('wait'); try { watchPending(); } catch {}
+  renderTf(); renderWatch(); if (!keep) msg(''); setLive('wait'); try { watchPending(); } catch {}
   try {
     let bars;
     if (sym.kind === 'crypto') bars = (await bnHistory(sym.binance, tf)).bars;
     else bars = await tdFetch(sym.td, tf, 1000);
     if (gen !== state.gen) return;
     if (!bars.length) throw new Error('אין נתונים לסמל הזה');
+    if (keep && state.bars.length) { FH.recent = []; mergeBars(bars); }
+    else {
     state.bars = bars;
     candles.setData(bars);
     candles.applyOptions({ priceFormat: { type: 'price', precision: bars[bars.length - 1].close < 1 ? 6 : 2, minMove: bars[bars.length - 1].close < 1 ? 0.000001 : 0.01 } });
     buildInd(); showQuote(); try { fitChart(); } catch {}
     chart.timeScale().setVisibleLogicalRange({ from: bars.length - 160, to: bars.length + 6 });
-    if (sym.kind === 'crypto') bnStream(sym.binance, tf, gen); else { setLive('poll'); tdPoll(sym.td, tf, gen); }
+    }
+    if (sym.kind === 'crypto') bnStream(sym.binance, tf, gen); else {
+      tdPoll(sym.td, tf, gen); fhStart(sym.td, tf, gen);
+      if (!store.get('fhKey', '') && !fhHint) { fhHint = true; msg('המניות מתעדכנות עכשיו פעם בדקה. למחיר חי בכל עסקה: הגדרות (גלגל השיניים) ← מפתח Finnhub.', true); }
+    }
   } catch (e) {
     if (gen !== state.gen) return;
+    if (keep && state.bars.length) { setLive('off'); state.poll = setTimeout(() => gen === state.gen && resume(), 15000); return; }
     state.bars = []; candles.setData([]); clearInd(); setLive('off');
     if (e.message === 'NOKEY') msg('כדי לראות מניות חיות צריך מפתח Twelve Data. לחץ על כפתור ההגדרות (גלגל השיניים למעלה) והדבק אותו.');
     else msg('לא הצלחתי לטעון נתונים: ' + e.message);
@@ -619,7 +799,7 @@ $('searchForm').addEventListener('submit', e => {
   pick(exact || chosen || { s: q });
 });
 $('settingsBtn').onclick = () => {
-  $('tdKey').value = store.get('tdKey', ''); $('ghToken').value = store.get('ghToken', '');
+  $('tdKey').value = store.get('tdKey', ''); $('fhKey').value = store.get('fhKey', ''); $('ghToken').value = store.get('ghToken', '');
   $('themeSel').value = themePref();
   const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sComm').value = r.comm; $('sFee').value = r.fee; $('sMinRR').value = r.minRR;
   $('settings').showModal();
@@ -631,7 +811,8 @@ $('settings').addEventListener('close', () => {
     store.set('ghToken', $('ghToken').value.trim());
     store.set('theme', $('themeSel').value); applyTheme();
     const old = store.get('tdKey', ''), k = $('tdKey').value.trim(); store.set('tdKey', k);
-    if (state.sym && k !== old) load(state.sym.key); else if (!$('plan').hidden) calcPlan();
+    const oldF = store.get('fhKey', ''), f = $('fhKey').value.trim(); store.set('fhKey', f);
+    if (state.sym && (k !== old || f !== oldF)) load(state.sym.key); else if (!$('plan').hidden) calcPlan();
   }
 });
 window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (k && (!state.sym || k !== state.sym.key)) load(decodeURIComponent(k)); });
