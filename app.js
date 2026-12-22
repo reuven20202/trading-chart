@@ -279,7 +279,7 @@ function tdPoll(sym, tf, gen) {
 // A socket can die silently (sleep, Wi-Fi change, the same key open on another device): it still looks open but no trade arrives.
 // seen = last trade from the socket, okAt = last time any Finnhub source confirmed the price, drop = kill this socket and reconnect.
 const FH = { open: false, recent: [], odd: null, pc: null, pcDay: 0, seen: 0, okAt: 0, drop: null };
-const FH_SILENT = 15000;
+const FH_SILENT = 4000, FH_DEAD = 15000;   // no trade for 4s: ask for the price directly. 15s while others did trade: the socket is dead
 async function fhQuote(sym) {
   const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}&token=${encodeURIComponent(store.get('fhKey', ''))}`);
   if (r.status === 401 || r.status === 403) throw new Error('BADKEY');
@@ -296,7 +296,7 @@ function fhStart(sym, tf, gen) {
       if (q.pc && inSession(Date.now())) { FH.pc = q.pc; FH.pcDay = session(Date.now()).day; }
       if (q.c && q.t && silent()) {
         FH.okAt = Date.now();
-        if (FH.open && q.t * 1000 > FH.seen + 5000 && FH.drop) FH.drop();   // trades are happening and the socket didn't deliver them
+        if (FH.open && Date.now() - FH.seen > FH_DEAD && q.t * 1000 > FH.seen + 5000 && FH.drop) FH.drop();   // trades are happening and the socket didn't deliver them
         if (q.t * 1000 > (state.tradeAt || 0)) fhTrade(q.c, q.t * 1000, 0, tf);
       }
       return true;
@@ -312,7 +312,7 @@ function fhStart(sym, tf, gen) {
       if (document.hidden || !inSession(Date.now())) return stockLive();
       if (silent() || FH.pcDay !== session(Date.now()).day) quote();
       stockLive();
-    }, 5000);
+    }, 3000);   // at most 20 of the 60 free requests a minute
   });
 }
 function fhSocket(sym, tf, gen, fails) {
@@ -396,14 +396,37 @@ function mergeBars(rows) {
 }
 function setLive(m) {
   // status in words, not only by the dot's color; "live" also shows the time of the last trade
-  state.live = m; decideSoon();
-  const el = $('live'), on = m === 'on', at = on && state.tradeAt ? new Date(state.tradeAt).toLocaleTimeString('he-IL', { hour12: false }) : '';
+  state.live = m; decideSoon(); renderLive();
+}
+function renderLive() {
+  const m = state.live; if (!m) return;
+  const el = $('live'), on = m === 'on', clock = new Date(realNow()).toLocaleTimeString('he-IL', { hour12: false });
+  const age = on && state.tradeAt ? Math.floor((realNow() - state.tradeAt) / 1000) : 0;   // the clock always runs, so say when the price itself is older
   const ext = m === 'closed' && state.ext && Date.now() - state.ext.ms < 3600000 ? ` · מחוץ לשעות ${fmt(state.ext.p)}` : '';
-  const t = '● ' + (on ? 'חי ' + at : m === 'poll' ? 'כל דקה' : m === 'wait' ? 'מתחבר' : m === 'closed' ? 'השוק סגור' + ext : 'מנותק');
+  const t = '● ' + (on ? 'חי ' + clock + (age >= 3 ? ` · עסקה לפני ${age} שנ׳` : '') : m === 'poll' ? 'כל דקה ' + clock : m === 'wait' ? 'מתחבר' : m === 'closed' ? 'השוק סגור' + ext : 'מנותק');
   if (el.textContent === t) return;
   el.className = 'live ' + (on ? 'on' : m === 'poll' ? 'poll' : ''); el.textContent = t;
-  el.title = on ? 'חי. השעה היא של העסקה האחרונה' : m === 'poll' ? 'מתעדכן כל דקה. למחיר חי הוסף מפתח Finnhub בהגדרות' : m === 'closed' ? 'המסחר בארה"ב סגור' : 'לא מחובר';
+  el.title = on ? 'חי. השעון מסונכרן לשרת של בורסת Binance. עסקה אחרונה: ' + (state.tradeAt ? new Date(state.tradeAt).toLocaleTimeString('he-IL', { hour12: false }) : '—') : m === 'poll' ? 'מתעדכן כל דקה. למחיר חי הוסף מפתח Finnhub בהגדרות' : m === 'closed' ? 'המסחר בארה"ב סגור' : 'לא מחובר';
 }
+// the real time: the computer's clock can be off, so measure its error against a server (best of 3 by round trip)
+let clockOff = 0;
+const realNow = () => Date.now() + clockOff;
+async function syncClock() {
+  let best = Infinity, off = 0;
+  for (let i = 0; i < 3; i++) {
+    for (const h of BN_REST) {
+      try {
+        const a = Date.now(), t = (await (await fetch(h + '/api/v3/time', { cache: 'no-store' })).json()).serverTime, b = Date.now();
+        if (t > 0 && b - a < best) { best = b - a; off = t - (a + b) / 2; }
+        break;
+      } catch {}
+    }
+  }
+  if (best < 3000) clockOff = off;
+}
+syncClock(); setInterval(() => { if (!document.hidden) syncClock(); }, 5 * 60 * 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncClock(); });
+(function clockTick() { renderLive(); setTimeout(clockTick, 1005 - (Math.floor(realNow()) % 1000)); })();   // redraw right after each new second
 // back to the page / back online: reconnect and fill the gap at once, instead of showing an old price
 let hiddenAt = 0;
 function resume() { if (state.sym && !document.hidden) load(state.sym.key, null, true); }
