@@ -1,43 +1,44 @@
 {
- "AAPL|2026-12-22T05:48:47+00:00|0": {
+ "AAPL|2026-12-22T06:02:23+00:00|0": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
-   "entry": 344.6,
+   "entry": 342.7,
    "entry_op": "above",
-   "entry_tf": "4h",
+   "entry_tf": "15m",
    "key": "AAPL",
    "kind": "stock",
-   "published": "2026-12-22T05:48:47+00:00",
+   "published": "2026-12-22T06:02:23+00:00",
    "side": "bull",
-   "stop": 339.3,
+   "stop": 341.2,
    "symbol": "AAPL",
    "targets": [
-    355.5,
-    360.0
+    344.03,
+    345.26,
+    348.5
    ],
-   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05e2\u05dc 344.6"
+   "title": "\u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea \u05e9\u05d9\u05d0 \u05d4\u05d9\u05d5\u05dd"
   },
   "status": "waiting"
  },
- "AAPL|2026-12-22T05:48:47+00:00|1": {
+ "AAPL|2026-12-22T06:02:23+00:00|1": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
-   "entry": 335.0,
+   "entry": 340.7,
    "entry_op": "below",
-   "entry_tf": "4h",
+   "entry_tf": "15m",
    "key": "AAPL",
    "kind": "stock",
-   "published": "2026-12-22T05:48:47+00:00",
+   "published": "2026-12-22T06:02:23+00:00",
    "side": "bear",
-   "stop": 342.5,
+   "stop": 342.2,
    "symbol": "AAPL",
    "targets": [
-    329.4,
-    324.8
+    338.55,
+    335.18
    ],
-   "title": "\u05e9\u05d1\u05d9\u05e8\u05d4 \u05de\u05ea\u05d7\u05ea \u05dc-335"
+   "title": "\u05d3\u05d5\u05d1\u05d9: \u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd"
   },
   "status": "waiting"
  },
