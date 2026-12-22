@@ -808,13 +808,13 @@ $('searchForm').addEventListener('submit', e => {
 $('settingsBtn').onclick = () => {
   $('tdKey').value = store.get('tdKey', ''); $('fhKey').value = store.get('fhKey', ''); $('ghToken').value = store.get('ghToken', '');
   $('themeSel').value = themePref();
-  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sComm').value = r.comm; $('sFee').value = r.fee; $('sMinRR').value = r.minRR;
+  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sCps').value = r.cps; $('sCmin').value = r.cmin; $('sFee').value = r.fee; $('sMinRR').value = r.minRR;
   $('settings').showModal();
 };
 $('settings').addEventListener('close', () => {
   if ($('settings').returnValue === 'save') {
     const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
-    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), comm: n('sComm', 0), fee: n('sFee', 0.1), minRR: n('sMinRR', 2) });
+    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), cps: n('sCps', 0.01), cmin: n('sCmin', 1.5), fee: n('sFee', 0.1), minRR: n('sMinRR', 2) });
     store.set('ghToken', $('ghToken').value.trim());
     store.set('theme', $('themeSel').value); applyTheme();
     const old = store.get('tdKey', ''), k = $('tdKey').value.trim(); store.set('tdKey', k);
@@ -831,9 +831,7 @@ chart.subscribeCrosshairMove(p => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.sym && state.sym.kind === 'crypto' && (!state.ws || state.ws.readyState > 1)) load(state.sym.key); });
 
 // ---------- risk settings + trade plan ----------
-const RISK_DEF = { acct: 1000, riskPct: 2, comm: 0, fee: 0.1, minRR: 2 };
-// Dec 22, 2026: his broker's stock commission is now 0; update the old 4.90 saved in this browser, once
-if (!store.get('comm0', false)) { const r = store.get('risk', null); if (r && r.comm === 4.9) store.set('risk', { ...r, comm: 0 }); store.set('comm0', true); }
+const RISK_DEF = { acct: 1000, riskPct: 2, cps: 0.01, cmin: 1.5, fee: 0.1, minRR: 2 };   // stocks: cps $ per share, at least cmin $ per order, once the free orders are used up
 const risk = () => Object.assign({}, RISK_DEF, store.get('risk', {}));
 let planLines = [];
 function clearPlanLines() { planLines.forEach(l => { try { candles.removePriceLine(l); } catch {} }); planLines = []; }
@@ -859,12 +857,17 @@ function calcPlan() {
   clearPlanLines();
   if (!(E > 0 && S > 0)) return;
   if (S >= E) { verdict(false, 'בעסקת לונג הסטופ חייב להיות מתחת למחיר הכניסה.'); return; }
-  const feeOf = (price, q) => crypto ? price * q * r.fee / 100 : r.comm;
+  const feeOf = (price, q) => crypto ? price * q * r.fee / 100 : stockFee(q);
+  const free = !crypto && $('pFree').checked, stockFee = q => free ? 0 : Math.max(r.cmin, r.cps * q);
+  $('pFreeRow').hidden = crypto;
   let q;
   if (crypto) q = R / ((E - S) + (E + S) * r.fee / 100);
-  else q = Math.floor((R - 2 * r.comm) / (E - S));
+  else {
+    q = Math.floor((R - 2 * stockFee(0)) / (E - S));
+    while (q > 0 && (E - S) * q + 2 * stockFee(q) > R + 1e-9) q--;
+  }
   let capped = false;
-  const maxQ = crypto ? r.acct / (E * (1 + r.fee / 100)) : Math.floor((r.acct - r.comm) / E);
+  const maxQ = crypto ? r.acct / (E * (1 + r.fee / 100)) : Math.floor((r.acct - stockFee(Math.floor(r.acct / E))) / E);
   if (q > maxQ) { q = maxQ; capped = true; }
   if (crypto) q = Math.floor(q * 1e6) / 1e6;
   const fq = v => crypto ? v.toFixed(6).replace(/0+$/, '').replace(/\.$/, '') : String(v);
@@ -873,7 +876,7 @@ function calcPlan() {
   if (T > 0) planLines.push(candles.createPriceLine({ price: T, color: '#00e676', lineWidth: 2, lineStyle: 0, title: 'יעד' }));
   store.set('plan_' + state.sym.key, { entry: E, stop: S, target: T, risk: R, targets: JSON.parse($('plan').dataset.targets || '[]') });
   if (!(q > 0)) {
-    const one = (E - S) + (crypto ? 0 : 2 * r.comm);
+    const one = (E - S) + (crypto ? 0 : 2 * stockFee(1));
     verdict(false, crypto ? 'הסיכון קטן מדי לעסקה הזו.' : `הסיכון לא מספיק אפילו למניה אחת: מניה אחת מסכנת ${fmt(one)}$ כולל עמלות.`);
     return;
   }
@@ -881,6 +884,7 @@ function calcPlan() {
   row(crypto ? 'כמות' : 'מספר מניות', fq(q));
   row('שווי הפוזיציה', `${fmt(E * q)}$ (${(E * q / r.acct * 100).toFixed(0)}% מהחשבון)`);
   row('הפסד אם הסטופ נוגע (נטו)', `-${loss.toFixed(2)}$`);
+  if (!crypto) row('עמלות (קנייה + מכירה)', free ? `0$ (בלי ההטבה: ${(2 * Math.max(r.cmin, r.cps * q)).toFixed(2)}$)` : `${(2 * stockFee(q)).toFixed(2)}$`);
   let rr = null;
   const tg = [...new Set([T, ...JSON.parse($('plan').dataset.targets || '[]')].filter(x => x > E))].sort((a, b) => a - b);
   tg.forEach((t, i) => {
@@ -910,6 +914,8 @@ function rrBar(E, S, T, rr) {
   return w;
 }
 ['pEntry', 'pStop', 'pTarget', 'pRisk'].forEach(id => $(id).addEventListener('input', calcPlan));
+$('pFree').checked = store.get('freeOrders', true);
+$('pFree').addEventListener('change', () => { store.set('freeOrders', $('pFree').checked); calcPlan(); });
 $('planClear').onclick = () => { clearPlanLines(); $('plan').hidden = true; try { localStorage.removeItem('plan_' + state.sym.key); } catch {} };
 function restorePlan() {
   clearPlanLines(); $('plan').hidden = true;

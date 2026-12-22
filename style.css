@@ -110,6 +110,7 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 button.sm{min-height:44px;padding:2px 14px;font-size:14px}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 .pgrid label{display:grid;gap:4px;font-size:14px;color:var(--mute);font-weight:500}
+.freeRow{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;font-size:15px}.freeRow[hidden]{display:none}.freeRow input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--acc)}
 .pout{margin-top:10px;display:grid;gap:6px;font-size:14px}
 .pout .row2{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:3px 0}
 .pout .row2 span:last-child{direction:ltr;font-weight:700;font-variant-numeric:tabular-nums}

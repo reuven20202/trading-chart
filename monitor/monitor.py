@@ -79,12 +79,16 @@ def stock_data(sym, tf):
 
 
 # ---------- sizing (rules.json) ----------
-RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_side": 0, "crypto_fee_pct_per_side": 0.1,
+RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_share": 0.01, "stock_commission_min": 1.5, "crypto_fee_pct_per_side": 0.1,
          "max_consecutive_losses": 2, "pause_hours_after_streak": 24, "max_weekly_loss_usd": 60}
 try:
     RULES.update(json.load(open(os.path.join(ROOT, "rules.json"))))
 except Exception:
     pass
+
+def stock_fee(q):
+    """One order (buy or sell), after the broker's free orders are used up."""
+    return max(RULES["stock_commission_min"], RULES["stock_commission_per_share"] * q)
 
 def size(kind, E, S):
     """Quantity that risks at most RULES.risk_usd at the stop, fees included, capped by the account."""
@@ -94,15 +98,15 @@ def size(kind, E, S):
         q = RULES["risk_usd"] / ((E - S) + (E + S) * f)
         q = min(q, RULES["account"] / (E * (1 + f)))
         return math.floor(q * 1e6) / 1e6
-    c = RULES["stock_commission_per_side"]
-    q = math.floor((RULES["risk_usd"] - 2 * c) / (E - S))
-    return max(0, min(q, math.floor((RULES["account"] - c) / E)))
+    q = min(math.floor((RULES["risk_usd"] - 2 * stock_fee(0)) / (E - S)), math.floor(RULES["account"] / E))
+    while q > 0 and ((E - S) * q + 2 * stock_fee(q) > RULES["risk_usd"] + 1e-9 or E * q + stock_fee(q) > RULES["account"]): q -= 1
+    return max(0, q)
 
 def pnl(kind, q, E, X):
     if kind == "crypto":
         f = RULES["crypto_fee_pct_per_side"] / 100
         return (X - E) * q - (E + X) * q * f
-    return (X - E) * q - 2 * RULES["stock_commission_per_side"]
+    return (X - E) * q - 2 * stock_fee(q)
 
 def usd(v):
     return f"{'+' if v >= 0 else '-'}${abs(v):,.2f}"

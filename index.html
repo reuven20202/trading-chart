@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222-1">
+<link rel="stylesheet" href="style.css?v=20261222-4">
 </head>
 <body data-tab="chart">
 <!-- icons: one line set (Lucide, ISC license), self-hosted so nothing extra loads -->
@@ -102,6 +102,7 @@
           <label>יעד<input id="pTarget" type="number" step="any" inputmode="decimal"></label>
           <label>סיכון מקסימלי ($)<input id="pRisk" type="number" step="any" inputmode="decimal"></label>
         </div>
+        <label id="pFreeRow" class="freeRow"><input id="pFree" type="checkbox">נשארו לי פעולות בלי עמלה</label>
         <div id="pOut" class="pout"></div>
         <p class="hint">החישוב כולל עמלות לפי ההגדרות. סיכון = ההפסד אם הסטופ נוגע, כולל עמלות.</p>
       </div>
@@ -151,7 +152,8 @@
     <div class="pgrid">
       <label>גודל חשבון ($)<input id="sAcct" type="number" step="any" inputmode="decimal"></label>
       <label>סיכון לעסקה (%)<input id="sRiskPct" type="number" step="any" inputmode="decimal"></label>
-      <label>עמלה למניות לכל צד ($)<input id="sComm" type="number" step="any" inputmode="decimal"></label>
+      <label>עמלה למניה ($)<input id="sCps" type="number" step="any" inputmode="decimal"></label>
+      <label>מינימום עמלה לפעולה ($)<input id="sCmin" type="number" step="any" inputmode="decimal"></label>
       <label>עמלת קריפטו לכל צד (%)<input id="sFee" type="number" step="any" inputmode="decimal"></label>
       <label>יחס סיכוי-סיכון מינימלי<input id="sMinRR" type="number" step="any" inputmode="decimal"></label>
     </div>
@@ -171,6 +173,6 @@
 <footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · נתונים: Binance, Finnhub, Twelve Data</footer>
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
-<script src="app.js?v=20261222-3"></script>
+<script src="app.js?v=20261222-4"></script>
 </body>
 </html>
