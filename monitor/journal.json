@@ -125,5 +125,16 @@
   "stop": 45130.0,
   "t1": 44445.0,
   "outcome": "cancelled"
+ },
+ {
+  "id": "SOL|2026-12-22T13:07:11+00:00|1",
+  "key": "SOL",
+  "kind": "crypto",
+  "side": "bear",
+  "published": "2026-12-22T13:07:11+00:00",
+  "entry": 56.4,
+  "stop": 57.3,
+  "t1": 55.45,
+  "outcome": "cancelled"
  }
 ]
