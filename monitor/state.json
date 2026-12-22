@@ -1,6 +1,9 @@
 {
  "AAPL|2026-12-22T06:02:23+00:00|0": {
-  "hit": [],
+  "hit": [
+   344.03
+  ],
+  "moved_stop": 343.25,
   "near": true,
   "qty": 2,
   "sc": {
@@ -22,6 +25,7 @@
   },
   "stale": true,
   "status": "triggered",
+  "stop_from": 1797953438.4266376,
   "trig_price": 343.25,
   "trig_t": 1797949800
  },
