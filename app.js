@@ -808,13 +808,14 @@ $('searchForm').addEventListener('submit', e => {
 $('settingsBtn').onclick = () => {
   $('tdKey').value = store.get('tdKey', ''); $('fhKey').value = store.get('fhKey', ''); $('ghToken').value = store.get('ghToken', '');
   $('themeSel').value = themePref();
-  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sCps').value = r.cps; $('sCmin').value = r.cmin; $('sFee').value = r.fee; $('sMinRR').value = r.minRR;
+  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sCps').value = r.cps; $('sCmin').value = r.cmin; $('sFee').value = r.fee; $('cAcct').value = r.cAcct || ''; $('cRiskPct').value = r.cRiskPct || ''; $('sMinRR').value = r.minRR;
   $('settings').showModal();
 };
 $('settings').addEventListener('close', () => {
   if ($('settings').returnValue === 'save') {
     const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
-    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), cps: n('sCps', 0.01), cmin: n('sCmin', 1.5), fee: n('sFee', 0.1), minRR: n('sMinRR', 2) });
+    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), cps: n('sCps', 0.01), cmin: n('sCmin', 1.5), fee: n('sFee', 0.1), minRR: n('sMinRR', 2), cAcct: n('cAcct', 0), cRiskPct: n('cRiskPct', 0) });
+    if (!$('plan').hidden && state.sym) $('pRisk').value = defRisk();
     store.set('ghToken', $('ghToken').value.trim());
     store.set('theme', $('themeSel').value); applyTheme();
     const old = store.get('tdKey', ''), k = $('tdKey').value.trim(); store.set('tdKey', k);
@@ -832,20 +833,22 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && st
 
 // ---------- risk settings + trade plan ----------
 const RISK_DEF = { acct: 1000, riskPct: 2, cps: 0.01, cmin: 1.5, fee: 0.1, minRR: 2 };   // stocks: cps $ per share, at least cmin $ per order, once the free orders are used up
+// crypto has its own account (Binance); an empty field falls back to the stock account's value
+const acctOf = () => { const r = risk(), c = state.sym && state.sym.kind === 'crypto'; return { acct: c && r.cAcct || r.acct, pct: c && r.cRiskPct || r.riskPct }; };
+const defRisk = () => { const a = acctOf(); return +(a.acct * a.pct / 100).toFixed(2); };
 const risk = () => Object.assign({}, RISK_DEF, store.get('risk', {}));
 let planLines = [];
 function clearPlanLines() { planLines.forEach(l => { try { candles.removePriceLine(l); } catch {} }); planLines = []; }
 function openPlan(p, byTap) {
-  const r = risk();
   $('pEntry').value = p.entry; $('pStop').value = p.stop; $('pTarget').value = p.target || '';
-  $('pRisk').value = p.risk || +(r.acct * r.riskPct / 100).toFixed(2);
+  $('pRisk').value = p.risk || defRisk();
   $('plan').hidden = false; $('plan').dataset.targets = JSON.stringify(p.targets || []);
   calcPlan();
   if (byTap) { if (isPhone()) setTab('plan'); else $('plan').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 }
 function calcPlan() {
   if (!state.sym) return;
-  const r = risk(), crypto = state.sym.kind === 'crypto';
+  const r = { ...risk(), acct: acctOf().acct }, crypto = state.sym.kind === 'crypto';
   const E = +$('pEntry').value, S = +$('pStop').value, T = +$('pTarget').value, R = +$('pRisk').value;
   const out = $('pOut'); out.textContent = '';
   // the decision goes on top, then the risk/reward bar, then the numbers

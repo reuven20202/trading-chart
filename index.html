@@ -150,10 +150,12 @@
     </label>
     <h3>כללי ניהול סיכונים (לתוכנית העסקה)</h3>
     <div class="pgrid">
-      <label>גודל חשבון ($)<input id="sAcct" type="number" step="any" inputmode="decimal"></label>
-      <label>סיכון לעסקה (%)<input id="sRiskPct" type="number" step="any" inputmode="decimal"></label>
+      <label>חשבון מניות ($)<input id="sAcct" type="number" step="any" inputmode="decimal"></label>
+      <label>סיכון לעסקה במניות (%)<input id="sRiskPct" type="number" step="any" inputmode="decimal"></label>
       <label>עמלה למניה ($)<input id="sCps" type="number" step="any" inputmode="decimal"></label>
       <label>מינימום עמלה לפעולה ($)<input id="sCmin" type="number" step="any" inputmode="decimal"></label>
+      <label>תיק קריפטו ($)<input id="cAcct" type="number" step="any" inputmode="decimal" placeholder="כמו במניות"></label>
+      <label>סיכון לעסקה בקריפטו (%)<input id="cRiskPct" type="number" step="any" inputmode="decimal" placeholder="כמו במניות"></label>
       <label>עמלת קריפטו לכל צד (%)<input id="sFee" type="number" step="any" inputmode="decimal"></label>
       <label>יחס סיכוי-סיכון מינימלי<input id="sMinRR" type="number" step="any" inputmode="decimal"></label>
     </div>
@@ -173,6 +175,6 @@
 <footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · נתונים: Binance, Finnhub, Twelve Data</footer>
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
-<script src="app.js?v=20261222-4"></script>
+<script src="app.js?v=20261222-5"></script>
 </body>
 </html>
