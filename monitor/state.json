@@ -2,6 +2,7 @@
  "AAPL|2026-12-22T06:02:23+00:00|0": {
   "hit": [],
   "near": true,
+  "qty": 2,
   "sc": {
    "entry": 342.7,
    "entry_op": "above",
@@ -19,7 +20,10 @@
    ],
    "title": "\u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea \u05e9\u05d9\u05d0 \u05d4\u05d9\u05d5\u05dd"
   },
-  "status": "waiting"
+  "stale": true,
+  "status": "triggered",
+  "trig_price": 343.25,
+  "trig_t": 1797949800
  },
  "AAPL|2026-12-22T06:02:23+00:00|1": {
   "hit": [],
@@ -40,7 +44,7 @@
    ],
    "title": "\u05d3\u05d5\u05d1\u05d9: \u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd"
   },
-  "status": "waiting"
+  "status": "cancelled"
  },
  "BTC|2026-12-19T17:07:14+00:00|1": {
   "hit": [
@@ -136,7 +140,7 @@
  },
  "IREN|2026-12-22T04:09:14+00:00|1": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
    "entry": 12.6,
    "entry_op": "below",
