@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222-4">
+<link rel="stylesheet" href="style.css?v=20261222-6">
 </head>
 <body data-tab="chart">
 <!-- icons: one line set (Lucide, ISC license), self-hosted so nothing extra loads -->
@@ -129,18 +129,30 @@
 <dialog id="settings">
   <form method="dialog" id="settingsForm">
     <h2>הגדרות</h2>
+    <h3>סנכרון בין הטלפון למחשב</h3>
+    <div id="syncOff">
+      <p class="hint">מכשיר ראשון (זה שיש בו את הנתונים): לחץ "הפעל סנכרון" ותקבל קוד. מכשיר שני: הדבק את הקוד ולחץ "חבר".</p>
+      <button type="button" id="syncStart">הפעל סנכרון</button>
+      <div class="row" style="margin-top:8px"><input id="syncIn" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="קוד מהמכשיר הראשון" aria-label="קוד סנכרון"><button type="button" id="syncJoin" class="ghost">חבר</button></div>
+    </div>
+    <div id="syncOn" hidden>
+      <p class="hint">הקוד שלך. במכשיר השני: הגדרות, הדבק, "חבר". אל תשתף אותו: מי שיש לו את הקוד רואה את כל הנתונים והמפתחות.</p>
+      <div id="syncCode" class="syncCode" dir="ltr"></div>
+      <div class="row" style="margin-top:8px"><button type="button" id="syncCopy">העתק קוד</button><button type="button" id="syncStop" class="ghost">נתק מכשיר זה</button></div>
+    </div>
+    <p id="syncMsg" class="hint" role="status"></p>
     <label>מפתח Twelve Data (למניות)
       <input id="tdKey" type="password" autocomplete="off" placeholder="הדבק כאן את המפתח">
     </label>
-    <p class="hint">המפתח נשמר רק בדפדפן הזה, לא בקוד ולא בגיטהאב. בלי מפתח רואים רק קריפטו חי.</p>
+    <p class="hint">המפתח נשמר בדפדפן, לא בקוד ולא בגיטהאב. אם הפעלת סנכרון, הוא עובר מוצפן למכשיר השני. בלי מפתח רואים רק קריפטו חי.</p>
     <label>מפתח Finnhub (מחיר מניות חי, כל עסקה)
       <input id="fhKey" type="password" autocomplete="off" placeholder="הדבק כאן את המפתח">
     </label>
-    <p class="hint">חינם: נרשמים ב-<a href="https://finnhub.io/register" target="_blank" rel="noopener">finnhub.io</a> ומעתיקים את ה-API Key. נשמר רק בדפדפן הזה. בלעדיו המניות מתעדכנות פעם בדקה.</p>
+    <p class="hint">חינם: נרשמים ב-<a href="https://finnhub.io/register" target="_blank" rel="noopener">finnhub.io</a> ומעתיקים את ה-API Key. בלעדיו המניות מתעדכנות פעם בדקה.</p>
     <label>טוקן גיטהאב (לכפתור "נתח עכשיו")
       <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_...">
     </label>
-    <p class="hint">נשמר רק בדפדפן הזה. מאפשר לאתר להפעיל את הניתוח ברקע.</p>
+    <p class="hint">מאפשר לאתר להפעיל את הניתוח ברקע.</p>
     <label>מראה
       <select id="themeSel">
         <option value="dark">כהה</option>
@@ -175,6 +187,7 @@
 <footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · נתונים: Binance, Finnhub, Twelve Data</footer>
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
-<script src="app.js?v=20261222-5"></script>
+<script src="sync.js?v=20261222-6"></script>
+<script src="app.js?v=20261222-6"></script>
 </body>
 </html>

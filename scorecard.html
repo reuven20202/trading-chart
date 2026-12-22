@@ -60,10 +60,11 @@ td.n{direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
   <div class="card" id="delCard" hidden><h2 id="delTitle"></h2><div id="delList"></div></div>
   <div class="card">
     <h2>איך מחשבים</h2>
-    <p class="empty">R הוא כמה הרווחת ביחס למה שסיכנת: 1R = הרווח שווה לסיכון עד הסטופ. הצלחה = המחיר הגיע ליעד הראשון לפני הסטופ, כישלון = הסטופ קודם (‎-1R). "$ נטו" מחושב לפי הכללים שלך (סיכון $20, עמלות) לתרחישים שורים שעברו את הכללים. תרחיש דובי נמדד כאילו היה עסקת שורט, כדי לבדוק אם סימן היציאה היה נכון. תרחישים שלא הופעלו (בוטלו או הוחלפו בניתוח חדש) לא נכנסים לאחוז ההצלחה. עסקה שרשמת לה ביצוע נמדדת לפי הכסף: רווח אחרי עמלות = הצלחה, ו-R הוא הרווח נטו חלקי מה שסיכנת עד הסטופ שבתוכנית. הרישומים והמחיקות נשמרים רק בדפדפן הזה, ולא משנים את התראות הטלגרם.</p>
+    <p class="empty">R הוא כמה הרווחת ביחס למה שסיכנת: 1R = הרווח שווה לסיכון עד הסטופ. הצלחה = המחיר הגיע ליעד הראשון לפני הסטופ, כישלון = הסטופ קודם (‎-1R). "$ נטו" מחושב לפי הכללים שלך (סיכון $20, עמלות) לתרחישים שורים שעברו את הכללים. תרחיש דובי נמדד כאילו היה עסקת שורט, כדי לבדוק אם סימן היציאה היה נכון. תרחישים שלא הופעלו (בוטלו או הוחלפו בניתוח חדש) לא נכנסים לאחוז ההצלחה. עסקה שרשמת לה ביצוע נמדדת לפי הכסף: רווח אחרי עמלות = הצלחה, ו-R הוא הרווח נטו חלקי מה שסיכנת עד הסטופ שבתוכנית. הרישומים והמחיקות נשמרים בדפדפן, ועוברים מוצפנים למכשיר השני אם הפעלת סנכרון בהגדרות. הם לא משנים את התראות הטלגרם.</p>
     <p class="empty">צריך לפחות 20 עד 30 עסקאות סגורות כדי שהמספרים יגידו משהו. מעט עסקאות = הרבה מזל.</p>
   </div>
 </div>
+<script src="sync.js?v=20261222-6"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -116,6 +117,7 @@ document.addEventListener('click', e => {
   if (b.dataset.del) { g.add(b.dataset.del); last = b.dataset.del; } else { g.delete(b.dataset.back); last = null; }
   setGone(g);
 });
+window.addEventListener('sync-applied', () => { if (!document.querySelector('.fill[open]')) render(); });   // don't wipe a form he is filling
 function render() {
   const g = gone(), F = fills(), J = ALL.filter(j => !g.has(j.id)).map(j => real(j, F)), del = ALL.filter(j => g.has(j.id));
   const closed = J.filter(j => j.outcome === 'win' || j.outcome === 'loss');

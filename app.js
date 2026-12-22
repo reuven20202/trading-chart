@@ -806,9 +806,8 @@ $('searchForm').addEventListener('submit', e => {
   pick(exact || chosen || { s: q });
 });
 $('settingsBtn').onclick = () => {
-  $('tdKey').value = store.get('tdKey', ''); $('fhKey').value = store.get('fhKey', ''); $('ghToken').value = store.get('ghToken', '');
+  fillSettings(); syncUi();
   $('themeSel').value = themePref();
-  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sCps').value = r.cps; $('sCmin').value = r.cmin; $('sFee').value = r.fee; $('cAcct').value = r.cAcct || ''; $('cRiskPct').value = r.cRiskPct || ''; $('sMinRR').value = r.minRR;
   $('settings').showModal();
 };
 $('settings').addEventListener('close', () => {
@@ -822,6 +821,34 @@ $('settings').addEventListener('close', () => {
     const oldF = store.get('fhKey', ''), f = $('fhKey').value.trim(); store.set('fhKey', f);
     if (state.sym && (k !== old || f !== oldF)) load(state.sym.key); else if (!$('plan').hidden) calcPlan();
   }
+});
+// ---------- sync between devices (sync.js) ----------
+function syncUi(note) {
+  const c = Sync.code(), s = Sync.status();
+  $('syncOff').hidden = !!c; $('syncOn').hidden = !c; $('syncCode').textContent = c ? Sync.pretty(c) : '';
+  $('syncMsg').textContent = note || (!c ? '' : s.state === 'ok' ? 'מסונכרן. עדכון אחרון ' + new Date(s.at).toLocaleTimeString('he-IL', { hour12: false }) : s.state === 'err' ? 'הסנכרון לא הצליח כרגע. האתר ינסה שוב לבד.' : 'מתחבר…');
+}
+window.addEventListener('sync-status', () => syncUi());
+$('syncStart').onclick = async () => { $('syncStart').disabled = true; syncUi('מפעיל…'); await Sync.start(); $('syncStart').disabled = false; syncUi(); };
+$('syncJoin').onclick = async () => { $('syncJoin').disabled = true; syncUi('מתחבר…'); const e = await Sync.join($('syncIn').value); $('syncJoin').disabled = false; if (!e) $('syncIn').value = ''; syncUi(e); };
+$('syncIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('syncJoin').click(); } });
+$('syncCopy').onclick = async () => { try { await navigator.clipboard.writeText(Sync.pretty(Sync.code())); syncUi('הקוד הועתק.'); } catch { syncUi('לא הצלחתי להעתיק. סמן את הקוד והעתק ידנית.'); } };
+$('syncStop').onclick = () => { Sync.stop(); syncUi('המכשיר הזה נותק. הנתונים שבו נשארו.'); };
+function fillSettings() {
+  $('tdKey').value = store.get('tdKey', ''); $('fhKey').value = store.get('fhKey', ''); $('ghToken').value = store.get('ghToken', '');
+  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sCps').value = r.cps; $('sCmin').value = r.cmin; $('sFee').value = r.fee; $('cAcct').value = r.cAcct || ''; $('cRiskPct').value = r.cRiskPct || ''; $('sMinRR').value = r.minRR;
+}
+// something changed on the other device: show it here right away
+window.addEventListener('sync-applied', ev => {
+  const ch = ev.detail, has = k => ch.has(k);
+  if (has('favs')) { state.favs = store.get('favs', null) || DEFAULT_WATCH; renderWatch(); }
+  if ($('settings').open && (has('tdKey') || has('fhKey') || has('ghToken') || has('risk'))) fillSettings();
+  if (has('freeOrders')) $('pFree').checked = store.get('freeOrders', true);
+  if (!state.sym) return;
+  if (has(alertKey())) renderAlerts();
+  const typing = $('plan').contains(document.activeElement) && document.activeElement.type === 'number';
+  if (has('plan_' + state.sym.key) && !typing) restorePlan(); else if ((has('risk') || has('freeOrders')) && !$('plan').hidden && !typing) calcPlan();
+  if (state.sym.kind === 'stock' && (has('tdKey') || has('fhKey'))) load(state.sym.key);
 });
 window.addEventListener('hashchange', () => { const k = location.hash.slice(1); if (k && (!state.sym || k !== state.sym.key)) load(decodeURIComponent(k)); });
 chart.subscribeCrosshairMove(p => {
