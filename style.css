@@ -58,6 +58,23 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 .seg button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;min-height:44px;min-width:44px;padding:4px 10px;font-size:15px}
 .seg button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
 
+/* ---------- the answer: enter / wait / don't enter ---------- */
+.decision{margin:0 12px 10px;padding:12px 14px;border-radius:12px;border:1px solid;border-inline-start-width:6px}
+.decision[hidden]{display:none}
+.decision.go{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--up)}
+.decision.no{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--dn)}
+.decision.wait{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--warn);border-color:var(--warn)}
+.dHead{display:flex;align-items:center;gap:10px}.dHead .ic{width:32px;height:32px}
+.dHead small{display:block;font-size:13px;line-height:1.3;color:var(--ink2)}.dHead strong{display:block;font-size:23px;line-height:1.2;font-weight:800}
+.decision p{margin:6px 0 0;color:var(--ink)}
+.dNums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.dNums div{background:var(--card);border-radius:8px;padding:6px 8px}.dNums span{display:block;font-size:12px;color:var(--mute)}
+.dNums b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dChecks{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);display:grid;gap:4px;font-size:14px;color:var(--ink)}
+.dChecks li{display:flex;gap:8px;align-items:flex-start}.dChecks .ic{margin-top:3px}.dChecks .y .ic{color:var(--up)}.dChecks .n .ic{color:var(--dn)}
+.decision .dSmall{font-size:13px;color:var(--ink2)}
+.planNote{font-size:13px;color:var(--mute);padding:4px 0}
+
 /* ---------- layout ---------- */
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;padding:0 12px 12px}
 @media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
@@ -185,6 +202,10 @@ input:focus-visible,select:focus-visible{outline-offset:0}
   body.has-plan .tabs .pip{display:block}
   .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
   body[data-tab=chart] .panel{display:none}
+  body[data-tab=chart] .dMore{display:none}
+  body[data-tab=chart] .decision{padding:8px 12px;cursor:pointer}
+  body[data-tab=chart] .dHead strong{font-size:19px}
+  body[data-tab=chart] .decision p{font-size:14px;margin-top:2px}
   body[data-tab=ana] .chartWrap,body[data-tab=plan] .chartWrap,body[data-tab=ana] .bar,body[data-tab=plan] .bar{display:none}
   body[data-tab=ana] #plan{display:none}
   body[data-tab=plan] .panel>:not(#ana):not(#planEmpty){display:none}

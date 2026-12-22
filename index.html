@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222-6">
+<link rel="stylesheet" href="style.css?v=20261222-7">
 </head>
 <body data-tab="chart">
 <!-- icons: one line set (Lucide, ISC license), self-hosted so nothing extra loads -->
@@ -28,6 +28,8 @@
   <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
 </svg>
 <header class="top">
   <form id="searchForm" class="search" autocomplete="off">
@@ -57,6 +59,8 @@
   <div class="seg" id="tfs"></div>
   <div class="seg" id="toggles"></div>
 </div>
+
+<section id="decision" class="decision" aria-label="להיכנס או לא" hidden></section>
 
 <main class="layout">
   <section class="chartWrap">
@@ -187,7 +191,7 @@
 <footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · נתונים: Binance, Finnhub, Twelve Data</footer>
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
-<script src="sync.js?v=20261222-6"></script>
-<script src="app.js?v=20261222-6"></script>
+<script src="sync.js?v=20261222-7"></script>
+<script src="app.js?v=20261222-7"></script>
 </body>
 </html>

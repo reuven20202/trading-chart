@@ -290,6 +290,7 @@ def main():
     journal = json.load(open(JOURNAL, encoding="utf-8")) if os.path.exists(JOURNAL) else []
     before = json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True)
     queued = state.pop("_queue", [])
+    state.pop("_pause", None)
     cache = {}
     if queued and not is_shabbat():
         release_queue(queued, state, cache)
@@ -448,6 +449,7 @@ def main():
     # finished scenarios of old analyses can go
     for sid in list(state):
         if sid not in live and state[sid].get("status") != "triggered": del state[sid]
+    if pause: state["_pause"] = pause   # the site's "enter or not" card reads it
     if queued or QUEUE:
         state["_queue"] = queued + QUEUE
     if json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True) != before:
