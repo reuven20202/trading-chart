@@ -77,49 +77,46 @@
   "trig_price": 45580.63,
   "trig_t": 1797811200.0
  },
- "BTC|2026-12-22T15:31:55+00:00|0": {
+ "BTC|2026-12-22T22:13:43+00:00|0": {
   "hit": [],
   "near": true,
-  "qty": 0.021926,
   "sc": {
-   "entry": 45560.0,
+   "entry": 48750.0,
    "entry_op": "above",
-   "entry_tf": "1h",
+   "entry_tf": "15m",
    "key": "BTC",
    "kind": "crypto",
-   "published": "2026-12-22T15:31:55+00:00",
+   "published": "2026-12-22T22:13:43+00:00",
    "side": "bull",
-   "stop": 45100.0,
+   "stop": 48050.0,
    "symbol": "BTC-USD",
    "targets": [
-    46074.0,
-    47134.0
+    50500.0,
+    51015.0
    ],
-   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05d4\u05de\u05e9\u05d5\u05dc\u05e9 \u05dc\u05de\u05e2\u05dc\u05d4"
+   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05e2\u05dc 48,750"
   },
-  "status": "stopped",
-  "trig_price": 45562.22,
-  "trig_t": 1797951600.0
+  "status": "waiting"
  },
- "BTC|2026-12-22T15:31:55+00:00|1": {
+ "BTC|2026-12-22T22:13:43+00:00|1": {
   "hit": [],
   "near": false,
   "sc": {
-   "entry": 45050.0,
+   "entry": 47100.0,
    "entry_op": "below",
-   "entry_tf": "1h",
+   "entry_tf": "15m",
    "key": "BTC",
    "kind": "crypto",
-   "published": "2026-12-22T15:31:55+00:00",
+   "published": "2026-12-22T22:13:43+00:00",
    "side": "bear",
-   "stop": 45560.0,
+   "stop": 48150.0,
    "symbol": "BTC-USD",
    "targets": [
-    44605.0,
-    44370.0,
-    43721.0
+    46150.0,
+    45450.0,
+    45050.0
    ],
-   "title": "\u05e9\u05d1\u05d9\u05e8\u05ea \u05d4\u05de\u05e9\u05d5\u05dc\u05e9 \u05dc\u05de\u05d8\u05d4 \u2014 \u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd"
+   "title": "\u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05de\u05ea\u05d7\u05ea \u05dc-47,100"
   },
   "status": "cancelled"
  },

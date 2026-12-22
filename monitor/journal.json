@@ -217,5 +217,16 @@
   "t1": 11.2,
   "qty": 0,
   "outcome": "open"
+ },
+ {
+  "id": "BTC|2026-12-22T22:13:43+00:00|1",
+  "key": "BTC",
+  "kind": "crypto",
+  "side": "bear",
+  "published": "2026-12-22T22:13:43+00:00",
+  "entry": 47100.0,
+  "stop": 48150.0,
+  "t1": 46150.0,
+  "outcome": "cancelled"
  }
 ]
