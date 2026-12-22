@@ -276,7 +276,10 @@ function tdPoll(sym, tf, gen) {
 }
 
 // ---------- data: Finnhub (every stock trade, live) ----------
-const FH = { open: false, recent: [], odd: null, pc: null, pcDay: 0 };
+// A socket can die silently (sleep, Wi-Fi change, the same key open on another device): it still looks open but no trade arrives.
+// seen = last trade from the socket, okAt = last time any Finnhub source confirmed the price, drop = kill this socket and reconnect.
+const FH = { open: false, recent: [], odd: null, pc: null, pcDay: 0, seen: 0, okAt: 0, drop: null };
+const FH_SILENT = 15000;
 async function fhQuote(sym) {
   const r = await fetch(`https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(sym)}&token=${encodeURIComponent(store.get('fhKey', ''))}`);
   if (r.status === 401 || r.status === 403) throw new Error('BADKEY');
@@ -284,13 +287,18 @@ async function fhQuote(sym) {
   return r.json();
 }
 function fhStart(sym, tf, gen) {
-  Object.assign(FH, { open: false, recent: [], odd: null, pc: null, pcDay: 0 });
+  Object.assign(FH, { open: false, recent: [], odd: null, pc: null, pcDay: 0, seen: 0, okAt: 0, drop: null });
   if (!store.get('fhKey', '')) return;
-  const quote = async () => {   // previous close, and the price itself whenever the socket is down
+  const silent = () => !FH.open || Date.now() - FH.seen > FH_SILENT;
+  const quote = async () => {   // previous close, and the price itself whenever the socket is down or silent
     try {
       const q = await fhQuote(sym); if (gen !== state.gen) return true;
       if (q.pc && inSession(Date.now())) { FH.pc = q.pc; FH.pcDay = session(Date.now()).day; }
-      if (!FH.open && q.c && q.t) fhTrade(q.c, q.t * 1000, 0, tf);
+      if (q.c && q.t && silent()) {
+        FH.okAt = Date.now();
+        if (FH.open && q.t * 1000 > FH.seen + 5000 && FH.drop) FH.drop();   // trades are happening and the socket didn't deliver them
+        if (q.t * 1000 > (state.tradeAt || 0)) fhTrade(q.c, q.t * 1000, 0, tf);
+      }
       return true;
     } catch (e) {
       if (e.message === 'BADKEY' && gen === state.gen) { msg('מפתח Finnhub לא תקין, ולכן המניות מתעדכנות רק פעם בדקה. בדוק אותו בהגדרות.'); stockLive(); return false; }
@@ -302,7 +310,7 @@ function fhStart(sym, tf, gen) {
     fhSocket(sym, tf, gen, 0);
     state.fhTimer = setInterval(() => {
       if (document.hidden || !inSession(Date.now())) return stockLive();
-      if (!FH.open || FH.pcDay !== session(Date.now()).day) quote();
+      if (silent() || FH.pcDay !== session(Date.now()).day) quote();
       stockLive();
     }, 5000);
   });
@@ -311,19 +319,23 @@ function fhSocket(sym, tf, gen, fails) {
   if (gen !== state.gen) return;
   const ws = new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(store.get('fhKey', ''))}`);
   state.ws = ws;
-  ws.onopen = () => { FH.open = true; ws.send(JSON.stringify({ type: 'subscribe', symbol: sym })); stockLive(); };
+  ws.onopen = () => { FH.open = true; FH.seen = Date.now(); ws.send(JSON.stringify({ type: 'subscribe', symbol: sym })); stockLive(); };
   ws.onmessage = ev => {
     if (gen !== state.gen) { ws.close(); return; }
     const d = JSON.parse(ev.data); if (d.type !== 'trade') return;
-    fails = 0;
+    fails = 0; FH.seen = FH.okAt = Date.now();
     (d.data || []).filter(x => x.s === sym && x.p > 0).sort((a, b) => a.t - b.t).forEach(x => fhTrade(x.p, x.t, x.v || 0, tf));
   };
-  ws.onclose = () => {
+  let dead = false;
+  const drop = () => {
+    if (dead) return; dead = true;
+    try { ws.onmessage = ws.onopen = null; ws.close(); } catch {}
     if (gen !== state.gen) return;
     FH.open = false; stockLive();
     if (document.hidden) return;   // resume() reconnects when he comes back; two open devices don't fight over the key
     state.fhRetry = setTimeout(() => fhSocket(sym, tf, gen, fails + 1), Math.min(60000, 1000 * 2 ** fails));
   };
+  FH.drop = drop; ws.onclose = drop;
 }
 function fhTrade(p, ms, v, tf) {
   if (!inSession(ms)) {           // before the open / after the close: shown next to the status, never drawn as a candle
@@ -345,7 +357,7 @@ function fhTrade(p, ms, v, tf) {
 function stockLive() {
   if (!state.sym || state.sym.kind !== 'stock') return;
   if (!inSession(Date.now())) return setLive('closed');
-  if (store.get('fhKey', '') && (FH.open || Date.now() - (state.tradeAt || 0) < 20000)) return setLive('on');
+  if (store.get('fhKey', '') && Date.now() - Math.max(FH.okAt, state.tradeAt || 0) < 20000) return setLive('on');
   setLive(state.tdOk ? 'poll' : 'off');
 }
 
@@ -469,6 +481,9 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
     }
   } catch (e) {
     if (gen !== state.gen) return;
+    if (keep && sym.kind === 'stock' && e.message !== 'NOKEY' && state.bars.length && state.barsId === sym.key + '|' + tf.id) {
+      tdPoll(sym.td, tf, gen); state.tdOk = false; fhStart(sym.td, tf, gen); return;   // candles source is down or out of quota: the live price must still run
+    }
     if (keep && state.bars.length) { setLive('off'); state.poll = setTimeout(() => gen === state.gen && resume(), 15000); return; }
     state.bars = []; candles.setData([]); clearInd(); setLive('off');
     if (e.message === 'NOKEY') msg('כדי לראות מניות חיות צריך מפתח Twelve Data. לחץ על כפתור ההגדרות (גלגל השיניים למעלה) והדבק אותו.');
