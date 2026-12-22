@@ -453,9 +453,11 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
     else bars = await tdFetch(sym.td, tf, 1000);
     if (gen !== state.gen) return;
     if (!bars.length) throw new Error('אין נתונים לסמל הזה');
-    if (keep && state.bars.length) { FH.recent = []; mergeBars(bars); }
+    const id = sym.key + '|' + tf.id;   // whose candles are on screen: never merge one symbol's candles into another's
+    if (keep && state.bars.length && state.barsId === id) { FH.recent = []; mergeBars(bars); }
     else {
-    state.bars = bars;
+    state.bars = bars; state.barsId = id;
+    candles.priceScale().applyOptions({ autoScale: true });   // dragging the price axis locks its range; a new chart must find its own candles
     candles.setData(bars);
     candles.applyOptions({ priceFormat: { type: 'price', precision: bars[bars.length - 1].close < 1 ? 6 : 2, minMove: bars[bars.length - 1].close < 1 ? 0.000001 : 0.01 } });
     buildInd(); showQuote(); try { fitChart(); } catch {}
