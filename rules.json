@@ -6,6 +6,7 @@
  "stock_commission_min": 1.5,
  "_commission_note": "Broker: 10 free orders or 1000 shares, then $0.01 per share, at least $1.50 per order. The alerts cannot see how many free orders are left, so they always count the paid commission.",
  "crypto_fee_pct_per_side": 0.1,
+ "min_reward_risk": 2,
  "max_consecutive_losses": 2,
  "pause_hours_after_streak": 24,
  "max_weekly_loss_usd": 60,

@@ -3,7 +3,8 @@
 Watches the scenarios in analysis/*.json and sends Telegram alerts:
   👀 price is getting close to an entry trigger
   🟢 entry trigger fired (a candle CLOSED beyond the level on the scenario's timeframe)
-     ...unless the price already ran more than FRESH_R x risk past it (🟡 "don't chase"; 🟢 again if it comes back)
+     ...unless the price already ran more than FRESH_R x risk past it, or the reward:risk after commissions is below
+     RULES.min_reward_risk (🟡 "don't enter now"; 🟢 again if the price comes back to a good entry)
   🎯 a target was reached  /  ⛔ the stop was hit  (after the trigger)
   🔴 bearish scenario fired (exit warning for long positions)
   ⚪ scenario cancelled before it triggered
@@ -86,6 +87,8 @@ try:
 except Exception:
     pass
 
+MIN_RR = float(RULES.get("min_reward_risk", 2))
+
 def stock_fee(q):
     """One order (buy or sell), after the broker's free orders are used up."""
     return max(RULES["stock_commission_min"], RULES["stock_commission_per_share"] * q)
@@ -107,6 +110,29 @@ def pnl(kind, q, E, X):
         f = RULES["crypto_fee_pct_per_side"] / 100
         return (X - E) * q - (E + X) * q * f
     return (X - E) * q - 2 * stock_fee(q)
+
+def best_target(kind, E, S, targets):
+    """(target, reward:risk after commissions, quantity) at entry E. Same choice as the site's answer card (bestTarget in
+    app.js): of the first two targets, the first that meets the minimum, else the better one. (None, None, q) if none."""
+    T = sorted(t for t in targets if t > E)[:2]
+    q = size(kind, E, S)
+    if not T or not q: return None, None, q
+    L = [(t, pnl(kind, q, E, t) / -pnl(kind, q, E, S), q) for t in T]
+    return next((x for x in L if x[1] >= MIN_RR), max(L, key=lambda x: x[1]))
+
+def max_entry(kind, S, targets, hi):
+    """Highest entry price, up to hi, that still meets the minimum reward:risk (rounded down), or None."""
+    good = lambda e: (best_target(kind, e, S, targets)[1] or 0) >= MIN_RR
+    if not S or hi <= S: return None
+    if good(hi): return hi
+    lo = S + (hi - S) * 0.02
+    if not good(lo): return None
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if good(m): lo = m
+        else: hi = m
+    k = 1 if lo >= 1000 else 100 if lo >= 1 else 1e6
+    return math.floor(lo * k) / k
 
 def usd(v):
     return f"{'+' if v >= 0 else '-'}${abs(v):,.2f}"
@@ -232,8 +258,15 @@ def entry_check(st, price):
     if S and price <= S: return False, f"המחיר עכשיו {fmt(price)}, כבר בסטופ ({fmt(S)}) או מתחתיו", None
     limit = P + FRESH_R * (P - S) if S and S < P else P * 1.01
     if price > limit:
-        return False, f"המחיר כבר {fmt(price)}, רחוק מדי מנקודת הכניסה", limit
-    return True, "", limit
+        return False, f"המחיר כבר {fmt(price)}, רחוק מדי מנקודת הכניסה", max_entry(c["kind"], S, c["targets"], limit)
+    # his own rule: enough reward for the risk, after commissions, at the price he would really pay
+    cap = max_entry(c["kind"], S, c["targets"], limit)
+    _, rr, q = best_target(c["kind"], price, S, c["targets"])
+    if not q: return False, f"גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}", cap
+    if rr is None: return False, "אין יעד מעל המחיר הזה", cap
+    if rr <= 0: return False, "העמלות אוכלות את כל הרווח האפשרי", cap
+    if rr < MIN_RR: return False, f"על כל $1 סיכון הרווח האפשרי הוא רק ${rr:.2f} (המינימום שלך ${MIN_RR:g})", cap
+    return True, "", cap
 
 
 def data_for(c, cache):
@@ -357,7 +390,7 @@ def main():
                     _, why, lim = entry_check(st, price)
                     st["stale"] = True
                     extra = f"\nכניסה רק אם המחיר יחזור עד {fmt(lim)}, סטופ {fmt(S)}" if lim else ""
-                    send(f"🟡 {key}: הטריגר הופעל, אבל לא להיכנס עכשיו\nנר {tfl} נסגר ב-{fmt(P)}, ו{why}{extra}\n{link}")
+                    send(f"🟡 {key}: הטריגר הופעל, אבל לא להיכנס עכשיו\nנר {tfl} נסגר ב-{fmt(P)}\nהסיבה: {why}{extra}\n{link}")
                 elif bull:
                     T = [t for t in T if t > P]
                     lines = [f"🟢 {key}: להיכנס עכשיו", f"קנייה: {fmt(P)}"]
@@ -365,8 +398,9 @@ def main():
                         lines += [f"כמות: {qty_txt(kind, q)}"]
                         lines += [f"יציאה ברווח: {fmt(t)} ({usd(pnl(kind, q, P, t))})" for t in T[:2]]
                         lines += [f"יציאה בהפסד: {fmt(S)} ({usd(pnl(kind, q, P, S))})"]
-                        if T and pnl(kind, q, P, T[0]) < 2 * abs(pnl(kind, q, P, S)):
-                            lines.append("⚠️ יחס רווח-סיכון ליעד הראשון מתחת ל-2")
+                        bt = best_target(kind, P, S, T)[0]
+                        if bt and T and bt != T[0]:
+                            lines.append(f"⚠️ העסקה עומדת בכללים רק עם היעד {fmt(bt)}, לא עם היעד הראשון")
                     else:
                         lines += [f"יציאה ברווח: {fmt(T[0])}" if T else "", f"יציאה בהפסד: {fmt(S)}",
                                   f"⚠️ לא עובר את הכללים: גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}"]
@@ -380,8 +414,12 @@ def main():
                 send(f"⚪ {key}: לא להיכנס, התרחיש {'השורי' if bull else 'הדובי'} בוטל ({fmt(cancel['close'])})\n{link}", sid, "cancel")
             elif not st["near"] and abs(price / E - 1) * 100 <= NEAR_PCT:
                 st["near"] = True
+                rr, cap = (best_target(kind, E, S, T)[1], max_entry(kind, S, T, E)) if bull else (None, None)
+                low = "" if not bull or (rr or 0) >= MIN_RR else (
+                    f"\nובנוסף, רק אם המחיר חוזר אחר כך ל-{fmt(cap)} או פחות (אחרת הרווח קטן מדי לעומת הסיכון)" if cap else
+                    "\nגם אז לא להיכנס: הרווח האפשרי קטן מדי לעומת הסיכון")
                 send(f"👀 {key}: קרוב ל{'כניסה' if bull else 'סימן יציאה'} ({fmt(price)})\n"
-                     f"{'כניסה' if bull else 'יציאה'} רק אם נר {tfl} נסגר {'מעל' if above else 'מתחת ל'}-{fmt(E)}\n{link}", sid, "near")
+                     f"{'כניסה' if bull else 'יציאה'} רק אם נר {tfl} נסגר {'מעל ' if above else 'מתחת ל-'}{fmt(E)}{low}\n{link}", sid, "near")
             continue
 
         # triggered: follow stop / targets on intrabar highs and lows since the trigger candle closed
@@ -413,9 +451,8 @@ def main():
                 if ok:
                     st.pop("stale", None)
                     send(f"🟢 {key}: המחיר חזר לאזור הכניסה ({fmt(price)})\nאפשר להיכנס עד {fmt(lim)}, סטופ {fmt(stop_now)}" +
-                         (f", יעד {fmt(T[0])}" if T else "") + f"\n{link}", sid, "entry")
-                elif st.get("hit") or not lim:
-                    st.pop("stale", None)  # target already reached: the chance is gone
+                         (f", יעד {fmt(best_target(kind, price, S, T)[0])}" if T else "") + f"\n{link}", sid, "entry")
+                # else: stay quiet. "stale" is kept, so he never gets exit messages for a trade he was told not to enter
             for n, t in enumerate(T, 1):
                 if t not in st["hit"] and hi >= t:
                     st["hit"].append(t)
