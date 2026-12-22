@@ -222,7 +222,7 @@
  },
  "TSLA|2026-12-19T17:27:25+00:00|1": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
    "entry": 386.0,
    "entry_op": "below",
