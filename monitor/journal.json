@@ -228,5 +228,29 @@
   "stop": 48150.0,
   "t1": 46150.0,
   "outcome": "cancelled"
+ },
+ {
+  "id": "BTC|2026-12-22T22:13:43+00:00|0",
+  "key": "BTC",
+  "kind": "crypto",
+  "side": "bull",
+  "published": "2026-12-22T22:13:43+00:00",
+  "triggered": "2026-12-22T22:45+00:00",
+  "entry": 48754.86,
+  "stop": 48050.0,
+  "t1": 50500.0,
+  "qty": 0.02049,
+  "outcome": "open"
+ },
+ {
+  "id": "DOGE|2026-12-22T22:17:47+00:00|1",
+  "key": "DOGE",
+  "kind": "crypto",
+  "side": "bear",
+  "published": "2026-12-22T22:17:47+00:00",
+  "entry": 0.0498,
+  "stop": 0.0512,
+  "t1": 0.0486,
+  "outcome": "cancelled"
  }
 ]
