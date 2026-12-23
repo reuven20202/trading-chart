@@ -67,9 +67,14 @@ def stock_data(sym, tf):
             closed.append({"t": t, "close": c})
     else:
         step = TF_SEC.get(tf, 14400)
+        # candles start at the opening bell (09:30 New York), like on the chart, not on the round UTC hour
+        opens = {}
+        for b in bars:
+            day = int(b["t"] // 86400); opens[day] = min(opens.get(day, b["t"]), b["t"])
         groups = {}
         for b in bars:
-            groups.setdefault(int(b["t"] // step) * step, []).append(b)
+            o = opens[int(b["t"] // 86400)]
+            groups.setdefault(int(o + (b["t"] - o) // step * step), []).append(b)
         closed = []
         keys = sorted(groups)
         for i, k in enumerate(keys):

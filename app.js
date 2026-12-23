@@ -349,7 +349,7 @@ function fhTrade(p, ms, v, tf) {
   FH.odd = null;
   const t = stockBucket(ms, tf); if (t < last.time) return;
   FH.recent.push({ p, ms, t }); while (FH.recent[0].ms < ms - 90000) FH.recent.shift();
-  state.tradeAt = ms;
+  state.tradeAt = ms; candleTrade(p, ms);
   if (t > last.time) tick({ time: t, open: p, high: p, low: p, close: p, volume: v });
   else tick({ ...last, high: Math.max(last.high, p), low: Math.min(last.low, p), close: p, volume: last.volume + v });
   stockLive();
@@ -1054,9 +1054,9 @@ function replay(bars, sc, upd, now) {
   const sec = TF_S[sc.tf], T1 = Math.min(...(sc.targets || []).filter(t => t > sc.entry));
   let st = { status: 'waiting' };
   for (const b of bars) {
-    const end = b.time + sec;
+    const end = b.end || b.time + sec;
     if (st.status === 'waiting') {
-      if (end <= upd || end > now) continue;
+      if (end <= upd || end > now || b.wait) continue;
       if (b.close > sc.entry) st = { status: 'triggered', P: b.close };
       else if (b.close < sc.stop) return { status: 'cancelled' };
     } else {
@@ -1066,15 +1066,82 @@ function replay(bars, sc, upd, now) {
   }
   return st;
 }
+// ---------- stocks: did the candle close past the trigger? checked here, on the phone, the moment it closes ----------
+// The server (monitor.py) needs about half a minute after each quarter hour. Until its answer arrives this is what the card uses:
+// first the candle built from the live trades, and 4 seconds later the official candle from Twelve Data, which replaces it.
+const CND = { id: '', tf: null, rows: [], made: [], live: null, at: 0, tryAt: 0, busy: false };
+const CLOSE_CALL = 0.0002;   // a home-made close this near the trigger or the stop (0.02%) waits for the official candle
+const LAST_TRADE = 10;       // seconds: a home-made candle counts only if trades were still arriving this close to its end
+function candleEnd(time, tf) {   // the last candle of the day ends with the session, even if it is shorter
+  const s = session((tf.sec >= 86400 ? time + 16 * 3600 : time) * 1000);
+  return tf.sec >= 86400 ? s.close : Math.min(time + tf.sec, s.close);
+}
+function candleNow(tf, now = realNow() / 1000) {   // when the last candle ended (today) and when the current one ends
+  const s = session(now * 1000);
+  if (!s.trading || now < s.open) return { last: 0, next: 0 };
+  if (now >= s.close) return { last: s.close, next: 0 };
+  if (tf.sec >= 86400) return { last: 0, next: s.close };
+  const start = stockBucket(now * 1000, tf);
+  return { last: start > s.open ? start : 0, next: candleEnd(start, tf) };
+}
+function candleSetup() {   // the candles follow the plan's timeframe, not the one shown on the chart
+  const a = state.analysis, sc = bullOf(a), y = state.sym;
+  const id = a && sc && y && y.kind === 'stock' && a.key === y.key ? `${a.key}|${a.updated}|${sc.tf}` : '';
+  if (CND.id !== id) Object.assign(CND, { id, tf: id ? TFS.find(t => t.id === sc.tf) || null : null, rows: [], made: [], live: null, at: 0, tryAt: 0, busy: false });
+  return !!CND.tf;
+}
+function candleTrade(p, ms) {
+  if (!candleSetup()) return;
+  const t = stockBucket(ms, CND.tf), l = CND.live;
+  if (l && t === l.time) { l.high = Math.max(l.high, p); l.low = Math.min(l.low, p); l.close = p; l.ms = ms; return; }
+  if (l && t < l.time) return;
+  if (l) CND.made = CND.made.concat(l).slice(-5);
+  CND.live = { time: t, end: candleEnd(t, CND.tf), high: p, low: p, close: p, ms };
+}
+async function refreshCandles() {
+  if (!candleSetup() || CND.busy || document.hidden || !store.get('tdKey', '')) return;
+  const now = realNow() / 1000, { last } = candleNow(CND.tf, now);
+  // once when the plan is opened, 4 seconds after each close, and once more 40 seconds after it in case the first answer was early
+  const due = !CND.at || (last && [4, 40].some(d => now >= last + d && CND.at < last + d));
+  if (!due || now - CND.tryAt < 20) return;
+  const id = CND.id, tf = CND.tf; CND.busy = true; CND.tryAt = now;
+  try {
+    const rows = await tdFetch(state.sym.td || state.sym.key, tf, 50);
+    if (CND.id !== id) return;
+    // a row fetched before its candle ended is only partial, so it must not decide anything
+    CND.rows = rows.map(b => ({ ...b, end: candleEnd(b.time, tf) })).filter(b => b.end + 3 <= now);
+    CND.at = now;
+  } catch {} finally { if (CND.id === id) CND.busy = false; }
+  renderDecision();
+}
+function localTrack(a, sc, now = realNow() / 1000) {   // null = not enough information here, use the server's answer
+  if (!candleSetup()) return null;
+  const upd = Date.parse(a.updated) / 1000, off = CND.rows, lastOff = off.length ? off[off.length - 1].time : 0;
+  const sure = b => b.end - b.ms / 1000 <= LAST_TRADE && [sc.entry, sc.stop].every(x => Math.abs(b.close / x - 1) >= CLOSE_CALL);
+  const mine = CND.made.concat(CND.live || []).filter(b => b.time > lastOff).map(b => ({ ...b, wait: !sure(b) }));
+  const bars = off.concat(mine); if (!bars.length) return null;
+  const st = replay(bars, sc, upd, now);
+  // "waiting" is only a fact when the official candles cover the whole time since the analysis
+  return st.status === 'waiting' || off.length && off[0].time <= upd ? st : null;
+}
+// the server's record and the check made here: whichever is further along wins; the server's entry price is kept when it has one
+function pickTrack(srv, loc) {
+  if (!loc || loc.status === 'waiting') return srv || (loc && CND.at ? loc : null);
+  if (!srv || srv.status === 'waiting') return loc;
+  if (srv.status === 'triggered' && (loc.status === 'hit' || loc.status === 'stopped')) return { ...loc, P: srv.P };
+  return srv;
+}
 async function refreshTrack(force) {
   const a = state.analysis, sc = bullOf(a), sym = state.sym; if (!a || !sc || !sym) return;
   const id = a.key + '|' + a.updated, now = Date.now() / 1000, sec = TF_S[sc.tf] || 14400;
   const newCandle = Math.floor((now - 3) / sec) !== Math.floor((TRACK.at - 3) / sec);
+  // the server's answer to a stock candle arrives 20-60 seconds after the quarter hour: ask often until then
+  const every = sym.kind === 'stock' && now % 900 < 150 && session(now * 1000).trading ? 10 : 60;
   if (TRACK.id !== id) Object.assign(TRACK, { id, at: 0, st: null, stateOk: false, busy: false });
-  else if (TRACK.busy || (!force && !newCandle && now - TRACK.at < 60)) return;
+  else if (TRACK.busy || (!force && !newCandle && now - TRACK.at < every)) return;
   TRACK.busy = true; TRACK.at = now;
   const upd = Date.parse(a.updated) / 1000;
-  const raw = p => fetch(`https://raw.githubusercontent.com/${REPO}/main/${p}?v=${Math.floor(now / 60)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const raw = p => fetch(`https://raw.githubusercontent.com/${REPO}/main/${p}?v=${Math.floor(now / 10)}`).then(r => r.ok ? r.json() : null).catch(() => null);
   const [mon, journal, rules, bars] = await Promise.all([raw('monitor/state.json'), raw('monitor/journal.json'), raw('rules.json'),
     sym.kind !== 'crypto' ? null : (async () => {
       for (const base of BN_REST) try {
@@ -1090,7 +1157,7 @@ async function refreshTrack(force) {
   TRACK.busy = false;
   TRACK.stateOk = !!mon;
   if (sym.kind === 'crypto') TRACK.st = bars ? replay(bars, sc, upd, Date.now() / 1000) : null;
-  else {   // stocks: the server checks the candles every 15 minutes
+  else {   // stocks: the server's record; decide() adds the check made here (localTrack)
     const m = mon && mon[`${id}|${sc.i}`];
     TRACK.st = !m ? null : m.status === 'triggered' ? { status: (m.hit || []).length ? 'hit' : 'triggered', P: m.trig_price } : { status: m.status === 'done' ? 'hit' : m.status };
   }
@@ -1105,6 +1172,16 @@ function maxEntry(sc, hi) {
   return lo;
 }
 const down = (p, ref) => { const k = ref >= 1000 ? 1 : ref >= 1 ? 100 : 1e6; return Math.floor(p * k) / k; };
+// when the answer can change: the price may already be above the trigger, but only the close counts
+function candleNote(sc, price) {
+  const tf = TFS.find(t => t.id === sc.tf); if (!tf) return '';
+  const now = realNow() / 1000, stock = state.sym.kind === 'stock';
+  const c = stock ? candleNow(tf, now) : { last: Math.floor(now / tf.sec) * tf.sec, next: (Math.floor(now / tf.sec) + 1) * tf.sec };
+  if (c.last && now - c.last < (stock && !store.get('tdKey', '') ? 60 : 8)) return '. נר נסגר הרגע, בודק אותו';
+  if (!c.next || c.next - now > 86400) return '';
+  const d = new Date(c.next * 1000), p = x => String(x).padStart(2, '0');
+  return `${price > sc.entry ? ', כבר מעל, אבל קובעת רק הסגירה' : ''}. הנר הנוכחי נסגר ב-${p(d.getHours())}:${p(d.getMinutes())}`;
+}
 // returns { c: 'go' | 'wait' | 'no', t: the answer, why: one sentence, next: what to do, checks: [[ok, text]], nums }
 function decide() {
   const a = state.analysis, B = state.bars, price = B.length ? B[B.length - 1].close : null;
@@ -1115,7 +1192,8 @@ function decide() {
   const age = (Date.now() - Date.parse(a.updated)) / 3600000;
   if (age > (MAX_AGE_H[sc.tf] || 120)) return { c: 'no', t: 'לא להיכנס', why: `הניתוח ישן מדי (לפני ${age > 48 ? Math.round(age / 24) + ' ימים' : Math.round(age) + ' שעות'}), והמצב בשוק כבר השתנה.`, next: 'לחץ "נתח עכשיו" כדי לקבל תשובה מעודכנת.' };
   if (price == null) return { c: 'no', t: 'אין תשובה כרגע', why: 'אין מחיר חי, ולכן אי אפשר לבדוק.', next: 'אל תיכנס עד שהמחיר יחזור.' };
-  const st = TRACK.id === a.key + '|' + a.updated ? TRACK.st : null;
+  const srv = TRACK.id === a.key + '|' + a.updated ? TRACK.st : null;
+  const st = state.sym.kind === 'stock' ? pickTrack(srv, localTrack(a, sc)) : srv;
   // a stock's first check is done by the server right after the analysis is published (or at the next quarter hour): waiting, not an error
   if (!st && !TRACK.busy && state.sym.kind === 'stock' && TRACK.stateOk && age < 0.75) {
     const q = new Date(Math.ceil(Date.now() / 900000) * 900000 + 180000), p = x => String(x).padStart(2, '0');
@@ -1133,7 +1211,7 @@ function decide() {
   const near = !trig || price <= chase, rrOk = (b.rr || 0) >= min;
   const cap = maxEntry(sc, trig ? chase : sc.entry), capTxt = cap && fmt(down(cap, cap));
   const checks = [
-    [trig, trig ? `נר של ${tfn} נסגר מעל ${fmt(sc.entry)}` : `עוד לא: נר של ${tfn} צריך להיסגר מעל ${fmt(sc.entry)}. המחיר עכשיו ${fmt(price)}`],
+    [trig, trig ? `נר של ${tfn} נסגר מעל ${fmt(sc.entry)}` : `עוד לא: נר של ${tfn} צריך להיסגר מעל ${fmt(sc.entry)}. המחיר עכשיו ${fmt(price)}${candleNote(sc, price)}`],
     [rrOk, b.q === 0 ? 'הסיכון שהגדרת קטן מדי לעסקה הזו' : b.rr == null ? 'אין יעד מעל המחיר הזה' : `על כל 1$ סיכון, רווח אפשרי של ${b.rr.toFixed(2)}$. צריך לפחות ${min}$`],
   ];
   if (trig) checks.push([near, near ? 'המחיר עדיין קרוב לנקודת הכניסה' : `המחיר כבר ברח: ${fmt(price)}`]);
@@ -1156,7 +1234,7 @@ function decide() {
     warn: a.bias === 'bearish' ? 'שים לב: הכיוון הכללי בניתוח הוא ירידה, אז זו עסקה נגד המגמה.' : a.bias === 'neutral' ? 'שים לב: הניתוח ניטרלי, אין יתרון ברור לעלייה.' : '' };
 }
 let decT = 0, decSig = '';
-function decideSoon() { if (!decT) decT = setTimeout(() => { decT = 0; refreshTrack(); renderDecision(); }, 1000); }
+function decideSoon() { if (!decT) decT = setTimeout(() => { decT = 0; refreshTrack(); refreshCandles(); renderDecision(); }, 1000); }
 function renderDecision() {
   const el = $('decision'), d = state.sym ? decide() : null, sig = JSON.stringify(d);
   if (sig === decSig) return;   // redraw only when something really changed
