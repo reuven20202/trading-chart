@@ -86,6 +86,19 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 
 /* ---------- today's trade ---------- */
 .today{display:grid;gap:8px;margin-bottom:14px}
+
+/* ---------- reports and headlines ---------- */
+.dWarn{display:flex;align-items:flex-start;gap:6px}.dWarn .ic{margin-top:4px}.dWarn a{display:block;min-height:44px;padding:4px 0;color:inherit}
+.dWarn .ic,.rep .ic,.news .ic,.watchRow .ic{color:var(--warn)}
+.events[hidden]{display:none}.events .hint{margin:6px 0 14px}
+.rep{margin:0 0 4px}.decision .rep{margin-top:12px}.rep .ic{margin-inline-end:6px}.rep a{color:var(--acc-ink)}
+.news{list-style:none;margin:0;padding:0}
+.news a{display:block;min-height:44px;padding:6px 0;color:var(--ink);text-decoration:none;line-height:1.4}.news a:hover span{text-decoration:underline}
+.news span,.dWarn a span{display:block;text-align:right}
+.news small{display:flex;align-items:center;gap:5px;color:var(--mute);font-size:13px}
+.decision.go .news small,.decision.go .hint{color:var(--ink2)}
+
+/* ---------- the steps and the numbers of today's trade ---------- */
 .steps{margin:12px 0 0;padding-inline-start:22px;color:var(--ink);display:grid;gap:6px}
 .tdMore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
 .tdMore p{margin:8px 0 0}

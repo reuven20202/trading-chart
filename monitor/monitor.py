@@ -4,7 +4,8 @@ Watches the scenarios in analysis/*.json and sends Telegram alerts:
   👀 price is getting close to an entry trigger
   🟢 entry trigger fired (a candle CLOSED beyond the level on the scenario's timeframe)
      ...unless breakouts on that candle size lost money in the test (rules.json: tested), the price already ran more than
-     FRESH_R x risk past it, the reward:risk after commissions is below RULES.min_reward_risk, or the US market is closed
+     FRESH_R x risk past it, the reward:risk after commissions is below RULES.min_reward_risk, the company reports within two weeks
+     (a long-term plan only gets a warning) or has reported since the analysis (monitor/events.py), or the US market is closed
      (🟡 "don't enter now"; 🟢 later, if the price is a good entry and the market is open)
   🎯 the plan's target was reached  /  ⛔ the stop was hit  (only for trades he was told to enter)
   🔴 bearish scenario fired (exit warning for something he holds; an approved trade keeps its own stop and target)
@@ -23,6 +24,7 @@ held to the approved target ("tgt") or to the stop, because moving the stop or s
 """
 import json, os, sys, time, glob, math, urllib.request, urllib.parse, datetime as dt
 from zoneinfo import ZoneInfo
+import events
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.path.join(ROOT, "monitor", "state.json")
@@ -32,6 +34,7 @@ TF_SEC = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
 TF_HE = {"15m": "15 דקות", "1h": "שעה", "4h": "4 שעות", "1d": "יומי"}
 NY = ZoneInfo("America/New_York")
 NEAR_PCT = 0.6  # heads-up when within this % of the trigger
+EVENTS = {}     # {symbol: next report, headlines}, filled in main()
 
 
 def get(url):
@@ -122,6 +125,19 @@ def losing(c):
     """This kind of breakout lost money in the test, so it is not approved."""
     t = tested(c)
     return bool(RULES.get("only_tested_winners") and t and t[2] <= 0)
+
+def report_block(c):
+    """Why the company's reports rule out an entry now, or "". A day trade only stays away from the day of the report, and a long-term plan only
+    gets a warning: there is always a report ahead."""
+    e = EVENTS.get(c["key"])
+    if c["kind"] != "stock" or not e: return ""
+    if events.last_report(e) > dt.datetime.fromisoformat(c["published"]).timestamp(): return "פורסם דוח כספי אחרי הניתוח, ולכן צריך ניתוח חדש"
+    d = events.days_to_report(e)
+    if d is None or d > {"day": 0, "long": -1}.get(c.get("style"), RULES.get("report_days_swing", 14)): return ""
+    return f"דוח כספי ב-{events.report_text(e)}. לא נכנסים כל כך קרוב לדוח"
+
+def style_of(a):
+    return a.get("style") or ("long" if "טווח ארוך" in a.get("headline", "") else "day" if "מסחר יומי" in a.get("headline", "") else "swing")
 
 def best_target(kind, E, S, targets):
     """(target, reward:risk after commissions, quantity) at entry E. Same choice as the site's answer card (bestTarget in
@@ -271,6 +287,7 @@ def entry_check(st, price, is_open=True):
     if losing(c):
         t = tested(c)
         return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הפסידו בבדיקה: {t[1]}% הצלחה, {usd(t[2])} לעסקה", None
+    if report_block(c): return False, report_block(c), None
     if st.get("hit"): return False, f"היעד הראשון ({fmt(st['hit'][0])}) כבר הושג", None
     if S and price <= S: return False, f"המחיר עכשיו {fmt(price)}, כבר בסטופ ({fmt(S)}) או מתחתיו", None
     limit = P + FRESH_R * (P - S) if S and S < P else P * 1.01
@@ -305,7 +322,10 @@ def entry_text(st, price, lim, head):
              "מוכרים רק ביעד או בסטופ, ולא מזיזים אותם בדרך"]
     n = tested(c)
     if n: lines.append(f"בבדיקה: {n[1]}% מהעסקאות מהסוג הזה הצליחו, {usd(n[2])} לעסקה" + (f". רק בלי עמלה: עם עמלה {usd(n[3])}" if len(n) > 3 else ""))
-    return "\n".join(lines)
+    e = EVENTS.get(c["key"]) or {}; d = events.days_to_report(e)
+    if d is not None: lines.append(("⚠️ " if d <= events.SOON else "") + f"הדוח הבא: {events.report_text(e)}")
+    elif k == "stock" and not e.get("fund"): lines.append(f"⚠️ לא מצאתי את תאריך הדוח הבא. בדוק לפני הקנייה: https://finance.yahoo.com/quote/{c['symbol']}")
+    return "\n".join(lines) + events.news_text(e)
 
 
 def later(why, lim, stop):
@@ -355,6 +375,7 @@ def release_queue(queued, state, journal, cache):
 
 # ---------- journal (scorecard) ----------
 JOURNAL = os.path.join(ROOT, "monitor", "journal.json")
+DIPS = os.path.join(ROOT, "monitor", "dip.json")
 
 def jget(journal, jid):
     return next((j for j in journal if j["id"] == jid), None)
@@ -380,22 +401,31 @@ def main():
     queued = state.pop("_queue", [])
     dips = {k: state.pop(k) for k in list(state) if k.startswith("DIP|")}   # monitor/dips.py follows these
     cache = {}
+    analyses = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(ROOT, "analysis", "*.json"))) if not p.endswith("index.json")]
+
+    # the next report and the headlines: of every fresh analysis, and of what the dip rule follows or waits for
+    follow = {a["key"]: a.get("symbol", a["key"]) for a in analyses if NOW - dt.datetime.fromisoformat(a["updated"]).timestamp() < 14 * 86400}
+    dip = json.load(open(DIPS, encoding="utf-8")) if os.path.exists(DIPS) else {}
+    for kind in ("stock", "crypto"):
+        for x in dip.get(kind, {}).get("watch", []) + [t for t in dip.get("trades", []) if t["kind"] == kind]:
+            follow[x["symbol"]] = x["symbol"].replace(".", "-") + ("-USD" if kind == "crypto" else "")
+    EVENTS.clear(); EVENTS.update(events.update(events.load(), follow))
+    fresh_news = lambda c: events.update(EVENTS, {c["key"]: c["symbol"]}, news_age=300)   # right before he is told to enter
+
     if queued and not is_shabbat():
         release_queue(queued, state, journal, cache)
         queued = []
 
     # scenarios from the current analyses
     live = set()
-    for path in sorted(glob.glob(os.path.join(ROOT, "analysis", "*.json"))):
-        if path.endswith("index.json"): continue
-        a = json.load(open(path, encoding="utf-8"))
+    for a in analyses:
         for i, sc in enumerate(a.get("scenarios", [])):
             if not sc.get("entry") or not sc.get("entry_op"): continue
             sid = f"{a['key']}|{a['updated']}|{i}"; live.add(sid)
             if sid not in state:
                 state[sid] = {"status": "waiting", "hit": [], "near": False, "sc": {
                     "key": a["key"], "kind": a.get("kind", "stock"), "symbol": a.get("symbol", a["key"]),
-                    "published": a["updated"], "side": sc.get("side", "bull"), "title": sc.get("title", ""),
+                    "published": a["updated"], "side": sc.get("side", "bull"), "title": sc.get("title", ""), "style": style_of(a),
                     "entry": float(sc["entry"]), "entry_op": sc["entry_op"], "entry_tf": sc.get("entry_tf", "4h"),
                     "stop": float(sc.get("stop") or 0), "targets": [float(x) for x in sc.get("targets", [])]}}
 
@@ -424,7 +454,7 @@ def main():
         upd = dt.datetime.fromisoformat(c["published"]).timestamp()
         link = f"{SITE}#{key}"
         tfl = TF_HE.get(tf, tf)
-        mute = bull and losing(c)   # never approved, so only one message: if it triggers, not to enter
+        mute = bull and bool(losing(c) or report_block(c))   # not approved whatever the price does, so only one message: if it triggers, not to enter
 
         if st["status"] == "waiting":
             fresh = [x for x in closed if x["t"] + step > upd]
@@ -449,6 +479,7 @@ def main():
                     head = "🔔 {}: הקנייה אושרה, מחכים לפתיחת המסחר" if why == CLOSED else "🟡 {}: הטריגר הופעל, אבל לא להיכנס" + ("" if mute else " עכשיו")
                     send(f"{head.format(key)}\nנר {tfl} נסגר ב-{fmt(P)}\n{why}{later(why, lim, S)}\n{link}")
                 elif bull:
+                    fresh_news(c)
                     text = entry_text(st, price, lim, f"🟢 {key}: להיכנס עכשיו")
                     if pause: text += "\n⚠️ היו הפסדים בעסקאות האחרונות. אם נכנסת אליהן, בדוק באתר אם אתה בהפסקה"
                     send(f"{text}\n{link}", sid, "entry")
@@ -500,6 +531,7 @@ def main():
                 if lim and not ok: st["limit"] = lim
                 else: st.pop("limit", None)
                 if ok:
+                    fresh_news(c)
                     send(entry_text(st, price, lim, f"🟢 {key}: להיכנס עכשיו") + f"\n{link}", sid, "entry")
                     approve(st, J, price)
                 # else: stay quiet. "stale" is kept, so he never gets exit messages for a trade he was told not to enter
@@ -528,6 +560,7 @@ def main():
         json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
         json.dump(journal, open(JOURNAL, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print("state changed")
+    events.save(EVENTS, follow)
 
 
 if __name__ == "__main__":

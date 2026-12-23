@@ -11,11 +11,14 @@
  "pause_hours_after_streak": 24,
  "max_weekly_loss_usd": 60,
  "_discipline_note": "Circuit breaker: after N losses in a row, or once the week's net loss (Sun-Sat, Israel time) reaches the limit, the site's card says not to enter. Trades he deleted on the results page don't count; Telegram only reminds him to check.",
+ "report_days_swing": 14,
+ "report_days_dip": 14,
+ "_report_note": "No entry into a stock whose company reports within this many days; a long-term plan only gets a warning. -1 = only a warning everywhere. Tested on 2005 to April 2025. Daily breakouts: with a report within 14 days 38.4% success and -$0.12 a trade (8,794 trades), without 38.6% and +$0.99. Dips: with a report 75% and +$8.44 (only 36 trades), without 67% and +$2.31 (140), so for dips the block is caution against a jump past the stop, not a better result.",
  "only_tested_winners": true,
  "tested": {
-  "stock": {"15m": [5742, 41, -0.25, -3.27], "1h": [25209, 45, -0.77, -3.77], "4h": [5573, 35, -1.13, -3.98], "1d": [59948, 38, 0.70, -2.40]},
+  "stock": {"15m": [5742, 41, -0.25, -3.27], "1h": [25209, 45, -0.77, -3.77], "4h": [5573, 35, -1.13, -3.98], "1d": [43779, 39, 0.99, -2.14]},
   "crypto": {"15m": [1050, 31, -2.50], "1h": [4386, 37, -1.60], "4h": [929, 35, -2.00], "1d": [407, 39, 2.10]},
-  "dip": {"stock": [196, 66, 3.11, 0], "crypto": [53, 68, 1.90]}
+  "dip": {"stock": [140, 67, 2.31, -0.69], "crypto": [53, 68, 1.90]}
  },
- "_tested_note": "What each kind of trade did in the past, on this account ($1,000, $20 risk): [trades, success %, average $ a trade, and for stocks the average with the $3 commission]. Breakouts: a close above the highest price of 20 candles, stop 1.5 ATR, target twice the risk; stocks on 15m and 1h are sold by the end of the day. Stocks 15m: Oct-Dec 2026; 1h and 4h: 2024-2026; 1d: S&P 500 members of the time, 2005-2026. 14 coins with the 0.1% fee a side, 15m: Oct-Dec 2026; 1h and 4h: 2025-2026; 1d: 2022-2026. dip: tools/strong-dip-finder, whole shares, 2005-2026; coins 2016-2026. only_tested_winners: the answer card and Telegram never approve a kind whose average is not positive; false = they approve it again and only show the numbers."
+ "_tested_note": "What each kind of trade did in the past, on this account ($1,000, $20 risk): [trades, success %, average $ a trade, and for stocks the average with the $3 commission]. Breakouts: a close above the highest price of 20 candles, stop 1.5 ATR, target twice the risk; stocks on 15m and 1h are sold by the end of the day. Stocks 15m: Oct-Dec 2026; 1h and 4h: 2024-2026; 1d: S&P 500 members of the time, 2005 to April 2025, without a company report in the next 14 days. 14 coins with the 0.1% fee a side, 15m: Oct-Dec 2026; 1h and 4h: 2025-2026; 1d: 2022-2026. dip: tools/strong-dip-finder, whole shares, 2005 to April 2025, also without a report in the next 14 days (with those trades too: 196, 66%, +$3.11, 2005-2026); coins 2016-2026. only_tested_winners: the answer card and Telegram never approve a kind whose average is not positive; false = they approve it again and only show the numbers."
 }

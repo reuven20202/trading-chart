@@ -29,8 +29,9 @@ If there is no valid symbol, send one Hebrew line saying the request was empty a
   swing: market state, news, VCP + breakout planner, CANSLIM, SEC fundamentals and insiders from data/fundamentals/;
   long: as swing, weighing CANSLIM, fundamentals and insiders heavily). Look at both PNGs.
 
-Earnings rule: if the next report falls inside the holding time (day = same session, swing = about 3 weeks, long = the
-whole plan), say so at the top and fail the bull plan, or shorten it to exit before the report.
+Earnings rule: always give the next report date (no FMP key? `python3 monitor/events.py <SYMBOL>`). Swing with a report in the
+next 14 days, or day on the day of the report: say so at the top and fail the bull plan, the site won't approve it. Long: a warning
+with the date. More in SKILL.md.
 
 ## Write
 Follow "What gets approved" in tools/chart-analyst/SKILL.md: for swing and long the bull scenario's entry_tf is "1d". For day, say in the
@@ -41,7 +42,8 @@ Think it through carefully. Every scenario MUST include "entry", "entry_op" ("ab
 the first at least as far as the stop).
 Bull = long plan; bear = exit warning for longs. His rules (rules.json): $1,000 account, $20 risk incl. commissions,
 stocks $0.01 per share with a $1.50 minimum per order (first 10 orders or 1000 shares are free; count the paid fee), crypto 0.1% per side, minimum reward:risk 2: say plainly whether the bull plan passes.
-Put the style at the start of the headline (סווינג / מסחר יומי / טווח ארוך); then the first sentence is the bottom line in up to 15 plain words. Never say a price will go up or down; give bias,
+Set "style" in the text JSON to swing, day or long (it decides what a coming company report does to the plan), and put it in Hebrew at the
+start of the headline (סווינג / מסחר יומי / טווח ארוך); then the first sentence is the bottom line in up to 15 plain words. Never say a price will go up or down; give bias,
 triggers, invalidation and honest historical odds (near 50% = no edge). Not investment advice.
 
 ## Publish

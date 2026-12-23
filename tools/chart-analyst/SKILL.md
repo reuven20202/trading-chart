@@ -14,8 +14,9 @@ When he names a symbol, you gather everything below, write the analysis, publish
 ## What gets approved (read this before choosing a plan)
 `rules.json` has a table, `tested`: what each kind of trade did in the past on his account, after costs. With `only_tested_winners` on, the site's answer card and Telegram never say "enter" for a kind that lost money, whatever the chart looks like:
 - **Breakouts on 15m, 1h and 4h candles lost money** in stocks and in coins. A plan with that `entry_tf` can never turn green.
-- **Breakouts on daily candles** were slightly positive: 38% success in stocks and 39% in coins, a small average. In stocks only without the $3 commission.
-- **A sharp dip in a strong uptrend** (tools/strong-dip-finder) was the best: 66% success in stocks. `monitor/dips.py` looks for it every day and shows it on the site as "עסקת היום". Don't write it as a scenario.
+- **Breakouts on daily candles** were slightly positive: 39% success in stocks and in coins, a small average. In stocks only without the $3 commission. Entries with a company report in the next 14 days averaged about zero, so they are not approved.
+- **A sharp dip in a strong uptrend** (tools/strong-dip-finder) was the best: 67% success in stocks. `monitor/dips.py` looks for it every day and shows it on the site as "עסקת היום". Don't write it as a scenario.
+- **Company reports:** before every "enter", the alerts and the site look at the next report date and the latest headlines (`monitor/events.py`, `monitor/events.json`). Swing: no entry when the next report is within 14 days (`report_days_swing` in rules.json). Day: no entry on the day of the report. Long: only a warning, because there is always a report ahead. Once a report is out, a plan from before it needs a new analysis.
 
 So:
 - **swing and long:** the bull scenario's `entry_tf` is `"1d"`: a daily close above the level. 4h is for reading the chart, not for the entry.
@@ -23,7 +24,7 @@ So:
 - Never call a plan good because its shape looks good. If he asks what has the best chance today, use the strong-dip-finder skill, or read `monitor/dip.json`.
 
 ## 0. Requests from the site's button
-The site's "נתח עכשיו" button opens a new chat with a message like "נתח TSLA | סגנון: סווינג | ניתוח מהיר | פרסם את הניתוח לאתר שלי". Style: סווינג = swing (1d + 4h), מסחר יומי = day (1h + 15m), טווח ארוך = long (1wk + 1d). Depth: **ניתוח מהיר** = quick: only analyze.py on both timeframes, look only at the entry timeframe's PNG, plan_backtest.py for each scenario, the earnings rule, no other tools, a compact write-up whose headline starts with "⚡ ניתוח מהיר" (needs `FMP_API_KEY` only for the earnings date; skip it if you don't have the key). **ניתוח מלא** = full: the "Tools by style" table below. Always publish to the site, and keep the chat answer short (the full text is on the site).
+The site's "נתח עכשיו" button opens a new chat with a message like "נתח TSLA | סגנון: סווינג | ניתוח מהיר | פרסם את הניתוח לאתר שלי". Style: סווינג = swing (1d + 4h), מסחר יומי = day (1h + 15m), טווח ארוך = long (1wk + 1d). Depth: **ניתוח מהיר** = quick: only analyze.py on both timeframes, look only at the entry timeframe's PNG, plan_backtest.py for each scenario, the earnings rule, no other tools, a compact write-up whose headline starts with "⚡ ניתוח מהיר" (no `FMP_API_KEY`? take the report date from `monitor/events.py`, see the earnings rule). **ניתוח מלא** = full: the "Tools by style" table below. Always publish to the site, and keep the chat answer short (the full text is on the site).
 
 ## 1. Symbol and timeframes
 - Coins: BTC, ETH, SOL… (Hebrew names are mapped too: ביטקוין, אתריום). Stocks: US tickers (TSLA, NVDA). Israeli stocks: `TEVA.TA` (the site can't show those live, but analysis works).
@@ -49,7 +50,7 @@ Each prints a JSON summary (trend, EMAs, RSI, MACD, ADX, ATR, Bollinger squeeze 
 - `extra_indicators`: Supertrend (direction, recent flip), Ichimoku (price vs cloud, tenkan/kijun), OBV trend and whether it confirms price, Stochastic RSI (pandas-ta equivalents)
 - stocks: `sector` (sector ETF, its trend and strength vs SPY, the stock's strength vs its sector) and `earnings` (next report date, days until, estimates, last 4 surprises; needs `FMP_API_KEY` in the environment)
 
-**Earnings rule:** if the next report falls inside the expected holding time (swing: about 3 weeks; day trade: the same day), say so at the top, mark the bull plan as not passing ("דוח בעוד X ימים"), or shorten the plan to exit before the report.
+**Earnings rule:** always give the next report date. Without the key: `python3 <repo clone>/monitor/events.py <SYM>` prints the next report (`next`, a unix time; `sure: false` = an estimate) and the latest headlines, from Yahoo. Swing with a report in the next 14 days, or a day trade on the day of the report: say so at the top and mark the bull plan as not passing ("דוח בעוד X ימים"), because the site won't approve it. Swing with a report later inside the holding time (about 3 weeks): say that he may still be in the trade when it comes. Long: a warning with the date.
 
 **Crypto, also**
 - Market regime: `python3 K/crypto-regime-analyzer/scripts/crypto_regime_analyzer.py --output-dir <work>/reg --cache-dir <work>/cache` (about 3–4 min; start it first, in the background). Read `crypto_regime.json`: composite score, zone, alt breadth, drawdown/volatility, momentum. Binance funding is blocked from this workspace; that component is skipped.
@@ -86,7 +87,7 @@ Run it once per plan. **Don't move the stop or the target and test again until i
 | SEC fundamentals + insiders (data/fundamentals) | no | yes | yes, weigh it heavily |
 | crypto-regime-analyzer (crypto) | yes | yes | yes |
 
-Holding time for the earnings rule: day = the same session, swing = about 3 weeks, long = the whole plan. For long, set entry_tf "1d" (alerts don't watch weekly candles).
+For long, set entry_tf "1d" (alerts don't watch weekly candles).
 
 **Discipline:** the break after `max_consecutive_losses` losses in a row or `max_weekly_loss_usd` (rules.json) is decided only by the site's "enter or not" card, from the trades he really took (deleted trades don't count). monitor/journal.json holds every plan, so never state from it that he is in a break; tell him to check the card.
 
@@ -96,6 +97,7 @@ Holding time for the earnings rule: day = the same session, swing = about 3 week
 Build `<work>/<KEY>_text.json` in the format `publish.py` documents:
 - `bias` bullish/bearish/neutral, `bias_strength` 0–100, `score` 0–100 (0 very bearish, 50 neutral, 100 very bullish)
 - `headline`: the site shows its first sentence in bold and the rest as normal text. First sentence: the bottom line in up to 15 plain words, no indicator names. Then one or two short sentences. Style and depth tags ("⚡ ניתוח מהיר | סווינג |") may come before it; the site moves them to a small line.
+- `style`: "swing", "day" or "long". It decides what a coming company report does to the plan (see "What gets approved").
 - `scenarios`: bull and bear, each with trigger (a close above/below a level on a stated timeframe), targets (numbers), invalidation, one line of context. **Every scenario must also carry the machine fields** the site and the Telegram alerts use:
   `"entry": <price>, "entry_op": "above"|"below", "entry_tf": "4h"|"1d"|"1h", "stop": <price>, "targets": [<numbers, nearest first>]`
   Bull = long plan: `entry_op` "above", stop below entry, targets above. Bear = exit warning for longs: `entry_op` "below", `stop` = the price that cancels it, targets below. Pick `entry_tf` to match the trigger text (daily close → "1d"; bull plans in swing and long are always "1d").
@@ -109,7 +111,7 @@ Build `<work>/<KEY>_text.json` in the format `publish.py` documents:
 2. `python3 S/publish.py --summary <work>/charts/<SYM>_4h.json --extra-summary <work>/charts/<SYM>_1d.json --text <work>/<KEY>_text.json --repo <clone> --push`
    (use the entry timeframe's summary as `--summary`; its levels are the closest ones.)
 3. The site picks it up within about a minute (GitHub Pages build); the page also refreshes analyses every 5 minutes.
-4. Alerts: the repo's GitHub Actions workflow `Trade alerts` (monitor/monitor.py, every 15 min) reads every analysis and sends Telegram messages to Reuven: near the trigger, trigger fired on a candle close (🟢 only for a kind that passed the test, at a good price, while the market is open), target reached, stop hit, scenario cancelled. Publishing a new analysis for a symbol replaces its old alerts. The site's "תוכנית עסקה" box computes size from his risk settings (default: $1,000 account, 2% risk, stock commission $0.01/share, min $1.50 per order after 10 free orders, minimum 2R).
+4. Alerts: the repo's GitHub Actions workflow `Trade alerts` (monitor/monitor.py, every 15 min) reads every analysis and sends Telegram messages to Reuven: near the trigger, trigger fired on a candle close (🟢 only for a kind that passed the test, at a good price, with no company report too close, while the market is open), target reached, stop hit, scenario cancelled. Publishing a new analysis for a symbol replaces its old alerts. The site's "תוכנית עסקה" box computes size from his risk settings (default: $1,000 account, 2% risk, stock commission $0.01/share, min $1.50 per order after 10 free orders, minimum 2R).
 5. Track record: monitor/journal.json, shown at https://reuven20202.github.io/trading-chart/scorecard.html. Success = money left after commissions, at the approved target or the stop. Only rows with `ok: true` count (trades he was told to enter); the site also counts trades he recorded himself, which this file doesn't have. When he asks how accurate the analyses are, give success, the average in dollars and the number of trades together, and say when there are under 30.
 6. Before answering, check whether the bull plan passes his rules (risk incl. commissions ≤ his risk, R:R ≥ 2 to the first or second target) and say so plainly.
 

@@ -8,11 +8,12 @@ Telegram gets a message only when there is something to do. No setup, no message
 
 The rule itself is not touched here; its numbers are in tools/strong-dip-finder/references/evidence.md. What was added is what he can
 really do, and it was tested too: whole shares, no stock orders or sales on a Friday, no coin orders on Friday or Saturday and no
-coin sales on Saturday, nothing on a holiday. The trades live in monitor/state.json under "DIP|", so the Worker watches their stops.
+coin sales on Saturday, nothing on a holiday, no stock that reports within two weeks. The trades live in monitor/state.json under
+"DIP|", so the Worker watches their stops.
 Self-check: python3 monitor/check.py
 """
 import argparse, contextlib, datetime as dt, io, json, math, os, sys
-import monitor as M
+import events, monitor as M
 sys.path.insert(0, os.path.join(M.ROOT, "tools", "strong-dip-finder", "scripts"))
 import dip as K
 
@@ -103,7 +104,7 @@ def follow(sid, st, state, journal, now, cache):
 
 
 # ---------- is there a new setup? ----------
-def scan(kind, book, state, journal, now):
+def scan(kind, book, state, journal, now, EV):
     day = last_candle(kind, now); old = book.get(kind, {})
     if old.get("day") == str(day): return
     stock = kind == "stock"; account, risk = M.RULES["account"], M.RULES["risk_usd"]
@@ -124,7 +125,10 @@ def scan(kind, book, state, journal, now):
         sym, lim, stop = x["symbol"], x["limit_buy"], x["stop"]
         if x["data_day"] != str(day) or sym in {s["sc"]["key"] for s in open_}: continue
         q = int(min(x["whole_shares"], cash // lim)) if stock else math.floor(min(x["units"], cash / lim) * 1e6) / 1e6
-        why = ("הפקודה הייתה ליום שישי, לשבת או לחג" if blocked(kind, od) else f"כבר יש {MAX_OPEN} עסקאות פתוחות, או {MAX_BUYS} קניות החודש" if slots <= 0
+        events.update(EV, {sym: sym.replace(".", "-") + ("" if stock else "-USD")}, news_age=300)
+        e = EV.get(sym) or {}; report = events.days_to_report(e)
+        why = (f"יש דוח כספי ב-{events.report_text(e)}" if report is not None and report <= M.RULES.get("report_days_dip", 14)
+               else "הפקודה הייתה ליום שישי, לשבת או לחג" if blocked(kind, od) else f"כבר יש {MAX_OPEN} עסקאות פתוחות, או {MAX_BUYS} קניות החודש" if slots <= 0
                else f"אפילו יחידה אחת מסכנת יותר מ-${risk:g}" if q <= 0 else "")
         if why: skipped.append({"symbol": sym, "why": why}); continue
         slots -= 1; cash -= q * lim; sid = f"DIP|{sym}|{od}"
@@ -132,12 +136,13 @@ def scan(kind, book, state, journal, now):
              "entry": lim, "entry_op": "limit", "entry_tf": "1d", "stop": stop, "targets": []}
         state[sid] = {"status": "order", "hit": [], "day": str(od), "from": M.NOW, "qty": q, "name": x["name"], "sc": c}
         t = M.RULES.get("tested", {}).get("dip", {}).get(kind)
+        rep = (f"{'⚠️ ' if report <= events.SOON else ''}הדוח הבא: {events.report_text(e)}" if report is not None
+               else f"לא מצאתי את תאריך הדוח הבא, בדוק שהוא לא בשבועיים הקרובים: https://finance.yahoo.com/quote/{c['symbol']}")
         M.send("\n".join([f"🔵 {sym}: יש עסקה לפי הכלל שנבדק", f"{x['name']}: ירידה חדה במגמה חזקה, {x['above_200day_pct']}% מעל ממוצע 200 הימים",
-            "1. מוותרים אם " + (f"לא נשארו לך 2 פעולות בלי עמלה, או אם יש דוח כספי בשבועיים הקרובים, הונאה או רכישה: https://finance.yahoo.com/quote/{c['symbol']}" if stock
-                               else "יש חדשות על פריצה למטבע או מחיקה מבורסה"),
+            "1. מוותרים אם " + (f"לא נשארו לך 2 פעולות בלי עמלה, או אם הכותרות מדברות על הונאה או רכישה. {rep}" if stock else "יש חדשות על פריצה למטבע או מחיקה מבורסה"),
             f"2. פקודת קנייה בלימיט {M.fmt(lim)}, כמות: {M.qty_txt(kind, q)}. רק ל{when(kind, od)}",
             f"3. סטופ {M.fmt(stop)} יחד עם הקנייה. ההפסד שם: {M.usd(M.pnl(kind, q, lim, stop, True))}", "4. לא נקנתה באותו יום? מבטלים ולא רודפים",
-            *([f"בבדיקה: {t[1]}% הצלחה, {M.usd(t[2])} לעסקה"] if t else []), f"{M.SITE}#{sym}"]), sid)
+            *([f"בבדיקה: {t[1]}% הצלחה, {M.usd(t[2])} לעסקה"] if t else [])]) + events.news_text(e) + f"\n{M.SITE}#{sym}", sid)
     book[kind] = {"day": str(day), "order_day": str(od), "checked": r["checked"], "strong": r["strong_total"], "skipped": skipped,
                   "watch": [{"symbol": w["symbol"], "above": w["above_200day_pct"], "rsi2": w["rsi2"]} for w in r["strong_but_no_dip_yet"][:5]]}
     if stock: book["sp500"] = {"ok": r["sp500"]["ok"], "close": r["sp500"]["last_close"], "average": r["sp500"]["average_200"], "rising": r["sp500"]["average_rising"]}
@@ -147,14 +152,14 @@ def scan(kind, book, state, journal, now):
 def load(path, empty): return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else empty
 
 def main():
-    now = dt.datetime.fromtimestamp(M.NOW, UTC); state, journal, book = load(M.STATE, {}), load(M.JOURNAL, []), load(OUT, {})
+    now = dt.datetime.fromtimestamp(M.NOW, UTC); state, journal, book, EV = load(M.STATE, {}), load(M.JOURNAL, []), load(OUT, {}), events.load()
     before, cache = json.dumps([state, journal, book], sort_keys=True), {}
     # one broken symbol or one bad answer must not stop the rest
     for sid in [k for k in state if k.startswith("DIP|")]:
         try: follow(sid, state[sid], state, journal, now, cache)
         except Exception as e: print(f"{sid}: {type(e).__name__}: {e}")
     for kind in ("stock", "crypto"):
-        try: scan(kind, book, state, journal, now)
+        try: scan(kind, book, state, journal, now, EV)
         except Exception as e: print(f"dips, {kind}: {type(e).__name__}: {e}")
     book["trades"] = [{"symbol": s["sc"]["key"], "name": s["name"], "kind": s["sc"]["kind"], "status": s["status"], "day": s["day"], "entry": s["sc"]["entry"],
                        "stop": s["sc"]["stop"], "qty": s["qty"], "sell": s.get("sell")} for k, s in sorted(state.items()) if k.startswith("DIP|")]
@@ -164,6 +169,7 @@ def main():
         json.dump(journal, open(M.JOURNAL, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         json.dump(book, open(OUT, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         print("dips changed")
+    events.save(EV, EV)
 
 
 if __name__ == "__main__":

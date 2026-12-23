@@ -8,7 +8,7 @@ Publish an analysis to Reuven's chart site (GitHub repo reuven20202/trading-char
 --text    : JSON written by Claude, in Hebrew:
   {
     "bias": "bullish|bearish|neutral", "bias_strength": 0-100, "score": 0-100 (0 = very bearish, 100 = very bullish),
-    "headline": "...",
+    "headline": "...", "style": "swing|day|long",
     "scenarios": [{"side":"bull|bear|neutral","title":"...","trigger":"...","targets":[...],"invalidation":"...","text":"..."}],
     "sections": [{"title":"...","body":"line\\nline"} or {"title":"...","items":["...","..."]}],
     "markers": [{"time": unix, "position":"aboveBar|belowBar", "text":"...", "color":"#..."}],   (optional)
@@ -28,6 +28,7 @@ ap.add_argument("--push", action="store_true")
 a = ap.parse_args()
 
 S = json.load(open(a.summary)); T = json.load(open(a.text))
+if T.get("style") not in (None, "swing", "day", "long"): raise SystemExit("style must be swing, day or long")   # it decides what a coming company report does to the plan
 site = S["site"]; key = site["key"]
 levels = [l for l in site["levels"] if round(l["price"], 4) not in {round(x, 4) for x in T.get("drop_levels", [])}]
 levels += T.get("extra_levels", [])
@@ -41,7 +42,7 @@ out = {
     "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     "price": S["price"], "timeframe": S["timeframe"],
     "bias": T.get("bias", "neutral"), "bias_strength": T.get("bias_strength"), "score": T.get("score", 50),
-    "headline": T.get("headline", ""),
+    "headline": T.get("headline", ""), "style": T.get("style"),
     "levels": levels, "trendlines": trend, "markers": T.get("markers", []),
     "scenarios": T.get("scenarios", []), "sections": T.get("sections", []),
 }

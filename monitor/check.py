@@ -3,7 +3,7 @@
 Self-check of the alerts, on made-up prices and without the internet: python3 monitor/check.py
 Walks through time in quarter hours and checks what would be sent and how it is scored. Nothing is sent and no file of the repo changes.
 """
-import datetime as dt, json, os, sys, tempfile, urllib.parse
+import datetime as dt, io, json, os, sys, tempfile, types, urllib.parse
 sys.dont_write_bytecode = True
 import monitor as M, dips as D
 K, NY, UTC = D.K, M.NY, dt.timezone.utc
@@ -54,13 +54,30 @@ def walk(a, b, what):
 
 
 tmp = tempfile.mkdtemp(); os.makedirs(tmp + "/analysis"); os.makedirs(tmp + "/monitor")
-M.ROOT, M.STATE, M.JOURNAL, D.OUT = tmp, tmp + "/monitor/state.json", tmp + "/monitor/journal.json", tmp + "/monitor/dip.json"
+M.ROOT, M.STATE, M.JOURNAL, D.OUT = tmp, tmp + "/monitor/state.json", tmp + "/monitor/journal.json", tmp + "/monitor/dip.json"; M.DIPS = D.OUT
+E = M.events; update = E.update; E.OUT = tmp + "/monitor/events.json"; E.update = lambda book, symbols, **k: book; E.today = lambda: NOW[0].astimezone(NY).date()
+at = lambda day, hour=16: dt.datetime.fromisoformat(day).replace(hour=hour, tzinfo=NY).timestamp()
+def reports(**days): json.dump({k: {"next": v and at(v), "sure": False, "last": None, "news": [{"t": 0, "title": "FDA flags a product", "src": "Wire", "tag": "אזהרה", "look": True}]} for k, v in days.items()}, open(E.OUT, "w"))
 M.get = K.get = get; M._send = SENT.append; M.is_shabbat = lambda now=None: M._own_shabbat(now or NOW[0])
 bars_ = K.bars; K.bars = lambda s, days=420, now=None: bars_(s, days, NOW[0].astimezone(UTC))
 K.universe = lambda: {"MU": "Micron"}; K.COINS[:] = ["BTC"]
 J = lambda: json.load(open(M.JOURNAL)); book = lambda: json.load(open(D.OUT))
 days = [dt.date(2025, 9, 1) + i * D.DAY for i in range(520)]; days = [d for d in days if d.weekday() < 5 and str(d) not in K.HOLIDAYS]
 flat = lambda p: (p, p * 1.005, p * .995, p)
+
+# 0. report dates and headlines, from what Yahoo answers: an estimate, a confirmed date (then both its fields are the next report), no answer, a date that only moved, a report that is out
+yahoo = {}; E.time = types.SimpleNamespace(time=lambda: NOW[0].timestamp())
+E.urllib.request.build_opener = lambda *a: types.SimpleNamespace(open=lambda url, timeout: io.BytesIO(json.dumps(yahoo["dates"]).encode() if "v7" in url else b"x"))
+E.urllib.request.urlopen = lambda r, timeout: io.BytesIO(json.dumps(yahoo["news"]).encode())
+title = lambda t, days_ago, about="MU", url="https://a.b/c": {"title": t, "providerPublishTime": at("2026-11-01") - days_ago * 86400, "link": url, "publisher": "P", "relatedTickers": [about]}
+yahoo["news"] = {"news": [title("MU rises", 1), title("MU earnings beat", 2), title("MU recalls a chip in Europe now", 3), title("Update: MU recalls a chip in Asia", 4), title("MU sued", 9), title("TSLA sued", 1, "TSLA"), title("MU probe", 1, url="javascript:1")]}
+ev = {}
+for day, nxt, stamp, sure, want in (("2026-11-01", "2026-11-20", "2026-08-20", False, ("2026-11-20", "2026-08-20")), ("2026-11-10", "2026-11-24", "2026-11-24", True, ("2026-11-24", "2026-08-20")),
+        ("2026-11-12", None, None, None, ("2026-11-24", "2026-08-20")), ("2026-11-25", "2026-12-03", "2026-12-03", True, ("2026-12-03", "2026-08-20")), ("2026-12-04", "2027-03-04", "2026-08-20", False, ("2027-03-04", "2026-12-03"))):
+    NOW[0] = dt.datetime.fromtimestamp(at(day, 20), NY)
+    yahoo["dates"] = {"quoteResponse": {"result": [{"symbol": "MU", "earningsTimestampStart": at(nxt), "earningsTimestamp": at(stamp), "isEarningsDateEstimate": not sure}]}} if nxt else {}
+    update(ev, {"MU": "MU"}); assert (ev["MU"]["next"], ev["MU"]["last"]) == tuple(map(at, want)), (day, ev)
+    if day == "2026-11-01": assert [(n["title"], n["look"]) for n in ev["MU"]["news"]] == [("MU recalls a chip in Europe now", True), ("MU rises", False), ("MU earnings beat", False)], ev
 
 # 1. the dip rule: three hard down days in a strong stock, a limit order for the next day only, filled, sold after the bounce
 for i, d in enumerate(days):
@@ -84,6 +101,13 @@ walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); m = walk("2026-11-12T09:30
 os.remove(M.STATE); os.remove(M.JOURNAL); os.remove(D.OUT); FEED["MU"][days[k + 3]] = (o, o, o * .6, o * .65)
 walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); m = walk("2026-11-12T09:30", "2026-11-12T15:00", D.main); assert [x[0] for x in m] == ["✅", "⛔"] and J()[-1]["R"] == -1 and -20.01 < J()[-1]["pnl"] < 0, (m, J()[-1])
 
+# the same signal with a company report in the next two weeks: no order, and the site says why. In three weeks: an order
+for day, sent in (("2026-11-20", 0), ("2026-12-02", 1)):
+    os.remove(M.STATE); os.remove(M.JOURNAL); os.remove(D.OUT); reports(MU=day)
+    m = walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); assert len(m) == sent and len(book()["stock"]["skipped"]) == 1 - sent, m
+    assert ("דוח כספי ב-20.11" in book()["stock"]["skipped"][0]["why"]) if not sent else "הדוח הבא: 2.12" in SENT[0] and "FDA flags" in SENT[0], SENT
+os.remove(E.OUT)
+
 # 3. a breakout on daily candles: the late candle is not lost, no entry while the market is closed, held to the approved target, scored after commissions
 def plan(key, kind, tf, entry, stop, targets, at):
     json.dump({"key": key, "kind": kind, "updated": at, "scenarios": [{"side": "bull", "entry": entry, "entry_op": "above", "entry_tf": tf, "stop": stop, "targets": targets}]}, open(f"{tmp}/analysis/{key}.json", "w"))
@@ -97,6 +121,14 @@ m = walk("2026-11-10T09:30", "2026-11-10T16:00", M.main); assert [x[0] for x in 
 j = J()[-1]; assert j["ok"] and j["tgt"] == 122 and j["outcome"] == "open", j
 m = walk("2026-11-11T09:30", "2026-11-11T16:00", M.main); assert [x[0] for x in m] == ["🎯"], m
 j = J()[-1]; assert j["outcome"] == "win" and abs(j["pnl"] - ((122 - j["entry"]) * j["qty"] - 3)) < .01, j
+
+# the same plan, but the company reports in ten days, or has reported since the analysis (also when only the date we waited for is over): never "enter".
+# In a long-term plan it is only a warning, and in a day plan too, unless it is today
+for style, ev, icons in (("swing", {"next": at("2026-11-20")}, ["🟡"]), ("swing", {"last": at("2026-11-09", 8)}, ["🟡"]), ("swing", {"next": at("2026-11-09", 8)}, ["🟡"]), ("day", {"next": at("2026-11-20")}, ["👀", "🔔", "🟢"]), ("long", {"next": at("2026-11-20")}, ["👀", "🔔", "🟢"])):
+    os.remove(M.STATE); os.remove(M.JOURNAL); reports(TSLA=None); b = json.load(open(E.OUT)); b["TSLA"].update(ev); json.dump(b, open(E.OUT, "w"))
+    a = json.load(open(f"{tmp}/analysis/TSLA.json")); json.dump({**a, "style": style}, open(f"{tmp}/analysis/TSLA.json", "w"))
+    m = walk("2026-11-09T09:30", "2026-11-10T15:00", M.main); assert [x[0] for x in m] == icons and J()[-1]["ok"] is (style != "swing"), (style, ev, SENT)
+assert "⚠️ הדוח הבא: 20.11" in SENT[-1] and "FDA flags" in SENT[-1], SENT[-1]
 
 # 4. breakouts on short candles lost money in the test: one message, never "enter", and no score
 os.remove(f"{tmp}/analysis/TSLA.json"); B = FEED["BTC"]; B[dt.date(2026, 11, 10)] = (40000, 42000, 39900, 41000)
