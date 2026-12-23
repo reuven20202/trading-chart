@@ -402,8 +402,9 @@ def main():
     cache = {}
     analyses = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(ROOT, "analysis", "*.json"))) if not p.endswith("index.json")]
 
-    # the next report and the headlines: of every fresh analysis, and of what the dip rule follows or waits for
+    # the next report and the headlines: of every fresh analysis, of approved trades that are still open, and of what the dip rule follows or waits for
     follow = {a["key"]: a.get("symbol", a["key"]) for a in analyses if NOW - dt.datetime.fromisoformat(a["updated"]).timestamp() < 14 * 86400}
+    follow |= {st["sc"]["key"]: st["sc"]["symbol"] for st in state.values() if st.get("in_price")}
     dip = json.load(open(DIPS, encoding="utf-8")) if os.path.exists(DIPS) else {}
     for kind in ("stock", "crypto"):
         for x in dip.get(kind, {}).get("watch", []) + [t for t in dip.get("trades", []) if t["kind"] == kind]:

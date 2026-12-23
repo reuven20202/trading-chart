@@ -1368,11 +1368,11 @@ function dipDay(t) {   // the day of an order or a sale, in Israel time. Stocks:
 }
 function dipCard(t) {   // one order or open trade of the rule: the answer, and the steps
   const coin = t.kind === 'crypto', dist = (t.entry - t.stop) * t.qty, nums = [[t.status === 'order' ? 'לימיט' : 'קנייה', fmt(t.entry)], ['סטופ', fmt(t.stop)], ['כמות', String(t.qty)]];
+  const soon = soonText(EV.d && EV.d[t.symbol]), warn = soon && [soon];   // only a warning: in the test these trades did not do worse
   if (t.status === 'order') {
     const day = dipDay({ ...t, on: t.day }), pause = TRACK.journal && myPause(TRACK.journal, TRACK.rules, lsJson('notTaken', []), lsJson('fills', {}));
     if (pause) return { c: 'no', t: 'לא להיכנס', why: `יש עסקה לפי הכלל, אבל ${pause}.`, next: 'חכה לסוף ההפסקה.', nums };
-    const soon = soonText(EV.d && EV.d[t.symbol]);   // only a warning: in the test these trades did not do worse
-    return { c: 'go', t: soon ? 'יש עסקה, אבל יש דוח קרוב' : 'יש עסקה: קנייה בלימיט', warn: soon && [soon], short: `לימיט ${fmt(t.entry)} · סטופ ${fmt(t.stop)} · רק ב-${day.txt.split(',')[0].split(' ').pop()}`, why: `ירידה חדה במגמה חזקה. הפקודה רק ל${day.txt}.`, next: 'עקוב אחרי הצעדים בלשונית "עסקת היום".',
+    return { c: 'go', t: soon ? 'יש עסקה, אבל יש דוח קרוב' : 'יש עסקה: קנייה בלימיט', warn, short: `לימיט ${fmt(t.entry)} · סטופ ${fmt(t.stop)} · רק ב-${day.txt.split(',')[0].split(' ').pop()}`, why: `ירידה חדה במגמה חזקה. הפקודה רק ל${day.txt}.`, next: 'עקוב אחרי הצעדים בלשונית "עסקת היום".',
       nums: [...nums, ['סכום', '$' + Math.round(t.entry * t.qty)], ['הפסד בסטופ', usd(-dist)], ['מוכרים', 'תקבל הודעה']],
       steps: [coin ? 'מוותרים אם יש חדשות על פריצה למטבע או מחיקה מבורסה.' : 'מוותרים אם לא נשארו לך 2 פעולות בלי עמלה החודש, או אם הכותרות כאן למטה מדברות על הונאה או רכישה.',
         `שים פקודת קנייה בלימיט ${fmt(t.entry)}, רק ליום הזה.`, `שים סטופ ${fmt(t.stop)} יחד עם הקנייה.`, 'לא נקנתה באותו יום? מבטלים ולא רודפים.'] };
@@ -1381,7 +1381,7 @@ function dipCard(t) {   // one order or open trade of the rule: the answer, and 
     const day = dipDay({ ...t, on: t.sell });
     return { c: 'wait', t: Date.now() < day.at ? 'למכור בפתיחה' : 'למכור עכשיו', why: `לפי הכלל מוכרים ביום ${day.txt.replace(/^יום /, '')}.`, next: 'מוכרים את הכול. עד אז הסטופ נשאר.', nums };
   }
-  return { c: 'wait', t: 'להחזיק', why: `אם קנית ב-${fmt(t.entry)}: הסטופ ${fmt(t.stop)} נשאר פעיל.`, next: 'לא עושים כלום. תקבל הודעה בטלגרם כשצריך למכור.', nums };
+  return { c: 'wait', t: 'להחזיק', warn, why: `אם קנית ב-${fmt(t.entry)}: הסטופ ${fmt(t.stop)} נשאר פעיל.`, next: 'לא עושים כלום. תקבל הודעה בטלגרם כשצריך למכור.', nums };
 }
 const dipTrade = key => DIP.d && (DIP.d.trades || []).find(x => x.symbol === key);
 const dipAnswer = key => { const t = dipTrade(key); return t ? { ...dipCard(t), label: `${key}: עסקת היום` } : null; };

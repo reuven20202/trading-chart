@@ -129,6 +129,20 @@ for style, ev, icons in (("swing", {"next": at("2026-11-20")}, ["🟡"]), ("swin
     m = walk("2026-11-09T09:30", "2026-11-10T15:00", M.main); assert [x[0] for x in m] == icons and J()[-1]["ok"] is (style != "swing"), (style, ev, SENT)
 assert "⚠️ דוח כספי ב-20.11" in SENT[-1] and "FDA flags" in SENT[-1], SENT[-1]
 
+# he is in that trade when a report comes: one message a day before it, or earlier when a weekend, a Friday or a holiday is in the way
+for r, first, last in (("2026-11-12T08:30", "2026-11-11", "2026-11-11"), ("2026-11-12T16:00", "2026-11-11", "2026-11-12"), ("2026-11-16T08:30", "2026-11-12", "2026-11-12"),
+        ("2026-11-16T16:00", "2026-11-15", "2026-11-16"), ("2026-11-27T08:30", "2026-11-25", "2026-11-25")):
+    assert list(map(str, D.report_days({"next": dt.datetime.fromisoformat(r).replace(tzinfo=NY).timestamp()}))) == [first, last], r
+kept, rows = json.load(open(M.STATE)), J(); sid = next(k for k in kept if kept[k].get("in_price"))
+for change, line in (({}, "רק תזכורת"), ({"style": "swing"}, "3,636 עסקאות"), (None, None)):   # a long-term plan, a swing plan, and one he was told not to enter
+    st = json.loads(json.dumps(kept)); st[sid]["sc"].update(change or {})
+    if change is None: del st[sid]["in_price"]
+    json.dump(st, open(M.STATE, "w")); reports(TSLA="2026-11-12"); b = json.load(open(E.OUT)); b["TSLA"]["next"] = at("2026-11-12", 8); json.dump(b, open(E.OUT, "w"))
+    walk("2026-11-10T15:15", "2026-11-11T12:00", D.main); m = [x for x in SENT if x[0] == "📅"]; assert len(m) == bool(line), m   # the dip rule buys MU on these days, which is another matter
+    if line: assert "דוח כספי ב-12.11 (משוער), מחר" in m[0] and "עד יום ד' 11.11 ב-23:00" in m[0] and line in m[0], m[0]
+json.dump(kept, open(M.STATE, "w")); json.dump(rows, open(M.JOURNAL, "w")); os.remove(D.OUT)
+walk("2026-11-25T10:00", "2026-11-25T10:00", M.main); assert "TSLA" in json.load(open(E.OUT))   # the analysis is old by now, but the trade was still open
+
 # 4. breakouts on short candles lost money in the test: one message, never "enter", and no score
 os.remove(f"{tmp}/analysis/TSLA.json"); B = FEED["BTC"]; B[dt.date(2026, 11, 10)] = (40000, 42000, 39900, 41000)
 plan("BTC", "crypto", "15m", 40500, 39500, [43000, 44000], "2026-11-10T00:00:00+00:00")

@@ -4,6 +4,7 @@ The tested dip rule (tools/strong-dip-finder) inside the alerts. Runs right afte
   1. follows his open limit orders and dip trades: filled, stop, time to sell
   2. once a day for stocks (after the US close) and once for coins (after midnight UTC) looks for a new setup
   3. writes monitor/dip.json for the site ("עסקת היום")
+  4. a day before a company report, tells him about every open stock trade: also the approved plans of monitor.py, because the calendar is here
 Telegram gets a message only when there is something to do. No setup, no message.
 
 The rule itself is not touched here; its numbers are in tools/strong-dip-finder/references/evidence.md. What was added is what he can
@@ -103,6 +104,31 @@ def follow(sid, st, state, journal, now, cache):
     if first: finish(first["open"], f"🔔 {key}: למכור עכשיו")
 
 
+# ---------- a company report is coming, and he may be in the trade ----------
+def report_days(e):
+    """(from which day to tell him, the last day he can still sell before the report). A day before it, or earlier when Shabbat or a holiday is in the way."""
+    r = dt.datetime.fromtimestamp(e["next"], M.NY); last = r.date() - DAY * (r.hour < 16)   # after the close of that day, or before its opening
+    while last.weekday() > 4 or str(last) in K.HOLIDAYS or blocked("stock", last, sell=True): last -= DAY
+    return min(r.date() - DAY, last), last
+
+def before_report(sid, st, e, now, cache):
+    """Once for every report: he decides whether to stay in. The numbers in the message are from the test (rules.json: tested.report)."""
+    c = st["sc"]; dip = sid.startswith("DIP|"); d = events.days_to_report(e)
+    if c["kind"] != "stock" or st.get("sell") or d is None or d > 10 or M.is_shabbat(): return
+    first, last = report_days(e); day = str(dt.datetime.fromtimestamp(e["next"], M.NY).date())
+    if st.get("told") == day or not opens("stock", first) <= now < closes("stock", last): return
+    price = M.data_for({**c, "entry_tf": "15m"}, cache)[2]; end = closes("stock", last).astimezone(M.IL)
+    t = M.RULES.get("tested", {}).get("report", {}).get("dip" if dip else "swing")
+    st["told"] = day
+    M.send("\n".join([f"📅 {c['key']}: דוח כספי ב-{events.report_text(e)}", f"אם אתה בעסקה, אפשר למכור לפניו עד יום {WEEKDAY[end.weekday()]} {end.day}.{end.month} ב-{end:%H:%M}",
+        f"מכירה לפי המחיר האחרון ({M.fmt(price)}): {M.usd(M.pnl('stock', st['qty'], st.get('in_price', st['trig_price']), price, dip))}",
+        f"הסטופ ({M.fmt(c['stop'])}) לא תמיד מגן: אחרי דוח המניה יכולה להיפתח מתחתיו",
+        *(["בטווח ארוך תמיד יש דוחות בדרך, אז זו רק תזכורת"] if c.get("style") == "long" else
+          [f"בבדיקה על {t[0]:,} עסקאות כאלה" + (" בלבד" if t[0] < 100 else "") + ":", f"• מכרו לפני הדוח: {t[1]}% הצלחה, {M.usd(t[2])} לעסקה, ההפסד הגדול ${t[3]}",
+           f"• נשארו: {t[4]}% הצלחה, {M.usd(t[5])} לעסקה, ההפסד הגדול ${t[6]}"] if t else []),
+        "מכרת? רשום את המחיר בדף התוצאות", f"{M.SITE}#{c['key']}"]), sid)
+
+
 # ---------- is there a new setup? ----------
 def scan(kind, book, state, journal, now, EV):
     day = last_candle(kind, now); old = book.get(kind, {})
@@ -153,6 +179,10 @@ def main():
     # one broken symbol or one bad answer must not stop the rest
     for sid in [k for k in state if k.startswith("DIP|")]:
         try: follow(sid, state[sid], state, journal, now, cache)
+        except Exception as e: print(f"{sid}: {type(e).__name__}: {e}")
+    for sid, st in state.items():
+        if sid == "_queue" or st.get("status") != "triggered" or not (sid.startswith("DIP|") or st.get("in_price")): continue   # open trades: bought by the dip rule, or approved
+        try: before_report(sid, st, EV.get(st["sc"]["key"]), now, cache)
         except Exception as e: print(f"{sid}: {type(e).__name__}: {e}")
     for kind in ("stock", "crypto"):
         try: scan(kind, book, state, journal, now, EV)
