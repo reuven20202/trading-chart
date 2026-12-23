@@ -3,7 +3,7 @@
  "cik": 1045810,
  "company": "NVIDIA CORP",
  "source": "SEC EDGAR XBRL company facts",
- "fetched": "2026-12-22T11:56+00:00",
+ "fetched": "2026-12-23T11:55+00:00",
  "quarters": [
   {
    "end": "2025-01-26",
@@ -92,13 +92,13 @@
  },
  "insiders": {
   "days": 90,
-  "form4_checked": 17,
+  "form4_checked": 16,
   "open_market_buys": 0,
   "buyers": 0,
   "buy_value_usd": 0,
-  "open_market_sells": 22,
+  "open_market_sells": 19,
   "sellers": 3,
-  "sell_value_usd": 16282541,
+  "sell_value_usd": 9496008,
   "largest_buys": [],
   "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."
  }
