@@ -300,5 +300,16 @@
   "stop": 0.7725,
   "t1": 0.7849,
   "outcome": "cancelled"
+ },
+ {
+  "id": "BNB|2026-12-23T09:53:09+00:00|1",
+  "key": "BNB",
+  "kind": "crypto",
+  "side": "bear",
+  "published": "2026-12-23T09:53:09+00:00",
+  "entry": 445.4,
+  "stop": 451.9,
+  "t1": 440.9,
+  "outcome": "cancelled"
  }
 ]
