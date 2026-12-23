@@ -472,5 +472,17 @@
   "tf": "15m",
   "ok": false,
   "tgt": 139.9
+ },
+ {
+  "id": "NVDA|2026-12-23T19:55:40+00:00|1",
+  "key": "NVDA",
+  "kind": "stock",
+  "side": "bear",
+  "tf": "15m",
+  "published": "2026-12-23T19:55:40+00:00",
+  "entry": 136.5,
+  "stop": 138.55,
+  "t1": 133.86,
+  "outcome": "cancelled"
  }
 ]
