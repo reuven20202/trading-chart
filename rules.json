@@ -10,5 +10,5 @@
  "max_consecutive_losses": 2,
  "pause_hours_after_streak": 24,
  "max_weekly_loss_usd": 60,
- "_discipline_note": "Circuit breaker: after N losses in a row, or once the week's net loss (Sun-Sat, Israel time) reaches the limit, entry alerts say not to enter."
+ "_discipline_note": "Circuit breaker: after N losses in a row, or once the week's net loss (Sun-Sat, Israel time) reaches the limit, the site's card says not to enter. Trades he deleted on the results page don't count; Telegram only reminds him to check."
 }

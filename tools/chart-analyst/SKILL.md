@@ -72,7 +72,7 @@ It replays the same plan shape (risk in ATR units, same reward:risk) on every pa
 
 Holding time for the earnings rule: day = the same session, swing = about 3 weeks, long = the whole plan. For long, set entry_tf "1d" (alerts don't watch weekly candles).
 
-**Discipline:** monitor.py pauses entry alerts (🟡 message) after `max_consecutive_losses` losses in a row or when the week's loss reaches `max_weekly_loss_usd` (rules.json). Mention an active pause in the summary.
+**Discipline:** the break after `max_consecutive_losses` losses in a row or `max_weekly_loss_usd` (rules.json) is decided only by the site's "enter or not" card, from the trades he really took (deleted trades don't count). monitor/journal.json holds every plan, so never state from it that he is in a break; tell him to check the card.
 
 **When he has a concrete trade idea** (entry, stop, target): run `trader-timemachine` for the odds of target vs. stop, and `position-sizer` for the size on his $1,000 demo account with his risk rules.
 

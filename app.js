@@ -1022,7 +1022,31 @@ const TF_HE = { '15m': 'רבע שעה', '1h': 'שעה', '4h': '4 שעות', '1d'
 const TF_S = { '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
 const MAX_AGE_H = { '15m': 24, '1h': 24, '4h': 120, '1d': 336 };   // after this an analysis is too old to act on
 const FRESH_R = 0.25;
-const TRACK = { id: '', at: 0, busy: false, st: null, pause: null, stateOk: false };
+const TRACK = { id: '', at: 0, busy: false, st: null, journal: null, rules: null, stateOk: false };
+// His discipline break (rules.json), counted from HIS trades: the ones he deleted on the results page ("לא נכנסתי") don't count,
+// and a trade he recorded counts by his own result. Read on every render, so deleting a trade there changes the answer here.
+function myPause(journal, rules, gone, fills, now = Date.now()) {
+  const R = { max_consecutive_losses: 2, pause_hours_after_streak: 24, max_weekly_loss_usd: 60, ...rules }, off = new Set(gone);
+  const closed = (journal || []).filter(j => j.side === 'bull' && !off.has(j.id)).map(j => {
+    const v = fills[j.id], at = Date.parse(j.closed || v && v.at || j.triggered || j.published);
+    if (!v) return { at, res: j.outcome, pnl: j.pnl || 0 };
+    if (v.x == null) return { at, res: 'open', pnl: 0 };
+    const pnl = (v.x - v.e) * v.q - (v.fee || 0);
+    return { at, res: pnl > 0 ? 'win' : 'loss', pnl };
+  }).filter(j => j.res === 'win' || j.res === 'loss').sort((a, b) => b.at - a.at);   // newest first
+  const w = closed.findIndex(j => j.res === 'win'), n = w < 0 ? closed.length : w;
+  if (R.max_consecutive_losses && n >= R.max_consecutive_losses) {
+    const until = closed[0].at + R.pause_hours_after_streak * 3600000;
+    if (now < until) {
+      const d = new Date(until), p = x => String(x).padStart(2, '0');
+      return `${n} הפסדים ברצף. הפסקה עד ${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+  }
+  const sun = new Date(now); sun.setHours(0, 0, 0, 0); sun.setDate(sun.getDate() - sun.getDay());
+  const wk = closed.filter(j => j.at >= sun.getTime()).reduce((a, j) => a + j.pnl, 0);
+  return R.max_weekly_loss_usd && wk <= -R.max_weekly_loss_usd ? `הפסד שבועי של $${Math.abs(wk).toFixed(0)} (המגבלה $${R.max_weekly_loss_usd}). הפסקה עד יום ראשון` : null;
+}
+const lsJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const bullOf = a => { const i = (a && a.scenarios || []).findIndex(s => s.side === 'bull' && s.entry && s.stop && (s.entry_op || 'above') === 'above'); return i < 0 ? null : { ...a.scenarios[i], i, tf: a.scenarios[i].entry_tf || '4h' }; };
 
 // what already happened to the scenario since it was published
@@ -1050,8 +1074,8 @@ async function refreshTrack(force) {
   else if (TRACK.busy || (!force && !newCandle && now - TRACK.at < 60)) return;
   TRACK.busy = true; TRACK.at = now;
   const upd = Date.parse(a.updated) / 1000;
-  const [mon, bars] = await Promise.all([
-    fetch(`https://raw.githubusercontent.com/${REPO}/main/monitor/state.json?v=${Math.floor(now / 60)}`).then(r => r.ok ? r.json() : null).catch(() => null),
+  const raw = p => fetch(`https://raw.githubusercontent.com/${REPO}/main/${p}?v=${Math.floor(now / 60)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [mon, journal, rules, bars] = await Promise.all([raw('monitor/state.json'), raw('monitor/journal.json'), raw('rules.json'),
     sym.kind !== 'crypto' ? null : (async () => {
       for (const base of BN_REST) try {
         const r = await fetch(`${base}/api/v3/klines?symbol=${sym.binance}&interval=${sc.tf}&startTime=${Math.floor((upd - sec) * 1000)}&limit=1000`);
@@ -1060,9 +1084,11 @@ async function refreshTrack(force) {
       return null;
     })(),
   ]);
+  if (journal) TRACK.journal = journal;
+  if (rules) TRACK.rules = rules;
   if (TRACK.id !== id) return;
   TRACK.busy = false;
-  TRACK.stateOk = !!mon; TRACK.pause = mon && mon._pause || null;
+  TRACK.stateOk = !!mon;
   if (sym.kind === 'crypto') TRACK.st = bars ? replay(bars, sc, upd, Date.now() / 1000) : null;
   else {   // stocks: the server checks the candles every 15 minutes
     const m = mon && mon[`${id}|${sc.i}`];
@@ -1106,7 +1132,9 @@ function decide() {
   ];
   if (trig) checks.push([near, near ? 'המחיר עדיין קרוב לנקודת הכניסה' : `המחיר כבר ברח: ${fmt(price)}`]);
   if (price <= sc.stop) return { c: 'no', t: 'לא להיכנס', why: `המחיר (${fmt(price)}) נמצא מתחת לסטופ (${fmt(sc.stop)}).`, next: trig ? again : `חכה. התוכנית חוזרת להיות רלוונטית רק אם נר של ${tfn} נסגר מעל ${fmt(sc.entry)}.`, checks };
-  if (TRACK.pause) return { c: 'no', t: 'לא להיכנס', why: `הפסקה לפי כללי המשמעת שלך: ${TRACK.pause}.`, next: 'חכה לסוף ההפסקה.', checks };
+  if (!TRACK.journal) return { c: 'no', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם אתה בהפסקה אחרי הפסדים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.', checks };
+  const pause = myPause(TRACK.journal, TRACK.rules, lsJson('notTaken', []), lsJson('fills', {}));
+  if (pause) return { c: 'no', t: 'לא להיכנס', why: `הפסקה לפי כללי המשמעת שלך: ${pause}.`, next: 'חכה לסוף ההפסקה. לא נכנסת לעסקאות האלה? מחק אותן בדף התוצאות.', checks };
   if (!rrOk && !cap) return { c: 'no', t: 'לא להיכנס', why: b.q === 0 ? 'הסיכון שהגדרת קטן מדי בשביל העסקה הזו.' : 'הרווח האפשרי קטן מדי לעומת הסיכון.', next: again, checks };
   if (!trig) {
     if (!rrOk) return { c: 'no', t: 'לא להיכנס', why: `הקנייה עוד לא אושרה, וגם במחיר ${fmt(sc.entry)} הרווח האפשרי קטן מדי לעומת הסיכון.`,

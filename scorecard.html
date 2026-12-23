@@ -108,7 +108,7 @@ document.addEventListener('submit', ev => {
   const g = n => { const t = fm.elements[n].value.trim(); return t === '' ? null : +t; }, e = g('e'), q = g('q'), x = g('x'), fee = g('fee');
   const er = fm.querySelector('.err');
   if (!(e > 0) || !(q > 0) || (x != null && !(x > 0)) || (fee != null && !(fee >= 0))) { er.textContent = 'צריך למלא מחיר כניסה וכמות, במספרים גדולים מאפס.'; er.hidden = false; return; }
-  saveFill(fm.dataset.fill, { e, q, x, auto: fee == null, fee: fee ?? (x == null ? null : +autoFee(fm.dataset.kind, e, x, q).toFixed(4)) });
+  saveFill(fm.dataset.fill, { e, q, x, at: x == null ? null : (fills()[fm.dataset.fill] || {}).at || new Date().toISOString(), auto: fee == null, fee: fee ?? (x == null ? null : +autoFee(fm.dataset.kind, e, x, q).toFixed(4)) });
 });
 document.addEventListener('click', e => {
   const c = e.target.closest('[data-clear]'); if (c) return saveFill(c.dataset.clear, null);

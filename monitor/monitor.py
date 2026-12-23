@@ -221,7 +221,8 @@ def _send(text):
 
 
 def discipline_pause(journal):
-    """Return a Hebrew reason to skip new entries (drawdown circuit breaker), or None."""
+    """Losing streak / weekly loss over ALL plans, or None. Only a reminder in the entry alert: which trades he really took
+    is known only in his browser, so the site's "enter or not" card (myPause in app.js) decides the real break."""
     closed = sorted([j for j in journal if j.get("outcome") in ("win", "loss") and j.get("side") == "bull" and j.get("closed")],
                     key=lambda j: j["closed"])
     streak, last_close = 0, None
@@ -356,7 +357,7 @@ def main():
         del state[sid]
 
     pause = discipline_pause(journal)
-    if pause: print("discipline pause:", pause)
+    if pause: print("losing streak over all plans:", pause)
     for sid, st in state.items():
         if st["status"] in ("done", "stopped", "cancelled") or "sc" not in st: continue
         c = st["sc"]; key, kind, tf = c["key"], c["kind"], c["entry_tf"]
@@ -381,11 +382,7 @@ def main():
                 journal.append({"id": sid, "key": key, "kind": kind, "side": c["side"], "published": c["published"],
                                 "triggered": iso(hit["t"]), "entry": P, "stop": S, "t1": (T or [None])[0],
                                 "qty": q, "outcome": "open"})
-                if bull and pause:
-                    jj = jget(journal, sid)
-                    if jj: jj["discipline_pause"] = True
-                    send(f"🟡 {key}: הטריגר הופעל ({fmt(P)}), אבל לפי כללי המשמעת לא נכנסים עכשיו\n{pause}\n{link}")
-                elif bull and not is_shabbat() and not entry_check(st, price)[0]:
+                if bull and not is_shabbat() and not entry_check(st, price)[0]:
                     # the trigger candle closed, but the price already ran away (or fell to the stop): don't chase
                     _, why, lim = entry_check(st, price)
                     st["stale"] = True
@@ -404,6 +401,7 @@ def main():
                     else:
                         lines += [f"יציאה ברווח: {fmt(T[0])}" if T else "", f"יציאה בהפסד: {fmt(S)}",
                                   f"⚠️ לא עובר את הכללים: גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}"]
+                    if pause: lines.append("⚠️ היו הפסדים בתוכניות האחרונות. אם נכנסת אליהן, בדוק באתר אם אתה בהפסקה")
                     send("\n".join(l for l in lines if l) + f"\n{link}", sid, "entry")
                 else:
                     send(f"🔴 {key}: לצאת אם אתה בפנים\nנשבר {fmt(E)} (סגירה {fmt(P)})\n{link}", sid, "exit_warn")
@@ -486,7 +484,6 @@ def main():
     # finished scenarios of old analyses can go
     for sid in list(state):
         if sid not in live and state[sid].get("status") != "triggered": del state[sid]
-    if pause: state["_pause"] = pause   # the site's "enter or not" card reads it
     if queued or QUEUE:
         state["_queue"] = queued + QUEUE
     if json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True) != before:
