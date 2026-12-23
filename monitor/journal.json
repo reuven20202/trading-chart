@@ -289,5 +289,16 @@
   "stop": 451.0,
   "t1": 445.4,
   "outcome": "expired"
+ },
+ {
+  "id": "XRP|2026-12-23T10:47:15+00:00|0",
+  "key": "XRP",
+  "kind": "crypto",
+  "side": "bull",
+  "published": "2026-12-23T10:47:15+00:00",
+  "entry": 0.777,
+  "stop": 0.7725,
+  "t1": 0.7849,
+  "outcome": "cancelled"
  }
 ]
