@@ -4,7 +4,7 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798058607,
+  "dates_at": 1798061437,
   "news": [
    {
     "t": 1798054042,
@@ -33,39 +33,39 @@
   ],
   "news_at": 1798058607
  },
- "BIIB": {
-  "next": 1801747800,
-  "sure": true,
-  "last": null,
+ "ANET": {
+  "next": 1802206800,
+  "sure": false,
+  "last": 1793739600,
   "fund": false,
-  "dates_at": 1798058607,
+  "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798037143,
-    "title": "Update: Biogen, Novartis Violated EU Competition Rules, Italian Regulator Says",
-    "url": "https://finance.yahoo.com/healthcare/articles/biogen-novartis-violated-eu-competition-144543754.html",
-    "src": "MT Newswires",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
-   {
-    "t": 1797939577,
-    "title": "Piper Sandler Adjusts Price Target on Biogen to $383 From $305, Maintains Overweight Rating",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/piper-sandler-adjusts-price-target-113937740.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
+    "t": 1798027380,
+    "title": "Jim Cramer says 2 must-own tech stocks offer investors a double win",
+    "url": "https://finance.yahoo.com/technology/articles/jim-cramer-says-2-must-120300946.html",
+    "src": "TheStreet",
+    "tag": null,
     "look": false
    },
    {
-    "t": 1797611583,
-    "title": "Eisai opts for father-son succession route in new CEO appointment",
-    "url": "https://finance.yahoo.com/healthcare/articles/eisai-opts-father-son-succession-163303045.html",
-    "src": "Pharmaceutical Technology",
-    "tag": "הנהלה",
+    "t": 1797924087,
+    "title": "Jim Cramer Sees More Upside In CSCO, ANET Stocks After More Than 70% Rally This Year — Why This Strategist Is Buying Cisco For 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-sees-more-upside-072127346.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798052400,
+    "title": "2 Sectors Poised for a Boom in 2027 With 4 Top-Ranked Stocks to Buy",
+    "url": "https://finance.yahoo.com/technology/articles/2-sectors-poised-boom-2027-190000629.html",
+    "src": "Zacks",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798061437
  },
  "BNB": {
   "news": [
@@ -122,7 +122,7 @@
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798058607,
+  "dates_at": 1798061437,
   "news": [
    {
     "t": 1798034640,
@@ -135,30 +135,12 @@
   ],
   "news_at": 1798058607
  },
- "CRL": {
-  "next": 1802871000,
-  "sure": false,
-  "last": 1793799000,
-  "fund": false,
-  "dates_at": 1798058607,
-  "news": [
-   {
-    "t": 1797885480,
-    "title": "Preclinical CRO Market Forecast to Grow from $6.3 Billion (2026) to $10.9 Billion by 2033, Profiling Charles River Laboratories, Eurofins Scientific, WuXi AppTec & 7 Other Key Players",
-    "url": "https://finance.yahoo.com/healthcare/articles/preclinical-cro-market-forecast-grow-203800219.html",
-    "src": "GlobeNewswire",
-    "tag": "תחזית",
-    "look": false
-   }
-  ],
-  "news_at": 1798058607
- },
  "CRWD": {
   "next": 1803994200,
   "sure": false,
   "last": 1795440600,
   "fund": false,
-  "dates_at": 1798058607,
+  "dates_at": 1798061437,
   "news": [
    {
     "t": 1797972663,
@@ -221,7 +203,7 @@
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798058607,
+  "dates_at": 1798061437,
   "news": [
    {
     "t": 1797957937,
@@ -255,7 +237,7 @@
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798058607,
+  "dates_at": 1798061437,
   "news": [
    {
     "t": 1798053420,
@@ -284,12 +266,38 @@
   ],
   "news_at": 1798058607
  },
+ "RVTY": {
+  "next": 1801488600,
+  "sure": false,
+  "last": 1793712600,
+  "fund": false,
+  "dates_at": 1798061437,
+  "news": [
+   {
+    "t": 1797933741,
+    "title": "Revvity Stock: Is RVTY Outperforming the Healthcare Sector?",
+    "url": "https://finance.yahoo.com/healthcare/articles/revvity-stock-rvty-outperforming-healthcare-100221884.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797639002,
+    "title": "Revvity: 3 Key Takeaways for Long-Term Investors",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/revvity-3-key-takeaways-long-001002444.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798061437
+ },
  "SN": {
   "next": 1802266200,
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798058607,
+  "dates_at": 1798061437,
   "news": [
    {
     "t": 1797971649,
@@ -352,7 +360,7 @@
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798058607,
+  "dates_at": 1798061437,
   "news": [
    {
     "t": 1798050972,
