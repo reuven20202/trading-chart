@@ -181,27 +181,6 @@
   },
   "status": "cancelled"
  },
- "IREN|2026-12-22T04:09:14+00:00|0": {
-  "hit": [],
-  "near": false,
-  "sc": {
-   "entry": 14.6,
-   "entry_op": "above",
-   "entry_tf": "4h",
-   "key": "IREN",
-   "kind": "stock",
-   "published": "2026-12-22T04:09:14+00:00",
-   "side": "bull",
-   "stop": 13.8,
-   "symbol": "IREN",
-   "targets": [
-    16.74,
-    17.18
-   ],
-   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea \u05d4\u05d4\u05ea\u05e0\u05d2\u05d3\u05d5\u05ea \u05d1-4 \u05e9\u05e2\u05d5\u05ea"
-  },
-  "status": "cancelled"
- },
  "IREN|2026-12-22T04:09:14+00:00|1": {
   "hit": [],
   "near": true,
@@ -226,6 +205,48 @@
   "status": "triggered",
   "trig_price": 12.219900131225586,
   "trig_t": 1797940800
+ },
+ "IREN|2026-12-23T15:00:34+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 12.32,
+   "entry_op": "above",
+   "entry_tf": "15m",
+   "key": "IREN",
+   "kind": "stock",
+   "published": "2026-12-23T15:00:34+00:00",
+   "side": "bull",
+   "stop": 12.12,
+   "symbol": "IREN",
+   "targets": [
+    12.62,
+    12.81
+   ],
+   "title": "\u05dc\u05d5\u05e0\u05d2 \u05ea\u05d5\u05da-\u05d9\u05d5\u05de\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea 12.32"
+  },
+  "status": "waiting"
+ },
+ "IREN|2026-12-23T15:00:34+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 11.83,
+   "entry_op": "below",
+   "entry_tf": "15m",
+   "key": "IREN",
+   "kind": "stock",
+   "published": "2026-12-23T15:00:34+00:00",
+   "side": "bear",
+   "stop": 12.12,
+   "symbol": "IREN",
+   "targets": [
+    11.47,
+    11.22
+   ],
+   "title": "\u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4: \u05e9\u05d1\u05d9\u05e8\u05ea 11.84"
+  },
+  "status": "cancelled"
  },
  "SOL|2026-12-22T13:07:11+00:00|0": {
   "hit": [],
