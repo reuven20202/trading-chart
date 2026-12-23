@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "ANET": {
   "next": 1802206800,
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "CDW": {
   "next": 1801661400,
@@ -133,7 +133,7 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "CRWD": {
   "next": 1803994200,
@@ -167,7 +167,7 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "DOGE": {
   "news": [
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "IREN": {
   "next": 1801774800,
@@ -206,6 +206,14 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798042596,
+    "title": "An IREN Stock Plunge Is Taking Shares Near 52-Week Lows: How to Play IREN Here",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-stock-plunge-taking-shares-161636473.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1797957937,
     "title": "How to Play IREN Stock on Its Managed-Services Win",
     "url": "https://finance.yahoo.com/markets/stocks/articles/play-iren-stock-managed-services-164537327.html",
@@ -214,23 +222,15 @@
     "look": false
    },
    {
-    "t": 1798058333,
-    "title": "Wall Street Sees 339% Upside for IREN Despite Funding Risks",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-sees-339-upside-203853657.html",
-    "src": "GuruFocus.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798040442,
-    "title": "IREN Has Ugly Balance-Sheet Headlines and Loud Critics—I’m Buying Anyway",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-ugly-balance-sheet-headlines-154042267.html",
-    "src": "24/7 Wall St.",
+    "t": 1798063778,
+    "title": "IREN (IREN) Dropped, What Is Behind Its Latest Update?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-iren-dropped-behind-latest-220938098.html",
+    "src": "Simply Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "NVDA": {
   "next": 1803502800,
@@ -240,31 +240,31 @@
   "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798061644,
-    "title": "Wall Street veteran issues warning on buying the AI stock dip",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-veteran-issues-warning-213404840.html",
-    "src": "TheStreet",
+    "t": 1798062698,
+    "title": "‘Big Short’ Investor Michael Burry Goes Long AVGO After Quick NVDA Exit: Says Broadcom Is ‘A Natural Winner’ As Nvidia Reign Fades",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-michael-burry-215138875.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798061401,
-    "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
-    "src": "Reuters",
+    "t": 1798062639,
+    "title": "US, China agree to extend trade truce for another 6 months, Treasury Sec. Bessent says",
+    "url": "https://finance.yahoo.com/economy/policy/article/us-china-agree-to-extend-trade-truce-for-another-6-months-treasury-sec-bessent-says-215039753.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798060304,
-    "title": "Uniserve Communications Gets TSXV Approval for CA$4 Million Loan From 369 Terminal",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/uniserve-communications-gets-tsxv-approval-211144182.html",
+    "t": 1798062238,
+    "title": "Freedom Holding Plans $400 Million Nvidia Equipment Order for Kazakhstan AI Push",
+    "url": "https://finance.yahoo.com/technology/ai/articles/freedom-holding-plans-400-million-214358622.html",
     "src": "MT Newswires",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "SOL": {
   "news": [
@@ -353,7 +353,7 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "TSLA": {
   "next": 1801083600,
@@ -371,23 +371,23 @@
     "look": true
    },
    {
+    "t": 1798061404,
+    "title": "Tom Lee Calls Tesla a ‘Granny Shot’ After Elon Musk Predicts Used Model S, X Could Outprice New Ones",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tom-lee-calls-tesla-granny-213004583.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798058834,
     "title": "Tesla delivers first Cybercab to private buyer",
     "url": "https://finance.yahoo.com/technology/articles/tesla-delivers-first-cybercab-private-204714439.html",
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798053300,
-    "title": "SpaceX Stock Gets a Boost as Dan Ives Raises Price Target After Starship’s First Full Recovery",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-stock-gets-boost-dan-191500414.html",
-    "src": "TipRanks",
-    "tag": "אנליסטים",
-    "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  },
  "XRP": {
   "news": [
@@ -416,6 +416,6 @@
     "look": false
    }
   ],
-  "news_at": 1798062339
+  "news_at": 1798065946
  }
 }
