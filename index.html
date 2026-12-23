@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261222-7">
+<link rel="stylesheet" href="style.css?v=20261223-9">
 </head>
 <body data-tab="chart">
 <!-- icons: one line set (Lucide, ISC license), self-hosted so nothing extra loads -->
@@ -30,39 +30,45 @@
   <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
 </svg>
-<header class="top">
+<header class="top" id="top">
+  <div class="quote">
+    <div class="qMain"><b id="symTitle">—</b><span id="lastPrice" class="price">—</span><span id="chg" class="chg"></span></div>
+    <div class="qSub"><span id="chgRef"></span><span id="live" class="live" title="מצב חיבור">●</span></div>
+  </div>
+  <button id="favBtn" class="fav" type="button" aria-pressed="false" aria-label="הוסף למועדפים" title="הוסף למועדפים"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button>
   <form id="searchForm" class="search" autocomplete="off">
     <div class="sbox">
       <input id="symInput" type="search" enterkeyhint="search" autocapitalize="characters" autocorrect="off" spellcheck="false"
-        placeholder="חפש מניה, ETF או קריפטו: סמל או שם חברה" aria-label="חיפוש סמל"
+        placeholder="סמל או שם: TSLA, אפל, ביטקוין" aria-label="חיפוש סמל"
         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
       <ul id="sugg" class="sugg" role="listbox" hidden></ul>
     </div>
     <button type="submit">פתח</button>
   </form>
-  <div class="quote">
-    <b id="symTitle">—</b>
-    <span id="lastPrice" class="price">—</span>
-    <span id="chg" class="chg"></span>
-    <span id="live" class="live" title="מצב חיבור">●</span>
-    <button id="favBtn" class="fav" type="button" aria-pressed="false" aria-label="הוסף למועדפים" title="הוסף למועדפים"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button>
-  </div>
-  <a href="scorecard.html" class="icon scoreLink" aria-label="ציונים" title="ציונים: כמה הניתוחים מדויקים"><svg class="ic" aria-hidden="true"><use href="#i-score"/></svg></a>
-  <button id="settingsBtn" class="icon" aria-label="הגדרות" title="הגדרות"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></button>
+  <button id="searchBtn" class="icon" type="button" aria-expanded="false" aria-controls="searchForm" aria-label="חיפוש מניה או מטבע"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+  <a href="scorecard.html" class="icon scoreLink" aria-label="תוצאות" title="תוצאות: כמה זה באמת מצליח"><svg class="ic" aria-hidden="true"><use href="#i-score"/></svg></a>
+  <button id="settingsBtn" class="icon" type="button" aria-label="הגדרות" title="הגדרות"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></button>
 </header>
 
 <nav class="chips" id="watch" aria-label="מועדפים"></nav>
 
-<div class="bar">
-  <div class="seg" id="tfs"></div>
-  <div class="seg" id="toggles"></div>
+<div class="bar" id="bar">
+  <div class="seg" id="tfs" role="group" aria-label="גודל הנר"></div>
+  <button id="indBtn" class="icon" type="button" aria-expanded="false" aria-controls="toggles" aria-label="מה להציג על הגרף"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+  <div class="seg" id="toggles" role="group" aria-label="מה להציג על הגרף"></div>
 </div>
 
-<section id="decision" class="decision" aria-label="להיכנס או לא" hidden></section>
-
 <main class="layout">
+  <section id="decision" class="decision" aria-label="להיכנס או לא" hidden></section>
+
   <section class="chartWrap">
     <div id="chart"></div>
     <div id="legend" class="legend"></div>
@@ -70,14 +76,15 @@
   </section>
 
   <aside class="panel" id="panel">
+    <section id="today" class="today" aria-label="עסקת היום"></section>
     <div class="ask">
       <select id="askStyle" aria-label="סוג ניתוח">
-        <option value="swing">סווינג (ימים עד שבועות)</option>
-        <option value="day">מסחר יומי</option>
-        <option value="long">טווח ארוך (חודשים)</option>
+        <option value="swing">סווינג (שבועות)</option>
+        <option value="day">יומי (לתרגול)</option>
+        <option value="long">חודשים</option>
       </select>
       <select id="askDepth" aria-label="עומק הניתוח">
-        <option value="quick">מהיר (חצי מהצריכה)</option>
+        <option value="quick">מהיר</option>
         <option value="full">מלא (כל הכלים)</option>
       </select>
       <button id="askBtn"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>נתח עכשיו עם Claude</button>
@@ -94,6 +101,7 @@
         <div class="meta" id="anaMeta"></div>
       </div>
       <h2 id="headline"></h2>
+      <p id="headRest" class="headRest"></p>
       <div class="meter"><span id="meterFill"></span></div>
       <div class="meterLbl"><span>דובי</span><span>ניטרלי</span><span>שורי</span></div>
       <h3>תרחישים</h3>
@@ -121,7 +129,7 @@
     <details class="alerts">
       <summary><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>התראות מחיר</summary>
       <form id="alertForm" class="row">
-        <input id="alertPrice" type="number" step="any" inputmode="decimal" placeholder="מחיר">
+        <input id="alertPrice" type="number" step="any" inputmode="decimal" placeholder="מחיר" aria-label="מחיר להתראה">
         <button type="submit">הוסף</button>
       </form>
       <ul id="alertList"></ul>
@@ -175,23 +183,27 @@
       <label>עמלת קריפטו לכל צד (%)<input id="sFee" type="number" step="any" inputmode="decimal"></label>
       <label>יחס סיכוי-סיכון מינימלי<input id="sMinRR" type="number" step="any" inputmode="decimal"></label>
     </div>
-    <div class="row end">
+    <div class="row end stick">
       <button value="cancel" class="ghost">ביטול</button>
       <button value="save" id="saveSettings">שמור</button>
     </div>
   </form>
 </dialog>
 
-<nav class="tabs" role="tablist" aria-label="תצוגה">
-  <button type="button" role="tab" data-tab-btn="chart" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-candles"/></svg>גרף</button>
-  <button type="button" role="tab" data-tab-btn="ana" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>ניתוח</button>
-  <button type="button" role="tab" data-tab-btn="plan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>תוכנית<span class="pip" aria-hidden="true"></span></button>
+<nav class="tabs" aria-label="תצוגה">
+  <div role="tablist">
+    <button type="button" role="tab" data-tab-btn="chart" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-candles"/></svg>גרף</button>
+    <button type="button" role="tab" data-tab-btn="ana" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>ניתוח</button>
+    <button type="button" role="tab" data-tab-btn="plan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>תוכנית</button>
+    <button type="button" role="tab" data-tab-btn="today" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>עסקת היום<span class="pip" aria-hidden="true"></span></button>
+  </div>
+  <a href="scorecard.html"><svg class="ic" aria-hidden="true"><use href="#i-score"/></svg>תוצאות</a>
 </nav>
 
 <footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · נתונים: Binance, Finnhub, Twelve Data</footer>
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
 <script src="sync.js?v=20261222-7"></script>
-<script src="app.js?v=20261223-3"></script>
+<script src="app.js?v=20261223-9"></script>
 </body>
 </html>

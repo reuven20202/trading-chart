@@ -1,13 +1,13 @@
 /* ---------- theme tokens: dark is the default, light via <html data-theme="light"> ---------- */
 :root,[data-theme=dark]{
   --bg:#0f1115;--card:#161a22;--card2:#1b1f29;--line:#242a36;--ink:#e3e7ee;--ink2:#c9cfda;--mute:#8b93a3;
-  --up:#26a69a;--dn:#ef5350;--acc:#2962ff;--on-acc:#fff;--warn:#ffb300;--sel:#1b2540;
+  --up:#26a69a;--dn:#ef5350;--acc:#2962ff;--acc-ink:#8fb0ff;--on-acc:#fff;--warn:#ffb300;--sel:#1b2540;
   --ok-bg:#123d36;--ok-ink:#5ee0cf;--bad-bg:#4a1b1b;--bad-ink:#ff8a87;--neu-bg:#2b2f3a;--neu-ink:#c7cdd8;--info-ink:#c9d6ff;
   --plan-bg:#141b2e;--track:#222837;--meter-mid:#555b68;--tag-e:#7aa2ff;--shadow:#000a;
   color-scheme:dark}
 [data-theme=light]{
   --bg:#f3f5f9;--card:#fff;--card2:#f1f3f7;--line:#d9dee7;--ink:#141821;--ink2:#2f3644;--mute:#5b6475;
-  --up:#0b7d71;--dn:#c62828;--acc:#2557e6;--on-acc:#fff;--warn:#9a5b00;--sel:#e5ecff;
+  --up:#0b7d71;--dn:#c62828;--acc:#2557e6;--acc-ink:#2557e6;--on-acc:#fff;--warn:#9a5b00;--sel:#e5ecff;
   --ok-bg:#dcf2ee;--ok-ink:#0a5e55;--bad-bg:#fde7e7;--bad-ink:#9f1f18;--neu-bg:#eceff4;--neu-ink:#394150;--info-ink:#1d3a8a;
   --plan-bg:#f4f7ff;--track:#e4e8ef;--meter-mid:#b9c0cc;--tag-e:#2557e6;--shadow:#0003;
   color-scheme:light}
@@ -17,7 +17,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Heebo,sy
 button,input,select{font:inherit;color:inherit}
 button{background:var(--acc);color:var(--on-acc);border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s ease-out,background-color .15s}
 button:active{transform:scale(.97)}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:8px;padding:2px 14px;font-weight:700;font-size:14px;text-decoration:none}
 button.icon{background:var(--card);color:var(--ink);border:1px solid var(--line);width:44px;padding:0}
 input{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font-size:16px;width:100%}
 
@@ -25,24 +26,26 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
 .ic.sm{width:16px;height:16px}
 
-/* ---------- header ---------- */
-.top{display:flex;gap:10px;align-items:center;padding:10px 12px 6px;padding-top:max(10px,env(safe-area-inset-top));flex-wrap:wrap}
-.search{display:flex;gap:6px;flex:1 1 240px;max-width:420px}
-.quote{display:flex;align-items:center;gap:6px 8px;flex:1 1 auto;flex-wrap:wrap}
-.quote b{font-size:18px;direction:ltr}
-.quote b small{font-size:13px;color:var(--mute);font-weight:500}
+/* ---------- header: symbol, price and status on two short lines, then the buttons ---------- */
+.top{display:flex;gap:8px;align-items:center;padding:8px 12px;padding-top:max(8px,env(safe-area-inset-top))}
+.quote{flex:0 1 auto;line-height:1.25}
+.qMain{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.qMain b{font-size:20px;direction:ltr}
+.qMain b small{font-size:13px;color:var(--mute);font-weight:500}
 .price{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr}
-.chg{font-weight:700;direction:ltr;font-variant-numeric:tabular-nums;white-space:nowrap}
-.chg small{font-size:12px;color:var(--mute);font-weight:500}
+.chg{font-weight:700;direction:ltr;font-variant-numeric:tabular-nums}
+.qSub{display:flex;gap:6px;font-size:13px;color:var(--mute);white-space:nowrap}
 .up{color:var(--up)}.dn{color:var(--dn)}
-.live{font-variant-numeric:tabular-nums;color:var(--mute);font-size:13px;white-space:nowrap}.live.on{color:var(--up)}.live.poll{color:var(--warn)}
-.scoreLink{display:grid;place-items:center;width:44px;height:44px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;text-decoration:none}
+.live{font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis}.live.on{color:var(--up)}.live.poll{color:var(--warn)}
+.search{display:flex;gap:6px;flex:1 1 240px;max-width:460px;margin-inline-start:auto}
+.scoreLink{display:grid;place-items:center;width:44px;height:44px;flex:none;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;text-decoration:none}
+#searchBtn,#indBtn{display:none}
+.top button.icon,.fav{flex:none}
 
 /* ---------- favorites bar ---------- */
-.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:none}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
 .chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;white-space:nowrap;flex:none;min-height:44px;padding:4px 14px;gap:5px}
 .chips button.on{border-color:var(--acc);background:var(--sel);box-shadow:inset 0 0 0 1px var(--acc)}
-.chips button .ic{color:var(--warn);fill:var(--warn);stroke:var(--warn)}
 .bias{display:inline-block;font-size:12px;line-height:1}
 .bias.up{color:var(--up)}.bias.dn{color:var(--dn)}.bias.neu{color:var(--mute)}
 .chips .sep{flex:none;align-self:center;color:var(--mute);font-size:13px;padding:0 4px 0 2px;white-space:nowrap}
@@ -58,37 +61,56 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 .seg button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;min-height:44px;min-width:44px;padding:4px 10px;font-size:15px}
 .seg button.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
 
-/* ---------- the answer: enter / wait / don't enter ---------- */
-.decision{margin:0 12px 10px;padding:12px 14px;border-radius:12px;border:1px solid;border-inline-start-width:6px}
+/* ---------- the answer: enter / wait / don't enter / nothing to judge by ----------
+   Only "enter" fills the card. "No" and "wait" color the words, so red keeps its meaning; grey = no answer yet. */
+.decision{--c:var(--ink2);padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
 .decision[hidden]{display:none}
-.decision.go{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--up)}
-.decision.no{background:var(--bad-bg);color:var(--bad-ink);border-color:var(--dn)}
-.decision.wait{background:color-mix(in srgb,var(--warn) 14%,var(--card));color:var(--warn);border-color:var(--warn)}
-.dHead{display:flex;align-items:center;gap:10px}.dHead .ic{width:32px;height:32px}
-.dHead small{display:block;font-size:13px;line-height:1.3;color:var(--ink2)}.dHead strong{display:block;font-size:23px;line-height:1.2;font-weight:800}
-.decision p{margin:6px 0 0;color:var(--ink)}
+.decision.go{--c:var(--ok-ink);background:var(--ok-bg);border-color:var(--up)}
+.decision.no{--c:var(--bad-ink)}
+.decision.wait{--c:var(--warn)}
+.dHead{display:flex;align-items:flex-start;gap:10px;color:var(--c)}.dHead>.ic{width:28px;height:28px;margin-top:2px}
+.dText{flex:1}
+.dHead small{display:block;font-size:13px;line-height:1.4;color:var(--mute)}.decision.go small{color:var(--ink2)}
+.dHead strong{display:block;font-size:20px;line-height:1.25;font-weight:800}
+.dGo,.dShort{display:none}
+.decision p{margin:8px 0 0;color:var(--ink)}
+.decision .dWhy{margin-top:2px}
 .dNums{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
-.dNums div{background:var(--card);border-radius:8px;padding:6px 8px}.dNums span{display:block;font-size:12px;color:var(--mute)}
+.dNums div{background:var(--card2);border-radius:8px;padding:6px 8px}.dNums span{display:block;font-size:12px;color:var(--mute)}
+.decision.go .dNums div{background:var(--card)}
 .dNums b{color:var(--ink);font-variant-numeric:tabular-nums}
-.dChecks{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent);display:grid;gap:4px;font-size:14px;color:var(--ink)}
-.dChecks li{display:flex;gap:8px;align-items:flex-start}.dChecks .ic{margin-top:3px}.dChecks .y .ic{color:var(--up)}.dChecks .n .ic{color:var(--dn)}
-.decision .dSmall{font-size:13px;color:var(--ink2)}
+.dChecks{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid var(--line);display:grid;gap:4px;font-size:14px;color:var(--ink)}
+.dChecks li{display:flex;gap:8px;align-items:flex-start}.dChecks .ic{margin-top:3px}.dChecks .y .ic{color:var(--up)}.dChecks .n .ic{color:var(--mute)}
+.dSmall,.decision .dSmall{font-size:13px;color:var(--mute)}.decision.go .dSmall{color:var(--ink2)}
+
+/* ---------- today's trade ---------- */
+.today{display:grid;gap:8px;margin-bottom:14px}
+.steps{margin:12px 0 0;padding-inline-start:22px;color:var(--ink);display:grid;gap:6px}
+.tdMore summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}
+.tdMore p{margin:8px 0 0}
+.panel .tdMore h3{margin:14px 0 6px}
+.watchRow{display:flex;flex-wrap:wrap;gap:6px}
+@media(min-width:901px){.today{border-bottom:1px solid var(--line);padding-bottom:6px}.today .decision:not(.go){border:0;padding:0}}
 .planNote{font-size:13px;color:var(--mute);padding:4px 0}
 
-/* ---------- layout ---------- */
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;padding:0 12px 12px}
-@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+/* ---------- layout: the answer sits on top of the side panel; on a phone it comes first ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto 1fr;gap:12px;padding:0 12px 12px}
+.chartWrap{grid-column:1;grid-row:1/3;align-self:start}
+.layout>.decision,.panel{grid-column:2}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:8px}.chartWrap,.layout>.decision,.panel{grid-column:1;grid-row:auto}}
 .chartWrap{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 #chart{height:min(72vh,720px);min-height:420px;direction:ltr}
-@media(max-width:600px){#chart{height:62vh;min-height:340px}}
+@media(max-width:600px){#chart{height:62vh;min-height:260px}}
 .legend{position:absolute;top:8px;left:10px;z-index:3;font-size:13px;color:var(--mute);direction:ltr;pointer-events:none;display:flex;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
 .legend i{font-style:normal;background:color-mix(in srgb,var(--card) 85%,transparent);padding:0 5px;border-radius:4px}
-.msg{position:absolute;inset:auto 10px 10px 10px;z-index:4;background:var(--bad-bg);color:var(--bad-ink);border:1px solid var(--dn);border-radius:8px;padding:8px 12px}
+.msg{position:absolute;inset:auto 10px 10px 10px;z-index:4;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.msg[hidden]{display:none}
 .msg.info{background:var(--sel);color:var(--info-ink);border-color:var(--acc)}
 
 /* ---------- analysis panel ---------- */
 .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;align-self:start}
-.panel h2{font-size:19px;line-height:1.3;margin:6px 0 10px}
+.panel h2{font-size:18px;line-height:1.4;margin:8px 0 6px}
+.headRest{margin:0 0 12px;color:var(--ink2)}.headRest:empty{display:none}
 .panel h3{font-size:15px;margin:16px 0 8px;color:var(--mute)}
 .empty p{color:var(--mute)}
 .anaHead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
@@ -99,9 +121,8 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 .meter span{position:absolute;top:-4px;width:4px;height:16px;background:var(--ink);border-radius:2px;transform:translateX(-50%)}
 .meterLbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);direction:ltr;margin-top:2px}
 .scen{display:grid;gap:8px}
-.sc{border:1px solid var(--line);border-radius:10px;padding:10px;border-inline-start:4px solid var(--mute)}
-.sc.bull{border-inline-start-color:var(--up)}.sc.bear{border-inline-start-color:var(--dn)}
-.sc b{display:block;margin-bottom:2px}
+.sc{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sc b{display:block;margin-bottom:2px}.sc.bull b{color:var(--up)}.sc.bear b{color:var(--dn)}
 .sc .k{color:var(--mute);font-size:14px}
 .sc .act{margin-top:8px}
 .lvls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -115,7 +136,7 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 
 /* "analyze now" box */
 .ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:10px}
-.ask button{grid-column:1/-1;background:linear-gradient(135deg,#7c4dff,#2962ff);color:#fff}
+.ask button{grid-column:1/-1}
 .ask button:disabled{opacity:.5;cursor:default}
 .ask select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:14px;min-height:44px}
 .askStatus{border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:14px;background:var(--sel);color:var(--info-ink)}
@@ -154,10 +175,11 @@ button.sm{min-height:44px;padding:2px 14px;font-size:14px}
 .hint{font-size:13px;color:var(--mute)}
 
 /* ---------- settings dialog ---------- */
-dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(92vw,420px)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(92vw,420px);padding:16px}
 dialog::backdrop{background:#000a}
 dialog label{display:grid;gap:6px;font-weight:700;margin-top:8px}
-dialog h3{font-size:14px;margin:14px 0 0;color:var(--mute)}
+dialog h3{font-size:15px;margin:18px 0 0;color:var(--ink2)}
+dialog .stick{position:sticky;bottom:-16px;margin:12px -16px -16px;padding:10px 16px;background:var(--card);border-top:1px solid var(--line)}
 dialog select{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;min-height:44px;font-weight:500}
 
 .foot{text-align:center;color:var(--mute);font-size:13px;padding:6px 12px calc(14px + env(safe-area-inset-bottom))}
@@ -190,40 +212,58 @@ input:focus-visible,select:focus-visible{outline-offset:0}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--sel);border:1px solid var(--acc);color:var(--ink);padding:8px 16px;border-radius:20px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
-/* ---------- phone: bottom tabs (chart / analysis / plan) ---------- */
+/* ---------- phone: bottom tabs (chart / analysis / plan / today's trade / results) ---------- */
 .tabs{display:none}
 @media(max-width:900px){
   body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
-  .tabs{display:flex;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:4px 8px env(safe-area-inset-bottom)}
-  .tabs button{flex:1;flex-direction:column;gap:2px;background:none;color:var(--mute);font-weight:500;font-size:13px;min-height:56px;border-radius:10px;position:relative}
-  .tabs button[aria-selected=true]{color:var(--acc);font-weight:700}
+  .scoreLink{display:none}
+  .tabs{display:flex;position:fixed;inset:auto 0 0 0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:4px 4px env(safe-area-inset-bottom)}
+  .tabs>div{display:flex;flex:4}
+  .tabs button,.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;color:var(--mute);font-weight:500;font-size:12px;line-height:1.3;min-height:56px;padding:4px 2px;border-radius:10px;position:relative;text-decoration:none;white-space:nowrap}
+  .tabs button[aria-selected=true]{color:var(--acc-ink);font-weight:700}
   .tabs button[aria-selected=true] .ic{stroke-width:2.4}
   .tabs .pip{position:absolute;top:8px;inset-inline-start:calc(50% + 10px);width:8px;height:8px;border-radius:50%;background:var(--warn);display:none}
-  body.has-plan .tabs .pip{display:block}
+  body.has-today .tabs .pip{display:block}
   .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
-  body[data-tab=chart] .panel{display:none}
-  body[data-tab=chart] .dMore{display:none}
-  body[data-tab=chart] .decision{padding:8px 12px;cursor:pointer}
-  body[data-tab=chart] .dHead strong{font-size:19px}
-  body[data-tab=chart] .decision p{font-size:14px;margin-top:2px}
-  body[data-tab=ana] .chartWrap,body[data-tab=plan] .chartWrap,body[data-tab=ana] .bar,body[data-tab=plan] .bar{display:none}
-  body[data-tab=ana] #plan{display:none}
+
+  /* toolbar: one row; what is drawn on the chart opens from its button */
+  .bar{padding-bottom:8px;gap:6px}
+  #tfs{flex:1;flex-wrap:nowrap}#tfs button{flex:1;min-width:0;padding:4px 0}
+  #indBtn{display:inline-flex;flex:none}.bar:not(.open) #toggles{display:none}
+  .bar.open #indBtn{border-color:var(--acc);background:var(--sel)}
+
+  /* chart tab: the answer is one short row, and all of it is a way in to the details */
+  body[data-tab=chart] .panel,body[data-tab=chart] .foot,body[data-tab=chart] .dMore,body[data-tab=chart] .dHead small{display:none}
+  body[data-tab=chart] .layout>.decision{padding:6px 12px;cursor:pointer}
+  body[data-tab=chart] .dHead{align-items:center;gap:8px}body[data-tab=chart] .dHead>.ic{width:24px;height:24px;margin:0}
+  body[data-tab=chart] .dHead strong{font-size:17px}
+  body[data-tab=chart] .dShort{display:block}body[data-tab=chart] .dShort+.dWhy{display:none}
+  body[data-tab=chart] .dHead p{font-size:14px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  body[data-tab=chart] .dGo{display:inline-flex;background:none;color:var(--mute);width:44px;padding:0;margin-inline-end:-12px}
+
+  body:not([data-tab=chart]) .chartWrap,body:not([data-tab=chart]) .bar{display:none}
+  body[data-tab=ana] #plan,body[data-tab=ana] #today{display:none}
   body[data-tab=plan] .panel>:not(#ana):not(#planEmpty){display:none}
   body[data-tab=plan] #ana>:not(#plan){display:none}
   body[data-tab=plan] #ana #plan{margin-top:0}
-  body[data-tab=plan] .panel{background:none;border:0;padding:0}
+  body[data-tab=plan] .panel,body[data-tab=today] .panel{background:none;border:0;padding:0}
   body[data-tab=plan] #planEmpty:not([hidden]){display:block}
-  body[data-tab=chart] .foot{display:none}
+  body[data-tab=today] .chips,body[data-tab=today] .layout>.decision,body[data-tab=today] .panel>:not(#today){display:none}
+  .tdMore{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:2px 14px 14px}
 }
 @media(max-width:600px){
-  /* search + buttons on one row, the quote on its own row under it */
-  .search{order:0;flex:1 1 0;max-width:none}
-  .scoreLink{order:1}#settingsBtn{order:2}
-  .quote{order:3;flex:1 1 100%;flex-wrap:nowrap;gap:6px}
-  .quote b small{display:none}
-  .price{font-size:19px}
-  .quote .fav{margin-inline-start:auto}
+  /* search takes the whole row while it is open */
+  .top{gap:6px;padding-block:6px}.top{padding-top:max(6px,env(safe-area-inset-top))}
+  .quote{flex:1 1 0;overflow:hidden}
+  .qMain{gap:6px}.qMain b,.price{font-size:18px}.qMain b small{display:none}
+  .search{display:none}.search button{display:none}
+  #searchBtn{display:inline-flex}
+  .top.searching .search{display:flex;flex:1;max-width:none}
+  .top.searching .quote,.top.searching .fav,.top.searching #settingsBtn{display:none}
+  .sbox input::-webkit-search-cancel-button{display:none}
 }
+@media(max-width:380px){.qMain{gap:5px}.qMain b,.price{font-size:16px}.chg{font-size:14px}}
+@media(max-width:340px){.top .fav{display:none}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
