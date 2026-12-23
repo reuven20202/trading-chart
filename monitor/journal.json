@@ -366,5 +366,27 @@
   "stop": 12.12,
   "t1": 12.62,
   "outcome": "cancelled"
+ },
+ {
+  "id": "IREN|2026-12-23T15:37:24+00:00|0",
+  "key": "IREN",
+  "kind": "stock",
+  "side": "bull",
+  "published": "2026-12-23T15:37:24+00:00",
+  "entry": 12.32,
+  "stop": 12.15,
+  "t1": 12.62,
+  "outcome": "cancelled"
+ },
+ {
+  "id": "IREN|2026-12-23T15:37:24+00:00|1",
+  "key": "IREN",
+  "kind": "stock",
+  "side": "bear",
+  "published": "2026-12-23T15:37:24+00:00",
+  "entry": 11.83,
+  "stop": 12.1,
+  "t1": 11.47,
+  "outcome": "cancelled"
  }
 ]
