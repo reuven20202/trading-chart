@@ -3,10 +3,11 @@
 Watches the scenarios in analysis/*.json and sends Telegram alerts:
   👀 price is getting close to an entry trigger
   🟢 entry trigger fired (a candle CLOSED beyond the level on the scenario's timeframe)
-     ...unless the price already ran more than FRESH_R x risk past it, or the reward:risk after commissions is below
-     RULES.min_reward_risk (🟡 "don't enter now"; 🟢 again if the price comes back to a good entry)
-  🎯 a target was reached  /  ⛔ the stop was hit  (after the trigger)
-  🔴 bearish scenario fired (exit warning for long positions)
+     ...unless breakouts on that candle size lost money in the test (rules.json: tested), the price already ran more than
+     FRESH_R x risk past it, the reward:risk after commissions is below RULES.min_reward_risk, or the US market is closed
+     (🟡 "don't enter now"; 🟢 later, if the price is a good entry and the market is open)
+  🎯 the plan's target was reached  /  ⛔ the stop was hit  (only for trades he was told to enter)
+  🔴 bearish scenario fired (exit warning for something he holds; an approved trade keeps its own stop and target)
   ⚪ scenario cancelled before it triggered
 
 Runs from .github/workflows/monitor.yml, started by a Cloudflare Worker (cloudflare/alerts-cron.js) every 15 minutes, and within
@@ -15,7 +16,10 @@ with GitHub's own schedule as a slower backup. Runs never overlap (concurrency g
 Shabbat / Yom Tov: alerts are queued and sent after havdalah; queued "enter now" alerts are re-checked against
 the live price first (⏸ if it's no longer a good entry), and heads-ups from Shabbat are dropped.
 Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Without them it only prints (dry run).
-State: monitor/state.json (committed back by the workflow when it changes).
+State: monitor/state.json (committed back by the workflow when it changes). monitor/dips.py runs after this file and keeps
+its own trades there too, under "DIP|".
+Scores (monitor/journal.json): success = money left after commissions. "ok" marks the trades he was told to enter: they are
+held to the approved target ("tgt") or to the stop, because moving the stop or selling early did worse in the test.
 """
 import json, os, sys, time, glob, math, urllib.request, urllib.parse, datetime as dt
 from zoneinfo import ZoneInfo
@@ -25,6 +29,8 @@ STATE = os.path.join(ROOT, "monitor", "state.json")
 SITE = "https://reuven20202.github.io/trading-chart/"
 NOW = time.time()
 TF_SEC = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
+TF_HE = {"15m": "15 דקות", "1h": "שעה", "4h": "4 שעות", "1d": "יומי"}
+NY = ZoneInfo("America/New_York")
 NEAR_PCT = 0.6  # heads-up when within this % of the trigger
 
 
@@ -40,49 +46,40 @@ def fmt(p):
 
 # ---------- data ----------
 def crypto_data(sym, tf):
+    """Closed candles, 15-minute highs and lows, the price now, and whether the market is open."""
     base = "https://data-api.binance.vision/api/v3/klines"
     k = get(f"{base}?symbol={sym}USDT&interval={tf}&limit=8")
     closed = [{"t": x[0] / 1000, "close": float(x[4])} for x in k if x[6] / 1000 < NOW]
     m = get(f"{base}?symbol={sym}USDT&interval=15m&limit=200")
-    bars = [{"t": x[0] / 1000, "high": float(x[2]), "low": float(x[3])} for x in m]
-    return closed, bars, float(m[-1][4])
+    bars = [{"t": x[0] / 1000, "open": float(x[1]), "high": float(x[2]), "low": float(x[3])} for x in m]
+    return closed, bars, float(m[-1][4]), True
 
 
 def stock_data(sym, tf):
     q = urllib.parse.quote(sym)
-    iv = "15m" if tf == "15m" else "60m"
+    iv, bar = ("15m", 900) if tf == "15m" else ("60m", 1800)  # hourly candles start at 9:30, so the day's last one is half an hour
     j = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?interval={iv}&range=5d")["chart"]["result"][0]
     meta = j["meta"]; ts = j["timestamp"]; qq = j["indicators"]["quote"][0]
-    bars = [{"t": t, "high": h, "low": l, "close": c} for t, h, l, c in zip(ts, qq["high"], qq["low"], qq["close"]) if c is not None]
+    bars = [{"t": t, "open": o, "high": h, "low": l, "close": c} for t, o, h, l, c in zip(ts, qq["open"], qq["high"], qq["low"], qq["close"]) if None not in (o, h, l, c)]
     price = meta.get("regularMarketPrice") or bars[-1]["close"]
     reg = meta.get("currentTradingPeriod", {}).get("regular", {})
-    session_over = NOW > reg.get("end", 0) or NOW < reg.get("start", 0)
+    ny = lambda t: dt.datetime.fromtimestamp(t, NY).date()
+    official = {}
     if tf == "1d":
+        # Yahoo often publishes a finished day late, as a row with no close. The day must not disappear: its last hourly close is used
         d = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{q}?interval=1d&range=10d")["chart"]["result"][0]
-        dts, dcl = d["timestamp"], d["indicators"]["quote"][0]["close"]
-        closed = []
-        for i, (t, c) in enumerate(zip(dts, dcl)):
-            if c is None: continue
-            last = i == len(dts) - 1
-            if last and not session_over and t >= reg.get("start", 0) - 3600: continue  # today's bar still forming
-            closed.append({"t": t, "close": c})
-    else:
-        step = TF_SEC.get(tf, 14400)
-        # candles start at the opening bell (09:30 New York), like on the chart, not on the round UTC hour
-        opens = {}
-        for b in bars:
-            day = int(b["t"] // 86400); opens[day] = min(opens.get(day, b["t"]), b["t"])
-        groups = {}
-        for b in bars:
-            o = opens[int(b["t"] // 86400)]
-            groups.setdefault(int(o + (b["t"] - o) // step * step), []).append(b)
-        closed = []
-        keys = sorted(groups)
-        for i, k in enumerate(keys):
-            last = i == len(keys) - 1
-            if last and NOW < k + step and not session_over: continue
-            closed.append({"t": k, "close": groups[k][-1]["close"]})
-    return closed, bars, float(price)
+        official = {ny(t): c for t, c in zip(d["timestamp"], d["indicators"]["quote"][0]["close"]) if c is not None}
+    days, step, closed = {}, TF_SEC.get(tf, 14400), []
+    for b in bars: days.setdefault(ny(b["t"]), []).append(b)
+    for day, g in sorted(days.items()):
+        end = reg.get("end", NOW + 1) if day == ny(reg.get("start", NOW)) else g[-1]["t"] + bar
+        groups = {}   # candles start at the opening bell (09:30 New York), like on the chart, and the last one ends with the session
+        for b in g: groups.setdefault(int(g[0]["t"] + (b["t"] - g[0]["t"]) // step * step), []).append(b)
+        for k, x in sorted(groups.items()):
+            e = min(k + step, end)
+            if NOW >= e: closed.append({"t": e - step, "close": official.get(day, x[-1]["close"])})
+    # open = the session is on and the price is already from it: in the first seconds Yahoo still shows yesterday's close
+    return closed, bars, float(price), reg.get("start", 0) <= NOW < reg.get("end", 0) and meta.get("regularMarketTime", 0) >= reg["start"]
 
 
 # ---------- sizing (rules.json) ----------
@@ -111,11 +108,20 @@ def size(kind, E, S):
     while q > 0 and ((E - S) * q + 2 * stock_fee(q) > RULES["risk_usd"] + 1e-9 or E * q + stock_fee(q) > RULES["account"]): q -= 1
     return max(0, q)
 
-def pnl(kind, q, E, X):
+def pnl(kind, q, E, X, free=False):
     if kind == "crypto":
         f = RULES["crypto_fee_pct_per_side"] / 100
         return (X - E) * q - (E + X) * q * f
-    return (X - E) * q - 2 * stock_fee(q)
+    return (X - E) * q - (0 if free else 2 * stock_fee(q))
+
+def tested(c):
+    """What breakouts like this one did in the past: [trades, success %, average $, average $ with the paid commission], or None."""
+    return RULES.get("tested", {}).get(c["kind"], {}).get(c["entry_tf"])
+
+def losing(c):
+    """This kind of breakout lost money in the test, so it is not approved."""
+    t = tested(c)
+    return bool(RULES.get("only_tested_winners") and t and t[2] <= 0)
 
 def best_target(kind, E, S, targets):
     """(target, reward:risk after commissions, quantity) at entry E. Same choice as the site's answer card (bestTarget in
@@ -141,7 +147,7 @@ def max_entry(kind, S, targets, hi):
     return math.floor(lo * k) / k
 
 def usd(v):
-    return f"{'+' if v >= 0 else '-'}${abs(v):,.2f}"
+    return f"\u200e{'+' if v >= 0 else '-'}${abs(v):,.2f}"   # the mark keeps the sign on the left of the number in Hebrew text
 
 def qty_txt(kind, q):
     return f"{q:.6f}".rstrip("0").rstrip(".") if kind == "crypto" else f"{int(q)} מניות" if q != 1 else "מניה אחת"
@@ -227,9 +233,9 @@ def _send(text):
 
 
 def discipline_pause(journal):
-    """Losing streak / weekly loss over ALL plans, or None. Only a reminder in the entry alert: which trades he really took
+    """Losing streak / weekly loss over the approved trades, or None. Only a reminder in the entry alert: which ones he really took
     is known only in his browser, so the site's "enter or not" card (myPause in app.js) decides the real break."""
-    closed = sorted([j for j in journal if j.get("outcome") in ("win", "loss") and j.get("side") == "bull" and j.get("closed")],
+    closed = sorted([j for j in journal if j.get("outcome") in ("win", "loss") and j.get("ok") and j.get("closed")],
                     key=lambda j: j["closed"])
     streak, last_close = 0, None
     for j in reversed(closed):
@@ -251,16 +257,20 @@ def discipline_pause(journal):
 
 # ---------- freshness: is "enter now" still true at the live price? ----------
 FRESH_R = 0.25  # don't chase: a long entry is still OK only up to entry + 0.25 x (entry - stop)
+CLOSED = "המסחר בארה\"ב סגור עכשיו"
 
-def entry_check(st, price):
+def entry_check(st, price, is_open=True):
     """(ok, reason in Hebrew, highest price still OK for entry or None) for a triggered long scenario."""
     c = st["sc"]
     P = st.get("trig_price", c["entry"])
-    S = st.get("moved_stop") or c["stop"]
+    S = c["stop"]
     status = st.get("status")
     if status == "stopped": return False, "הסטופ כבר נגע", None
     if status == "done": return False, "היעדים כבר הושגו", None
     if status != "triggered": return False, "התרחיש כבר לא פעיל", None
+    if losing(c):
+        t = tested(c)
+        return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הפסידו בבדיקה: {t[1]}% הצלחה, {usd(t[2])} לעסקה", None
     if st.get("hit"): return False, f"היעד הראשון ({fmt(st['hit'][0])}) כבר הושג", None
     if S and price <= S: return False, f"המחיר עכשיו {fmt(price)}, כבר בסטופ ({fmt(S)}) או מתחתיו", None
     limit = P + FRESH_R * (P - S) if S and S < P else P * 1.01
@@ -273,7 +283,36 @@ def entry_check(st, price):
     if rr is None: return False, "אין יעד מעל המחיר הזה", cap
     if rr <= 0: return False, "העמלות אוכלות את כל הרווח האפשרי", cap
     if rr < MIN_RR: return False, f"על כל $1 סיכון הרווח האפשרי הוא רק ${rr:.2f} (המינימום שלך ${MIN_RR:g})", cap
+    if not is_open: return False, CLOSED, cap
     return True, "", cap
+
+
+def approve(st, J, price):
+    """He is told to enter now: from here on it is a real trade, scored from this price to the approved target or the stop."""
+    c = st["sc"]
+    t, _, q = best_target(c["kind"], price, c["stop"], c["targets"])
+    st.update(in_price=price, tgt=t, qty=q)
+    st.pop("stale", None); st.pop("limit", None)
+    if J: J.update(ok=True, triggered=iso(NOW), entry=price, tgt=t, qty=q)
+
+
+def entry_text(st, price, lim, head):
+    """The whole trade in one message: the same numbers as the site's answer card."""
+    c = st["sc"]; k, S = c["kind"], c["stop"]
+    t, _, q = best_target(k, price, S, c["targets"])
+    lines = [head, f"קנייה: {fmt(price)}" + (f", לא מעל {fmt(lim)}" if lim else ""), f"כמות: {qty_txt(k, q)}",
+             f"סטופ: {fmt(S)} ({usd(pnl(k, q, price, S))})", f"יעד: {fmt(t)} ({usd(pnl(k, q, price, t))})",
+             "מוכרים רק ביעד או בסטופ, ולא מזיזים אותם בדרך"]
+    n = tested(c)
+    if n: lines.append(f"בבדיקה: {n[1]}% מהעסקאות מהסוג הזה הצליחו, {usd(n[2])} לעסקה" + (f". רק בלי עמלה: עם עמלה {usd(n[3])}" if len(n) > 3 else ""))
+    return "\n".join(lines)
+
+
+def later(why, lim, stop):
+    """What has to happen before he can still enter, or nothing if it is over."""
+    if not lim: return ""
+    if why == CLOSED: return f"\nכשהמסחר ייפתח אבדוק שוב, ואם המחיר לא יהיה מעל {fmt(lim)} תקבל כאן הודעה להיכנס"
+    return f"\nכניסה רק אם המחיר יחזור עד {fmt(lim)}, סטופ {fmt(stop)}"
 
 
 def data_for(c, cache):
@@ -283,7 +322,7 @@ def data_for(c, cache):
     return cache[k]
 
 
-def release_queue(queued, state, cache):
+def release_queue(queued, state, journal, cache):
     """After Shabbat: send what was queued, re-checking every "enter now" against the live price."""
     _send("📬 שבוע טוב! מה שקרה בשבת / בחג:")
     entry_sids = {q.get("sid") for q in queued if isinstance(q, dict) and q.get("type") == "entry"}
@@ -301,17 +340,17 @@ def release_queue(queued, state, cache):
             print("queued entry with no state, dropped:", sid); continue
         c = st["sc"]; link = f"{SITE}#{c['key']}"
         try:
-            price = data_for(c, cache)[2]
+            price, is_open = data_for(c, cache)[2:]
         except Exception as e:
             print(f"{c['key']}: data error {type(e).__name__}")
             _send(f"🕯 מהשבת ({when}):\n{q['text']}\n⚠️ לא הצלחתי לבדוק את המחיר עכשיו. בדוק בגרף לפני כניסה"); continue
-        ok, why, lim = entry_check(st, price)
+        ok, why, lim = entry_check(st, price, is_open)
         if ok:
-            _send(f"🕯 מהשבת ({when}), ועדיין רלוונטי:\n{q['text']}\nהמחיר עכשיו {fmt(price)}, עדיין קרוב לכניסה")
+            _send(entry_text(st, price, lim, f"🟢 {c['key']}: להיכנס עכשיו\nהאישור הגיע בשבת ({when}), ועדיין רלוונטי") + f"\n{link}")
+            approve(st, jget(journal, sid), price)
         else:
             st["stale"] = True
-            extra = f"\nכניסה רק אם המחיר יחזור עד {fmt(lim)}, סטופ {fmt(st.get('moved_stop') or c['stop'])}" if lim else ""
-            _send(f"⏸ {c['key']}: טריגר כניסה הופעל בשבת ({when}), לא להיכנס עכשיו\n{why}{extra}\n{link}")
+            _send(f"⏸ {c['key']}: האישור הגיע בשבת ({when}), אבל לא להיכנס עכשיו\n{why}{later(why, lim, c['stop'])}\n{link}")
 
 
 # ---------- journal (scorecard) ----------
@@ -323,6 +362,15 @@ def jget(journal, jid):
 def iso(t):
     return dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat(timespec="minutes")
 
+def score(J, X):
+    """Close a long trade at price X. Success = money left after commissions; R = that money against the loss planned at the stop."""
+    if not J or J["outcome"] != "open": return
+    k, q, P, S = J["kind"], J.get("qty") or 0, J["entry"], J["stop"]
+    free = J.get("setup") == "dip"   # the dip rule buys stocks only with the broker's free orders
+    v = pnl(k, q, P, X, free) if q else X - P
+    J.update(outcome="win" if v > 0 else "loss", R=round(v / -(pnl(k, q, P, S, free) if q else S - P), 2), exit=X, closed=iso(NOW),
+             pnl=round(v, 2) if q else None)
+
 
 # ---------- main ----------
 def main():
@@ -330,10 +378,10 @@ def main():
     journal = json.load(open(JOURNAL, encoding="utf-8")) if os.path.exists(JOURNAL) else []
     before = json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True)
     queued = state.pop("_queue", [])
-    state.pop("_pause", None)
+    dips = {k: state.pop(k) for k in list(state) if k.startswith("DIP|")}   # monitor/dips.py follows these
     cache = {}
     if queued and not is_shabbat():
-        release_queue(queued, state, cache)
+        release_queue(queued, state, journal, cache)
         queued = []
 
     # scenarios from the current analyses
@@ -358,65 +406,63 @@ def main():
         if st.get("status") == "triggered": continue
         if st.get("status") == "waiting" and "sc" in st:
             c = st["sc"]
-            journal.append({"id": sid, "key": c["key"], "kind": c["kind"], "side": c["side"], "published": c["published"],
+            journal.append({"id": sid, "key": c["key"], "kind": c["kind"], "side": c["side"], "tf": c["entry_tf"], "published": c["published"],
                             "entry": c["entry"], "stop": c["stop"], "t1": (c["targets"] or [None])[0], "outcome": "expired"})
         del state[sid]
 
     pause = discipline_pause(journal)
-    if pause: print("losing streak over all plans:", pause)
+    if pause: print("losing streak over the approved trades:", pause)
     for sid, st in state.items():
         if st["status"] in ("done", "stopped", "cancelled") or "sc" not in st: continue
         c = st["sc"]; key, kind, tf = c["key"], c["kind"], c["entry_tf"]
         try:
-            closed, bars, price = data_for(c, cache)
+            closed, bars, price, is_open = data_for(c, cache)
         except Exception as e:
             print(f"{key}: data error {type(e).__name__}: {e}"); continue
-        E, S, T = c["entry"], c["stop"], list(c["targets"])
+        E, S, T, step = c["entry"], c["stop"], list(c["targets"]), TF_SEC.get(tf, 14400)
         above, bull = c["entry_op"] == "above", c["side"] == "bull"
         upd = dt.datetime.fromisoformat(c["published"]).timestamp()
         link = f"{SITE}#{key}"
-        tfl = {"1d": "יומי", "4h": "4 שעות", "1h": "שעה", "15m": "15 דקות"}.get(tf, tf)
+        tfl = TF_HE.get(tf, tf)
+        mute = bull and losing(c)   # never approved, so only one message: if it triggers, not to enter
 
         if st["status"] == "waiting":
-            fresh = [x for x in closed if x["t"] + TF_SEC.get(tf, 14400) > upd]
+            fresh = [x for x in closed if x["t"] + step > upd]
             hit = next((x for x in fresh if (x["close"] > E if above else x["close"] < E)), None)
             cancel = S and next((x for x in fresh if (x["close"] < S if above else x["close"] > S)), None)
             if hit:
                 P = hit["close"]
                 st.update(status="triggered", trig_t=hit["t"], trig_price=P)
-                q = size(kind, P, S) if bull else 0; st["qty"] = q
-                journal.append({"id": sid, "key": key, "kind": kind, "side": c["side"], "published": c["published"],
-                                "triggered": iso(hit["t"]), "entry": P, "stop": S, "t1": (T or [None])[0],
-                                "qty": q, "outcome": "open"})
-                if bull and not is_shabbat() and not entry_check(st, price)[0]:
-                    # the trigger candle closed, but the price already ran away (or fell to the stop): don't chase
-                    _, why, lim = entry_check(st, price)
+                t1, _, q = best_target(kind, P, S, T) if bull else (None, None, 0)
+                st["qty"], st["tgt"] = q, (t1 or next((t for t in T if t > P), None)) if bull else None
+                J = {"id": sid, "key": key, "kind": kind, "side": c["side"], "tf": tf, "published": c["published"],
+                     "triggered": iso(hit["t"] + step), "entry": P, "stop": S, "t1": (T or [None])[0], "tgt": st["tgt"],
+                     "qty": q, "ok": False, "outcome": "open"}
+                journal.append(J)
+                ok, why, lim = entry_check(st, price, is_open) if bull else (True, "", None)
+                if bull and is_shabbat() and not mute:
+                    # he can't enter now: the message waits, and everything is checked again after Shabbat
+                    send(f"🟢 {key}: נר {tfl} נסגר ב-{fmt(P)}, מעל {fmt(E)}", sid, "entry")
+                elif bull and not ok:
                     st["stale"] = True
-                    extra = f"\nכניסה רק אם המחיר יחזור עד {fmt(lim)}, סטופ {fmt(S)}" if lim else ""
-                    send(f"🟡 {key}: הטריגר הופעל, אבל לא להיכנס עכשיו\nנר {tfl} נסגר ב-{fmt(P)}\nהסיבה: {why}{extra}\n{link}")
+                    if mute and is_shabbat(): continue   # "don't enter" from yesterday helps nobody
+                    head = "🔔 {}: הקנייה אושרה, מחכים לפתיחת המסחר" if why == CLOSED else "🟡 {}: הטריגר הופעל, אבל לא להיכנס" + ("" if mute else " עכשיו")
+                    send(f"{head.format(key)}\nנר {tfl} נסגר ב-{fmt(P)}\n{why}{later(why, lim, S)}\n{link}")
                 elif bull:
-                    T = [t for t in T if t > P]
-                    lines = [f"🟢 {key}: להיכנס עכשיו", f"קנייה: {fmt(P)}"]
-                    if q > 0:
-                        lines += [f"כמות: {qty_txt(kind, q)}"]
-                        lines += [f"יציאה ברווח: {fmt(t)} ({usd(pnl(kind, q, P, t))})" for t in T[:2]]
-                        lines += [f"יציאה בהפסד: {fmt(S)} ({usd(pnl(kind, q, P, S))})"]
-                        bt = best_target(kind, P, S, T)[0]
-                        if bt and T and bt != T[0]:
-                            lines.append(f"⚠️ העסקה עומדת בכללים רק עם היעד {fmt(bt)}, לא עם היעד הראשון")
-                    else:
-                        lines += [f"יציאה ברווח: {fmt(T[0])}" if T else "", f"יציאה בהפסד: {fmt(S)}",
-                                  f"⚠️ לא עובר את הכללים: גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}"]
-                    if pause: lines.append("⚠️ היו הפסדים בתוכניות האחרונות. אם נכנסת אליהן, בדוק באתר אם אתה בהפסקה")
-                    send("\n".join(l for l in lines if l) + f"\n{link}", sid, "entry")
+                    text = entry_text(st, price, lim, f"🟢 {key}: להיכנס עכשיו")
+                    if pause: text += "\n⚠️ היו הפסדים בעסקאות האחרונות. אם נכנסת אליהן, בדוק באתר אם אתה בהפסקה"
+                    send(f"{text}\n{link}", sid, "entry")
+                    approve(st, J, price)
                 else:
-                    send(f"🔴 {key}: לצאת אם אתה בפנים\nנשבר {fmt(E)} (סגירה {fmt(P)})\n{link}", sid, "exit_warn")
+                    held = any(x["key"] == key and x.get("ok") and x["outcome"] == "open" for x in journal)
+                    send(f"🔴 {key}: סימן ירידה\nנר {tfl} נסגר ב-{fmt(P)}, מתחת ל-{fmt(E)}\n" + ("בעסקה הפתוחה שלך ממשיכים לפי הסטופ והיעד שלה" if held else
+                         "אם אתה מחזיק, זה סימן לצאת") + f"\n{link}", sid, "exit_warn")
             elif cancel:
                 st["status"] = "cancelled"
-                journal.append({"id": sid, "key": key, "kind": kind, "side": c["side"], "published": c["published"],
+                journal.append({"id": sid, "key": key, "kind": kind, "side": c["side"], "tf": tf, "published": c["published"],
                                 "entry": E, "stop": S, "t1": (T or [None])[0], "outcome": "cancelled"})
-                send(f"⚪ {key}: לא להיכנס, התרחיש {'השורי' if bull else 'הדובי'} בוטל ({fmt(cancel['close'])})\n{link}", sid, "cancel")
-            elif not st["near"] and abs(price / E - 1) * 100 <= NEAR_PCT:
+                if not mute: send(f"⚪ {key}: לא להיכנס, התרחיש {'השורי' if bull else 'הדובי'} בוטל ({fmt(cancel['close'])})\n{link}", sid, "cancel")
+            elif not mute and not st["near"] and abs(price / E - 1) * 100 <= NEAR_PCT:
                 st["near"] = True
                 rr, cap = (best_target(kind, E, S, T)[1], max_entry(kind, S, T, E)) if bull else (None, None)
                 low = "" if not bull or (rr or 0) >= MIN_RR else (
@@ -427,54 +473,36 @@ def main():
             continue
 
         # triggered: follow stop / targets on intrabar highs and lows since the trigger candle closed
-        P, q = st["trig_price"], st.get("qty", 0)
+        P, q = st.get("in_price", st["trig_price"]), st.get("qty", 0)
         J = jget(journal, sid)
-        since = [b for b in bars if b["t"] >= st["trig_t"] + TF_SEC.get(tf, 14400)]
-        hi = max([b["high"] for b in since if b.get("high") is not None] + [price])
-        lo = min([b["low"] for b in since if b.get("low") is not None] + [price])
+        since = [b for b in bars if b["t"] >= st["trig_t"] + step]
+        hi = max([b["high"] for b in since] + [price])
+        lo = min([b["low"] for b in since] + [price])
         risk_pu = abs(P - S) or 1e-9
         if bull:
-            T = [t for t in T if t > P]
-            stop_now = S
             quiet = bool(st.get("stale"))  # he was told not to enter: no "exit" messages for a trade he isn't in
-            if st.get("moved_stop"):
-                stop_now = st["moved_stop"]
-                lo = min([b["low"] for b in bars if b["t"] >= st["stop_from"] and b.get("low") is not None] + [price])
-            # check the targets first only if the stop wasn't touched in this window
-            if stop_now and lo <= stop_now:
-                st["status"] = "stopped"
-                res = f" ({usd(pnl(kind, q, P, stop_now))})" if q else ""
-                if not quiet: send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(stop_now)} נגע{res}\n{link}", sid, "stop")
-                if J and J["outcome"] == "open":
-                    J.update(outcome="loss", R=-1.0, exit=stop_now, closed=iso(NOW), pnl=round(pnl(kind, q, P, stop_now), 2) if q else None)
-                elif J:
-                    J["closed"] = iso(NOW)
+            tgt = st.get("tgt") or next((t for t in T if t > P), None)
+            # the stop is checked first: if both were touched since the last check, it counts as a loss
+            if S and lo <= S:
+                X = min([S] + [b["open"] for b in since if b["low"] <= S][:1])   # a stock can open under the stop
+                st["status"] = "stopped"; score(J, X)
+                if not quiet: send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(S)} נגע" + (f" ({usd(pnl(kind, q, P, X))})" if q else "") + f"\n{link}", sid, "stop")
                 continue
-            if st.get("stale") and not is_shabbat():
-                ok, _, lim = entry_check(st, price)
+            for t in T:
+                if t > P and hi >= t and t not in st["hit"]: st["hit"].append(t)   # the Worker stops starting runs for it
+            if not tgt or hi >= tgt:
+                st["status"] = "done"; score(J, tgt or P)
+                if not quiet: send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(tgt)} הושג" + (f" ({usd(pnl(kind, q, P, tgt))})" if q else "") + f"\n{link}", sid, "target")
+                continue
+            if quiet and not is_shabbat():
+                ok, _, lim = entry_check(st, price, is_open)
                 # the Worker watches this price every minute and starts a run when it is reached
                 if lim and not ok: st["limit"] = lim
                 else: st.pop("limit", None)
                 if ok:
-                    st.pop("stale", None)
-                    send(f"🟢 {key}: המחיר חזר לאזור הכניסה ({fmt(price)})\nאפשר להיכנס עד {fmt(lim)}, סטופ {fmt(stop_now)}" +
-                         (f", יעד {fmt(best_target(kind, price, S, T)[0])}" if T else "") + f"\n{link}", sid, "entry")
+                    send(entry_text(st, price, lim, f"🟢 {key}: להיכנס עכשיו") + f"\n{link}", sid, "entry")
+                    approve(st, J, price)
                 # else: stay quiet. "stale" is kept, so he never gets exit messages for a trade he was told not to enter
-            for n, t in enumerate(T, 1):
-                if t not in st["hit"] and hi >= t:
-                    st["hit"].append(t)
-                    res = f" ({usd(pnl(kind, q, P, t))})" if q else ""
-                    tail = (f"\nאפשר להשאיר חלק ליעד {fmt(T[n])}, סטופ לכניסה {fmt(P)}" if n < len(T) else "")
-                    if not quiet: send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(t)} הושג{res}{tail}\n{link}", sid, "target")
-                    if J and J["outcome"] == "open":
-                        J.update(outcome="win", R=round((t - P) / risk_pu, 2), exit=t, closed=iso(NOW),
-                                 pnl=round(pnl(kind, q, P, t), 2) if q else None)
-                    if J: J["best_target"] = n
-                    if n < len(T) and not st.get("moved_stop"):
-                        st["moved_stop"], st["stop_from"] = P, NOW
-            if T and len(st["hit"]) == len(T): st["status"] = "done"
-            if not T and J and J["outcome"] == "open":  # trigger closed above every target
-                J.update(outcome="win", R=0.0, exit=P, closed=iso(NOW)); st["status"] = "done"
         else:
             T = [t for t in T if t < P]
             if not T and J and J["outcome"] == "open":
@@ -495,6 +523,7 @@ def main():
         if sid not in live and state[sid].get("status") != "triggered": del state[sid]
     if queued or QUEUE:
         state["_queue"] = queued + QUEUE
+    state.update(dips)
     if json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True) != before:
         json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
         json.dump(journal, open(JOURNAL, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

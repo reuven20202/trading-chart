@@ -8,7 +8,9 @@ It finds every past breakout of the same kind (op=above: a close above the highe
 previous 20 bars; op=below: a close below the lowest low of the previous 20 bars), and replays the
 plan with the SAME risk distance in ATR units and the SAME reward:risk as the plan you give:
 stop first = -1R, target first = +R (a bar touching both counts as a loss), no hit within the time
-limit = closed at the last close. Prints JSON: signals, win rate, average R, expectancy, median bars.
+limit = closed at the last close. Prints JSON: signals, win rate, average R, expectancy, median bars, and what is left after
+commissions on his account ($1,000, $20 risk; coins 0.1% a side, stocks $1.50 an order once the free orders are used up).
+Run it once per plan. Changing the stop or the target until the numbers look good only fits the plan to the past.
 """
 import argparse, json, os, sys
 import numpy as np
@@ -30,7 +32,7 @@ def main():
     ap.add_argument("--lookback", type=int, default=20)
     a = ap.parse_args()
 
-    sym, _ = A.norm_symbol(a.symbol)
+    sym, kind = A.norm_symbol(a.symbol)
     interval, rng, rs = A.TF[a.tf]
     rng = {"1d": "5y", "1wk": "10y"}.get(a.tf, rng)
     df, _ = A.fetch(sym, interval, rng)
@@ -47,7 +49,14 @@ def main():
 
     H, L, C, ATR = df.high.values, df.low.values, df.close.values, df.atr.values
     n, mx = len(df), MAX_BARS.get(a.tf, 30)
-    trades, i = [], max(a.lookback, 30)
+    trades, money, i = [], [], max(a.lookback, 30)
+    fees = [0] if kind == "crypto" else [0, 3]
+
+    def left(R, e, r_, fee):
+        """Dollars left from one trade: $20 risk with the commissions inside it, and no more than $1,000 in the position."""
+        f = 0.002 * e if kind == "crypto" else 0
+        q = min((20 - fee) / (r_ + f), 1000 / e)
+        return q * (R * r_ - f) - fee
     while i < n - 1:
         prev_hi, prev_lo = H[i - a.lookback:i].max(), L[i - a.lookback:i].min()
         sig = C[i] > prev_hi if long else C[i] < prev_lo
@@ -56,32 +65,35 @@ def main():
         e = C[i]; r_ = risk_atr * ATR[i]
         stop = e - r_ if long else e + r_
         tgt = e + rr * r_ if long else e - rr * r_
-        res, bars, kind = None, None, "timeout"
+        res, bars, how = None, None, "timeout"
         for j in range(i + 1, min(n, i + 1 + mx)):
             hit_stop = L[j] <= stop if long else H[j] >= stop
             hit_tgt = H[j] >= tgt if long else L[j] <= tgt
-            if hit_stop: res, bars, kind = -1.0, j - i, "stop"; break
-            if hit_tgt: res, bars, kind = rr, j - i, "win"; break
+            if hit_stop: res, bars, how = -1.0, j - i, "stop"; break
+            if hit_tgt: res, bars, how = rr, j - i, "win"; break
         if res is None:
             j = min(n - 1, i + mx)
             if j - i < mx and j == n - 1:
                 break  # still open at the end of the data
             res, bars = ((C[j] - e) / r_ if long else (e - C[j]) / r_), j - i
-        trades.append({"date": df.index[i].strftime("%Y-%m-%d %H:%M"), "outcome": kind, "R": round(float(res), 2), "bars": int(bars)})
+        trades.append({"date": df.index[i].strftime("%Y-%m-%d %H:%M"), "outcome": how, "R": round(float(res), 2), "bars": int(bars)})
+        money.append([left(res, e, r_, fee) for fee in fees])
         i += bars + 1  # no overlapping trades
 
     Rs = np.array([t["R"] for t in trades]) if trades else np.array([])
     pct = lambda k: round(sum(t["outcome"] == k for t in trades) / len(trades) * 100, 1) if trades else None
+    net = {n: {"success_pct": round(float(np.mean([m[k] > 0 for m in money]) * 100), 1), "avg_usd_per_trade": round(float(np.mean([m[k] for m in money])), 2)}
+           for k, n in enumerate(["after_fees"] if kind == "crypto" else ["with_free_orders", "with_3_usd_commission"])} if money else None
     out = {
         "symbol": sym, "timeframe": a.tf, "setup": f"close {'above 20-bar high' if long else 'below 20-bar low'}",
         "plan": {"entry": a.entry, "stop": a.stop, "target": a.target, "reward_risk": round(rr, 2), "risk_in_atr": round(risk_atr, 2)},
         "history_bars": n, "signals": int(len(trades)),
         "win_rate_pct": pct("win"), "stop_rate_pct": pct("stop"), "timeout_pct": pct("timeout"),
         "avg_R": round(float(Rs.mean()), 2) if len(Rs) else None,
-        "breakeven_win_rate_pct": round(100 / (1 + rr), 1),
+        "breakeven_win_rate_pct": round(100 / (1 + rr), 1), "money": net,
         "median_bars": int(np.median([t["bars"] for t in trades])) if trades else None,
         "last_signals": trades[-5:],
-        "note": "small sample, read with care" if len(trades) < 15 else "",
+        "note": "under 30 past trades: too few to mean anything" if len(trades) < 30 else "",
     }
     print(json.dumps(out, indent=1))
 

@@ -18,7 +18,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,12 +29,23 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 monitor/monitor.py
+      # Twice a day this looks at about 500 stocks and 14 coins (under a minute); the rest of the time it only follows open dip trades.
+      # If it fails or takes too long, the alerts above are still saved and it tries again in a quarter of an hour.
+      - name: Strong dips (tested rule)
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 monitor/dips.py
       - name: Save state
+        if: always()
         run: |
-          if [ -n "$(git status --porcelain monitor/state.json monitor/journal.json)" ]; then
+          if [ -n "$(git status --porcelain monitor/*.json)" ]; then
             git config user.name "trade-alerts"
             git config user.email "actions@users.noreply.github.com"
-            git add monitor/state.json monitor/journal.json
+            git add monitor/*.json
             git commit -m "alerts state [skip ci]"
             git pull --rebase --autostash -q origin main && git push -q origin HEAD:main
           fi

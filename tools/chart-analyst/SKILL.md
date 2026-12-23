@@ -5,30 +5,45 @@ description: One-command deep technical analysis of a stock or coin for Reuven, 
 
 # Chart analyst: "נתח X"
 
+This file and the scripts next to it are the current version. The installed chart-analyst skill only points here, so a change is made once, in this repo.
+
 Reuven watches live charts on his own site, **https://reuven20202.github.io/trading-chart/** (repo `reuven20202/trading-chart`, GitHub Pages). It shows live candles (Binance for crypto, Twelve Data for stocks with his key stored in his browser) and draws whatever analysis is in `analysis/<KEY>.json`: levels, trendlines, markers, a bias meter, scenarios and Hebrew sections.
 
 When he names a symbol, you gather everything below, write the analysis, publish it to the site, and answer in chat. Reply in Hebrew, thoroughly.
 
+## What gets approved (read this before choosing a plan)
+`rules.json` has a table, `tested`: what each kind of trade did in the past on his account, after costs. With `only_tested_winners` on, the site's answer card and Telegram never say "enter" for a kind that lost money, whatever the chart looks like:
+- **Breakouts on 15m, 1h and 4h candles lost money** in stocks and in coins. A plan with that `entry_tf` can never turn green.
+- **Breakouts on daily candles** were slightly positive: about 39% success, a small average. In stocks only without the $3 commission.
+- **A sharp dip in a strong uptrend** (tools/strong-dip-finder) was the best: 66% success in stocks. `monitor/dips.py` looks for it every day and shows it on the site as "עסקת היום". Don't write it as a scenario.
+
+So:
+- **swing and long:** the bull scenario's `entry_tf` is `"1d"`: a daily close above the level. 4h is for reading the chart, not for the entry.
+- **day:** publish the levels, the exit warning and a 15m or 1h plan if he asked for one, and say in the first lines that this kind lost money in the test, so it is practice and the site won't approve it. Give the number from the table.
+- Never call a plan good because its shape looks good. If he asks what has the best chance today, use the strong-dip-finder skill, or read `monitor/dip.json`.
+
 ## 0. Requests from the site's button
-The site's "🧠 נתח עכשיו" button opens a new chat with a message like "נתח TSLA | סגנון: סווינג | ניתוח מהיר | פרסם את הניתוח לאתר שלי". Style: סווינג = swing (1d + 4h), מסחר יומי = day (1h + 15m), טווח ארוך = long (1wk + 1d). Depth: **ניתוח מהיר** = quick: only analyze.py on both timeframes, look only at the entry timeframe's PNG, plan_backtest.py for each scenario, the earnings rule, no other tools, a compact write-up whose headline starts with "⚡ ניתוח מהיר" (needs `FMP_API_KEY` only for the earnings date; skip it if you don't have the key). **ניתוח מלא** = full: the "Tools by style" table below. Always publish to the site, and keep the chat answer short (the full text is on the site).
+The site's "נתח עכשיו" button opens a new chat with a message like "נתח TSLA | סגנון: סווינג | ניתוח מהיר | פרסם את הניתוח לאתר שלי". Style: סווינג = swing (1d + 4h), מסחר יומי = day (1h + 15m), טווח ארוך = long (1wk + 1d). Depth: **ניתוח מהיר** = quick: only analyze.py on both timeframes, look only at the entry timeframe's PNG, plan_backtest.py for each scenario, the earnings rule, no other tools, a compact write-up whose headline starts with "⚡ ניתוח מהיר" (needs `FMP_API_KEY` only for the earnings date; skip it if you don't have the key). **ניתוח מלא** = full: the "Tools by style" table below. Always publish to the site, and keep the chat answer short (the full text is on the site).
 
 ## 1. Symbol and timeframes
 - Coins: BTC, ETH, SOL… (Hebrew names are mapped too: ביטקוין, אתריום). Stocks: US tickers (TSLA, NVDA). Israeli stocks: `TEVA.TA` (the site can't show those live, but analysis works).
 - Default: run **1d** (big picture) and **4h** (entries). Day trade: **1h + 15m**. Use any timeframe he names (15m/1h/4h/1d/1wk).
 
 ## 2. Gather (run these in parallel where possible)
-`S` = this skill's folder; `K` = the folder of the trading skills (the sibling skill folders, e.g. `crypto-regime-analyzer`, `trader-news`).
+`S` = the folder of this file (`tools/chart-analyst` in the repo clone); `K` = the folder of the trading skills (the sibling skill folders, e.g. `crypto-regime-analyzer`, `trader-news`).
 
 **Always**
 ```
-python3 S/scripts/analyze.py <SYM> --tf 1d --out <work>/charts
-python3 S/scripts/analyze.py <SYM> --tf 4h --out <work>/charts
+python3 S/analyze.py <SYM> --tf 1d --out <work>/charts
+python3 S/analyze.py <SYM> --tf 4h --out <work>/charts
 ```
 Each prints a JSON summary (trend, EMAs, RSI, MACD, ADX, ATR, Bollinger squeeze percentile, volume, support/resistance with touch counts, trendlines, Fibonacci, candle patterns, RSI divergences, higher-timeframe trend, historical base rates, and market context) plus a PNG. Look at the PNGs with Read before writing.
 
 `market_context` holds:
 - stocks: S&P 500 and Nasdaq trend plus **IBD distribution-day count** (last 25 sessions; ≤3 normal, 4–5 caution, 6+ high), VIX, relative strength vs SPY (1m, 3m)
 - crypto: BTC dominance, total market-cap change, Fear & Greed now vs a week ago, BTC trend and relative strength vs BTC for altcoins, and **funding_okx** (perpetual-swap funding now and 7-day average, annualized, open interest; positive and high = crowded longs, a squeeze risk to the downside; negative = crowded shorts)
+
+`last_bar_finished: false` means the last candle is still forming. Its close is not a close yet: never write "נסגר מעל" about it. Volume and candle shapes in the JSON already come from the last finished candle. A finished day that Yahoo publishes late is rebuilt from hourly candles by the script.
 
 `analyze.py` also returns:
 - `extra_indicators`: Supertrend (direction, recent flip), Ichimoku (price vs cloud, tenkan/kijun), OBV trend and whether it confirms price, Stochastic RSI (pandas-ta equivalents)
@@ -46,15 +61,16 @@ Each prints a JSON summary (trend, EMAs, RSI, MACD, ADX, ATR, Bollinger squeeze 
 - FMP skills (need `FMP_API_KEY`, from the scheduled task's prompt or the chat; never write the key into the repo, a file you publish, or a message): `market-top-detector` (market top risk 0-100), `ftd-detector` (follow-through day / rally attempt state), `vcp-screener` in single-ticker historical mode for the symbol, and `canslim-screener` for the symbol's growth score. Read each skill's SKILL.md for its command line. Fold their results into the מצב השוק and מגמה sections. Without a key, `analyze.py` still covers distribution days and trend context.
 
 **After you choose each scenario's numbers (always, quick and full):** run
-`python3 S/scripts/plan_backtest.py <SYM> --tf <entry_tf> --entry E --stop S --target T1 --op above|below`.
-It replays the same plan shape (risk in ATR units, same reward:risk) on every past 20-bar breakout/breakdown of this symbol: signals, win %, stop %, average R, and the break-even win rate. Put it in הסתברות היסטורית. If average R is negative over 15+ signals, say the setup has not paid on this symbol, lower the bias strength, or move the stop/target and test again.
+`python3 S/plan_backtest.py <SYM> --tf <entry_tf> --entry E --stop S --target T1 --op above|below`.
+It replays the same plan shape (risk in ATR units, same reward:risk) on every past 20-bar breakout/breakdown of this symbol: signals, win %, stop %, average R, the break-even win rate, and `money`: success and average dollars a trade after commissions. Put success **together with** the average in dollars and the number of signals in הסתברות היסטורית, never the percentage alone. Under 30 signals: say it is too few to mean anything. A negative average: say the setup has not paid on this symbol, and lower the bias strength.
+Run it once per plan. **Don't move the stop or the target and test again until it looks good**: that only fits the plan to the past, and it is the usual reason a plan that "worked" stops working. Place the stop and the targets by the chart (levels, ATR), and report whatever comes out.
 
 **Full depth, also:**
 - Insiders (stocks): `insiders` in `data/fundamentals/<SYM>.json` (open-market buys and sells of the last 90 days from Form 4). Buys by several insiders are a real positive; sales alone mean little (often planned or for taxes).
 - `breakout-trade-planner`: when vcp-screener finds a valid VCP for the stock, feed its JSON to this skill (read its SKILL.md for the command) and use its pivot, stop and worst-case risk for the bull scenario.
 - `trader-timemachine`: only for STYLE day (intraday plans); run it on the bull plan and report the odds of target before stop by the close.
 - `exposure-coach` (once per daily run, not per symbol): feed it the market-top, FTD and regime outputs you already have; use its exposure ceiling and "new entries allowed / cash priority" verdict in מצב השוק.
-- `signal-postmortem` (Sunday daily run only, once monitor/journal.json has 10+ closed trades): turn the closed trades into its signal records and summarize what fails most (market state, setup, stop distance) in one line of the summary to Reuven.
+- `signal-postmortem` (Sunday daily run only, once monitor/journal.json has 10+ closed trades with `ok: true`): turn the closed trades into its signal records and summarize what fails most (market state, setup, stop distance) in one line of the summary to Reuven.
 
 **Tools by style (full depth).** Run what fits the holding time, and skip the rest: it costs usage and adds nothing.
 
@@ -79,21 +95,22 @@ Holding time for the earnings rule: day = the same session, swing = about 3 week
 ## 3. Write the analysis (Hebrew)
 Build `<work>/<KEY>_text.json` in the format `publish.py` documents:
 - `bias` bullish/bearish/neutral, `bias_strength` 0–100, `score` 0–100 (0 very bearish, 50 neutral, 100 very bullish)
-- `headline`: one or two sentences, the bottom line
+- `headline`: the site shows its first sentence in bold and the rest as normal text. First sentence: the bottom line in up to 15 plain words, no indicator names. Then one or two short sentences. Style and depth tags ("⚡ ניתוח מהיר | סווינג |") may come before it; the site moves them to a small line.
 - `scenarios`: bull and bear, each with trigger (a close above/below a level on a stated timeframe), targets (numbers), invalidation, one line of context. **Every scenario must also carry the machine fields** the site and the Telegram alerts use:
   `"entry": <price>, "entry_op": "above"|"below", "entry_tf": "4h"|"1d"|"1h", "stop": <price>, "targets": [<numbers, nearest first>]`
-  Bull = long plan: `entry_op` "above", stop below entry, targets above. Bear = exit warning for longs: `entry_op` "below", `stop` = the price that cancels it, targets below. Pick `entry_tf` to match the trigger text (daily close → "1d").
+  Bull = long plan: `entry_op` "above", stop below entry, targets above. Bear = exit warning for longs: `entry_op` "below", `stop` = the price that cancels it, targets below. Pick `entry_tf` to match the trigger text (daily close → "1d"; bull plans in swing and long are always "1d").
+  Targets: the first one is at least as far from the entry as the stop, and one of the first two gives a reward of 2 or more for each dollar of risk after commissions. A closer level goes into `extra_levels`, not into the targets: a target the commission eats is not a success. An approved trade is held to that target or to the stop, because moving the stop to the entry or selling at the first level did worse in the test.
 - `sections` (use `items` lists): מגמה (both timeframes), מומנטום, מצב השוק (regime / distribution days / Fear & Greed), חדשות ודוחות (stocks), הסתברות היסטורית (base rates: % up after 5 and 20 bars vs. the all-bars rate, median, 10th–90th percentile; say plainly when it's near 50% = no edge), מה לעקוב (2–3 alert levels)
 - `extra_levels` for levels you see that the script missed (e.g. yearly low, a daily EMA acting as resistance); `drop_levels` for ones that are noise
 - `markers` (optional) for notable bars: divergence, breakout, pattern
 
 ## 4. Publish to the site
 1. Attach the repo with push access (`add_repo` owner `reuven20202`, repo `trading-chart`, access `push`) and clone it as that tool says.
-2. `python3 S/scripts/publish.py --summary <work>/charts/<SYM>_4h.json --extra-summary <work>/charts/<SYM>_1d.json --text <work>/<KEY>_text.json --repo <clone> --push`
+2. `python3 S/publish.py --summary <work>/charts/<SYM>_4h.json --extra-summary <work>/charts/<SYM>_1d.json --text <work>/<KEY>_text.json --repo <clone> --push`
    (use the entry timeframe's summary as `--summary`; its levels are the closest ones.)
 3. The site picks it up within about a minute (GitHub Pages build); the page also refreshes analyses every 5 minutes.
-4. Alerts: the repo's GitHub Actions workflow `Trade alerts` (monitor/monitor.py, every 15 min) reads every analysis and sends Telegram messages to Reuven: near the trigger, trigger fired on a candle close, targets reached, stop hit, scenario cancelled. Publishing a new analysis for a symbol replaces its old alerts. The site's "תוכנית עסקה" box computes size from his risk settings (default: $1,000 account, 2% risk, stock commission $0.01/share, min $1.50 per order after 10 free orders, minimum 2R).
-5. Track record: every triggered scenario is scored automatically (first target before stop = win, stop first = -1R) into monitor/journal.json and shown at https://reuven20202.github.io/trading-chart/scorecard.html. When he asks how accurate the analyses are, read that file and answer from it.
+4. Alerts: the repo's GitHub Actions workflow `Trade alerts` (monitor/monitor.py, every 15 min) reads every analysis and sends Telegram messages to Reuven: near the trigger, trigger fired on a candle close (🟢 only for a kind that passed the test, at a good price, while the market is open), target reached, stop hit, scenario cancelled. Publishing a new analysis for a symbol replaces its old alerts. The site's "תוכנית עסקה" box computes size from his risk settings (default: $1,000 account, 2% risk, stock commission $0.01/share, min $1.50 per order after 10 free orders, minimum 2R).
+5. Track record: monitor/journal.json, shown at https://reuven20202.github.io/trading-chart/scorecard.html. Success = money left after commissions, at the approved target or the stop. Only rows with `ok: true` count (trades he was told to enter); the site also counts trades he recorded himself, which this file doesn't have. When he asks how accurate the analyses are, give success, the average in dollars and the number of trades together, and say when there are under 30.
 6. Before answering, check whether the bull plan passes his rules (risk incl. commissions ≤ his risk, R:R ≥ 2 to the first or second target) and say so plainly.
 
 ## 5. Answer in chat

@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""
+Self-check of the alerts, on made-up prices and without the internet: python3 monitor/check.py
+Walks through time in quarter hours and checks what would be sent and how it is scored. Nothing is sent and no file of the repo changes.
+"""
+import datetime as dt, json, os, sys, tempfile, urllib.parse
+sys.dont_write_bytecode = True
+import monitor as M, dips as D
+K, NY, UTC = D.K, M.NY, dt.timezone.utc
+NOW, SENT, FEED, LATE = [None], [], {}, set()   # the clock, the messages, {symbol: {day: (open, high, low, close)}}, days Yahoo publishes late
+
+
+def session(coin, d): return dt.datetime.combine(d, dt.time(0) if coin else dt.time(9, 30), UTC if coin else NY).timestamp(), 86400 if coin else 23400
+
+def candles(sym, step):
+    """Candles of `step` seconds: each day goes open -> low -> high -> close. Only what has started by now."""
+    coin, out, now = sym in ("BTC",), [], NOW[0].timestamp()
+    for d, (o, h, l, c) in sorted(FEED[sym].items()):
+        t0, n = session(coin, d)
+        if t0 > now or t0 < now - 40 * 86400: continue
+        path = lambda x: o + (l - o) * x * 4 if x < .25 else l + (h - l) * (x - .25) * 2 if x < .75 else h + (c - h) * (x - .75) * 4
+        for t in range(int(t0), int(t0 + n), step):
+            e = min(t + step, t0 + n, now)
+            if t > now: break
+            p = [path((x - t0) / n) for x in (t, (t + e) / 2, e)] + [path(q) for q in (.25, .75) if t <= t0 + n * q <= e]
+            out.append((t, p[0], max(p), min(p), p[2]))
+    return out
+
+def get(url, tries=0):
+    u = urllib.parse.urlparse(url); q = dict(urllib.parse.parse_qsl(u.query)); now = NOW[0].timestamp()
+    if "hebcal" in url: raise OSError("offline")
+    if "binance" in url:
+        s = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}[q["interval"]]
+        return [[t * 1000, o, h, l, c, 0, (t + s) * 1000 - 1] for t, o, h, l, c in candles(q["symbol"][:-4], s)][-int(q["limit"]):]
+    sym = u.path.rsplit("/", 1)[1]; key = sym.replace("-USD", ""); coin = sym.endswith("-USD")
+    if q["interval"] == "1d":
+        rows = []
+        for d, (o, h, l, c) in sorted(FEED[key].items()):
+            t0, n = session(coin, d)
+            if t0 <= now: rows.append((int(t0), None, None, None, None) if d in LATE else (int(t0), o, h, l, c))
+    else: rows = candles(key, {"15m": 900, "60m": 3600}[q["interval"]])
+    day = NOW[0].astimezone(NY).date()
+    while day not in FEED["SPY"]: day += D.DAY
+    a, n = session(coin, day)
+    return {"chart": {"result": [{"timestamp": [r[0] for r in rows], "indicators": {"quote": [dict(zip(("open", "high", "low", "close"), map(list, zip(*[r[1:] for r in rows]))))]},
+            "meta": {"regularMarketPrice": candles(key, 900)[-1][4], "regularMarketTime": min(now, candles(key, 900)[-1][0] + 900), "currentTradingPeriod": {"regular": {"start": a, "end": a + n}}}}]}}
+
+def walk(a, b, what):
+    """Every quarter hour from a to b (New York), the way the workflow runs. Returns the messages, also those that wait for the end of Shabbat."""
+    SENT.clear(); t = dt.datetime.fromisoformat(a).replace(tzinfo=NY); end = dt.datetime.fromisoformat(b).replace(tzinfo=NY)
+    while t <= end:
+        NOW[0] = t; M.NOW = t.timestamp(); M.QUEUE.clear(); what(); SENT.extend(q["text"] for q in M.QUEUE); t += dt.timedelta(minutes=15)
+    return [m.split("\n")[0] for m in SENT]
+
+
+tmp = tempfile.mkdtemp(); os.makedirs(tmp + "/analysis"); os.makedirs(tmp + "/monitor")
+M.ROOT, M.STATE, M.JOURNAL, D.OUT = tmp, tmp + "/monitor/state.json", tmp + "/monitor/journal.json", tmp + "/monitor/dip.json"
+M.get = K.get = get; M._send = SENT.append; M.is_shabbat = lambda now=None: M._own_shabbat(now or NOW[0])
+bars_ = K.bars; K.bars = lambda s, days=420, now=None: bars_(s, days, NOW[0].astimezone(UTC))
+K.universe = lambda: {"MU": "Micron"}; K.COINS[:] = ["BTC"]
+J = lambda: json.load(open(M.JOURNAL)); book = lambda: json.load(open(D.OUT))
+days = [dt.date(2025, 9, 1) + i * D.DAY for i in range(520)]; days = [d for d in days if d.weekday() < 5 and str(d) not in K.HOLIDAYS]
+flat = lambda p: (p, p * 1.005, p * .995, p)
+
+# 1. the dip rule: three hard down days in a strong stock, a limit order for the next day only, filled, sold after the bounce
+for i, d in enumerate(days):
+    FEED.setdefault("SPY", {})[d] = flat(500 + i); FEED.setdefault("MU", {})[d] = flat(100 * 1.004 ** i)
+for i in range(520): FEED.setdefault("BTC", {})[dt.date(2025, 9, 1) + i * D.DAY] = flat(40000)
+k = days.index(dt.date(2026, 11, 9)); p = FEED["MU"][days[k - 1]][3]
+for i, x in enumerate((.97, .94, .91)): FEED["MU"][days[k + i]] = (p * (x + .025), p * (x + .03), p * (x - .005), p * x)          # Mon-Wed: down
+o = p * .91; FEED["MU"][days[k + 3]] = (o, o * 1.01, o * .975, o * .98)     # Thursday: down to the limit, and up a little
+for i in range(4, 12): FEED["MU"][days[k + i]] = flat(p * 1.02)            # Friday: back above the 5-day average
+LATE.add(days[k + 2])                                                       # and Yahoo is late with Wednesday's candle
+m = walk("2026-11-11T16:00", "2026-11-11T18:00", D.main); assert len(m) == 1 and m[0].startswith("🔵 MU"), m
+t = book()["trades"][0]; assert t["status"] == "order" and t["day"] == "2026-11-12", t
+m = walk("2026-11-12T09:30", "2026-11-13T18:00", D.main); assert [x[0] for x in m] == ["✅", "🔔"] and "למכור בפתיחה, יום ב' 16.11" in m[1], m   # never on a Friday
+m = walk("2026-11-16T09:30", "2026-11-16T10:00", D.main); assert len(m) == 1 and "למכור עכשיו" in m[0], m
+j = J()[-1]; assert j["outcome"] == "win" and j["ok"] and j["exit"] == round(p * 1.02, 10) or abs(j["exit"] - p * 1.02) < 1e-6, j
+assert abs(j["pnl"] - (j["exit"] - j["entry"]) * j["qty"]) < .01 and book()["trades"] == [] and not [k for k in json.load(open(M.STATE)) if k.startswith("DIP|")]
+
+# 2. an order that is not reached is cancelled, and a stop is a loss of about what was planned
+os.remove(M.STATE); os.remove(M.JOURNAL); os.remove(D.OUT); FEED["MU"][days[k + 3]] = (o, o * 1.01, o * .99, o)
+walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); m = walk("2026-11-12T09:30", "2026-11-12T16:30", D.main); assert [x[0] for x in m] == ["⚪"] and J()[-1]["outcome"] == "cancelled", m
+os.remove(M.STATE); os.remove(M.JOURNAL); os.remove(D.OUT); FEED["MU"][days[k + 3]] = (o, o, o * .6, o * .65)
+walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); m = walk("2026-11-12T09:30", "2026-11-12T15:00", D.main); assert [x[0] for x in m] == ["✅", "⛔"] and J()[-1]["R"] == -1 and -20.01 < J()[-1]["pnl"] < 0, (m, J()[-1])
+
+# 3. a breakout on daily candles: the late candle is not lost, no entry while the market is closed, held to the approved target, scored after commissions
+def plan(key, kind, tf, entry, stop, targets, at):
+    json.dump({"key": key, "kind": kind, "updated": at, "scenarios": [{"side": "bull", "entry": entry, "entry_op": "above", "entry_tf": tf, "stop": stop, "targets": targets}]}, open(f"{tmp}/analysis/{key}.json", "w"))
+for f in (M.STATE, M.JOURNAL, D.OUT):
+    if os.path.exists(f): os.remove(f)
+T = FEED["TSLA"] = {d: flat(100) for d in days}; T[days[k]] = (100, 103.2, 99.5, 103); T[days[k + 1]] = (103.2, 107.5, 103, 107); T[days[k + 2]] = (107, 123, 106.5, 121); LATE.add(days[k])
+plan("TSLA", "stock", "1d", 102, 97, [106, 122], "2026-11-09T09:00:00+00:00")
+m = walk("2026-11-09T09:30", "2026-11-09T17:00", M.main); assert [x[0] for x in m] == ["👀", "🔔"], m
+assert J()[-1]["ok"] is False
+m = walk("2026-11-10T09:30", "2026-11-10T16:00", M.main); assert [x[0] for x in m] == ["🟢"], m                       # 106 is reached: hold
+j = J()[-1]; assert j["ok"] and j["tgt"] == 122 and j["outcome"] == "open", j
+m = walk("2026-11-11T09:30", "2026-11-11T16:00", M.main); assert [x[0] for x in m] == ["🎯"], m
+j = J()[-1]; assert j["outcome"] == "win" and abs(j["pnl"] - ((122 - j["entry"]) * j["qty"] - 3)) < .01, j
+
+# 4. breakouts on short candles lost money in the test: one message, never "enter", and no score
+os.remove(f"{tmp}/analysis/TSLA.json"); B = FEED["BTC"]; B[dt.date(2026, 11, 10)] = (40000, 42000, 39900, 41000)
+plan("BTC", "crypto", "15m", 40500, 39500, [43000, 44000], "2026-11-10T00:00:00+00:00")
+m = walk("2026-11-09T19:15", "2026-11-10T18:00", M.main); assert [x[0] for x in m] == ["🟡"] and "הפסידו בבדיקה" in SENT[0], SENT
+assert J()[-1]["ok"] is False and M.discipline_pause(J()) is None
+
+# 5. success is the money that is left: a target that doesn't even cover the commission is not a success
+r = {"kind": "stock", "outcome": "open", "entry": 100, "stop": 98, "qty": 2}; M.score(r, 101); assert r["outcome"] == "loss" and r["pnl"] == -1, r
+print("all checks passed")

@@ -52,6 +52,8 @@ function icon(name, cls) {
   const s = document.createElementNS(NS, 'svg'); s.setAttribute('class', 'ic' + (cls ? ' ' + cls : '')); s.setAttribute('aria-hidden', 'true');
   const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#i-' + name); s.append(u); return s;
 }
+const add = (p, tag, cls, t) => { const x = document.createElement(tag); if (cls) x.className = cls; if (t != null) x.textContent = t; p.append(x); return x; };
+const usd = v => '\u200e' + (v < 0 ? '-' : '+') + '$' + Math.abs(v).toFixed(2);   // the mark keeps the sign on the left inside Hebrew text
 
 // ---------- theme: dark (default) / light / auto ----------
 const THEME = {
@@ -403,7 +405,7 @@ function renderLive() {
   const el = $('live'), on = m === 'on', clock = new Date(realNow()).toLocaleTimeString('he-IL', { hour12: false });
   const age = on && state.tradeAt ? Math.floor((realNow() - state.tradeAt) / 1000) : 0;   // the clock always runs, so say when the price itself is older
   const ext = m === 'closed' && state.ext && Date.now() - state.ext.ms < 3600000 ? ` · מחוץ לשעות ${fmt(state.ext.p)}` : '';
-  const t = '● ' + (on ? 'חי ' + clock + (age >= 3 ? ` · עסקה לפני ${age} שנ׳` : '') : m === 'poll' ? 'כל דקה ' + clock : m === 'wait' ? 'מתחבר' : m === 'closed' ? 'השוק סגור' + ext : 'מנותק');
+  const t = '● ' + (on ? 'חי ' + clock + (age >= 3 ? ` · לפני ${age} שנ׳` : '') : m === 'poll' ? 'כל דקה ' + clock : m === 'wait' ? 'מתחבר' : m === 'closed' ? 'השוק סגור' + ext : 'מנותק');
   if (el.textContent === t) return;
   el.className = 'live ' + (on ? 'on' : m === 'poll' ? 'poll' : ''); el.textContent = t;
   el.title = on ? 'חי. השעון מסונכרן לשרת של בורסת Binance. עסקה אחרונה: ' + (state.tradeAt ? new Date(state.tradeAt).toLocaleTimeString('he-IL', { hour12: false }) : '—') : m === 'poll' ? 'מתעדכן כל דקה. למחיר חי הוסף מפתח Finnhub בהגדרות' : m === 'closed' ? 'המסחר בארה"ב סגור' : 'לא מחובר';
@@ -439,7 +441,7 @@ window.addEventListener('online', resume);
 function changePct() {   // crypto: rolling 24h from Binance. stocks: since the previous close, like every broker shows it
   const b = state.bars, L = b[b.length - 1];
   if (state.sym.kind === 'crypto') {
-    return state.ch24 != null ? [state.ch24, '24h'] : null;   // arrives within a second of connecting
+    return state.ch24 != null ? [state.ch24, '24 שעות'] : null;   // arrives within a second of connecting
   }
   if (FH.pc && FH.pcDay === session(Date.now()).day) return [(L.close / FH.pc - 1) * 100, 'היום'];
   if (state.tf === '1w') return b.length > 1 ? [(L.close / b[b.length - 2].close - 1) * 100, 'השבוע'] : null;
@@ -452,19 +454,25 @@ function showQuote() {
   const b = state.bars; if (!b.length) return;
   const last = b[b.length - 1].close, r = changePct(), cg = $('chg');
   $('lastPrice').textContent = fmt(last);
-  cg.textContent = '';
-  if (r) {
-    cg.textContent = (r[0] >= 0 ? '+' : '') + r[0].toFixed(2) + '% ';
-    const h = document.createElement('small'); h.textContent = r[1]; cg.append(h);
-    cg.className = 'chg ' + (r[0] >= 0 ? 'up' : 'dn');
-  }
+  cg.textContent = r ? (r[0] >= 0 ? '+' : '') + r[0].toFixed(2) + '%' : '';
+  cg.className = 'chg ' + (r && r[0] < 0 ? 'dn' : 'up'); $('chgRef').textContent = r ? r[1] : '';
   document.title = `${state.sym.key} ${fmt(last)} · הגרף של ראובן`;
 }
 const fmt = p => p == null || isNaN(p) ? '—' : p >= 1000 ? p.toLocaleString('en-US', { maximumFractionDigits: 2 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
 
 // ---------- load ----------
 let fhHint = false;
-function msg(t, info) { const m = $('msg'); m.hidden = !t; m.className = 'msg' + (info ? ' info' : ''); m.textContent = t || ''; }
+function msg(t, info, act) {   // act = [text, icon, what to do]
+  const m = $('msg'); m.hidden = !t; m.className = 'msg' + (info ? ' info' : ''); m.textContent = t || '';
+  if (act) { const b = add(m, 'button', 'ghost sm'); b.type = 'button'; b.append(icon(act[1], 'sm'), act[0]); b.onclick = act[2]; }
+}
+function loadError(e, sym) {   // [what failed, seconds until the next try; 0 = trying again won't help]
+  const t = String(e.message || '');
+  if (/credit|limit/i.test(t)) return ['נגמרו הבקשות החינמיות ל-Twelve Data. האתר ינסה שוב בעוד דקה.', 60];
+  if (/api ?key/i.test(t)) return ['מפתח Twelve Data לא תקין. בדוק אותו בהגדרות.', 0];
+  if (/symbol|figi|HTTP 4|אין נתונים/i.test(t)) return [`לא נמצאו נתונים ל-${sym.key}. בדוק שהסמל נכון.`, 0];
+  return ['אין חיבור לנתונים כרגע. האתר ינסה שוב לבד.', 15];
+}
 async function load(raw, tfId, keep) {   // keep = same symbol, just reconnecting: don't blank or move the chart
   const sym = resolve(raw); if (!sym) return;
   if (tfId) state.tf = tfId;
@@ -479,7 +487,7 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
   if (location.hash !== '#' + sym.key) history.replaceState(null, '', '#' + sym.key);
   const st = $('symTitle'); st.textContent = sym.key;
   if (sym.kind === 'crypto') { const pr = document.createElement('small'); pr.textContent = '/USDT'; st.append(pr); }
-  if (!keep) { $('lastPrice').textContent = '…'; $('chg').textContent = ''; }
+  if (!keep) { $('lastPrice').textContent = '…'; $('chg').textContent = $('chgRef').textContent = ''; }
   $('askCmd').textContent = 'נתח ' + sym.key;
   renderTf(); renderWatch(); if (!keep) msg(''); setLive('wait'); try { watchPending(); } catch {}
   try {
@@ -491,12 +499,12 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
     const id = sym.key + '|' + tf.id;   // whose candles are on screen: never merge one symbol's candles into another's
     if (keep && state.bars.length && state.barsId === id) { FH.recent = []; mergeBars(bars); }
     else {
-    state.bars = bars; state.barsId = id;
+    state.bars = bars; state.barsId = id; msg('');
     candles.priceScale().applyOptions({ autoScale: true });   // dragging the price axis locks its range; a new chart must find its own candles
     candles.setData(bars);
     candles.applyOptions({ priceFormat: { type: 'price', precision: bars[bars.length - 1].close < 1 ? 6 : 2, minMove: bars[bars.length - 1].close < 1 ? 0.000001 : 0.01 } });
     buildInd(); showQuote(); try { fitChart(); } catch {}
-    chart.timeScale().setVisibleLogicalRange({ from: bars.length - 160, to: bars.length + 6 });
+    chart.timeScale().setVisibleLogicalRange({ from: bars.length - 160, to: bars.length + (isPhone() ? 6 : 20) });   // on a wide screen the level names get their own space
     }
     if (sym.kind === 'crypto') bnStream(sym.binance, tf, gen); else {
       tdPoll(sym.td, tf, gen); fhStart(sym.td, tf, gen);
@@ -509,8 +517,11 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
     }
     if (keep && state.bars.length) { setLive('off'); state.poll = setTimeout(() => gen === state.gen && resume(), 15000); return; }
     state.bars = []; candles.setData([]); clearInd(); setLive('off');
-    if (e.message === 'NOKEY') msg('כדי לראות מניות חיות צריך מפתח Twelve Data. לחץ על כפתור ההגדרות (גלגל השיניים למעלה) והדבק אותו.');
-    else msg('לא הצלחתי לטעון נתונים: ' + e.message);
+    if (e.message === 'NOKEY') msg('כדי לראות מניות חיות צריך להדביק פעם אחת מפתח Twelve Data.', true, ['פתח הגדרות', 'settings', () => $('settingsBtn').click()]);
+    else {
+      const [why, wait] = loadError(e, sym); msg(why, false, ['נסה שוב', 'retry', () => load(sym.key)]);
+      if (wait) state.poll = setTimeout(() => gen === state.gen && resume(), wait * 1000);
+    }
   }
   loadAnalysis(sym.key, gen);
 }
@@ -528,7 +539,7 @@ async function loadAnalysis(key, gen) {
     const a = await r.json();
     if (gen !== state.gen) return;
     state.analysis = a; state.noAna = false;
-  } catch { if (gen === state.gen) { state.analysis = null; state.noAna = true; $('ana').hidden = true; $('anaEmpty').hidden = false; renderDecision(); } return; }
+  } catch { if (gen === state.gen) { state.analysis = null; state.noAna = true; $('ana').hidden = true; $('anaEmpty').hidden = false; drawAnalysis(); renderDecision(); } return; }
   renderPanel(state.analysis);
   drawAnalysis();
   restorePlan();
@@ -542,12 +553,19 @@ function clearAnalysis() {
 }
 function drawAnalysis() {
   clearAnalysis();
-  const a = state.analysis; if (!a || !state.on.ana || !state.bars.length) return;
-  (a.levels || []).forEach(l => ana.lines.push(candles.createPriceLine({
+  const a = state.analysis, dip = state.sym && dipTrade(state.sym.key); if (!state.bars.length) return;
+  if (dip) [[dip.status === 'order' ? 'לימיט' : 'קנייה', dip.entry, '#2962ff'], ['סטופ', dip.stop, '#ff1744']].forEach(([title, price, color]) =>
+    ana.lines.push(candles.createPriceLine({ price, color, lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title })));
+  if (!a || !state.on.ana) return;
+  // the closest levels on each side get a label (one for levels that are almost the same price); the full list is in the analysis
+  const lastC = state.bars[state.bars.length - 1].close, phone = isPhone(), side = up => (a.levels || []).filter(l => l.price >= lastC === up && !(phone && l.type === 'fib'))
+    .sort((x, y) => Math.abs(x.price - lastC) - Math.abs(y.price - lastC))
+    .reduce((o, l) => o.some(x => Math.abs(l.price / x.price - 1) < .006) ? o : o.concat(l), []).slice(0, phone ? 2 : 3);
+  const near = new Set([...side(true), ...side(false)]);
+  (a.levels || []).filter(l => !phone || near.has(l)).forEach(l => ana.lines.push(candles.createPriceLine({
     price: l.price, color: l.type === 'resistance' ? '#ef5350' : l.type === 'support' ? '#26a69a' : '#90a4ae',
-    lineWidth: l.type === 'fib' ? 1 : 2, lineStyle: l.type === 'fib' ? 3 : 2, axisLabelVisible: true, title: l.label || '',
+    lineWidth: 1, lineStyle: l.type === 'fib' ? 3 : 2, axisLabelVisible: near.has(l), title: !phone && near.has(l) ? l.label || '' : '',
   })));
-  const lastC = state.bars[state.bars.length - 1].close;
   (a.trendlines || []).filter(t => Math.abs(t.p2 / lastC - 1) < 0.15).forEach(t => {
     const s = chart.addSeries(LW.LineSeries, { color: t.color || (t.kind === 'support' ? '#00e5ff' : '#ff9100'), lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, autoscaleInfoProvider: () => null });
     s._t = t; ana.series.push(s);
@@ -572,8 +590,10 @@ function renderPanel(a) {
   bb.className = 'badge ' + (bias === 'bullish' ? 'bull' : bias === 'bearish' ? 'bear' : 'neu');
   bb.textContent = { bullish: 'נטייה שורית', bearish: 'נטייה דובית', neutral: 'ניטרלי' }[bias] + (a.bias_strength != null ? ` · ${a.bias_strength}%` : '');
   const when = a.updated ? new Date(a.updated) : null;
-  $('anaMeta').textContent = `עודכן ${when ? when.toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }) : ''} · מחיר בזמן הניתוח ${fmt(a.price)}`;
-  $('headline').textContent = a.headline || '';
+  const [, kind, body] = (a.headline || '').match(/^((?:[⚡\s]*(?:ניתוח מהיר|ניתוח מלא|מסחר יומי|סווינג|טווח ארוך)[\s|·:]*)*)([^]*)$/);
+  const text = body.startsWith(a.key + ':') ? body.slice(a.key.length + 1).trim() : body, cut = text.match(/^([^]*?[.!?])\s+([^]+)$/) || [0, text, ''];
+  $('headline').textContent = cut[1]; $('headRest').textContent = cut[2];
+  $('anaMeta').textContent = [...kind.split(/[|·:⚡]/).map(x => x.trim()).filter(Boolean), when ? 'עודכן ' + when.toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }) : '', 'במחיר ' + fmt(a.price)].filter(Boolean).join(' · ');
   const score = a.score == null ? 50 : Math.max(0, Math.min(100, a.score));
   $('meterFill').style.left = score + '%';
   const sc = $('scenarios'); sc.textContent = '';
@@ -585,7 +605,7 @@ function renderPanel(a) {
       p.textContent = k ? `${k}: ${v}` : v; d.append(p);
     });
     if (s.entry && s.stop && s.side === 'bull') {
-      const btn = document.createElement('button'); btn.className = 'sm act'; btn.textContent = 'תוכנית עסקה ←';
+      const btn = document.createElement('button'); btn.className = 'sm act'; btn.textContent = 'תוכנית עסקה'; btn.append(icon('next', 'sm'));
       btn.onclick = () => openPlan({ entry: s.entry, stop: s.stop, target: bestTarget(s.entry, s.stop, s.targets).t || (s.targets || [])[0], targets: s.targets || [] }, true);
       d.append(btn);
     } else if (s.entry && s.side === 'bear') {
@@ -652,22 +672,22 @@ $('alertForm').addEventListener('submit', e => {
 // ---------- UI ----------
 function renderTf() {
   const w = $('tfs'); w.textContent = '';
-  TFS.forEach(t => { const b = document.createElement('button'); b.textContent = t.label; b.className = t.id === state.tf ? 'on' : ''; b.onclick = () => load(state.sym.key, t.id); w.append(b); });
+  TFS.forEach(t => { const b = document.createElement('button'); b.textContent = t.label; b.className = t.id === state.tf ? 'on' : ''; b.setAttribute('aria-pressed', t.id === state.tf); b.onclick = () => load(state.sym.key, t.id); w.append(b); });
 }
 function renderToggles() {
   const w = $('toggles'); w.textContent = '';
   IND.forEach(t => {
-    const b = document.createElement('button'); b.textContent = t.label; b.className = state.on[t.id] ? 'on' : '';
+    const b = document.createElement('button'); b.textContent = t.label; b.className = state.on[t.id] ? 'on' : ''; b.setAttribute('aria-pressed', !!state.on[t.id]);
     b.onclick = () => { state.on[t.id] = !state.on[t.id]; store.set('ind', state.on); renderToggles(); if (t.id === 'ana') drawAnalysis(); else { buildInd(); } };
     w.append(b);
   });
 }
+$('indBtn').onclick = () => { const o = $('bar').classList.toggle('open'); $('indBtn').setAttribute('aria-expanded', o); fitChart(); };
 function renderWatch() {
   const w = $('watch'); w.textContent = '';
   const chip = (k, fav) => {
     const b = document.createElement('button');
-    b.className = (state.sym && state.sym.key === k ? 'on ' : '') + (fav ? 'favChip' : '');
-    if (fav) b.append(icon('star', 'sm'));
+    b.className = state.sym && state.sym.key === k ? 'on' : '';
     b.append(document.createTextNode(k));
     const ix = state.index[k];
     if (ix) {
@@ -830,8 +850,15 @@ async function onType() {
 function pick(it) {
   const s = resolve(it.s); if (!s) return;
   const rec = store.get('recent', []).filter(x => x !== s.key); rec.unshift(s.key); store.set('recent', rec.slice(0, 10));
-  $('symInput').value = ''; closeSugg(); $('symInput').blur(); load(s.key);
+  $('symInput').value = ''; closeSugg(); $('symInput').blur(); searchMode(false); load(s.key);
 }
+function searchMode(on) {
+  $('top').classList.toggle('searching', on);
+  const b = $('searchBtn'); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'סגור חיפוש' : 'חיפוש מניה או מטבע');
+  b.querySelector('use').setAttribute('href', on ? '#i-close' : '#i-search');
+  if (on) $('symInput').focus(); else $('symInput').value = '';
+}
+$('searchBtn').onclick = () => searchMode(!$('top').classList.contains('searching'));
 $('symInput').addEventListener('input', onType);
 $('symInput').addEventListener('focus', () => { loadSymbols(); onType(); });
 $('symInput').addEventListener('blur', () => setTimeout(closeSugg, 150));
@@ -1023,11 +1050,18 @@ const TF_S = { '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
 const MAX_AGE_H = { '15m': 24, '1h': 24, '4h': 120, '1d': 336 };   // after this an analysis is too old to act on
 const FRESH_R = 0.25;
 const TRACK = { id: '', at: 0, busy: false, st: null, journal: null, rules: null, stateOk: false };
-// His discipline break (rules.json), counted from HIS trades: the ones he deleted on the results page ("לא נכנסתי") don't count,
-// and a trade he recorded counts by his own result. Read on every render, so deleting a trade there changes the answer here.
+const repoJson = p => fetch(`https://raw.githubusercontent.com/${REPO}/main/${p}?v=${Math.floor(Date.now() / 10000)}`).then(r => r.ok ? r.json() : null).catch(() => null);
+// what this kind of trade did in the past, on his account (rules.json: tested). no = it lost money, so it is not approved
+function tested(kind, tf) {
+  const R = TRACK.rules, t = R && R.tested && (R.tested[kind] || {})[tf]; if (!t) return null;
+  const paid = t.length > 3 && !$('pFree').checked, avg = paid ? t[3] : t[2];
+  return { n: t[0], win: t[1], avg, paid, no: !!R.only_tested_winners && avg <= 0 };
+}
+// His discipline break (rules.json), counted from HIS trades: the ones he was told to enter ("ok"), without those he deleted on the
+// results page ("לא נכנסתי"), and the ones he recorded himself, by his own result. Read on every render, so deleting a trade there changes the answer here.
 function myPause(journal, rules, gone, fills, now = Date.now()) {
   const R = { max_consecutive_losses: 2, pause_hours_after_streak: 24, max_weekly_loss_usd: 60, ...rules }, off = new Set(gone);
-  const closed = (journal || []).filter(j => j.side === 'bull' && !off.has(j.id)).map(j => {
+  const closed = (journal || []).filter(j => !off.has(j.id) && (j.ok || fills[j.id])).map(j => {
     const v = fills[j.id], at = Date.parse(j.closed || v && v.at || j.triggered || j.published);
     if (!v) return { at, res: j.outcome, pnl: j.pnl || 0 };
     if (v.x == null) return { at, res: 'open', pnl: 0 };
@@ -1141,8 +1175,7 @@ async function refreshTrack(force) {
   else if (TRACK.busy || (!force && !newCandle && now - TRACK.at < every)) return;
   TRACK.busy = true; TRACK.at = now;
   const upd = Date.parse(a.updated) / 1000;
-  const raw = p => fetch(`https://raw.githubusercontent.com/${REPO}/main/${p}?v=${Math.floor(now / 10)}`).then(r => r.ok ? r.json() : null).catch(() => null);
-  const [mon, journal, rules, bars] = await Promise.all([raw('monitor/state.json'), raw('monitor/journal.json'), raw('rules.json'),
+  const [mon, journal, rules, bars] = await Promise.all([repoJson('monitor/state.json'), repoJson('monitor/journal.json'), repoJson('rules.json'),
     sym.kind !== 'crypto' ? null : (async () => {
       for (const base of BN_REST) try {
         const r = await fetch(`${base}/api/v3/klines?symbol=${sym.binance}&interval=${sc.tf}&startTime=${Math.floor((upd - sec) * 1000)}&limit=1000`);
@@ -1182,31 +1215,36 @@ function candleNote(sc, price) {
   const d = new Date(c.next * 1000), p = x => String(x).padStart(2, '0');
   return `${price > sc.entry ? ', כבר מעל, אבל קובעת רק הסגירה' : ''}. הנר הנוכחי נסגר ב-${p(d.getHours())}:${p(d.getMinutes())}`;
 }
-// returns { c: 'go' | 'wait' | 'no', t: the answer, why: one sentence, next: what to do, checks: [[ok, text]], nums }
+// returns { c, t: the answer, why: one sentence, short: the same in one line of numbers, next: what to do, checks: [[ok, text]], nums, past }
+// c: go = enter, wait = not yet, no = a real "don't enter", na = nothing to judge by (missing, old, or still checking). Red is only for "no".
 function decide() {
+  const dip = dipAnswer(state.sym.key); if (dip) return dip;
   const a = state.analysis, B = state.bars, price = B.length ? B[B.length - 1].close : null;
-  if (a && a.key !== state.sym.key) return null;   // still loading the new symbol
-  if (!a) return state.noAna ? { c: 'no', t: 'לא להיכנס', why: 'עוד אין ניתוח לסמל הזה, ולכן אין על מה להתבסס.', next: 'לחץ "נתח עכשיו" בלשונית ניתוח.' } : null;
+  const loading = { c: 'na', t: 'בודק…', why: 'טוען את הניתוח.' };   // the card keeps its place, so nothing jumps when the answer arrives
+  if (a && a.key !== state.sym.key) return loading;
+  if (!a) return state.noAna ? { c: 'na', t: 'אין עדיין ניתוח', why: `אין על מה לבסס תשובה ל-${state.sym.key}.`, next: 'לחץ "נתח עכשיו" בלשונית ניתוח.' } : loading;
   const sc = bullOf(a);
   if (!sc) return { c: 'no', t: 'לא להיכנס', why: 'בניתוח הנוכחי אין תוכנית קנייה.', next: 'חכה לניתוח חדש.' };
   const age = (Date.now() - Date.parse(a.updated)) / 3600000;
-  if (age > (MAX_AGE_H[sc.tf] || 120)) return { c: 'no', t: 'לא להיכנס', why: `הניתוח ישן מדי (לפני ${age > 48 ? Math.round(age / 24) + ' ימים' : Math.round(age) + ' שעות'}), והמצב בשוק כבר השתנה.`, next: 'לחץ "נתח עכשיו" כדי לקבל תשובה מעודכנת.' };
-  if (price == null) return { c: 'no', t: 'אין תשובה כרגע', why: 'אין מחיר חי, ולכן אי אפשר לבדוק.', next: 'אל תיכנס עד שהמחיר יחזור.' };
+  if (age > (MAX_AGE_H[sc.tf] || 120)) return { c: 'na', t: 'צריך ניתוח חדש', why: `הניתוח מלפני ${age > 48 ? Math.round(age / 24) + ' ימים' : Math.round(age) + ' שעות'}, והשוק כבר השתנה.`, next: 'לחץ "נתח עכשיו" כדי לקבל תשובה מעודכנת.' };
+  if (price == null) return { c: 'na', t: 'אין תשובה כרגע', why: 'אין מחיר חי, ולכן אי אפשר לבדוק.', next: 'אל תיכנס עד שהמחיר יחזור.' };
   const srv = TRACK.id === a.key + '|' + a.updated ? TRACK.st : null;
   const st = state.sym.kind === 'stock' ? pickTrack(srv, localTrack(a, sc)) : srv;
+  const again = 'לחץ "נתח עכשיו" כדי לחפש הזדמנות חדשה.', tfn = TF_HE[sc.tf] || sc.tf, past = tested(state.sym.kind, sc.tf);
+  if (st && st.status === 'cancelled') return { c: 'no', t: 'לא להיכנס', why: `התוכנית בוטלה: נר נסגר מתחת ל-${fmt(sc.stop)}.`, next: again };
+  if (st && st.status === 'stopped') return { c: 'no', t: 'לא להיכנס', why: `התוכנית נגמרה: המחיר ירד לסטופ (${fmt(sc.stop)}).`, next: again };
+  if (st && st.status === 'hit') return { c: 'no', t: 'לא להיכנס', why: 'איחרת: המחיר כבר הגיע ליעד הראשון.', next: again };
+  if (past && past.no) return { c: 'no', t: 'לא להיכנס', why: `פריצות בנר של ${tfn} הפסידו בבדיקה${past.paid ? ' כשמשלמים עמלה' : ''}: ${past.win}% הצליחו, ${usd(past.avg)} לעסקה (${past.n.toLocaleString('en-US')} עסקאות).`,
+    next: past.paid && tested('stock', '1d') ? 'חכה לחודש הבא, כשיהיו שוב פעולות בלי עמלה.' : 'חפש עסקה בנר יומי (ניתוח מסוג סווינג), או בדוק את "עסקת היום".' };
   // a stock's first check is done by the server right after the analysis is published (or at the next quarter hour): waiting, not an error
   if (!st && !TRACK.busy && state.sym.kind === 'stock' && TRACK.stateOk && age < 0.75) {
     const q = new Date(Math.ceil(Date.now() / 900000) * 900000 + 180000), p = x => String(x).padStart(2, '0');
-    return { c: 'wait', t: 'ממתין לבדיקה הראשונה', why: 'הניתוח חדש, והשרת עוד לא סיים לבדוק את תנאי הכניסה. זו לא תקלה.',
+    return { c: 'na', t: 'ממתין לבדיקה הראשונה', why: 'הניתוח חדש, והשרת עוד לא סיים לבדוק את תנאי הכניסה.',
       next: `אל תיכנס בינתיים. התשובה תופיע כאן לבד, ${age < 0.07 ? 'בדרך כלל תוך כמה דקות' : `בערך עד ${p(q.getHours())}:${p(q.getMinutes())}`}.` };
   }
-  if (!st) return TRACK.busy ? { c: 'wait', t: 'בודק…', why: 'בודק מה קרה מאז הניתוח.' } : { c: 'no', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם תנאי הכניסה התקיים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.' };
-  const again = 'לחץ "נתח עכשיו" כדי לחפש הזדמנות חדשה.';
-  if (st.status === 'cancelled') return { c: 'no', t: 'לא להיכנס', why: `התוכנית בוטלה: נר נסגר מתחת ל-${fmt(sc.stop)}.`, next: again };
-  if (st.status === 'stopped') return { c: 'no', t: 'לא להיכנס', why: `התוכנית נגמרה: המחיר ירד לסטופ (${fmt(sc.stop)}).`, next: again };
-  if (st.status === 'hit') return { c: 'no', t: 'לא להיכנס', why: 'איחרת לעסקה הזו: המחיר כבר הגיע ליעד הראשון.', next: again };
+  if (!st || !TRACK.rules) return TRACK.busy ? { c: 'na', t: 'בודק…', why: 'בודק מה קרה מאז הניתוח.' } : { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם תנאי הכניסה התקיים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.' };
 
-  const trig = st.status === 'triggered', tfn = TF_HE[sc.tf] || sc.tf, min = risk().minRR;
+  const trig = st.status === 'triggered', min = risk().minRR;
   const E = trig ? price : sc.entry, b = bestTarget(E, sc.stop, sc.targets), chase = trig ? st.P + FRESH_R * (st.P - sc.stop) : null;
   const near = !trig || price <= chase, rrOk = (b.rr || 0) >= min;
   const cap = maxEntry(sc, trig ? chase : sc.entry), capTxt = cap && fmt(down(cap, cap));
@@ -1216,47 +1254,120 @@ function decide() {
   ];
   if (trig) checks.push([near, near ? 'המחיר עדיין קרוב לנקודת הכניסה' : `המחיר כבר ברח: ${fmt(price)}`]);
   if (price <= sc.stop) return { c: 'no', t: 'לא להיכנס', why: `המחיר (${fmt(price)}) נמצא מתחת לסטופ (${fmt(sc.stop)}).`, next: trig ? again : `חכה. התוכנית חוזרת להיות רלוונטית רק אם נר של ${tfn} נסגר מעל ${fmt(sc.entry)}.`, checks };
-  if (!TRACK.journal) return { c: 'no', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם אתה בהפסקה אחרי הפסדים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.', checks };
+  if (!TRACK.journal) return { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם אתה בהפסקה אחרי הפסדים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.', checks };
   const pause = myPause(TRACK.journal, TRACK.rules, lsJson('notTaken', []), lsJson('fills', {}));
-  if (pause) return { c: 'no', t: 'לא להיכנס', why: `הפסקה לפי כללי המשמעת שלך: ${pause}.`, next: 'חכה לסוף ההפסקה. לא נכנסת לעסקאות האלה? מחק אותן בדף התוצאות.', checks };
+  if (pause) return { c: 'no', t: 'לא להיכנס', why: pause + '.', next: 'זה כלל המשמעת שלך: חכה לסוף ההפסקה. לא נכנסת לעסקאות האלה? מחק אותן בדף התוצאות.', checks };
   if (!rrOk && !cap) return { c: 'no', t: 'לא להיכנס', why: b.q === 0 ? 'הסיכון שהגדרת קטן מדי בשביל העסקה הזו.' : 'הרווח האפשרי קטן מדי לעומת הסיכון.', next: again, checks };
   if (!trig) {
     if (!rrOk) return { c: 'no', t: 'לא להיכנס', why: `הקנייה עוד לא אושרה, וגם במחיר ${fmt(sc.entry)} הרווח האפשרי קטן מדי לעומת הסיכון.`,
       next: `חכה לשני דברים, לפי הסדר: נר של ${tfn} שנסגר מעל ${fmt(sc.entry)}, ואז ירידה של המחיר ל-${capTxt} או פחות. אל תשים פקודת קנייה לפני כן.`, checks };
-    return { c: 'wait', t: 'לחכות', why: 'המספרים עומדים בכללים שלך, אבל הקנייה עוד לא אושרה.', next: `נכנסים רק אחרי שנר של ${tfn} נסגר מעל ${fmt(sc.entry)}. אם זה לא קורה, לא עושים כלום.`, checks };
+    return { c: 'wait', t: 'לחכות', short: `נכנסים רק אם נר של ${tfn} נסגר מעל ${fmt(sc.entry)}`, why: 'המספרים עומדים בכללים שלך, אבל הקנייה עוד לא אושרה.', next: `נכנסים רק אחרי שנר של ${tfn} נסגר מעל ${fmt(sc.entry)}. אם זה לא קורה, לא עושים כלום.`, checks, past };
   }
-  if (!near || !rrOk) return { c: 'wait', t: 'לחכות, לא לרדוף', why: !near ? 'הקנייה אושרה, אבל המחיר כבר ברח למעלה.' : 'הקנייה אושרה, אבל במחיר של עכשיו הרווח האפשרי קטן מדי.',
+  if (!near || !rrOk) return { c: 'wait', t: 'לחכות, לא לרדוף', short: cap ? `נכנסים רק אם המחיר חוזר ל-${capTxt} או פחות` : '', why: !near ? 'הקנייה אושרה, אבל המחיר כבר ברח למעלה.' : 'הקנייה אושרה, אבל במחיר של עכשיו הרווח האפשרי קטן מדי.',
     next: cap ? `נכנסים רק אם המחיר חוזר ל-${capTxt} או פחות, כל עוד הוא מעל ${fmt(sc.stop)}.` : again, checks };
   if (state.sym.kind === 'stock' && !inSession(Date.now())) return { c: 'wait', t: 'לחכות', why: 'התנאים מתקיימים, אבל המסחר בארה"ב סגור עכשיו.', next: 'בדוק שוב כשהמסחר נפתח. המחיר יכול לקפוץ בפתיחה.', checks };
   if (!TRACK.stateOk || !['on', 'poll'].includes(state.live)) return { c: 'wait', t: 'לחכות', why: 'התנאים נראים טוב, אבל אין כרגע חיבור מלא לנתונים.', next: 'אל תיכנס עד שהחיבור חוזר.', checks };
-  return { c: 'go', t: 'אפשר להיכנס', why: 'כל התנאים בתוכנית ובכללים שלך מתקיימים עכשיו.', next: `לא לקנות מעל ${capTxt}. שים סטופ מיד עם הקנייה.`, checks,
-    nums: [['קנייה', fmt(price)], ['סטופ', fmt(sc.stop)], ['יעד', fmt(b.t)], ['כמות', String(b.q)], ['הפסד אפשרי', b.loss.toFixed(2) + '$'], ['רווח אפשרי', b.prof.toFixed(2) + '$']],
+  return { c: 'go', t: 'אפשר להיכנס', short: `קנייה עד ${capTxt} · סטופ ${fmt(sc.stop)} · יעד ${fmt(b.t)}`, why: 'כל התנאים בתוכנית ובכללים שלך מתקיימים עכשיו.', next: `לא לקנות מעל ${capTxt}. שים סטופ מיד עם הקנייה, ומכור רק ביעד או בסטופ.`, checks, past,
+    nums: [['קנייה', fmt(price)], ['סטופ', fmt(sc.stop)], ['יעד', fmt(b.t)], ['כמות', String(b.q)], ['הפסד אפשרי', usd(-b.loss)], ['רווח אפשרי', usd(b.prof)]],
     warn: a.bias === 'bearish' ? 'שים לב: הכיוון הכללי בניתוח הוא ירידה, אז זו עסקה נגד המגמה.' : a.bias === 'neutral' ? 'שים לב: הניתוח ניטרלי, אין יתרון ברור לעלייה.' : '' };
 }
 let decT = 0, decSig = '';
 function decideSoon() { if (!decT) decT = setTimeout(() => { decT = 0; refreshTrack(); refreshCandles(); renderDecision(); }, 1000); }
+const ICON = { go: 'check', wait: 'clock', no: 'x', na: 'info' };
+function answerHead(el, d, label) {   // the same card for "enter or not" and for today's trade
+  const h = add(el, 'div', 'dHead'); h.append(icon(ICON[d.c]));
+  const tx = add(h, 'div', 'dText'); if (label) add(tx, 'small', '', label); add(tx, 'strong', '', d.t);
+  if (d.short) add(tx, 'p', 'dShort', d.short);   // the one-line version above the chart on a phone: the numbers themselves
+  if (d.why) add(tx, 'p', 'dWhy', d.why);
+  return h;
+}
+function numGrid(el, nums) { const g = add(el, 'div', 'dNums'); nums.forEach(([k, v]) => { const c = add(g, 'div'); add(c, 'span', '', k); add(c, 'b', '', v); }); }
 function renderDecision() {
   const el = $('decision'), d = state.sym ? decide() : null, sig = JSON.stringify(d);
   if (sig === decSig) return;   // redraw only when something really changed
   decSig = sig; const was = el.offsetHeight;
   el.hidden = !d; el.textContent = '';
   if (d) {
-    const add = (p, tag, cls, t) => { const x = document.createElement(tag); if (cls) x.className = cls; if (t) x.textContent = t; p.append(x); return x; };
     el.className = 'decision ' + d.c;
-    const h = add(el, 'div', 'dHead'); h.append(icon(d.c === 'go' ? 'check' : d.c === 'wait' ? 'clock' : 'x'));
-    const tx = add(h, 'div'); add(tx, 'small', '', `${state.sym.key}: להיכנס עכשיו?`); add(tx, 'strong', '', d.t);
-    add(el, 'p', 'dWhy', d.why);
+    const go = add(answerHead(el, d, d.label || `${state.sym.key}: להיכנס עכשיו?`), 'button', 'dGo'); go.type = 'button'; go.setAttribute('aria-label', 'כל הפרטים'); go.append(icon('next'));
     const more = add(el, 'div', 'dMore');
     if (d.next) { const n = add(more, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(d.next); }
-    if (d.nums) { const g = add(more, 'div', 'dNums'); d.nums.forEach(([k, v]) => { const c = add(g, 'div'); add(c, 'span', '', k); add(c, 'b', '', v); }); }
+    if (d.nums) numGrid(more, d.nums);
     if (d.checks) { const ul = add(more, 'ul', 'dChecks'); d.checks.forEach(([ok, t]) => { const li = add(ul, 'li', ok ? 'y' : 'n'); li.append(icon(ok ? 'check' : 'x', 'sm')); add(li, 'span', '', t); }); }
     if (d.warn) add(more, 'p', 'dSmall', d.warn);
+    if (d.past) add(more, 'p', 'dSmall', `מה קרה בעבר לעסקאות כאלה: ${d.past.win}% הצליחו, ${usd(d.past.avg)} לעסקה${d.past.paid ? ' אחרי עמלה' : state.sym.kind === 'stock' ? ' בלי עמלה' : ' אחרי עמלה'} (${d.past.n.toLocaleString('en-US')} עסקאות).`);
     add(more, 'p', 'dSmall', 'התשובה בודקת את התנאים והכללים שלך. היא לא מבטיחה רווח, וההחלטה שלך.');
   }
   if (el.offsetHeight !== was) fitChart();
 }
-$('decision').onclick = () => { if (isPhone() && document.body.dataset.tab === 'chart') setTab('ana'); };
-setInterval(() => { if (!document.hidden) decideSoon(); }, 15000);
+$('decision').onclick = () => { if (isPhone() && document.body.dataset.tab === 'chart') setTab(dipAnswer(state.sym.key) ? 'today' : 'ana'); };
+setInterval(() => { if (!document.hidden) { decideSoon(); refreshDip(); } }, 15000);
+// ---------- today's trade: the tested dip rule, found and followed by the server (monitor/dips.py -> monitor/dip.json) ----------
+const DIP = { at: 0, d: null };
+async function refreshDip(force) {
+  if (document.hidden || (!force && Date.now() - DIP.at < 120000)) return;
+  DIP.at = Date.now();
+  const [d, rules, journal] = await Promise.all([repoJson('monitor/dip.json'), TRACK.rules || repoJson('rules.json'), TRACK.journal || repoJson('monitor/journal.json')]);
+  const lines = JSON.stringify(DIP.d && DIP.d.trades) !== JSON.stringify(d && d.trades);
+  if (d) DIP.d = d;
+  if (d && lines) drawAnalysis();
+  TRACK.rules = TRACK.rules || rules; TRACK.journal = TRACK.journal || journal;
+  renderToday(); decideSoon();
+}
+function dipDay(t) {   // the day of an order or a sale, in Israel time. Stocks: from the opening bell. Coins: their day starts at night
+  const at = t.kind === 'stock' ? session(Date.parse(t.on + 'T17:00:00Z')).open * 1000 : Date.parse(t.on + 'T00:00:00Z');
+  const f = o => new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23', ...o }).format(at);
+  return { at, txt: `${f({ weekday: 'long' })} ${f({ day: 'numeric', month: 'numeric' })}, מ-${f({ hour: '2-digit', minute: '2-digit' })}` };
+}
+function dipCard(t) {   // one order or open trade of the rule: the answer, and the steps
+  const coin = t.kind === 'crypto', dist = (t.entry - t.stop) * t.qty, nums = [[t.status === 'order' ? 'לימיט' : 'קנייה', fmt(t.entry)], ['סטופ', fmt(t.stop)], ['כמות', String(t.qty)]];
+  if (t.status === 'order') {
+    const day = dipDay({ ...t, on: t.day }), pause = TRACK.journal && myPause(TRACK.journal, TRACK.rules, lsJson('notTaken', []), lsJson('fills', {}));
+    if (pause) return { c: 'no', t: 'לא להיכנס', why: `יש עסקה לפי הכלל, אבל ${pause}.`, next: 'חכה לסוף ההפסקה.', nums };
+    return { c: 'go', t: 'יש עסקה: קנייה בלימיט', short: `לימיט ${fmt(t.entry)} · סטופ ${fmt(t.stop)} · רק ב-${day.txt.split(',')[0].split(' ').pop()}`, why: `ירידה חדה במגמה חזקה. הפקודה רק ל${day.txt}.`, next: 'עקוב אחרי הצעדים בלשונית "עסקת היום".',
+      nums: [...nums, ['סכום', '$' + Math.round(t.entry * t.qty)], ['הפסד בסטופ', usd(-dist)], ['מוכרים', 'תקבל הודעה']],
+      steps: [coin ? 'מוותרים אם יש חדשות על פריצה למטבע או מחיקה מבורסה.' : 'מוותרים אם לא נשארו לך 2 פעולות בלי עמלה החודש, או אם יש דוח כספי בשבועיים הקרובים, הונאה או רכישה.',
+        `שים פקודת קנייה בלימיט ${fmt(t.entry)}, רק ליום הזה.`, `שים סטופ ${fmt(t.stop)} יחד עם הקנייה.`, 'לא נקנתה באותו יום? מבטלים ולא רודפים.'] };
+  }
+  if (t.sell) {
+    const day = dipDay({ ...t, on: t.sell });
+    return { c: 'wait', t: Date.now() < day.at ? 'למכור בפתיחה' : 'למכור עכשיו', why: `לפי הכלל מוכרים ביום ${day.txt.replace(/^יום /, '')}.`, next: 'מוכרים את הכול. עד אז הסטופ נשאר.', nums };
+  }
+  return { c: 'wait', t: 'להחזיק', why: `אם קנית ב-${fmt(t.entry)}: הסטופ ${fmt(t.stop)} נשאר פעיל.`, next: 'לא עושים כלום. תקבל הודעה בטלגרם כשצריך למכור.', nums };
+}
+const dipTrade = key => DIP.d && (DIP.d.trades || []).find(x => x.symbol === key);
+const dipAnswer = key => { const t = dipTrade(key); return t ? { ...dipCard(t), label: `${key}: עסקת היום` } : null; };
+function renderToday() {
+  const el = $('today'), d = DIP.d, T = TRACK.rules && TRACK.rules.tested && TRACK.rules.tested.dip, tr = d && d.trades || [];
+  const wasOpen = el.querySelector('details') && el.querySelector('details').open; el.textContent = '';
+  document.body.classList.toggle('has-today', tr.length > 0);
+  const card = (x, label) => { const c = add(el, 'div', 'decision ' + x.c); answerHead(c, x, label); return c; };
+  if (!d) { card(DIP.at ? { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם יש עסקה היום. האתר ינסה שוב לבד.' } : { c: 'na', t: 'בודק…' }, 'עסקת היום'); return; }
+  tr.forEach(t => {
+    const x = dipCard(t), c = card(x, `${t.symbol} · ${t.name}`);
+    numGrid(c, x.nums);
+    if (x.steps) { const ol = add(c, 'ol', 'steps'); x.steps.forEach(q => add(ol, 'li', '', q)); } else { const n = add(c, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(x.next); }
+    const row = add(c, 'div', 'row'), b = add(row, 'button', 'ghost sm', 'פתח גרף'); b.type = 'button'; b.onclick = () => { load(t.symbol); setTab('chart'); };
+    if (t.kind === 'stock' && t.status === 'order') { const a = add(row, 'a', 'btn ghost sm', 'חדשות ודוחות'); a.href = 'https://finance.yahoo.com/quote/' + encodeURIComponent(t.symbol.replace('.', '-')); a.target = '_blank'; a.rel = 'noopener'; }
+  });
+  const S = d.sp500 || {}, skip = [...(d.stock && d.stock.skipped || []), ...(d.crypto && d.crypto.skipped || [])][0], n2 = v => Number(v).toFixed(0);
+  if (!tr.length) card({ c: 'na', t: 'אין עסקה היום', why: skip ? `היה סימן ב-${skip.symbol}, אבל ${skip.why}.`
+    : S.ok === false ? (S.close <= S.average ? `השוק חלש: קרן S&P 500 ב-${n2(S.close)}, מתחת לממוצע של 200 ימים (${n2(S.average)}). עד שתחזור מעליו, לא קונים מניות.` : 'ממוצע 200 הימים של S&P 500 יורד. עד שיעלה, לא קונים מניות.')
+    : 'אין היום מניה או מטבע חזקים שירדו חזק ביומיים-שלושה האחרונים.' }, 'עסקת היום');
+  const more = add(el, 'details', 'tdMore'); more.open = isPhone() || !!wasOpen; add(more, 'summary', '', 'איך זה עובד ומה הסיכוי');
+  if (T && T.stock) {
+    numGrid(more, [['הצליחו בבדיקה', T.stock[1] + '%'], ['ממוצע לעסקה', usd(T.stock[2])], ['עסקאות ב-22 שנה', String(T.stock[0])]]);
+    add(more, 'p', 'dSmall', `המספרים למניות, בסיכון של $${TRACK.rules.risk_usd} ובלי עמלה. עם עמלה של $3 הממוצע בערך אפס.${T.crypto ? ` במטבעות: ${T.crypto[1]}%, ${usd(T.crypto[2])} (${T.crypto[0]} עסקאות).` : ''} זו בדיקה של העבר, לא הבטחה.`);
+  }
+  add(more, 'p', '', 'הכלל קונה מניה או מטבע חזקים מאוד אחרי ירידה חדה של יומיים-שלושה, ומוכר כשהמחיר קופץ בחזרה. זה קורה בערך פעם בחודש, וכשזה קורה תקבל הודעה בטלגרם.');
+  const watch = [...(d.stock && d.stock.watch || []), ...(d.crypto && d.crypto.watch || [])];
+  if (watch.length) {
+    add(more, 'h3', '', 'חזקים עכשיו, מחכים לירידה'); const w = add(more, 'div', 'watchRow');
+    watch.slice(0, 6).forEach(x => { const b = add(w, 'button', 'ghost sm', x.symbol); b.type = 'button'; b.title = `${x.above}% מעל ממוצע 200 הימים`; b.onclick = () => { load(x.symbol); setTab('chart'); }; });
+  }
+  const dd = x => x.split('-').reverse().slice(0, 2).map(Number).join('.');
+  if (d.stock && d.stock.day) add(more, 'p', 'dSmall', `נבדקו ${d.stock.checked} מניות (הנר של ${dd(d.stock.day)})` + (d.crypto && d.crypto.day ? ` ו-${d.crypto.checked} מטבעות (הנר של ${dd(d.crypto.day)}).` : '.'));
+}
 function askMsg(t, cls) { const el = $('askStatus'); el.hidden = !t; el.className = 'askStatus ' + (cls || ''); el.textContent = t || ''; }
 let askPoll = null;
 function watchPending() {
@@ -1302,7 +1413,7 @@ $('askBtn').onclick = async () => {
 const phoneMQ = matchMedia('(max-width: 900px)');
 function isPhone() { return phoneMQ.matches; }
 function setTab(t) {
-  document.body.dataset.tab = t; store.set('tab', t);
+  document.body.dataset.tab = t; store.set('tab', t); searchMode(false);
   document.querySelectorAll('[data-tab-btn]').forEach(b => b.setAttribute('aria-selected', b.dataset.tabBtn === t ? 'true' : 'false'));
   if (isPhone()) window.scrollTo(0, 0);
   fitChart();
@@ -1314,23 +1425,24 @@ function fitChart() {
   if (!isPhone() || document.body.dataset.tab !== 'chart') { el.style.height = ''; return; }
   const top = el.getBoundingClientRect().top + window.scrollY;
   const tabs = document.querySelector('.tabs'), th = tabs ? tabs.getBoundingClientRect().height : 0;
-  el.style.height = Math.max(340, Math.round(window.innerHeight - top - th - 14)) + 'px';
+  el.style.height = Math.max(260, Math.round(window.innerHeight - top - th - 14)) + 'px';
 }
 window.addEventListener('resize', fitChart);
-try { phoneMQ.addEventListener('change', fitChart); } catch {}
+try { phoneMQ.addEventListener('change', () => { fitChart(); drawAnalysis(); renderToday(); }); } catch {}
 try { document.fonts.ready.then(fitChart); } catch {}
-// plan tab: show a hint when there is no plan, and a dot on the tab when there is one
+// plan tab: show a hint when there is no plan
 function syncPlanState() {
   const has = !$('ana').hidden && !$('plan').hidden;
-  $('planEmpty').hidden = has; document.body.classList.toggle('has-plan', has);
+  $('planEmpty').hidden = has;
 }
 new MutationObserver(syncPlanState).observe($('ana'), { attributes: true, attributeFilter: ['hidden'] });
 new MutationObserver(syncPlanState).observe($('plan'), { attributes: true, attributeFilter: ['hidden'] });
 syncPlanState();
-setTab(['chart', 'ana', 'plan'].includes(store.get('tab', 'chart')) ? store.get('tab', 'chart') : 'chart');
+setTab(['chart', 'ana', 'plan', 'today'].includes(store.get('tab', 'chart')) ? store.get('tab', 'chart') : 'chart');
 
 try { $('askDepth').value = store.get('askDepth', 'quick'); } catch {}
 renderToggles();
+renderToday(); refreshDip(true);
 loadIndex();
 load(decodeURIComponent(location.hash.slice(1)) || store.get('last', 'BTC'));
 setInterval(() => { if (state.sym && !document.hidden) { loadIndex(); loadAnalysis(state.sym.key, state.gen); } }, 5 * 60 * 1000);

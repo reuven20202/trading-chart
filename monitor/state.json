@@ -3,7 +3,6 @@
   "hit": [
    344.03
   ],
-  "moved_stop": 343.25,
   "near": true,
   "qty": 2,
   "sc": {
@@ -25,7 +24,6 @@
   },
   "stale": true,
   "status": "stopped",
-  "stop_from": 1797953438.4266376,
   "trig_price": 343.25,
   "trig_t": 1797949800
  },
@@ -252,7 +250,6 @@
   "hit": [
    138.5
   ],
-  "moved_stop": 137.8300018310547,
   "near": true,
   "qty": 7,
   "sc": {
@@ -273,7 +270,6 @@
   },
   "stale": true,
   "status": "triggered",
-  "stop_from": 1798049733.1321232,
   "trig_price": 137.8300018310547,
   "trig_t": 1798047000
  },

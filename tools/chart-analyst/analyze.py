@@ -13,7 +13,7 @@ Usage:
 
 Data: Yahoo Finance chart API (free, no key; stocks ~15 min delayed, crypto live).
 """
-import argparse, json, math, os, sys, urllib.request, urllib.parse, datetime as dt
+import argparse, json, math, os, sys, time, urllib.request, urllib.parse, datetime as dt
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -28,6 +28,7 @@ ALIASES = {"ביטקוין":"BTC","אתריום":"ETH","סולנה":"SOL","טס�
            "מיקרוסופט":"MSFT","אמזון":"AMZN","גוגל":"GOOGL","מטא":"META","SP500":"^GSPC","S&P500":"^GSPC",
            "SPX":"^GSPC","NASDAQ":"^IXIC","נאסדק":"^IXIC","GOLD":"GC=F","זהב":"GC=F","OIL":"CL=F","נפט":"CL=F"}
 
+TF_SEC = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400, "1wk": 604800}
 TF = {  # tf -> (yahoo interval, range, resample rule or None)
     "15m": ("15m", "30d", None),
     "1h":  ("60m", "60d", None),
@@ -64,9 +65,38 @@ def fetch(symbol, interval, rng):
     df = pd.DataFrame({"open": q["open"], "high": q["high"], "low": q["low"],
                        "close": q["close"], "volume": q["volume"]},
                       index=pd.to_datetime(res["timestamp"], unit="s", utc=True))
+    if interval == "1d":
+        df = rebuild_days(df, symbol, res.get("meta", {}))
     df = df.dropna(subset=["open", "high", "low", "close"])
     df["volume"] = df["volume"].fillna(0)
     return df, res.get("meta", {})
+
+
+def rebuild_days(df, symbol, meta):
+    """Yahoo often publishes a finished day late: a row without prices, or no row at all. Without this the day would simply
+    disappear, and every average, signal and "daily close" after it would be wrong. It is rebuilt from the hourly candles."""
+    late = [t for t in df.index[df.close.isna()] if t > df.index[-1] - pd.Timedelta(days=15)]
+    last = pd.to_datetime(meta.get("regularMarketTime", 0), unit="s", utc=True)
+    if last.date() > df.index[-1].date(): late.append(last)
+    if late:
+        h, _ = fetch(symbol, "60m", "1mo")
+        # hourly candles miss part of the volume (the auctions, and most of it for an index), so it is scaled by the days that have both
+        by_day = h.volume.groupby(h.index.date).sum()
+        k = np.nanmedian([df.volume[t] / by_day[t.date()] for t in df.index[-12:-1] if t not in late and by_day.get(t.date())] or [1])
+        for t in late:
+            x = h[h.index.date == t.date()]
+            if len(x): df.loc[t] = [x.open.iloc[0], x.high.max(), x.low.min(), x.close.iloc[-1], x.volume.sum() * k]
+    return df.sort_index()
+
+
+def finished(df, meta, tf, kind):
+    """False while the last candle is still forming: its close, volume and shape are not final."""
+    t = df.index[-1].timestamp(); end = t + TF_SEC[tf]
+    reg = meta.get("currentTradingPeriod", {}).get("regular", {})
+    if kind == "stock" and reg.get("start"):
+        if t < reg["start"] - 3600: return True
+        end = min(end, reg["end"])
+    return time.time() >= end
 
 
 # ---------- indicators ----------
@@ -470,6 +500,7 @@ def main():
         raise SystemExit(f"Not enough data for {sym} ({len(df)} bars)")
     df = add_indicators(df)
     last = df.iloc[-1]; price = float(last.close); A = float(last.atr)
+    whole = finished(df, meta, a.tf, kind); done = df if whole else df.iloc[:-1]   # volume and candle shapes only from finished candles
     hi, lo = pivots(df, 5 if a.tf != "1wk" else 3)
     lv = levels(df.iloc[-400:].reset_index(drop=True), *pivots(df.iloc[-400:].reset_index(drop=True), 5), tol=A * 0.6)
     res = sorted([l for l in lv if l["price"] > price + A * 0.15], key=lambda l: l["price"])
@@ -499,7 +530,7 @@ def main():
 
     summary = {
         "symbol": sym, "kind": kind, "timeframe": a.tf, "bars": len(df),
-        "last_bar_utc": df.index[-1].strftime("%Y-%m-%d %H:%M"),
+        "last_bar_utc": df.index[-1].strftime("%Y-%m-%d %H:%M"), "last_bar_finished": whole,
         "currency": meta.get("currency"), "exchange": meta.get("fullExchangeName"),
         "market_state_note": "stocks: Yahoo ~15 min delayed during US session; crypto near-live",
         "price": round(price, 6),
@@ -517,13 +548,13 @@ def main():
         "bollinger": {"upper": round(float(last.bb_up), 4), "lower": round(float(last.bb_lo), 4),
                       "width_pct": round(float((last.bb_up - last.bb_lo) / last.bb_mid * 100), 2),
                       "width_percentile_1y": round(float(((df.bb_up - df.bb_lo) / df.bb_mid).iloc[-252:].rank(pct=True).iat[-1] * 100), 0)},
-        "volume_vs_avg20": round(float(last.volume / last.vol_avg), 2) if last.vol_avg else None,
+        "volume_vs_avg20": round(float(done.volume.iat[-1] / done.vol_avg.iat[-1]), 2) if done.vol_avg.iat[-1] else None,
         "resistance": [{"price": round(l["price"], 4), "touches": l["touches"]} for l in res],
         "support": [{"price": round(l["price"], 4), "touches": l["touches"]} for l in sup],
         "trendline_support_now": round(tl_s["now"], 4) if tl_s else None,
         "trendline_resistance_now": round(tl_r["now"], 4) if tl_r else None,
         "fibonacci": fb,
-        "candles_last_bars": candle_patterns(df),
+        "candles_last_bars": candle_patterns(done),
         "divergences": divergence(df, hi, lo),
         "higher_timeframe": htf,
         "base_rates": base_rates(df),
