@@ -5,6 +5,11 @@ on:
     # workflow on time every 15 minutes; GitHub's own schedule often runs 30-60 minutes late.
     - cron: "7,37 * * * *"
   workflow_dispatch:
+  # A new analysis is checked right away, so the site has an answer without waiting for the next quarter hour.
+  # No loop: this workflow only commits monitor/*.json.
+  push:
+    branches: [main]
+    paths: ["analysis/*.json"]
 permissions:
   contents: write
 concurrency:

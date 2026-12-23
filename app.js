@@ -1116,6 +1116,12 @@ function decide() {
   if (age > (MAX_AGE_H[sc.tf] || 120)) return { c: 'no', t: 'לא להיכנס', why: `הניתוח ישן מדי (לפני ${age > 48 ? Math.round(age / 24) + ' ימים' : Math.round(age) + ' שעות'}), והמצב בשוק כבר השתנה.`, next: 'לחץ "נתח עכשיו" כדי לקבל תשובה מעודכנת.' };
   if (price == null) return { c: 'no', t: 'אין תשובה כרגע', why: 'אין מחיר חי, ולכן אי אפשר לבדוק.', next: 'אל תיכנס עד שהמחיר יחזור.' };
   const st = TRACK.id === a.key + '|' + a.updated ? TRACK.st : null;
+  // a stock's first check is done by the server right after the analysis is published (or at the next quarter hour): waiting, not an error
+  if (!st && !TRACK.busy && state.sym.kind === 'stock' && TRACK.stateOk && age < 0.75) {
+    const q = new Date(Math.ceil(Date.now() / 900000) * 900000 + 180000), p = x => String(x).padStart(2, '0');
+    return { c: 'wait', t: 'ממתין לבדיקה הראשונה', why: 'הניתוח חדש, והשרת עוד לא סיים לבדוק את תנאי הכניסה. זו לא תקלה.',
+      next: `אל תיכנס בינתיים. התשובה תופיע כאן לבד, ${age < 0.07 ? 'בדרך כלל תוך כמה דקות' : `בערך עד ${p(q.getHours())}:${p(q.getMinutes())}`}.` };
+  }
   if (!st) return TRACK.busy ? { c: 'wait', t: 'בודק…', why: 'בודק מה קרה מאז הניתוח.' } : { c: 'no', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם תנאי הכניסה התקיים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.' };
   const again = 'לחץ "נתח עכשיו" כדי לחפש הזדמנות חדשה.';
   if (st.status === 'cancelled') return { c: 'no', t: 'לא להיכנס', why: `התוכנית בוטלה: נר נסגר מתחת ל-${fmt(sc.stop)}.`, next: again };
