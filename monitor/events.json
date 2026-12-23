@@ -1,0 +1,413 @@
+{
+ "AAPL": {
+  "next": 1801170000,
+  "sure": false,
+  "last": 1793653200,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1798054042,
+    "title": "Wall St rises with Nvidia but trade choppy as inflation data spurs caution",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
+    "src": "Reuters",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798032600,
+    "title": "Apple’s iPhone sales and AI prospects keep Yorkville at $400",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-iphone-sales-ai-prospects-133000792.html",
+    "src": "Proactive",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798050660,
+    "title": "Here’s What Fueled Apple’s (AAPL) Outperformance in Q3",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/fueled-apple-aapl-outperformance-q3-183100989.html",
+    "src": "Insider Monkey",
+    "tag": "תוצאות",
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "BIIB": {
+  "next": 1801747800,
+  "sure": true,
+  "last": null,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1798037143,
+    "title": "Update: Biogen, Novartis Violated EU Competition Rules, Italian Regulator Says",
+    "url": "https://finance.yahoo.com/healthcare/articles/biogen-novartis-violated-eu-competition-144543754.html",
+    "src": "MT Newswires",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1797939577,
+    "title": "Piper Sandler Adjusts Price Target on Biogen to $383 From $305, Maintains Overweight Rating",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/piper-sandler-adjusts-price-target-113937740.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1797611583,
+    "title": "Eisai opts for father-son succession route in new CEO appointment",
+    "url": "https://finance.yahoo.com/healthcare/articles/eisai-opts-father-son-succession-163303045.html",
+    "src": "Pharmaceutical Technology",
+    "tag": "הנהלה",
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "BNB": {
+  "news": [
+   {
+    "t": 1798057095,
+    "title": "Binance, KGI Financial and BNB Chain sign agreement to explore tokenized banking and stablecoins",
+    "url": "https://www.thestreet.com/crypto/markets/binance-kgi-financial-and-bnb-chain-sign-agreement-to-explore-tokenized-banking-and-stablecoins?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797523200,
+    "title": "Changpeng Zhao (CZ) Sends a Big BNB Signal After Buying the Bitcoin Dip",
+    "url": "https://beincrypto.com/changpeng-zhao-bnb-holdings-bitcoin-aster/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "BTC": {
+  "news": [
+   {
+    "t": 1798056244,
+    "title": "Anthropic Turns One of Bitcoin's Biggest Fears on Its Head",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/anthropic-turns-one-bitcoins-biggest-200404206.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798056062,
+    "title": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
+    "url": "https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors?.tsrc=rss",
+    "src": "decrypt.co",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798045024,
+    "title": "Anthropic flags flaws in Bitcoin's quantum upgrade",
+    "url": "http://videos.coindesk.com/previews/3d8EoqKG?.tsrc=rss",
+    "src": "videos.coindesk.com",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "CDW": {
+  "next": 1801661400,
+  "sure": false,
+  "last": 1793799000,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1798034640,
+    "title": "CDW's Gross Margin Pressure: Can Services Growth Turn Things Around?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cdws-gross-margin-pressure-services-140400208.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "CRL": {
+  "next": 1802871000,
+  "sure": false,
+  "last": 1793799000,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1797885480,
+    "title": "Preclinical CRO Market Forecast to Grow from $6.3 Billion (2026) to $10.9 Billion by 2033, Profiling Charles River Laboratories, Eurofins Scientific, WuXi AppTec & 7 Other Key Players",
+    "url": "https://finance.yahoo.com/healthcare/articles/preclinical-cro-market-forecast-grow-203800219.html",
+    "src": "GlobeNewswire",
+    "tag": "תחזית",
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "CRWD": {
+  "next": 1803994200,
+  "sure": false,
+  "last": 1795440600,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1797972663,
+    "title": "CrowdStrike’s $43.9B all-stock acquisition of Zscaler: deal math, synergies and risks",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html",
+    "src": "Investing.com",
+    "tag": "רכישה או מיזוג",
+    "look": true
+   },
+   {
+    "t": 1797973632,
+    "title": "Cybersecurity leads 2027 M&A consolidation as tech deal volume hits $1.09T",
+    "url": "https://finance.yahoo.com/technology/articles/cybersecurity-leads-2027-m-consolidation-210712529.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797957600,
+    "title": "2026’s 5 Most Upgraded Stocks: Which Can Keep Their Momentum in 2027?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/2026-5-most-upgraded-stocks-164000115.html",
+    "src": "MarketBeat",
+    "tag": "אנליסטים",
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "DOGE": {
+  "news": [
+   {
+    "t": 1797879398,
+    "title": "Could 100,000 Dogecoin or 20,000 XRP Still Turn Into Life-Changing Money?",
+    "url": "https://247wallst.com/investing/cryptocurrency/2026/12/21/could-100000-dogecoin-or-20000-xrp-still-turn-into-life-changing-money/?.tsrc=rss",
+    "src": "247wallst.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797758402,
+    "title": "Don't Buy Dogecoin Without Understanding Its 5-Billion-Coins-a-Year Problem",
+    "url": "https://www.fool.com/investing/2026/12/20/don-t-buy-dogecoin-without-understanding-its-5-billion-coins-a-year-problem/?.tsrc=rss",
+    "src": "fool.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797714805,
+    "title": "Prediction: Could 10,000 Dogecoin Ever Be Worth as Much as 1,000 XRP?",
+    "url": "https://247wallst.com/investing/cryptocurrency/2026/12/19/prediction-could-10000-dogecoin-ever-be-worth-as-much-as-1000-xrp/?.tsrc=rss",
+    "src": "247wallst.com",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "IREN": {
+  "next": 1801774800,
+  "sure": false,
+  "last": 1793912400,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1797957937,
+    "title": "How to Play IREN Stock on Its Managed-Services Win",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/play-iren-stock-managed-services-164537327.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798040442,
+    "title": "IREN Has Ugly Balance-Sheet Headlines and Loud Critics—I’m Buying Anyway",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-ugly-balance-sheet-headlines-154042267.html",
+    "src": "24/7 Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798037881,
+    "title": "Iren Is Down Over 80% From Its High. Here's What Has to Happen for the Stock to Double in 2027.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-down-over-80-high-145801084.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "NVDA": {
+  "next": 1803502800,
+  "sure": false,
+  "last": 1794949200,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1798053420,
+    "title": "Nvidia CEO sends clear message to stock investors on comeback",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-ceo-sends-clear-message-191700040.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798057304,
+    "title": "Trump Questions the Chip Bill, but Nvidia's $130 Billion Forecast Already Excludes China",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/trump-questions-chip-bill-nvidias-202144363.html",
+    "src": "GuruFocus.com",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
+    "t": 1798056781,
+    "title": "S&P Warns Nvidia Could Face Another Painful Downgrade",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-warns-nvidia-could-face-201301025.html",
+    "src": "GuruFocus.com",
+    "tag": "אנליסטים",
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "SN": {
+  "next": 1802266200,
+  "sure": false,
+  "last": 1793799000,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1797971649,
+    "title": "SN Stock Eyes Worst Day In Over Three Months As FDA Probes Safety Of CryoGlow LED Face Masks",
+    "url": "https://finance.yahoo.com/healthcare/articles/sn-stock-eyes-worst-day-203409451.html",
+    "src": "Stocktwits",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1797969079,
+    "title": "SharkNinja shares drop after FDA flags LED mask safety concerns",
+    "url": "https://finance.yahoo.com/healthcare/articles/sharkninja-shares-drop-fda-flags-195119529.html",
+    "src": "Investing.com",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1798024184,
+    "title": "Stifel Adjusts Price Target on SharkNinja to $265 From $290",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stifel-adjusts-price-target-sharkninja-110944574.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "SOL": {
+  "news": [
+   {
+    "t": 1797896541,
+    "title": "Solana speeds up quantum-safety timeline to February 2027",
+    "url": "https://www.thestreet.com/crypto/innovation/solana-speeds-up-quantum-safety-timeline-to-february-2027?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797841749,
+    "title": "Forward Industries confirms $548M loss in audited 10-K as Solana treasury halves",
+    "url": "https://cryptonews.com/news/forward-industries-548m-loss-solana-treasury/?.tsrc=rss",
+    "src": "cryptonews.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797599957,
+    "title": "Largest Solana Treasury Reports $548 Million Annual Loss as Rivals Sell or Restructure",
+    "url": "https://beincrypto.com/solana-largest-treasury-reports-548-million-loss-sol/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "TSLA": {
+  "next": 1801083600,
+  "sure": false,
+  "last": 1792612800,
+  "fund": false,
+  "dates_at": 1798058607,
+  "news": [
+   {
+    "t": 1798050972,
+    "title": "Elon Musk’s Tesla delivers first Cybercab to private customer, hitting major milestone despite probe",
+    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-tesla-delivers-first-183612522.html",
+    "src": "NY Post",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1798053300,
+    "title": "SpaceX Stock Gets a Boost as Dan Ives Raises Price Target After Starship’s First Full Recovery",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-stock-gets-boost-dan-191500414.html",
+    "src": "TipRanks",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1798051173,
+    "title": "Cybercab Arrives On Its Own: Tesla Begins Personal Deliveries Of Steering-Wheel-Less Vehicle In Austin",
+    "url": "https://finance.yahoo.com/technology/ai/articles/cybercab-arrives-own-tesla-begins-183933051.html",
+    "src": "Stocktwits",
+    "tag": "מסירות",
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ },
+ "XRP": {
+  "news": [
+   {
+    "t": 1798038797,
+    "title": "Schwab favors Bitcoin, Ethereum over XRP Ledger, Avalanche heading into 2027",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/schwab-favors-bitcoin-ethereum-over-151317799.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798032434,
+    "title": "$10,000 XRP, $1M Bitcoin? We Asked AI to Fact-Check Crypto’s Biggest 2026 Calls",
+    "url": "https://www.ccn.com/news/crypto/we-ai-fact-check-cryptos-biggest-calls-heading-into-2027/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797949926,
+    "title": "XRP (XRP) Weekly Forecast: Downtrend Resumes After Liquidity Sweep at 80 Cents",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-xrp-weekly-forecast-downtrend-143206874.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798058607
+ }
+}
