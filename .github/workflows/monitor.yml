@@ -8,10 +8,14 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
           ref: test-dips
-      - name: Dry run, no secrets, nothing saved or sent
-        run: python3 -u probe.py
+      - run: python3 -u probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hist
+          path: hist.json
+          retention-days: 1
