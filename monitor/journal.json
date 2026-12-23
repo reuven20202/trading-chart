@@ -267,5 +267,27 @@
   "stop": 0.0511,
   "t1": 0.0545,
   "outcome": "cancelled"
+ },
+ {
+  "id": "BNB|2026-12-23T09:46:22+00:00|0",
+  "key": "BNB",
+  "kind": "crypto",
+  "side": "bull",
+  "published": "2026-12-23T09:46:22+00:00",
+  "entry": 454.0,
+  "stop": 450.8,
+  "t1": 457.6,
+  "outcome": "expired"
+ },
+ {
+  "id": "BNB|2026-12-23T09:46:22+00:00|1",
+  "key": "BNB",
+  "kind": "crypto",
+  "side": "bear",
+  "published": "2026-12-23T09:46:22+00:00",
+  "entry": 447.0,
+  "stop": 451.0,
+  "t1": 445.4,
+  "outcome": "expired"
  }
 ]
