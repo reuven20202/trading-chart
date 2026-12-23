@@ -1262,7 +1262,7 @@ function decide() {
   if (rd > SOON) checks.push([true, `אין דוח כספי בשבועיים הקרובים. הבא: ${reportText(ev)}`]);
   const look = lookNews(EV.d && EV.d[state.sym.key]);
   const first = [look && { t: `יש כותרת מהשבוע האחרון על ${look.tag}. קרא אותה לפני שאתה נכנס:`, n: look },
-    rd != null && rd <= SOON && `דוח כספי ב-${reportText(ev)}. המניה יכולה לקפוץ אחריו מעבר לסטופ.`,
+    soonText(ev),
     rd == null && state.sym.kind === 'stock' && !(ev && ev.fund) && 'לא מצאתי את תאריך הדוח הבא. בדוק אותו לפני הקנייה.'].filter(Boolean);
   if (price <= sc.stop) return { c: 'no', t: 'לא להיכנס', why: `המחיר (${fmt(price)}) נמצא מתחת לסטופ (${fmt(sc.stop)}).`, next: trig ? again : `חכה. התוכנית חוזרת להיות רלוונטית רק אם נר של ${tfn} נסגר מעל ${fmt(sc.entry)}.`, checks };
   if (!TRACK.journal) return { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם אתה בהפסקה אחרי הפסדים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.', checks };
@@ -1293,6 +1293,7 @@ function answerHead(el, d, label) {   // the same card for "enter or not" and fo
   return h;
 }
 function numGrid(el, nums) { const g = add(el, 'div', 'dNums'); nums.forEach(([k, v]) => { const c = add(g, 'div'); add(c, 'span', '', k); add(c, 'b', '', v); }); }
+function warnLines(el, list) { (list || []).forEach(w => { const p = add(el, 'p', 'dWarn'); p.append(icon('alert', 'sm')); const s = add(p, 'span', '', w.t || w); if (w.n) newsLink(s, w.n); }); }
 function renderDecision() {
   const el = $('decision'), d = state.sym ? decide() : null, sig = JSON.stringify(d);
   if (sig === decSig) return;   // redraw only when something really changed
@@ -1302,7 +1303,7 @@ function renderDecision() {
     el.className = 'decision ' + d.c;
     const go = add(answerHead(el, d, d.label || `${state.sym.key}: להיכנס עכשיו?`), 'button', 'dGo'); go.type = 'button'; go.setAttribute('aria-label', 'כל הפרטים'); go.append(icon('next'));
     const more = add(el, 'div', 'dMore');
-    (d.warn || []).forEach(w => { const p = add(more, 'p', 'dWarn'); p.append(icon('alert', 'sm')); const s = add(p, 'span', '', w.t || w); if (w.n) newsLink(s, w.n); });
+    warnLines(more, d.warn);
     if (d.next) { const n = add(more, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(d.next); }
     if (d.nums) numGrid(more, d.nums);
     if (d.checks) { const ul = add(more, 'ul', 'dChecks'); d.checks.forEach(([ok, t]) => { const li = add(ul, 'li', ok ? 'y' : 'n'); li.append(icon(ok ? 'check' : 'x', 'sm')); add(li, 'span', '', t); }); }
@@ -1318,6 +1319,7 @@ const EV = { d: null }, SOON = 14;   // d: null = not loaded yet. SOON, in days:
 const styleOf = a => a.style || (/טווח ארוך/.test(a.headline) ? 'long' : /מסחר יומי/.test(a.headline) ? 'day' : 'swing');
 const daysToReport = e => { if (!e || !e.next) return null; const d = Math.round((session(e.next * 1000).day - session(realNow()).day) / 86400); return d >= 0 ? d : null; };
 const reportText = e => { const d = daysToReport(e), t = new Date(session(e.next * 1000).day * 1000); return `${t.getUTCDate()}.${t.getUTCMonth() + 1}${e.sure ? '' : ' (משוער)'}, ${d === 0 ? 'היום' : d === 1 ? 'מחר' : `בעוד ${d} ימים`}`; };
+const soonText = e => { const d = daysToReport(e); return d != null && d <= SOON ? `דוח כספי ב-${reportText(e)}. המניה יכולה לקפוץ אחריו מעבר לסטופ.` : ''; };
 const newsOf = e => (e && e.news || []).filter(n => /^https?:\/\//.test(n.url)), lookNews = e => newsOf(e).find(n => n.look);
 function newsLink(p, n) { const a = add(p, 'a'); a.href = n.url; a.target = '_blank'; a.rel = 'noopener'; add(a, 'span', '', n.title).dir = 'ltr'; return a; }   // English titles, so left to right
 const ago = s => {
@@ -1332,7 +1334,7 @@ function newsList(el, key, coin) {   // the same lines in the analysis and in to
   else if (d != null) { p.append('הדוח הכספי הבא: '); add(p, 'b', '', reportText(e)); } else { p.append('לא מצאתי את תאריך הדוח הבא. '); const a = add(p, 'a', '', 'בדוק ב-Yahoo'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
   const N = newsOf(e), ul = add(el, 'ul', 'news');
   N.forEach(n => {
-    const m = add(newsLink(add(ul, 'li'), n), 'small'); if (n.look) m.append(icon('alert', 'sm')); m.append([n.tag, n.src, ago(n.t)].filter(Boolean).join(' · '));
+    const m = add(newsLink(add(ul, 'li'), n), 'small'); if (n.look) m.append(icon('alert', 'sm')); m.append([n.tag, n.src && `\u2066${n.src}\u2069`, ago(n.t)].filter(Boolean).join(' · '));   // the marks keep names like "24/7 Wall St." in order
   });
   if (!N.length) add(ul, 'li', 'hint', 'אין כותרות מהשבוע האחרון.');
   add(el, 'p', 'hint', `הכותרות נבדקו ${ago(e.news_at || e.dates_at || 0)}. הסימון הוא לפי מילים בכותרת, אז פתח וקרא.`);
@@ -1369,9 +1371,10 @@ function dipCard(t) {   // one order or open trade of the rule: the answer, and 
   if (t.status === 'order') {
     const day = dipDay({ ...t, on: t.day }), pause = TRACK.journal && myPause(TRACK.journal, TRACK.rules, lsJson('notTaken', []), lsJson('fills', {}));
     if (pause) return { c: 'no', t: 'לא להיכנס', why: `יש עסקה לפי הכלל, אבל ${pause}.`, next: 'חכה לסוף ההפסקה.', nums };
-    return { c: 'go', t: 'יש עסקה: קנייה בלימיט', short: `לימיט ${fmt(t.entry)} · סטופ ${fmt(t.stop)} · רק ב-${day.txt.split(',')[0].split(' ').pop()}`, why: `ירידה חדה במגמה חזקה. הפקודה רק ל${day.txt}.`, next: 'עקוב אחרי הצעדים בלשונית "עסקת היום".',
+    const soon = soonText(EV.d && EV.d[t.symbol]);   // only a warning: in the test these trades did not do worse
+    return { c: 'go', t: soon ? 'יש עסקה, אבל יש דוח קרוב' : 'יש עסקה: קנייה בלימיט', warn: soon && [soon], short: `לימיט ${fmt(t.entry)} · סטופ ${fmt(t.stop)} · רק ב-${day.txt.split(',')[0].split(' ').pop()}`, why: `ירידה חדה במגמה חזקה. הפקודה רק ל${day.txt}.`, next: 'עקוב אחרי הצעדים בלשונית "עסקת היום".',
       nums: [...nums, ['סכום', '$' + Math.round(t.entry * t.qty)], ['הפסד בסטופ', usd(-dist)], ['מוכרים', 'תקבל הודעה']],
-      steps: [coin ? 'מוותרים אם יש חדשות על פריצה למטבע או מחיקה מבורסה.' : `מוותרים אם לא נשארו לך 2 פעולות בלי עמלה החודש, או אם ${EV.d && EV.d[t.symbol] ? 'הכותרות כאן למטה מדברות על הונאה או רכישה' : 'יש דוח כספי בשבועיים הקרובים, הונאה או רכישה. בדוק ב"חדשות ודוחות"'}.`,
+      steps: [coin ? 'מוותרים אם יש חדשות על פריצה למטבע או מחיקה מבורסה.' : 'מוותרים אם לא נשארו לך 2 פעולות בלי עמלה החודש, או אם הכותרות כאן למטה מדברות על הונאה או רכישה.',
         `שים פקודת קנייה בלימיט ${fmt(t.entry)}, רק ליום הזה.`, `שים סטופ ${fmt(t.stop)} יחד עם הקנייה.`, 'לא נקנתה באותו יום? מבטלים ולא רודפים.'] };
   }
   if (t.sell) {
@@ -1390,9 +1393,9 @@ function renderToday() {
   if (!d) { card(DIP.at ? { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם יש עסקה היום. האתר ינסה שוב לבד.' } : { c: 'na', t: 'בודק…' }, 'עסקת היום'); return; }
   tr.forEach(t => {
     const x = dipCard(t), c = card(x, `${t.symbol} · ${t.name}\u200e`);   // the mark keeps the dot of "Inc." in its place
-    numGrid(c, x.nums);
+    warnLines(c, x.warn); numGrid(c, x.nums);
     if (x.steps) { const ol = add(c, 'ol', 'steps'); x.steps.forEach(q => add(ol, 'li', '', q)); } else { const n = add(c, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(x.next); }
-    if (t.status === 'order') newsList(c, t.symbol, t.kind === 'crypto');
+    if (t.status === 'order' && !newsList(c, t.symbol, t.kind === 'crypto')) add(c, 'p', 'rep', 'לא הצלחתי לבדוק דוחות וכותרות. בדוק אותם לפני הקנייה.');
     const row = add(c, 'div', 'row'), b = add(row, 'button', 'ghost sm', 'פתח גרף'); b.type = 'button'; b.onclick = () => { load(t.symbol); setTab('chart'); };
     if (t.kind === 'stock' && t.status === 'order') { const a = add(row, 'a', 'btn ghost sm', 'חדשות ודוחות'); a.href = 'https://finance.yahoo.com/quote/' + encodeURIComponent(t.symbol.replace('.', '-')); a.target = '_blank'; a.rel = 'noopener'; }
   });

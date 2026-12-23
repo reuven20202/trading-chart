@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "events.json")
 NY = ZoneInfo("America/New_York")
-SOON = 14   # days: from here on the next report gets a warning sign. What blocks an entry is in rules.json (report_days_*)
+SOON = 14   # days: from here on the next report gets a warning sign. What blocks a swing entry is in rules.json (report_days_swing)
 UA = [("User-Agent", "Mozilla/5.0")]
 YAHOO = "https://query1.finance.yahoo.com/"
 # (look before buying?, what the title is about, words)
@@ -124,6 +124,12 @@ def report_text(e):
     """"27.1 (משוער), בעוד 35 ימים"."""
     d = days_to_report(e); r = dt.datetime.fromtimestamp(e["next"], NY)
     return f"{r.day}.{r.month}{'' if e.get('sure') else ' (משוער)'}, " + ("היום" if d == 0 else "מחר" if d == 1 else f"בעוד {d} ימים")
+
+def report_line(e, symbol):
+    """The line about the next report in a message that says to buy a stock. Nothing for a fund."""
+    d = days_to_report(e)
+    if d is None: return "" if (e or {}).get("fund") else f"⚠️ לא מצאתי את תאריך הדוח הבא. בדוק לפני הקנייה: https://finance.yahoo.com/quote/{symbol}"
+    return f"⚠️ דוח כספי ב-{report_text(e)}. המניה יכולה לקפוץ אחריו מעבר לסטופ" if d <= SOON else f"הדוח הבא: {report_text(e)}"
 
 def news_text(e, n=2):
     """Lines for a Telegram message, or nothing."""

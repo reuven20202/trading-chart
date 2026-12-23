@@ -322,10 +322,9 @@ def entry_text(st, price, lim, head):
              "מוכרים רק ביעד או בסטופ, ולא מזיזים אותם בדרך"]
     n = tested(c)
     if n: lines.append(f"בבדיקה: {n[1]}% מהעסקאות מהסוג הזה הצליחו, {usd(n[2])} לעסקה" + (f". רק בלי עמלה: עם עמלה {usd(n[3])}" if len(n) > 3 else ""))
-    e = EVENTS.get(c["key"]) or {}; d = events.days_to_report(e)
-    if d is not None: lines.append(("⚠️ " if d <= events.SOON else "") + f"הדוח הבא: {events.report_text(e)}")
-    elif k == "stock" and not e.get("fund"): lines.append(f"⚠️ לא מצאתי את תאריך הדוח הבא. בדוק לפני הקנייה: https://finance.yahoo.com/quote/{c['symbol']}")
-    return "\n".join(lines) + events.news_text(e)
+    e = EVENTS.get(c["key"])
+    if k == "stock": lines.append(events.report_line(e, c["symbol"]))
+    return "\n".join(filter(None, lines)) + events.news_text(e)
 
 
 def later(why, lim, stop):

@@ -101,11 +101,10 @@ walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); m = walk("2026-11-12T09:30
 os.remove(M.STATE); os.remove(M.JOURNAL); os.remove(D.OUT); FEED["MU"][days[k + 3]] = (o, o, o * .6, o * .65)
 walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); m = walk("2026-11-12T09:30", "2026-11-12T15:00", D.main); assert [x[0] for x in m] == ["✅", "⛔"] and J()[-1]["R"] == -1 and -20.01 < J()[-1]["pnl"] < 0, (m, J()[-1])
 
-# the same signal with a company report in the next two weeks: no order, and the site says why. In three weeks: an order
-for day, sent in (("2026-11-20", 0), ("2026-12-02", 1)):
+# the same signal with a company report in the next two weeks: the order comes with a warning. In three weeks: just the date. Unknown: look it up
+for day, line in (("2026-11-20", "⚠️ דוח כספי ב-20.11"), ("2026-12-02", "\nהדוח הבא: 2.12"), (None, "⚠️ לא מצאתי את תאריך הדוח הבא")):
     os.remove(M.STATE); os.remove(M.JOURNAL); os.remove(D.OUT); reports(MU=day)
-    m = walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); assert len(m) == sent and len(book()["stock"]["skipped"]) == 1 - sent, m
-    assert ("דוח כספי ב-20.11" in book()["stock"]["skipped"][0]["why"]) if not sent else "הדוח הבא: 2.12" in SENT[0] and "FDA flags" in SENT[0], SENT
+    m = walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); assert [x[0] for x in m] == ["🔵"] and line in SENT[0] and "FDA flags" in SENT[0], SENT
 os.remove(E.OUT)
 
 # 3. a breakout on daily candles: the late candle is not lost, no entry while the market is closed, held to the approved target, scored after commissions
@@ -128,7 +127,7 @@ for style, ev, icons in (("swing", {"next": at("2026-11-20")}, ["🟡"]), ("swin
     os.remove(M.STATE); os.remove(M.JOURNAL); reports(TSLA=None); b = json.load(open(E.OUT)); b["TSLA"].update(ev); json.dump(b, open(E.OUT, "w"))
     a = json.load(open(f"{tmp}/analysis/TSLA.json")); json.dump({**a, "style": style}, open(f"{tmp}/analysis/TSLA.json", "w"))
     m = walk("2026-11-09T09:30", "2026-11-10T15:00", M.main); assert [x[0] for x in m] == icons and J()[-1]["ok"] is (style != "swing"), (style, ev, SENT)
-assert "⚠️ הדוח הבא: 20.11" in SENT[-1] and "FDA flags" in SENT[-1], SENT[-1]
+assert "⚠️ דוח כספי ב-20.11" in SENT[-1] and "FDA flags" in SENT[-1], SENT[-1]
 
 # 4. breakouts on short candles lost money in the test: one message, never "enter", and no score
 os.remove(f"{tmp}/analysis/TSLA.json"); B = FEED["BTC"]; B[dt.date(2026, 11, 10)] = (40000, 42000, 39900, 41000)
