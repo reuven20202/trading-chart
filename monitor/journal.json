@@ -388,5 +388,16 @@
   "stop": 12.1,
   "t1": 11.47,
   "outcome": "cancelled"
+ },
+ {
+  "id": "XRP|2026-12-23T13:58:34+00:00|1",
+  "key": "XRP",
+  "kind": "crypto",
+  "side": "bear",
+  "published": "2026-12-23T13:58:34+00:00",
+  "entry": 0.7545,
+  "stop": 0.761,
+  "t1": 0.7483,
+  "outcome": "cancelled"
  }
 ]
