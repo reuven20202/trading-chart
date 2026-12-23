@@ -13,7 +13,7 @@
  "_discipline_note": "Circuit breaker: after N losses in a row, or once the week's net loss (Sun-Sat, Israel time) reaches the limit, the site's card says not to enter. Trades he deleted on the results page don't count; Telegram only reminds him to check.",
  "only_tested_winners": true,
  "tested": {
-  "stock": {"15m": [5742, 41, -0.25, -3.27], "1h": [25209, 45, -0.77, -3.77], "4h": [5573, 35, -1.13, -3.98], "1d": [59948, 39, 0.70, -2.40]},
+  "stock": {"15m": [5742, 41, -0.25, -3.27], "1h": [25209, 45, -0.77, -3.77], "4h": [5573, 35, -1.13, -3.98], "1d": [59948, 38, 0.70, -2.40]},
   "crypto": {"15m": [1050, 31, -2.50], "1h": [4386, 37, -1.60], "4h": [929, 35, -2.00], "1d": [407, 39, 2.10]},
   "dip": {"stock": [196, 66, 3.11, 0], "crypto": [53, 68, 1.90]}
  },

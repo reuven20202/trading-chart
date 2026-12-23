@@ -14,7 +14,7 @@ When he names a symbol, you gather everything below, write the analysis, publish
 ## What gets approved (read this before choosing a plan)
 `rules.json` has a table, `tested`: what each kind of trade did in the past on his account, after costs. With `only_tested_winners` on, the site's answer card and Telegram never say "enter" for a kind that lost money, whatever the chart looks like:
 - **Breakouts on 15m, 1h and 4h candles lost money** in stocks and in coins. A plan with that `entry_tf` can never turn green.
-- **Breakouts on daily candles** were slightly positive: about 39% success, a small average. In stocks only without the $3 commission.
+- **Breakouts on daily candles** were slightly positive: 38% success in stocks and 39% in coins, a small average. In stocks only without the $3 commission.
 - **A sharp dip in a strong uptrend** (tools/strong-dip-finder) was the best: 66% success in stocks. `monitor/dips.py` looks for it every day and shows it on the site as "עסקת היום". Don't write it as a scenario.
 
 So:

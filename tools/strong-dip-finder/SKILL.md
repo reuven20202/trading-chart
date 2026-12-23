@@ -18,6 +18,9 @@ python3 S/scripts/dip.py exit NVDA --bought 2026-12-14 --entry 132.4 --stop 118.
 
 **When:** any time after the US close and before the next open (usually 23:05 to 16:30 Israel time). The script drops today's unfinished candle and rebuilds a candle that Yahoo publishes late; if it prints WARNING about a missing candle, say the result is a day old.
 
+## The site does this too
+His site runs this scan every day and shows it as "עסקת היום", and Telegram tells him when to buy and when to sell. The last result and the open trades are in `monitor/dip.json` of the repo reuven20202/trading-chart (public: https://raw.githubusercontent.com/reuven20202/trading-chart/main/monitor/dip.json). Read it first, so your answer matches what he sees there. It buys whole shares only; tested that way: 66% success, +$3.11 a trade, 196 trades.
+
 ## The rule (don't change it for one symbol)
 1. Stocks only: the S&P 500 is above its 200-day average, and that average is rising.
 2. The stock or coin closed more than 30% above its own rising 200-day average.
@@ -50,7 +53,7 @@ Limits that were part of the test: at most 3 open trades, 5 buys a month, no sto
 First tell him the tested numbers: breakouts on hourly BTC candles succeeded 46% of the time and lost $3.1 a trade after fees; on 15 minutes, 41%. The fee is the reason: on short candles it eats about 40% of the risk. Daily candles did better. Then help with what he decides.
 
 ## Don't
-- Don't publish this as a regular bull scenario with chart-analyst: the site's alerts only understand "a candle closes above X", not a limit buy, and would send wrong messages.
+- Don't publish this as a regular bull scenario with chart-analyst: the site finds and follows these trades by itself.
 - Don't loosen a condition to get a signal. A new idea goes through backtest-expert first.
 - Never place an order, never promise a result, never say how much of his own money to invest. This is a tested rule for practice, not investment advice.
 
