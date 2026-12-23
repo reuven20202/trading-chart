@@ -9,7 +9,8 @@ Watches the scenarios in analysis/*.json and sends Telegram alerts:
   🔴 bearish scenario fired (exit warning for long positions)
   ⚪ scenario cancelled before it triggered
 
-Runs from .github/workflows/monitor.yml, started every 15 minutes by a Cloudflare Worker (cloudflare/alerts-cron.js),
+Runs from .github/workflows/monitor.yml, started by a Cloudflare Worker (cloudflare/alerts-cron.js) every 15 minutes, and within
+a minute when an open plan reaches its stop, a target or a price that is good to enter again,
 with GitHub's own schedule as a slower backup. Runs never overlap (concurrency group) and always read the newest state.
 Shabbat / Yom Tov: alerts are queued and sent after havdalah; queued "enter now" alerts are re-checked against
 the live price first (⏸ if it's no longer a good entry), and heads-ups from Shabbat are dropped.
@@ -451,6 +452,9 @@ def main():
                 continue
             if st.get("stale") and not is_shabbat():
                 ok, _, lim = entry_check(st, price)
+                # the Worker watches this price every minute and starts a run when it is reached
+                if lim and not ok: st["limit"] = lim
+                else: st.pop("limit", None)
                 if ok:
                     st.pop("stale", None)
                     send(f"🟢 {key}: המחיר חזר לאזור הכניסה ({fmt(price)})\nאפשר להיכנס עד {fmt(lim)}, סטופ {fmt(stop_now)}" +
