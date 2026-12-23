@@ -1413,6 +1413,8 @@ function renderToday() {
   if (watch.length) {
     add(more, 'h3', '', 'חזקים עכשיו, מחכים לירידה'); const w = add(more, 'div', 'watchRow');
     watch.slice(0, 6).forEach(x => { const b = add(w, 'button', 'ghost sm', x.symbol), look = lookNews(EV.d && EV.d[x.symbol]); b.type = 'button'; b.title = `${x.above}% מעל ממוצע 200 הימים` + (look ? `. יש כותרת על ${look.tag}` : ''); if (look) { b.append(icon('alert', 'sm')); b.setAttribute('aria-label', `${x.symbol}, ${b.title}`); } b.onclick = () => { load(x.symbol); setTab('chart'); }; });
+    // why a symbol has the sign: the topic, and the headline itself as a link
+    warnLines(more, watch.slice(0, 6).map(x => ({ x, n: lookNews(EV.d && EV.d[x.symbol]) })).filter(q => q.n).map(({ x, n }) => ({ t: `${x.symbol}: ${n.tag}. כדאי לקרוא לפני שקונים.`, n })));
   }
   const dd = x => x.split('-').reverse().slice(0, 2).map(Number).join('.');
   if (d.stock && d.stock.day) add(more, 'p', 'dSmall', `נבדקו ${d.stock.checked} מניות (הנר של ${dd(d.stock.day)})` + (d.crypto && d.crypto.day ? ` ו-${d.crypto.checked} מטבעות (הנר של ${dd(d.crypto.day)}).` : '.'));
