@@ -14,11 +14,4 @@ jobs:
         with:
           ref: test-dips
       - name: Dry run, no secrets, nothing saved or sent
-        env:
-          PYTHONDONTWRITEBYTECODE: "1"
-        run: |
-          python3 --version
-          python3 monitor/check.py | tail -1
-          time python3 monitor/monitor.py --dry
-          time python3 monitor/dips.py --dry
-          cat monitor/dip.json
+        run: python3 -u probe.py
