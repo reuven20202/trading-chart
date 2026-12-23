@@ -422,6 +422,11 @@
   "stop": 135.55,
   "t1": 138.5,
   "qty": 7,
-  "outcome": "open"
+  "outcome": "win",
+  "R": 0.29,
+  "exit": 138.5,
+  "closed": "2026-12-23T18:15+00:00",
+  "pnl": 1.69,
+  "best_target": 1
  }
 ]
