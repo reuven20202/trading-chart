@@ -246,53 +246,47 @@
   },
   "status": "cancelled"
  },
- "NVDA|2026-12-23T16:48:49+00:00|0": {
-  "hit": [
-   138.5
-  ],
-  "near": true,
-  "qty": 7,
+ "NVDA|2026-12-23T19:55:40+00:00|0": {
+  "hit": [],
+  "near": false,
   "sc": {
-   "entry": 136.6,
+   "entry": 139.9,
    "entry_op": "above",
    "entry_tf": "15m",
    "key": "NVDA",
    "kind": "stock",
-   "published": "2026-12-23T16:48:49+00:00",
+   "published": "2026-12-23T19:55:40+00:00",
    "side": "bull",
-   "stop": 135.55,
+   "stop": 138.4,
    "symbol": "NVDA",
    "targets": [
-    138.5,
-    139.9
+    141.72,
+    143.06
    ],
-   "title": "\u05e4\u05e8\u05d9\u05e6\u05ea \u05d8\u05d5\u05d5\u05d7 \u05d4\u05e4\u05ea\u05d9\u05d7\u05d4 (\u05dc\u05d5\u05e0\u05d2 \u05ea\u05d5\u05da-\u05d9\u05d5\u05de\u05d9)"
+   "title": "\u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea 139.87 (\u05ea\u05e8\u05d2\u05d5\u05dc)"
   },
-  "stale": true,
-  "status": "done",
-  "trig_price": 137.8300018310547,
-  "trig_t": 1798047000
+  "status": "waiting"
  },
- "NVDA|2026-12-23T16:48:49+00:00|1": {
+ "NVDA|2026-12-23T19:55:40+00:00|1": {
   "hit": [],
   "near": false,
   "sc": {
-   "entry": 133.8,
+   "entry": 136.5,
    "entry_op": "below",
    "entry_tf": "15m",
    "key": "NVDA",
    "kind": "stock",
-   "published": "2026-12-23T16:48:49+00:00",
+   "published": "2026-12-23T19:55:40+00:00",
    "side": "bear",
-   "stop": 135.4,
+   "stop": 138.55,
    "symbol": "NVDA",
    "targets": [
-    132.1,
-    129.2
+    133.86,
+    129.21
    ],
-   "title": "\u05e9\u05d1\u05d9\u05e8\u05ea \u05d4\u05ea\u05de\u05d9\u05db\u05d4 (\u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd)"
+   "title": "\u05d3\u05d5\u05d1\u05d9: \u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd"
   },
-  "status": "cancelled"
+  "status": "waiting"
  },
  "SOL|2026-12-22T13:07:11+00:00|0": {
   "hit": [],
