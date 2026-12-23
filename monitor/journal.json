@@ -484,5 +484,21 @@
   "stop": 138.55,
   "t1": 133.86,
   "outcome": "cancelled"
+ },
+ {
+  "id": "NVDA|2026-12-23T19:55:40+00:00|0",
+  "key": "NVDA",
+  "kind": "stock",
+  "side": "bull",
+  "tf": "15m",
+  "published": "2026-12-23T19:55:40+00:00",
+  "triggered": "2026-12-23T20:15+00:00",
+  "entry": 140.17999267578125,
+  "stop": 138.4,
+  "t1": 141.72,
+  "tgt": 143.06,
+  "qty": 7,
+  "ok": false,
+  "outcome": "open"
  }
 ]
