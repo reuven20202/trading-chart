@@ -322,5 +322,16 @@
   "stop": 0.768,
   "t1": 0.7557,
   "outcome": "cancelled"
+ },
+ {
+  "id": "BNB|2026-12-23T09:53:09+00:00|0",
+  "key": "BNB",
+  "kind": "crypto",
+  "side": "bull",
+  "published": "2026-12-23T09:53:09+00:00",
+  "entry": 453.8,
+  "stop": 449.4,
+  "t1": 462.9,
+  "outcome": "cancelled"
  }
 ]
