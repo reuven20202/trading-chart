@@ -43,6 +43,7 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 .top button.icon,.fav{flex:none}
 
 /* ---------- favorites bar ---------- */
+.chips,.bar{min-height:52px}   /* filled by app.js: their room is kept from the start */
 .chips{display:flex;gap:6px;overflow-x:auto;padding:0 12px 8px;scrollbar-width:none}
 .chips button{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:500;white-space:nowrap;flex:none;min-height:44px;padding:4px 14px;gap:5px}
 .chips button.on{border-color:var(--acc);background:var(--sel);box-shadow:inset 0 0 0 1px var(--acc)}
@@ -90,7 +91,8 @@ input{background:var(--card);border:1px solid var(--line);border-radius:8px;padd
 .tdMore p{margin:8px 0 0}
 .panel .tdMore h3{margin:14px 0 6px}
 .watchRow{display:flex;flex-wrap:wrap;gap:6px}
-@media(min-width:901px){.today{border-bottom:1px solid var(--line);padding-bottom:6px}.today .decision:not(.go){border:0;padding:0}}
+/* on a wide screen the two answers keep their room while they load, so the panel under them doesn't jump */
+@media(min-width:901px){.layout>.decision{min-height:172px}.today{min-height:176px;align-content:start;border-bottom:1px solid var(--line);padding-bottom:6px}.today .decision:not(.go){border:0;padding:0}}
 .planNote{font-size:13px;color:var(--mute);padding:4px 0}
 
 /* ---------- layout: the answer sits on top of the side panel; on a phone it comes first ---------- */
