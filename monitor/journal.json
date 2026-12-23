@@ -399,5 +399,16 @@
   "stop": 0.761,
   "t1": 0.7483,
   "outcome": "cancelled"
+ },
+ {
+  "id": "NVDA|2026-12-23T16:48:49+00:00|1",
+  "key": "NVDA",
+  "kind": "stock",
+  "side": "bear",
+  "published": "2026-12-23T16:48:49+00:00",
+  "entry": 133.8,
+  "stop": 135.4,
+  "t1": 132.1,
+  "outcome": "cancelled"
  }
 ]
