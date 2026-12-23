@@ -7,18 +7,18 @@
   "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798054042,
-    "title": "Wall St rises with Nvidia but trade choppy as inflation data spurs caution",
+    "t": 1798061401,
+    "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
     "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
     "src": "Reuters",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798032600,
-    "title": "Apple’s iPhone sales and AI prospects keep Yorkville at $400",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-iphone-sales-ai-prospects-133000792.html",
-    "src": "Proactive",
+    "t": 1798059315,
+    "title": "AAPL Stock: Veteran Bank Sees Apple Selling 10 Million iPhone Duos",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/aapl-stock-veteran-bank-sees-205515286.html",
+    "src": "GuruFocus.com",
     "tag": null,
     "look": false
    },
@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "ANET": {
   "next": 1802206800,
@@ -86,36 +86,36 @@
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "BTC": {
   "news": [
    {
-    "t": 1798056244,
-    "title": "Anthropic Turns One of Bitcoin's Biggest Fears on Its Head",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/anthropic-turns-one-bitcoins-biggest-200404206.html?.tsrc=rss",
+    "t": 1798061181,
+    "title": "Zcash co-founder says Bitcoin must adapt to quantum threat or risk going obsolete",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/zcash-co-founder-says-bitcoin-212621070.html?.tsrc=rss",
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798056062,
-    "title": "The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors",
-    "url": "https://decrypt.co/385031/the-year-in-bitcoin-2026-war-and-cryptography-threats-scare-investors?.tsrc=rss",
-    "src": "decrypt.co",
+    "t": 1798060200,
+    "title": "Bitcoin bulls face a $9 billion options expiry on Christmas Day",
+    "url": "https://www.thestreet.com/crypto/markets/bitcoin-bulls-face-a-9-billion-options-expiry-on-christmas-day?.tsrc=rss",
+    "src": "thestreet.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798045024,
-    "title": "Anthropic flags flaws in Bitcoin's quantum upgrade",
-    "url": "http://videos.coindesk.com/previews/3d8EoqKG?.tsrc=rss",
-    "src": "videos.coindesk.com",
+    "t": 1798059600,
+    "title": "Morgan Stanley names two rivals beating Bitcoin on one big threat",
+    "url": "https://www.thestreet.com/crypto/markets/morgan-stanley-names-two-rivals-beating-bitcoin-on-one-big-threat?.tsrc=rss",
+    "src": "thestreet.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "CDW": {
   "next": 1801661400,
@@ -133,7 +133,7 @@
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "CRWD": {
   "next": 1803994200,
@@ -167,7 +167,7 @@
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "DOGE": {
   "news": [
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "IREN": {
   "next": 1801774800,
@@ -214,23 +214,23 @@
     "look": false
    },
    {
+    "t": 1798058333,
+    "title": "Wall Street Sees 339% Upside for IREN Despite Funding Risks",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-sees-339-upside-203853657.html",
+    "src": "GuruFocus.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798040442,
     "title": "IREN Has Ugly Balance-Sheet Headlines and Loud Critics—I’m Buying Anyway",
     "url": "https://finance.yahoo.com/markets/stocks/articles/iren-ugly-balance-sheet-headlines-154042267.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798037881,
-    "title": "Iren Is Down Over 80% From Its High. Here's What Has to Happen for the Stock to Double in 2027.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-down-over-80-high-145801084.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "NVDA": {
   "next": 1803502800,
@@ -240,31 +240,31 @@
   "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798053420,
-    "title": "Nvidia CEO sends clear message to stock investors on comeback",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-ceo-sends-clear-message-191700040.html",
+    "t": 1798061644,
+    "title": "Wall Street veteran issues warning on buying the AI stock dip",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-veteran-issues-warning-213404840.html",
     "src": "TheStreet",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798057304,
-    "title": "Trump Questions the Chip Bill, but Nvidia's $130 Billion Forecast Already Excludes China",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/trump-questions-chip-bill-nvidias-202144363.html",
-    "src": "GuruFocus.com",
-    "tag": "תחזית",
+    "t": 1798061401,
+    "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
+    "src": "Reuters",
+    "tag": null,
     "look": false
    },
    {
-    "t": 1798056781,
-    "title": "S&P Warns Nvidia Could Face Another Painful Downgrade",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/p-warns-nvidia-could-face-201301025.html",
-    "src": "GuruFocus.com",
-    "tag": "אנליסטים",
+    "t": 1798060304,
+    "title": "Uniserve Communications Gets TSXV Approval for CA$4 Million Loan From 369 Terminal",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/uniserve-communications-gets-tsxv-approval-211144182.html",
+    "src": "MT Newswires",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "SOL": {
   "news": [
@@ -353,7 +353,7 @@
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "TSLA": {
   "next": 1801083600,
@@ -371,23 +371,23 @@
     "look": true
    },
    {
+    "t": 1798058834,
+    "title": "Tesla delivers first Cybercab to private buyer",
+    "url": "https://finance.yahoo.com/technology/articles/tesla-delivers-first-cybercab-private-204714439.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798053300,
     "title": "SpaceX Stock Gets a Boost as Dan Ives Raises Price Target After Starship’s First Full Recovery",
     "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-stock-gets-boost-dan-191500414.html",
     "src": "TipRanks",
     "tag": "אנליסטים",
     "look": false
-   },
-   {
-    "t": 1798051173,
-    "title": "Cybercab Arrives On Its Own: Tesla Begins Personal Deliveries Of Steering-Wheel-Less Vehicle In Austin",
-    "url": "https://finance.yahoo.com/technology/ai/articles/cybercab-arrives-own-tesla-begins-183933051.html",
-    "src": "Stocktwits",
-    "tag": "מסירות",
-    "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  },
  "XRP": {
   "news": [
@@ -416,6 +416,6 @@
     "look": false
    }
   ],
-  "news_at": 1798058607
+  "news_at": 1798062339
  }
 }
