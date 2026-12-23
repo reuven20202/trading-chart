@@ -140,7 +140,7 @@ function render() {
   // break-even success rate: from his own average win and loss, or one in three while there is nothing to average (target = twice the risk)
   const aw = wins.length ? sum(wins, 'pnl') / wins.length : 0, al = losses.length ? -sum(losses, 'pnl') / losses.length : 0, need = aw && al ? al / (aw + al) : 1 / 3;
   $('title').textContent = !n ? 'עוד אין עסקאות שנסגרו' : `${total < 0 ? 'הפסד' : 'רווח'} של $${Math.abs(total).toFixed(2)} ${n === 1 ? 'בעסקה אחת' : `ב-${n} עסקאות`}`;
-  $('nums').innerHTML = [[n ? Math.round(wins.length / n * 100) + '%' : '—', n ? `הצליחו: ${wins.length} מתוך ${n}` : 'הצליחו'], [n ? usd(total / n) : '—', 'ממוצע לעסקה'], [Math.ceil(need * 100) + '%', 'צריך להצליח כדי לא להפסיד']]
+  $('nums').innerHTML = [[n ? Math.round(wins.length / n * 100) + '%' : '—', n ? `${wins.length} מתוך ${n} הצליחו` : 'הצליחו'], [n ? usd(total / n) : '—', 'ממוצע לעסקה'], [Math.ceil(need * 100) + '%', 'צריך להצליח כדי לא להפסיד']]
     .map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('few').hidden = n >= 30; $('few').querySelector('span').textContent = n ? `${n === 1 ? 'עסקה אחת היא' : `${n} עסקאות הן`} מעט מדי. עד בערך 30 עסקאות האחוז הוא בעיקר מזל, אז עוד אי אפשר ללמוד ממנו.` : 'האחוז יתחיל להגיד משהו אחרי בערך 30 עסקאות.';
   const T = RULES.tested || {}, S = T.stock || {}, C = T.crypto || {}, D = T.dip || {}, past = t => `${t[1]}% הצליחו, ${usd(t[2])} לעסקה`;

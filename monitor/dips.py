@@ -20,6 +20,7 @@ OUT = os.path.join(M.ROOT, "monitor", "dip.json")
 MAX_OPEN, MAX_BUYS = 3, 5   # part of the tested rule: open trades at once, and stock buys a month (10 free orders)
 UTC, DAY = dt.timezone.utc, dt.timedelta(days=1)
 LAG = dt.timedelta(minutes=10)   # after a day ends, for the last prices to arrive. An order must end before the next scan, so both use it
+EARLY = {"2026-12-24", "2027-11-26"}   # New York closes at 13:00 (the same list as NYSE_EARLY in app.js)
 WEEKDAY = ["ב'", "ג'", "ד'", "ה'", "ו'", "שבת", "א'"]
 
 
@@ -33,7 +34,7 @@ def call(f, **k):
 # ---------- calendar ----------
 def zone(kind): return M.NY if kind == "stock" else UTC
 def opens(kind, day): return dt.datetime.combine(day, dt.time(9, 30) if kind == "stock" else dt.time(0), zone(kind))
-def closes(kind, day): return dt.datetime.combine(day, dt.time(16), M.NY) if kind == "stock" else opens(kind, day + DAY)
+def closes(kind, day): return dt.datetime.combine(day, dt.time(13 if str(day) in EARLY else 16), M.NY) if kind == "stock" else opens(kind, day + DAY)
 def next_day(kind, day): return K.next_session(day) if kind == "stock" else day + DAY
 
 def last_candle(kind, now):
