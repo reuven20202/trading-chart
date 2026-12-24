@@ -249,7 +249,8 @@
  },
  "NVDA|2026-12-23T19:55:40+00:00|0": {
   "hit": [
-   141.72
+   141.72,
+   143.06
   ],
   "near": false,
   "qty": 7,
@@ -270,7 +271,7 @@
    "title": "\u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05ea 139.87 (\u05ea\u05e8\u05d2\u05d5\u05dc)"
   },
   "stale": true,
-  "status": "triggered",
+  "status": "done",
   "tgt": 143.06,
   "trig_price": 140.17999267578125,
   "trig_t": 1798056000
