@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798147202,
-    "title": "Apple's New Way to Pay for an iPhone Could Keep Upgrades Coming in 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apples-way-pay-iphone-could-212002509.html",
+    "t": 1798149422,
+    "title": "Prediction: A $12,000 Investment in Apple Now Will Be Worth This Much by the End of 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-12-000-investment-apple-215702795.html",
     "src": "Motley Fool",
-    "tag": "אנליסטים",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "BTC": {
   "news": [
@@ -107,10 +107,18 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "DOGE": {
   "news": [
+   {
+    "t": 1798148959,
+    "title": "Can XRP and Dogecoin Rally While Bitcoin’s Dominance Remains High?",
+    "url": "https://247wallst.com/investing/cryptocurrency/2026/12/24/can-xrp-and-dogecoin-rally-while-bitcoins-dominance-remains-high/?.tsrc=rss",
+    "src": "247wallst.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1797879398,
     "title": "Could 100,000 Dogecoin or 20,000 XRP Still Turn Into Life-Changing Money?",
@@ -126,17 +134,9 @@
     "src": "fool.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1797714805,
-    "title": "Prediction: Could 10,000 Dogecoin Ever Be Worth as Much as 1,000 XRP?",
-    "url": "https://247wallst.com/investing/cryptocurrency/2026/12/19/prediction-could-10000-dogecoin-ever-be-worth-as-much-as-1000-xrp/?.tsrc=rss",
-    "src": "247wallst.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798137039,
   "news": [
    {
+    "t": 1798150620,
+    "title": "Jim Cramer splits Nvidia and AMD stocks with blunt CEO warning",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-splits-nvidia-amd-221700566.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798148922,
+    "title": "Explainer-Here's what's in the China chip curbs bill Trump will sign",
+    "url": "https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html",
+    "src": "Reuters",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798144578,
     "title": "Trump Reportedly Backs Down From Veto Threat On Sweeping Chip Export Bill: Rare-Earth Stocks Rebound",
     "url": "https://finance.yahoo.com/technology/ai/articles/trump-reportedly-backs-down-veto-203618060.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798137222,
-    "title": "Trump says he'll sign sweeping AI chips export bill: Report",
-    "url": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798147202,
-    "title": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
-    "url": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-broadcom-stock-212002283.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798148739
+  "news_at": 1798152339
  }
 }
