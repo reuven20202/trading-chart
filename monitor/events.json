@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "ANET": {
   "next": 1802206800,
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "CDW": {
   "next": 1801661400,
@@ -133,7 +133,7 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "CRWD": {
   "next": 1803994200,
@@ -167,7 +167,7 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "DOGE": {
   "news": [
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "IREN": {
   "next": 1801774800,
@@ -222,15 +222,15 @@
     "look": false
    },
    {
-    "t": 1798063778,
-    "title": "IREN (IREN) Dropped, What Is Behind Its Latest Update?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-iren-dropped-behind-latest-220938098.html",
+    "t": 1798067736,
+    "title": "Is First AI Cloud Launch Altering The Investment Case For IREN (IREN)?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/first-ai-cloud-launch-altering-231536254.html",
     "src": "Simply Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "NVDA": {
   "next": 1803502800,
@@ -240,31 +240,31 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798068901,
+    "title": "Nvidia Spent $70 Billion Backing Companies In 2026. What Happens To The AI Boom If It Stops Writing Checks?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-spent-70-billion-backing-233501361.html",
+    "src": "International Business Times",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798067432,
+    "title": "Dow Closes Above 50,000 as Nvidia Rebounds and U.S.-China Truce Is Extended",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/dow-closes-above-50-000-231032945.html",
+    "src": "InvestorsHub",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798062698,
-    "title": "‘Big Short’ Investor Michael Burry Goes Long AVGO After Quick NVDA Exit: Says Broadcom Is ‘A Natural Winner’ As Nvidia Reign Fades",
+    "title": "Michael Burry Goes Long AVGO After Quick NVDA Exit: Says Broadcom Is ‘A Natural Winner’ As Nvidia Reign Fades",
     "url": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-michael-burry-215138875.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798062639,
-    "title": "US, China agree to extend trade truce for another 6 months, Treasury Sec. Bessent says",
-    "url": "https://finance.yahoo.com/economy/policy/article/us-china-agree-to-extend-trade-truce-for-another-6-months-treasury-sec-bessent-says-215039753.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798062238,
-    "title": "Freedom Holding Plans $400 Million Nvidia Equipment Order for Kazakhstan AI Push",
-    "url": "https://finance.yahoo.com/technology/ai/articles/freedom-holding-plans-400-million-214358622.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "SOL": {
   "news": [
@@ -353,7 +353,7 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "TSLA": {
   "next": 1801083600,
@@ -371,23 +371,23 @@
     "look": true
    },
    {
-    "t": 1798061404,
-    "title": "Tom Lee Calls Tesla a ‘Granny Shot’ After Elon Musk Predicts Used Model S, X Could Outprice New Ones",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tom-lee-calls-tesla-granny-213004583.html",
-    "src": "Benzinga",
+    "t": 1798069160,
+    "title": "ARK Sees Tesla Robotaxis Boosting Demand For Musk’s Boring Company Tunnels: Says Traffic Will Worsen Before Improving",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/ark-sees-tesla-robotaxis-boosting-233920291.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798058834,
-    "title": "Tesla delivers first Cybercab to private buyer",
-    "url": "https://finance.yahoo.com/technology/articles/tesla-delivers-first-cybercab-private-204714439.html",
-    "src": "Investing.com",
+    "t": 1798067820,
+    "title": "Tesla buyers face surprising shift in year-end deals",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-buyers-face-surprising-shift-231700822.html",
+    "src": "TheStreet",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  },
  "XRP": {
   "news": [
@@ -416,6 +416,6 @@
     "look": false
    }
   ],
-  "news_at": 1798065946
+  "news_at": 1798070440
  }
 }
