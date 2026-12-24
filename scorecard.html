@@ -130,7 +130,7 @@ window.addEventListener('sync-applied', () => { if (!document.querySelector('.fi
 const done = j => j.outcome === 'win' || j.outcome === 'loss';
 const sum = (a, k) => a.reduce((s, j) => s + (j[k] || 0), 0);
 const res = j => j.pnl == null ? `<span class="res ${j.outcome}">${j.outcome === 'win' ? 'רווח' : 'הפסד'}</span>` : `<span class="res ${j.outcome}">${usd(j.pnl)}</span>`;
-const item = (j, right, act) => `<div class="item"><div class="line"><b>${esc(j.key)}</b>${right}</div><p>${esc(how(j))} · ${esc(day(j.triggered || j.published))} · ${done(j) ? `מ-${esc(f(j.entry))} ל-${esc(f(j.exit))}` : `כניסה ${esc(f(j.entry))} · סטופ ${esc(f(j.stop))}${j.tgt ? ` · יעד ${esc(f(j.tgt))}` : ''}`}${j.mine ? ' · לפי מה שרשמת' : ''}</p>${act ? actions(j) : ''}</div>`;
+const item = (j, right, act) => `<div class="item"><div class="line"><b>${esc(j.key)}</b>${right}</div><p>${esc(how(j))} · ${esc(day(j.triggered || j.published))} · ${done(j) ? `מ-${esc(f(j.entry))} ל-${esc(f(j.exit))}` : `כניסה ${esc(f(j.entry))} · סטופ ${esc(f(j.stop))}${j.tgt ? ` · יעד ${esc(f(j.tgt))}` : ''}`}${j.before_report ? ' · נמכרה לפני דוח כספי' : ''}${j.mine ? ' · לפי מה שרשמת' : ''}</p>${act ? actions(j) : ''}</div>`;
 const list = (id, rows, none) => { $(id).innerHTML = rows.join('') || `<p class="none">${none}</p>`; };
 function fold(id, title, rows) { const d = $(id); d.hidden = !rows.length; d.querySelector('summary').textContent = `${title} (${rows.length})`; d.querySelector('div').innerHTML = rows.join(''); }
 

@@ -319,7 +319,7 @@ def entry_text(st, price, lim, head):
     t, _, q = best_target(k, price, S, c["targets"])
     lines = [head, f"קנייה: {fmt(price)}" + (f", לא מעל {fmt(lim)}" if lim else ""), f"כמות: {qty_txt(k, q)}",
              f"סטופ: {fmt(S)} ({usd(pnl(k, q, price, S))})", f"יעד: {fmt(t)} ({usd(pnl(k, q, price, t))})",
-             "מוכרים רק ביעד או בסטופ, ולא מזיזים אותם בדרך"]
+             "מוכרים רק ביעד" + (", בסטופ, או יום לפני דוח כספי (תקבל הודעה). את הסטופ והיעד לא מזיזים" if k == "stock" and c.get("style", "swing") == "swing" else " או בסטופ, ולא מזיזים אותם בדרך")]
     n = tested(c)
     if n: lines.append(f"בבדיקה: {n[1]}% מהעסקאות מהסוג הזה הצליחו, {usd(n[2])} לעסקה" + (f". רק בלי עמלה: עם עמלה {usd(n[3])}" if len(n) > 3 else ""))
     e = EVENTS.get(c["key"])
@@ -443,7 +443,7 @@ def main():
     pause = discipline_pause(journal)
     if pause: print("losing streak over the approved trades:", pause)
     for sid, st in state.items():
-        if st["status"] in ("done", "stopped", "cancelled") or "sc" not in st: continue
+        if st["status"] in ("done", "stopped", "cancelled", "sold") or "sc" not in st: continue   # sold = before a company report, by dips.py
         c = st["sc"]; key, kind, tf = c["key"], c["kind"], c["entry_tf"]
         try:
             closed, bars, price, is_open = data_for(c, cache)
