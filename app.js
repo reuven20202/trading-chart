@@ -1205,6 +1205,15 @@ function maxEntry(sc, hi) {
   return lo;
 }
 const down = (p, ref) => { const k = ref >= 1000 ? 1 : ref >= 1 ? 100 : 1e6; return Math.floor(p * k) / k; };
+// stocks: the orders to type in Blink. One limit price, the highest that still fits his rules with this target, and a quantity that keeps his
+// risk even if the order is filled exactly there. So the numbers stay put while he types them. From heyblink.com/support-category/investments:
+// Take Profit / Stop works only on shares he already has, and a Limit stays open for up to 90 days.
+function blinkOrder(sc, t, P) {
+  const hi = t && state.sym.kind === 'stock' && maxEntry({ ...sc, targets: [t] }, P + FRESH_R * (P - sc.stop)); if (!hi) return null;
+  const lim = down(hi, hi), b = bestTarget(lim, sc.stop, [t]);
+  // \u00a0: a number stays on the same line as its name
+  return { ...b, lim, steps: [`קנייה מסוג Limit, כמות\u00a0${b.q}, מחיר\u00a0${fmt(lim)}$.`, `מיד אחרי שנקנתה: Take Profit / Stop, כמות\u00a0${b.q}, רווח\u00a0${fmt(t)}$, סטופ\u00a0${fmt(sc.stop)}$.`] };
+}
 // when the answer can change: the price may already be above the trigger, but only the close counts
 function candleNote(sc, price) {
   const tf = TFS.find(t => t.id === sc.tf); if (!tf) return '';
@@ -1215,7 +1224,7 @@ function candleNote(sc, price) {
   const d = new Date(c.next * 1000), p = x => String(x).padStart(2, '0');
   return `${price > sc.entry ? ', כבר מעל, אבל קובעת רק הסגירה' : ''}. הנר הנוכחי נסגר ב-${p(d.getHours())}:${p(d.getMinutes())}`;
 }
-// returns { c, t: the answer, why: one sentence, short: the same in one line of numbers, next: what to do, checks: [[ok, text]], nums, past }
+// returns { c, t: the answer, why: one sentence, short: the same in one line of numbers, next: what to do, order: { t, steps } for Blink, checks: [[ok, text]], nums, past }
 // c: go = enter, wait = not yet, no = a real "don't enter", na = nothing to judge by (missing, old, or still checking). Red is only for "no".
 function decide() {
   const dip = dipAnswer(state.sym.key); if (dip) return dip;
@@ -1255,6 +1264,8 @@ function decide() {
   const E = trig ? price : sc.entry, b = bestTarget(E, sc.stop, sc.targets), chase = trig ? st.P + FRESH_R * (st.P - sc.stop) : null;
   const near = !trig || price <= chase, rrOk = (b.rr || 0) >= min;
   const cap = maxEntry(sc, trig ? chase : sc.entry), capTxt = cap && fmt(down(cap, cap));
+  const o = blinkOrder(sc, b.t, trig ? st.P : sc.entry);
+  const order = o && { t: `עכשיו לא שולחים כלום${!trig && price <= o.lim ? ', כי Limit תקנה מיד' : ''}. כשהתשובה תהיה ירוקה, לפי הסדר:`, steps: o.steps };
   const checks = [
     [trig, trig ? `נר של ${tfn} נסגר מעל ${fmt(sc.entry)}` : `עוד לא: נר של ${tfn} צריך להיסגר מעל ${fmt(sc.entry)}. המחיר עכשיו ${fmt(price)}${candleNote(sc, price)}`],
     [rrOk, b.q === 0 ? 'הסיכון שהגדרת קטן מדי לעסקה הזו' : b.rr == null ? 'אין יעד מעל המחיר הזה' : `על כל 1$ סיכון, רווח אפשרי של ${b.rr.toFixed(2)}$. צריך לפחות ${min}$`],
@@ -1273,14 +1284,17 @@ function decide() {
   if (!trig) {
     if (!rrOk) return { c: 'no', t: 'לא להיכנס', why: `הקנייה עוד לא אושרה, וגם במחיר ${fmt(sc.entry)} הרווח האפשרי קטן מדי לעומת הסיכון.`,
       next: `חכה לשני דברים, לפי הסדר: נר של ${tfn} שנסגר מעל ${fmt(sc.entry)}, ואז ירידה של המחיר ל-${capTxt} או פחות. אל תשים פקודת קנייה לפני כן.`, checks };
-    return { c: 'wait', t: 'לחכות', short: `נכנסים רק אם נר של ${tfn} נסגר מעל ${fmt(sc.entry)}`, why: 'המספרים עומדים בכללים שלך, אבל הקנייה עוד לא אושרה.', next: `נכנסים רק אחרי שנר של ${tfn} נסגר מעל ${fmt(sc.entry)}. אם זה לא קורה, לא עושים כלום.`, checks, past };
+    return { c: 'wait', t: 'לחכות', short: `נכנסים רק אם נר של ${tfn} נסגר מעל ${fmt(sc.entry)}`, why: 'המספרים עומדים בכללים שלך, אבל הקנייה עוד לא אושרה.', next: `נכנסים רק אחרי שנר של ${tfn} נסגר מעל ${fmt(sc.entry)}. אם זה לא קורה, לא עושים כלום.`, order, checks, past };
   }
   if (!near || !rrOk) return { c: 'wait', t: 'לחכות, לא לרדוף', short: cap ? `נכנסים רק אם המחיר חוזר ל-${capTxt} או פחות` : '', why: !near ? 'הקנייה אושרה, אבל המחיר כבר ברח למעלה.' : 'הקנייה אושרה, אבל במחיר של עכשיו הרווח האפשרי קטן מדי.',
-    next: cap ? `נכנסים רק אם המחיר חוזר ל-${capTxt} או פחות, כל עוד הוא מעל ${fmt(sc.stop)}.` : again, checks };
-  if (state.sym.kind === 'stock' && !inSession(Date.now())) return { c: 'wait', t: 'לחכות', why: 'התנאים מתקיימים, אבל המסחר בארה"ב סגור עכשיו.', next: 'בדוק שוב כשהמסחר נפתח. המחיר יכול לקפוץ בפתיחה.', checks };
-  if (!TRACK.stateOk || !['on', 'poll'].includes(state.live)) return { c: 'wait', t: 'לחכות', why: 'התנאים נראים טוב, אבל אין כרגע חיבור מלא לנתונים.', next: 'אל תיכנס עד שהחיבור חוזר.', checks };
-  return { c: 'go', t: first.length ? 'אפשר להיכנס, אבל קודם בדוק' : 'אפשר להיכנס', short: `קנייה עד ${capTxt} · סטופ ${fmt(sc.stop)} · יעד ${fmt(b.t)}`, why: 'כל התנאים בתוכנית ובכללים שלך מתקיימים עכשיו.', next: `לא לקנות מעל ${capTxt}. שים סטופ מיד עם הקנייה, ומכור רק ${state.sym.kind === 'stock' && styleOf(a) === 'swing' ? 'ביעד, בסטופ, או יום לפני דוח כספי. תקבל הודעה בטלגרם' : 'ביעד או בסטופ'}.`, checks, past,
-    nums: [['קנייה', fmt(price)], ['סטופ', fmt(sc.stop)], ['יעד', fmt(b.t)], ['כמות', String(b.q)], ['הפסד אפשרי', usd(-b.loss)], ['רווח אפשרי', usd(b.prof)]],
+    next: cap ? `נכנסים רק אם המחיר חוזר ל-${capTxt} או פחות, כל עוד הוא מעל ${fmt(sc.stop)}.` : again, order, checks };
+  if (state.sym.kind === 'stock' && !inSession(Date.now())) return { c: 'wait', t: 'לחכות', why: 'התנאים מתקיימים, אבל המסחר בארה"ב סגור עכשיו.', next: 'בדוק שוב כשהמסחר נפתח. המחיר יכול לקפוץ בפתיחה.', order, checks };
+  if (!TRACK.stateOk || !['on', 'poll'].includes(state.live)) return { c: 'wait', t: 'לחכות', why: 'התנאים נראים טוב, אבל אין כרגע חיבור מלא לנתונים.', next: 'אל תיכנס עד שהחיבור חוזר.', order, checks };
+  const sell = state.sym.kind === 'stock' && styleOf(a) === 'swing' ? 'ביעד, בסטופ, או יום לפני דוח כספי. תקבל הודעה בטלגרם' : 'ביעד או בסטופ', n = o || b;
+  return { c: 'go', t: first.length ? 'אפשר להיכנס, אבל קודם בדוק' : 'אפשר להיכנס', short: `קנייה עד ${o ? fmt(o.lim) : capTxt} · סטופ ${fmt(sc.stop)} · יעד ${fmt(b.t)}`, why: 'כל התנאים בתוכנית ובכללים שלך מתקיימים עכשיו.',
+    next: o ? `קונים לפי הפקודות כאן למטה, ומוכרים רק ${sell}.` : `לא לקנות מעל ${capTxt}. שים סטופ מיד עם הקנייה, ומכור רק ${sell}.`, checks, past,
+    order: o && { t: 'אם אתה נכנס, שלח אותן לפי הסדר.', steps: [...o.steps, 'לא נקנתה היום? בטל אותה. בבלינק היא נשארת פתוחה עד 90 יום.'] },
+    nums: [o ? ['לימיט', fmt(o.lim)] : ['קנייה', fmt(price)], ['סטופ', fmt(sc.stop)], ['יעד', fmt(b.t)], ['כמות', String(n.q)], ['הפסד אפשרי', usd(-n.loss)], ['רווח אפשרי', usd(n.prof)]],
     warn: [...first, a.bias === 'bearish' ? 'שים לב: הכיוון הכללי בניתוח הוא ירידה, אז זו עסקה נגד המגמה.' : a.bias === 'neutral' ? 'שים לב: הניתוח ניטרלי, אין יתרון ברור לעלייה.' : ''].filter(Boolean) };
 }
 let decT = 0, decSig = '';
@@ -1294,6 +1308,7 @@ function answerHead(el, d, label) {   // the same card for "enter or not" and fo
   return h;
 }
 function numGrid(el, nums) { const g = add(el, 'div', 'dNums'); nums.forEach(([k, v]) => { const c = add(g, 'div'); add(c, 'span', '', k); add(c, 'b', '', v); }); }
+function stepList(el, steps) { const ol = add(el, 'ol', 'steps'); steps.forEach(q => add(ol, 'li', '', q)); }
 function warnLines(el, list) { (list || []).forEach(w => { const p = add(el, 'p', 'dWarn'); p.append(icon('alert', 'sm')); const s = add(p, 'span', '', w.t || w); if (w.n) newsLink(s, w.n); }); }
 function renderDecision() {
   const el = $('decision'), d = state.sym ? decide() : null, sig = JSON.stringify(d);
@@ -1306,6 +1321,7 @@ function renderDecision() {
     const more = add(el, 'div', 'dMore');
     warnLines(more, d.warn);
     if (d.next) { const n = add(more, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(d.next); }
+    if (d.order) { const p = add(more, 'p', 'dNext'); add(p, 'b', '', 'הפקודות בבלינק: '); p.append(d.order.t); stepList(more, d.order.steps); }
     if (d.nums) numGrid(more, d.nums);
     if (d.checks) { const ul = add(more, 'ul', 'dChecks'); d.checks.forEach(([ok, t]) => { const li = add(ul, 'li', ok ? 'y' : 'n'); li.append(icon(ok ? 'check' : 'x', 'sm')); add(li, 'span', '', t); }); }
     if (d.past) add(more, 'p', 'dSmall', `מה קרה בעבר לעסקאות כאלה: ${d.past.win}% הצליחו, ${usd(d.past.avg)} לעסקה${d.past.paid ? ' אחרי עמלה' : state.sym.kind === 'stock' ? ' בלי עמלה' : ' אחרי עמלה'} (${d.past.n.toLocaleString('en-US')} עסקאות).`);
@@ -1376,7 +1392,7 @@ function dipCard(t) {   // one order or open trade of the rule: the answer, and 
     return { c: 'go', t: soon ? 'יש עסקה, אבל יש דוח קרוב' : 'יש עסקה: קנייה בלימיט', warn, short: `לימיט ${fmt(t.entry)} · סטופ ${fmt(t.stop)} · רק ב-${day.txt.split(',')[0].split(' ').pop()}`, why: `ירידה חדה במגמה חזקה. הפקודה רק ל${day.txt}.`, next: 'עקוב אחרי הצעדים בלשונית "עסקת היום".',
       nums: [...nums, ['סכום', '$' + Math.round(t.entry * t.qty)], ['הפסד בסטופ', usd(-dist)], ['מוכרים', 'תקבל הודעה']],
       steps: [coin ? 'מוותרים אם יש חדשות על פריצה למטבע או מחיקה מבורסה.' : 'מוותרים אם לא נשארו לך 2 פעולות בלי עמלה החודש, או אם הכותרות כאן למטה מדברות על הונאה או רכישה.',
-        `שים פקודת קנייה בלימיט ${fmt(t.entry)}, רק ליום הזה.`, `שים סטופ ${fmt(t.stop)} יחד עם הקנייה.`, 'לא נקנתה באותו יום? מבטלים ולא רודפים.'] };
+        `שים פקודת קנייה בלימיט ${fmt(t.entry)}, רק ליום הזה.`, `שים סטופ ${fmt(t.stop)} ${coin ? 'יחד עם הקנייה' : 'מיד אחרי שנקנתה'}.`, 'לא נקנתה באותו יום? מבטלים ולא רודפים.'] };
   }
   if (t.sell) {
     const day = dipDay({ ...t, on: t.sell });
@@ -1395,7 +1411,7 @@ function renderToday() {
   tr.forEach(t => {
     const x = dipCard(t), c = card(x, `${t.symbol} · ${t.name}\u200e`);   // the mark keeps the dot of "Inc." in its place
     warnLines(c, x.warn); numGrid(c, x.nums);
-    if (x.steps) { const ol = add(c, 'ol', 'steps'); x.steps.forEach(q => add(ol, 'li', '', q)); } else { const n = add(c, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(x.next); }
+    if (x.steps) stepList(c, x.steps); else { const n = add(c, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(x.next); }
     if (t.status === 'order' && !newsList(c, t.symbol, t.kind === 'crypto')) add(c, 'p', 'rep', 'לא הצלחתי לבדוק דוחות וכותרות. בדוק אותם לפני הקנייה.');
     const row = add(c, 'div', 'row'), b = add(row, 'button', 'ghost sm', 'פתח גרף'); b.type = 'button'; b.onclick = () => { load(t.symbol); setTab('chart'); };
     if (t.kind === 'stock' && t.status === 'order') { const a = add(row, 'a', 'btn ghost sm', 'חדשות ודוחות'); a.href = 'https://finance.yahoo.com/quote/' + encodeURIComponent(t.symbol.replace('.', '-')); a.target = '_blank'; a.rel = 'noopener'; }
