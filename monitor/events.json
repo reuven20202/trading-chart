@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "ANET": {
   "next": 1802206800,
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "CDW": {
   "next": 1801661400,
@@ -133,7 +133,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "CRWD": {
   "next": 1803994200,
@@ -167,7 +167,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "DOGE": {
   "news": [
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "IREN": {
   "next": 1801774800,
@@ -230,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "NVDA": {
   "next": 1803502800,
@@ -240,31 +240,31 @@
   "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798068901,
-    "title": "Nvidia Spent $70 Billion Backing Companies In 2026. What Happens To The AI Boom If It Stops Writing Checks?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-spent-70-billion-backing-233501361.html",
-    "src": "International Business Times",
+    "t": 1798072293,
+    "title": "Taiwan’s Worst December in 26 Years Could Signal Trouble for Nvidia",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/taiwan-worst-december-26-years-003133516.html",
+    "src": "BeInCrypto",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798067432,
-    "title": "Dow Closes Above 50,000 as Nvidia Rebounds and U.S.-China Truce Is Extended",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/dow-closes-above-50-000-231032945.html",
-    "src": "InvestorsHub",
+    "t": 1798070599,
+    "title": "Altimeter’s Brad Gerstner Scoops Up Nvidia And CoreWeave After Steep Selloff, Says ‘Too Cheap To Ignore’",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/altimeter-brad-gerstner-scoops-nvidia-000319079.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798062698,
-    "title": "Michael Burry Goes Long AVGO After Quick NVDA Exit: Says Broadcom Is ‘A Natural Winner’ As Nvidia Reign Fades",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/big-short-investor-michael-burry-215138875.html",
+    "t": 1798070138,
+    "title": "SpaceX Shorts Lose $700M After Dual Starship Catch And Report Of $250B Nvidia Chip Buy, Says S3 Partners: Longs Gain $1.9B",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-shorts-lose-700m-dual-235538568.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "SOL": {
   "news": [
@@ -353,7 +353,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "TSLA": {
   "next": 1801083600,
@@ -387,7 +387,7 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  },
  "XRP": {
   "news": [
@@ -416,6 +416,6 @@
     "look": false
    }
   ],
-  "news_at": 1798070440
+  "news_at": 1798074040
  }
 }
