@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798153200,
+    "title": "Analyst spots bullish Bitcoin signal after 2 months",
+    "url": "https://www.thestreet.com/crypto/markets/analyst-spots-bullish-bitcoin-signal-after-2-months?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798144200,
     "title": "CZ: AI, quantum will kill a Bitcoin that never changes",
@@ -97,17 +105,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798141149,
-    "title": "Inside Russia’s $480 Million Dark Web Bitcoin Economy",
-    "url": "https://beincrypto.com/russia-dark-web-bitcoin-480-million-investigation/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798137039,
   "news": [
+   {
+    "t": 1798154837,
+    "title": "Dan Ives Calls Chip Selloff Overdone Relative To AI Buildout Strength — Says Hyperscaler Capex Is The Next Catalyst",
+    "url": "https://finance.yahoo.com/technology/ai/articles/dan-ives-calls-chip-selloff-232717806.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798150620,
     "title": "Jim Cramer splits Nvidia and AMD stocks with blunt CEO warning",
@@ -262,17 +270,9 @@
     "src": "Reuters",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798144578,
-    "title": "Trump Reportedly Backs Down From Veto Threat On Sweeping Chip Export Bill: Rare-Earth Stocks Rebound",
-    "url": "https://finance.yahoo.com/technology/ai/articles/trump-reportedly-backs-down-veto-203618060.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798152339
+  "news_at": 1798155949
  }
 }
