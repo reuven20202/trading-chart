@@ -15,23 +15,23 @@
     "look": true
    },
    {
+    "t": 1798123500,
+    "title": "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
+    "url": "https://finance.yahoo.com/markets/stocks/article/nvidias-jensen-huang-lost-the-crown-as-apples-boring-business-keeps-printing-money-144500356.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798113480,
     "title": "Apple tipped to become first $6 trillion company by late August",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-tipped-become-first-6-115800506.html",
     "src": "Proactive",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798096620,
-    "title": "Former Wall Street Analyst's ONYX Develops Software to Simplify Social Media Content Creation for Businesses",
-    "url": "https://finance.yahoo.com/small-business/articles/former-wall-street-analysts-onyx-071700648.html",
-    "src": "TMX Newsfile",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "ANET": {
   "next": 1802206800,
@@ -57,15 +57,15 @@
     "look": false
    },
    {
-    "t": 1798067401,
-    "title": "Arista Networks vs. IBM: Which Stock Is a Better Buy for 2027?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-vs-ibm-stock-231001119.html",
-    "src": "Motley Fool",
+    "t": 1798119003,
+    "title": "Brokers Suggest Investing in Arista Networks (ANET): Read This Before Placing a Bet",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/brokers-suggest-investing-arista-networks-133003975.html",
+    "src": "Zacks",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "BNB": {
   "news": [
@@ -86,36 +86,36 @@
     "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "BTC": {
   "news": [
    {
-    "t": 1798115392,
-    "title": "MicroStrategy technical levels: key support and resistance amid Bitcoin pressure",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/microstrategy-technical-levels-key-support-122952103.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798123306,
+    "title": "Large Bitcoin Holders Are Buying Again. Will Wall Street Follow?",
+    "url": "https://beincrypto.com/bitcoin-price-whales-buying-etf-demand/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798114229,
-    "title": "Strategy (MSTR) Says Bitcoin Quantum Protections Should Stay Voluntary As Holdings Grow",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/strategy-mstr-says-bitcoin-quantum-121029503.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798121700,
+    "title": "The NSA Warned About Elliptic Curves. What Does That Mean for Bitcoin?",
+    "url": "https://unchainedcrypto.com/the-nsa-warned-about-elliptic-curves-what-does-that-mean-for-bitcoin/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798111936,
-    "title": "ChatGPT Predicts Bitcoin’s Price Every Christmas Until 2030 — Its Bull Case May Surprise You",
-    "url": "https://www.ccn.com/news/crypto/chatgpt-bitcoins-price-christmas-2030-bull-case/?.tsrc=rss",
-    "src": "ccn.com",
+    "t": 1798121645,
+    "title": "Bitcoin rally lifts Coinbase, Strategy and Robinhood shares",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rally-lifts-coinbase-strategy-141405246.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "CDW": {
   "next": 1801661400,
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "CRWD": {
   "next": 1803994200,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "IREN": {
   "next": 1801774800,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798123785,
+    "title": "Market Chatter: Nvidia, SpaceX Join Frontier Model Forum as Trump Administration Seeks Stronger AI Safety Work",
+    "url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-spacex-join-144945250.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798123500,
+    "title": "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
+    "url": "https://finance.yahoo.com/markets/stocks/article/nvidias-jensen-huang-lost-the-crown-as-apples-boring-business-keeps-printing-money-144500356.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798121400,
     "title": "Nvidia's biggest fans keep buying the dip as the pros turn to Micron",
     "url": "https://finance.yahoo.com/markets/article/nvidias-biggest-fans-keep-buying-the-dip-as-the-pros-turn-to-micron-141000669.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798120990,
-    "title": "Former Nvidia customer Megaspeed to be charged in Singapore",
-    "url": "https://finance.yahoo.com/technology/articles/former-nvidia-customer-megaspeed-charged-140310928.html",
-    "src": "Investing.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798119173,
-    "title": "Bradley Tusk wants Nvidia CEO Jensen Huang out, and Mohamed El-Erian says he should stop talking",
-    "url": "https://finance.yahoo.com/markets/stocks/article/bradley-tusk-wants-nvidia-ceo-jensen-huang-out-and-mohamed-el-erian-says-he-should-stop-talking-133253716.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "RVTY": {
   "next": 1801488600,
@@ -281,7 +281,7 @@
   "fund": false,
   "dates_at": 1798061437,
   "news": [],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "SN": {
   "next": 1802266200,
@@ -315,10 +315,18 @@
     "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798120863,
+    "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
+    "url": "https://decrypt.co/385516/year-in-solana-2026-faster-than-ever-brutal-market?.tsrc=rss",
+    "src": "decrypt.co",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1797896541,
     "title": "Solana speeds up quantum-safety timeline to February 2027",
@@ -334,17 +342,9 @@
     "src": "cryptonews.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1797634502,
-    "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
-    "url": "https://www.fool.com/investing/2026/12/18/is-solana-ahead-in-the-quantum-race-its-co-founder-just-shared-a-timeline/?.tsrc=rss",
-    "src": "fool.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "TSLA": {
   "next": 1801083600,
@@ -354,34 +354,42 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798124400,
+    "title": "Elon Musk's $29,990 Tesla cybercab could be a wake-up call for investors",
+    "url": "https://finance.yahoo.com/markets/stocks/article/elon-musks-29990-tesla-cybercab-could-be-a-wake-up-call-for-investors-150000284.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798122992,
+    "title": "Robinhood CEO Vlad Tenev could earn $17 billion in Musk-style pay deal",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-ceo-vlad-tenev-could-143632844.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798120800,
     "title": "Chipmaker NXP landed Austin’s biggest office lease of 2026",
     "url": "https://finance.yahoo.com/real-estate/articles/chipmaker-nxp-landed-austin-biggest-140000815.html",
     "src": "The Real Deal",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798118223,
-    "title": "Tesla Delivers Two Cybercabs, but Did Elon Musk Keep His $30,000 Promise?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-delivers-two-cybercabs-did-131703860.html",
-    "src": "Benzinga Prediction Markets",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798083006,
-    "title": "Elon Musk May be Pulling the Plug on Tesla’s Cybertruck, but Prices of Used Models Have Soared 21% in Three Months to Above $97,000",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-may-pulling-plug-033006064.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798123800,
+    "title": "XRP Ledger targets 2027 vote on quantum protection",
+    "url": "https://www.thestreet.com/crypto/policy/xrp-ledger-targets-2027-vote-on-quantum-protection?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798117337,
     "title": "XRP Faces 8-Year December Losing Streak — Can History Fuel a Rally to $0.94 in January?",
@@ -397,16 +405,8 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798057752,
-    "title": "XRP Price Prediction: Bearish Outlook Persists After Rejected Climb Above $0.80",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-price-prediction-bearish-outlook-202912872.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798121739
+  "news_at": 1798125341
  }
 }
