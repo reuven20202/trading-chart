@@ -7,6 +7,14 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798118876,
+    "title": "Meta Ordered To Halt Smart Glasses Sales In Netherlands — Gene Munster Sees ‘Little To No Impact’ On Meta, Apple",
+    "url": "https://finance.yahoo.com/technology/articles/meta-ordered-halt-smart-glasses-132756242.html",
+    "src": "Stocktwits",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
     "t": 1798113480,
     "title": "Apple tipped to become first $6 trillion company by late August",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-tipped-become-first-6-115800506.html",
@@ -21,17 +29,9 @@
     "src": "TMX Newsfile",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798089767,
-    "title": "AAPL Stock Heads For 4th Year Of Gains: Yorkville Ives Calls Apple A ‘Toll Collector’ On The ‘AI Highway’, Sees 17% Upside",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/aapl-stock-heads-4th-gains-052247422.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "CDW": {
   "next": 1801661400,
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "CRWD": {
   "next": 1803994200,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "IREN": {
   "next": 1801774800,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798117200,
-    "title": "‘What can I say, I got had’: Jim Cramer admits he was duped by Jensen Huang, says the move now is to ‘get out of Nvidia’",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/got-had-jim-cramer-admits-130000323.html",
-    "src": "Moneywise",
+    "t": 1798121400,
+    "title": "Nvidia's biggest fans keep buying the dip as the pros turn to Micron",
+    "url": "https://finance.yahoo.com/markets/article/nvidias-biggest-fans-keep-buying-the-dip-as-the-pros-turn-to-micron-141000669.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798113480,
-    "title": "Apple tipped to become first $6 trillion company by late August",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-tipped-become-first-6-115800506.html",
-    "src": "Proactive",
+    "t": 1798120990,
+    "title": "Former Nvidia customer Megaspeed to be charged in Singapore",
+    "url": "https://finance.yahoo.com/technology/articles/former-nvidia-customer-megaspeed-charged-140310928.html",
+    "src": "Investing.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798117269,
-    "title": "China Curbs Are “Economically Irrelevant for Nvidia at Worst,” per Gavin Baker. It Will Sell Every Rubin It Can Make",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/china-curbs-economically-irrelevant-nvidia-130109536.html",
-    "src": "TIKR",
+    "t": 1798119173,
+    "title": "Bradley Tusk wants Nvidia CEO Jensen Huang out, and Mohamed El-Erian says he should stop talking",
+    "url": "https://finance.yahoo.com/markets/stocks/article/bradley-tusk-wants-nvidia-ceo-jensen-huang-out-and-mohamed-el-erian-says-he-should-stop-talking-133253716.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "RVTY": {
   "next": 1801488600,
@@ -280,25 +280,8 @@
   "last": 1793712600,
   "fund": false,
   "dates_at": 1798061437,
-  "news": [
-   {
-    "t": 1797933741,
-    "title": "Revvity Stock: Is RVTY Outperforming the Healthcare Sector?",
-    "url": "https://finance.yahoo.com/healthcare/articles/revvity-stock-rvty-outperforming-healthcare-100221884.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1797639002,
-    "title": "Revvity: 3 Key Takeaways for Long-Term Investors",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/revvity-3-key-takeaways-long-001002444.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798118138
+  "news": [],
+  "news_at": 1798121739
  },
  "SN": {
   "next": 1802266200,
@@ -332,7 +315,7 @@
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "SOL": {
   "news": [
@@ -353,15 +336,15 @@
     "look": false
    },
    {
-    "t": 1797599957,
-    "title": "Largest Solana Treasury Reports $548 Million Annual Loss as Rivals Sell or Restructure",
-    "url": "https://beincrypto.com/solana-largest-treasury-reports-548-million-loss-sol/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
+    "t": 1797634502,
+    "title": "Is Solana Ahead in the Quantum Race? Its Co-Founder Just Shared a Timeline.",
+    "url": "https://www.fool.com/investing/2026/12/18/is-solana-ahead-in-the-quantum-race-its-co-founder-just-shared-a-timeline/?.tsrc=rss",
+    "src": "fool.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "TSLA": {
   "next": 1801083600,
@@ -371,34 +354,42 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798120800,
+    "title": "Chipmaker NXP landed Austin’s biggest office lease of 2026",
+    "url": "https://finance.yahoo.com/real-estate/articles/chipmaker-nxp-landed-austin-biggest-140000815.html",
+    "src": "The Real Deal",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798118223,
+    "title": "Tesla Delivers Two Cybercabs, but Did Elon Musk Keep His $30,000 Promise?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-delivers-two-cybercabs-did-131703860.html",
+    "src": "Benzinga Prediction Markets",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798083006,
     "title": "Elon Musk May be Pulling the Plug on Tesla’s Cybertruck, but Prices of Used Models Have Soared 21% in Three Months to Above $97,000",
     "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-may-pulling-plug-033006064.html",
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798069160,
-    "title": "ARK Sees Tesla Robotaxis Boosting Demand For Musk’s Boring Company Tunnels: Says Traffic Will Worsen Before Improving",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/ark-sees-tesla-robotaxis-boosting-233920291.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798067820,
-    "title": "Tesla buyers face surprising shift in year-end deals",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-buyers-face-surprising-shift-231700822.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798117337,
+    "title": "XRP Faces 8-Year December Losing Streak — Can History Fuel a Rally to $0.94 in January?",
+    "url": "https://www.ccn.com/news/crypto/xrp-december-losing-streak-january-2027-price-prediction/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798090638,
     "title": "XRP Needs a 15% Rally in One Week to Avoid Its Worst Q4 Ever",
@@ -414,16 +405,8 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798038797,
-    "title": "Schwab favors Bitcoin, Ethereum over XRP Ledger, Avalanche heading into 2027",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/schwab-favors-bitcoin-ethereum-over-151317799.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798118138
+  "news_at": 1798121739
  }
 }
