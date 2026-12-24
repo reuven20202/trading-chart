@@ -1,7 +1,7 @@
 {
  "stock": {
-  "day": "2026-12-23",
-  "order_day": "2026-12-24",
+  "day": "2026-12-24",
+  "order_day": "2026-12-28",
   "checked": 500,
   "strong": 14,
   "skipped": [],
@@ -9,34 +9,34 @@
    {
     "symbol": "SN",
     "above": 50,
-    "rsi2": 52.9
+    "rsi2": 58.0
+   },
+   {
+    "symbol": "MRNA",
+    "above": 105,
+    "rsi2": 71.3
    },
    {
     "symbol": "RVTY",
     "above": 30,
-    "rsi2": 65.4
-   },
-   {
-    "symbol": "CDW",
-    "above": 32,
-    "rsi2": 75.4
+    "rsi2": 73.8
    },
    {
     "symbol": "ANET",
-    "above": 32,
-    "rsi2": 80.3
+    "above": 33,
+    "rsi2": 86.4
    },
    {
-    "symbol": "CRWD",
-    "above": 34,
-    "rsi2": 81.3
+    "symbol": "OKTA",
+    "above": 57,
+    "rsi2": 86.4
    }
   ]
  },
  "sp500": {
   "ok": true,
-  "close": 734.44,
-  "average": 732.49,
+  "close": 740.23,
+  "average": 732.85,
   "rising": true
  },
  "crypto": {
