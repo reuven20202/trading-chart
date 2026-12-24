@@ -500,5 +500,17 @@
   "qty": 7,
   "ok": false,
   "outcome": "open"
+ },
+ {
+  "id": "DOGE|2026-12-24T10:57:26+00:00|1",
+  "key": "DOGE",
+  "kind": "crypto",
+  "side": "bear",
+  "tf": "1h",
+  "published": "2026-12-24T10:57:26+00:00",
+  "entry": 0.049,
+  "stop": 0.05,
+  "t1": 0.0478,
+  "outcome": "cancelled"
  }
 ]
