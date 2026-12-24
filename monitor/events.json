@@ -7,6 +7,14 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798089767,
+    "title": "AAPL Stock Heads For 4th Year Of Gains: Yorkville Ives Calls Apple A ‘Toll Collector’ On The ‘AI Highway’, Sees 17% Upside",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/aapl-stock-heads-4th-gains-052247422.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798061401,
     "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
     "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
@@ -21,17 +29,9 @@
     "src": "GuruFocus.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798050660,
-    "title": "Here’s What Fueled Apple’s (AAPL) Outperformance in Q3",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/fueled-apple-aapl-outperformance-q3-183100989.html",
-    "src": "Insider Monkey",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "ANET": {
   "next": 1802206800,
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "CDW": {
   "next": 1801661400,
@@ -133,7 +133,7 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "CRWD": {
   "next": 1803994200,
@@ -151,23 +151,23 @@
     "look": true
    },
    {
+    "t": 1798086549,
+    "title": "Micron, Broadcom, CrowdStrike Insiders Cash Out Millions As AI Stocks Regain Momentum",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-broadcom-crowdstrike-insiders-cash-042909168.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1797973632,
     "title": "Cybersecurity leads 2027 M&A consolidation as tech deal volume hits $1.09T",
     "url": "https://finance.yahoo.com/technology/articles/cybersecurity-leads-2027-m-consolidation-210712529.html",
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1797957600,
-    "title": "2026’s 5 Most Upgraded Stocks: Which Can Keep Their Momentum in 2027?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/2026-5-most-upgraded-stocks-164000115.html",
-    "src": "MarketBeat",
-    "tag": "אנליסטים",
-    "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "DOGE": {
   "news": [
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "IREN": {
   "next": 1801774800,
@@ -230,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "NVDA": {
   "next": 1803502800,
@@ -239,6 +239,14 @@
   "fund": false,
   "dates_at": 1798061437,
   "news": [
+   {
+    "t": 1798089328,
+    "title": "Megaspeed International to be charged in Singapore court on Monday",
+    "url": "https://finance.yahoo.com/news/megaspeed-international-charged-singapore-court-051034203.html",
+    "src": "Reuters",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798085673,
     "title": "Nvidia Could Be The Mag 9's Best-Performing Stock In H1 2027 — Gene Munster Sees Revenue Growth Beating 75%",
@@ -254,17 +262,9 @@
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798079820,
-    "title": "Nvidia stumbled in China; now Intel wants its spot",
-    "url": "https://finance.yahoo.com/technology/articles/nvidia-stumbled-china-now-intel-023700783.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "SOL": {
   "news": [
@@ -353,7 +353,7 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "TSLA": {
   "next": 1801083600,
@@ -387,7 +387,7 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  },
  "XRP": {
   "news": [
@@ -416,6 +416,6 @@
     "look": false
    }
   ],
-  "news_at": 1798087537
+  "news_at": 1798091138
  }
 }
