@@ -4,7 +4,7 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798125958,
+  "dates_at": 1798137039,
   "news": [
    {
     "t": 1798118876,
@@ -23,22 +23,22 @@
     "look": false
    },
    {
-    "t": 1798113480,
-    "title": "Apple tipped to become first $6 trillion company by late August",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-tipped-become-first-6-115800506.html",
-    "src": "Proactive",
-    "tag": null,
+    "t": 1798133908,
+    "title": "Dan Ives' Bold Google Stock Forecast Hinges on Two Bets",
+    "url": "https://finance.yahoo.com/technology/ai/articles/dan-ives-bold-google-stock-173828266.html",
+    "src": "GuruFocus.com",
+    "tag": "תחזית",
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "ANET": {
   "next": 1802206800,
   "sure": false,
   "last": 1793739600,
   "fund": false,
-  "dates_at": 1798125958,
+  "dates_at": 1798137039,
   "news": [
    {
     "t": 1798027380,
@@ -57,15 +57,15 @@
     "look": false
    },
    {
-    "t": 1798119003,
-    "title": "Brokers Suggest Investing in Arista Networks (ANET): Read This Before Placing a Bet",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/brokers-suggest-investing-arista-networks-133003975.html",
-    "src": "Zacks",
+    "t": 1798134459,
+    "title": "Cisco Stock Has Surged 73% in 2026 but Its Dividend Grew Just 2.4%",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cisco-stock-surged-73-2026-174739107.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "BTC": {
   "news": [
@@ -107,75 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798133438
- },
- "CDW": {
-  "next": 1801661400,
-  "sure": false,
-  "last": 1793799000,
-  "fund": false,
-  "dates_at": 1798125958,
-  "news": [
-   {
-    "t": 1798125332,
-    "title": "Is Buying CDW Stock At A High A Mistake?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/buying-cdw-stock-high-mistake-151532447.html",
-    "src": "Trefis",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798099794,
-    "title": "Will AI Leadership Shake Up Change CDW (CDW) Stock Narrative",
-    "url": "https://finance.yahoo.com/technology/ai/articles/ai-leadership-shake-change-cdw-080954783.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798034640,
-    "title": "CDW's Gross Margin Pressure: Can Services Growth Turn Things Around?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cdws-gross-margin-pressure-services-140400208.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798133438
- },
- "CRWD": {
-  "next": 1803994200,
-  "sure": false,
-  "last": 1795440600,
-  "fund": false,
-  "dates_at": 1798125958,
-  "news": [
-   {
-    "t": 1797972663,
-    "title": "CrowdStrike’s $43.9B all-stock acquisition of Zscaler: deal math, synergies and risks",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-43-9b-stock-acquisition-205103974.html",
-    "src": "Investing.com",
-    "tag": "רכישה או מיזוג",
-    "look": true
-   },
-   {
-    "t": 1798086549,
-    "title": "Micron, Broadcom, CrowdStrike Insiders Cash Out Millions As AI Stocks Regain Momentum",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-broadcom-crowdstrike-insiders-cash-042909168.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1797973632,
-    "title": "Cybersecurity leads 2027 M&A consolidation as tech deal volume hits $1.09T",
-    "url": "https://finance.yahoo.com/technology/articles/cybersecurity-leads-2027-m-consolidation-210712529.html",
-    "src": "Investing.com",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "DOGE": {
   "news": [
@@ -204,14 +136,14 @@
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "IREN": {
   "next": 1801774800,
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798125958,
+  "dates_at": 1798137039,
   "news": [
    {
     "t": 1798042596,
@@ -230,22 +162,56 @@
     "look": false
    },
    {
-    "t": 1798116383,
-    "title": "IREN Emerges as a Top 2027 Pick Despite Jim Cramer’s Skepticism",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-emerges-top-2027-pick-124623114.html",
-    "src": "Insider Monkey",
+    "t": 1798134809,
+    "title": "IREN Is Surging 9% Today but Remains Down 64% This Year. What Will It Take to Get IREN Stock Back to $20?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-surging-9-today-remains-175329883.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
+ },
+ "MRNA": {
+  "next": 1802439000,
+  "sure": false,
+  "last": 1793971800,
+  "fund": false,
+  "dates_at": 1798137039,
+  "news": [
+   {
+    "t": 1798134509,
+    "title": "Moderna’s Experimental mRNA Treatment Slashes Hospitalizations In Rare Metabolic Disorder",
+    "url": "https://finance.yahoo.com/healthcare/articles/moderna-experimental-mrna-treatment-slashes-174829087.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798130409,
+    "title": "Moderna, Recordati Plan to Engage With Regulators on Filing Submissions After Topline Results for mRNA-3927 in Inherited Metabolic Disorder",
+    "url": "https://finance.yahoo.com/healthcare/articles/moderna-recordati-plan-engage-regulators-164009000.html",
+    "src": "MT Newswires",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
+    "t": 1798128720,
+    "title": "Moderna and Recordati Announce Positive Results from Pivotal Study of mRNA-3927 in Propionic Acidemia",
+    "url": "https://finance.yahoo.com/healthcare/articles/moderna-recordati-announce-positive-results-161200063.html",
+    "src": "GlobeNewswire",
+    "tag": "תוצאות",
+    "look": false
+   }
+  ],
+  "news_at": 1798137039
  },
  "NOK": {
   "next": 1801143000,
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798125958,
+  "dates_at": 1798137039,
   "news": [
    {
     "t": 1797951420,
@@ -272,15 +238,23 @@
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "NVDA": {
   "next": 1803502800,
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798125958,
+  "dates_at": 1798137039,
   "news": [
+   {
+    "t": 1798135910,
+    "title": "Santa Claus Is Finally Giving Wall Street Something to Cheer About",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/santa-claus-finally-giving-wall-181150127.html",
+    "src": "Moby",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798131478,
     "title": "Cloud firm Megaspeed accused of smuggling Nvidia chips faces two charges in Singapore",
@@ -290,30 +264,56 @@
     "look": false
    },
    {
-    "t": 1798129558,
-    "title": "TomTom’s Buyback Gives Its Turnaround a Year-End Lift",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tomtom-buyback-gives-turnaround-end-162558255.html",
-    "src": "Moby",
+    "t": 1798136402,
+    "title": "Nvidia May Have a Big Problem (And No It Has Nothing to Do With the Jensen Huang Scandal or Violating Export Controls)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-may-big-problem-no-182002653.html",
+    "src": "Motley Fool",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": false
+   }
+  ],
+  "news_at": 1798137039
+ },
+ "OKTA": {
+  "next": 1804107600,
+  "sure": false,
+  "last": 1796158800,
+  "fund": false,
+  "dates_at": 1798137039,
+  "news": [
+   {
+    "t": 1798063891,
+    "title": "Okta Insider Sold Shares Worth $2,300,274, According to a Recent SEC Filing",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/okta-insider-sold-shares-worth-221131130.html",
+    "src": "MT Newswires",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798128000,
-    "title": "Nvidia's 2026: A roller coaster of record highs and damaging lows",
-    "url": "https://finance.yahoo.com/technology/article/nvidias-2026-a-roller-coaster-of-record-highs-and-damaging-lows-160000325.html",
-    "src": "Yahoo Finance",
+    "t": 1797957600,
+    "title": "2026’s 5 Most Upgraded Stocks: Which Can Keep Their Momentum in 2027?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/2026-5-most-upgraded-stocks-164000115.html",
+    "src": "MarketBeat",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1797942900,
+    "title": "Fresh Growth Catalysts Could Drive These 3 Names Higher in the New Year",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/fresh-growth-catalysts-could-drive-123500396.html",
+    "src": "MarketBeat",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "RVTY": {
   "next": 1801488600,
   "sure": false,
   "last": 1793712600,
   "fund": false,
-  "dates_at": 1798125958,
+  "dates_at": 1798137039,
   "news": [
    {
     "t": 1797933741,
@@ -340,14 +340,14 @@
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "SN": {
   "next": 1802266200,
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798125958,
+  "dates_at": 1798137039,
   "news": [
    {
     "t": 1797971649,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "SOL": {
   "news": [
@@ -395,22 +395,22 @@
     "look": false
    },
    {
-    "t": 1797896541,
-    "title": "Solana speeds up quantum-safety timeline to February 2027",
-    "url": "https://www.thestreet.com/crypto/innovation/solana-speeds-up-quantum-safety-timeline-to-february-2027?.tsrc=rss",
-    "src": "thestreet.com",
+    "t": 1798117969,
+    "title": "Solana Price Prediction: Clear Post-Quantum Roadmap Could Push SOL Above $60",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/solana-price-prediction-clear-post-131249633.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "TSLA": {
   "next": 1801083600,
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798125958,
+  "dates_at": 1798137039,
   "news": [
    {
     "t": 1798129908,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798133438
+  "news_at": 1798137039
  }
 }
