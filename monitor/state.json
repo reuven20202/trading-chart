@@ -247,6 +247,50 @@
   },
   "status": "cancelled"
  },
+ "NOK|2026-12-24T15:25:43+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 8.42,
+   "entry_op": "above",
+   "entry_tf": "1d",
+   "key": "NOK",
+   "kind": "stock",
+   "published": "2026-12-24T15:25:43+00:00",
+   "side": "bull",
+   "stop": 7.95,
+   "style": "swing",
+   "symbol": "NOK",
+   "targets": [
+    9.08,
+    9.78
+   ],
+   "title": "\u05e9\u05d5\u05e8\u05d9: \u05e1\u05d2\u05d9\u05e8\u05d4 \u05d9\u05d5\u05de\u05d9\u05ea \u05de\u05e2\u05dc 8.42"
+  },
+  "status": "waiting"
+ },
+ "NOK|2026-12-24T15:25:43+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 7.79,
+   "entry_op": "below",
+   "entry_tf": "1d",
+   "key": "NOK",
+   "kind": "stock",
+   "published": "2026-12-24T15:25:43+00:00",
+   "side": "bear",
+   "stop": 8.45,
+   "style": "swing",
+   "symbol": "NOK",
+   "targets": [
+    7.27,
+    6.78
+   ],
+   "title": "\u05d3\u05d5\u05d1\u05d9: \u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd"
+  },
+  "status": "waiting"
+ },
  "NVDA|2026-12-24T15:21:52+00:00|0": {
   "hit": [],
   "near": false,

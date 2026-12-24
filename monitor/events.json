@@ -4,7 +4,7 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [
    {
     "t": 1798118876,
@@ -38,7 +38,7 @@
   "sure": false,
   "last": 1793739600,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [
    {
     "t": 1798027380,
@@ -122,7 +122,7 @@
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [
    {
     "t": 1798099794,
@@ -148,7 +148,7 @@
   "sure": false,
   "last": 1795440600,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [
    {
     "t": 1797972663,
@@ -211,7 +211,7 @@
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [
    {
     "t": 1798042596,
@@ -240,12 +240,46 @@
   ],
   "news_at": 1798125341
  },
+ "NOK": {
+  "next": 1801143000,
+  "sure": true,
+  "last": null,
+  "fund": false,
+  "dates_at": 1798125958,
+  "news": [
+   {
+    "t": 1797951420,
+    "title": "OpenSync Customer Premises Equipment (CPE) Firmware Market Forecast to Grow from $1.95 Billion (2026) to $3.55 Billion by 2030, Profiling Plume, Nokia, Sagemcom & 19 Other Key Players",
+    "url": "https://finance.yahoo.com/technology/articles/opensync-customer-premises-equipment-cpe-145700784.html",
+    "src": "GlobeNewswire",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
+    "t": 1797931093,
+    "title": "Nokia Defense Signs Procurement Deal With Finnish Border Guard for Connectivity, 5G Services",
+    "url": "https://finance.yahoo.com/technology/articles/nokia-defense-signs-procurement-deal-091813733.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797924325,
+    "title": "ASTS Stock Gets Another Boost After Big Three Carrier Win As Nokia Pushes FCC To Approve 96-Satellite Broadband Plan",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/asts-stock-gets-another-boost-072525097.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798125958
+ },
  "NVDA": {
   "next": 1803502800,
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [
    {
     "t": 1798123785,
@@ -279,7 +313,7 @@
   "sure": false,
   "last": 1793712600,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [],
   "news_at": 1798125341
  },
@@ -288,7 +322,7 @@
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [
    {
     "t": 1797971649,
@@ -351,7 +385,7 @@
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798061437,
+  "dates_at": 1798125958,
   "news": [
    {
     "t": 1798124400,
