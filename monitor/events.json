@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "ANET": {
   "next": 1802206800,
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "CDW": {
   "next": 1801661400,
@@ -133,7 +133,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "CRWD": {
   "next": 1803994200,
@@ -167,7 +167,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "DOGE": {
   "news": [
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "IREN": {
   "next": 1801774800,
@@ -230,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "NVDA": {
   "next": 1803502800,
@@ -240,31 +240,31 @@
   "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798072293,
-    "title": "Taiwan’s Worst December in 26 Years Could Signal Trouble for Nvidia",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/taiwan-worst-december-26-years-003133516.html",
-    "src": "BeInCrypto",
+    "t": 1798079820,
+    "title": "Nvidia stumbled in China; now Intel wants its spot",
+    "url": "https://finance.yahoo.com/technology/articles/nvidia-stumbled-china-now-intel-023700783.html",
+    "src": "TheStreet",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798070599,
-    "title": "Altimeter’s Brad Gerstner Scoops Up Nvidia And CoreWeave After Steep Selloff, Says ‘Too Cheap To Ignore’",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/altimeter-brad-gerstner-scoops-nvidia-000319079.html",
-    "src": "Stocktwits",
+    "t": 1798078328,
+    "title": "Trump’s Deal With Xi Jinping Send Nvidia Stock Surging 4%? Jim Cramer Floats Another Theory Involving OpenAI",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/trump-deal-xi-jinping-send-021208250.html",
+    "src": "Benzinga",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798070138,
-    "title": "SpaceX Shorts Lose $700M After Dual Starship Catch And Report Of $250B Nvidia Chip Buy, Says S3 Partners: Longs Gain $1.9B",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/spacex-shorts-lose-700m-dual-235538568.html",
+    "t": 1798078271,
+    "title": "S&P 500 Could Fall To 6,800 In 2027 As Tech Stocks Lose Their Grip, Says Piper Sandler’s Craig Johnson — What NVDA, CSCO Reveal On Next Market Rotation",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-could-fall-6-021111925.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "SOL": {
   "news": [
@@ -353,7 +353,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "TSLA": {
   "next": 1801083600,
@@ -387,7 +387,7 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  },
  "XRP": {
   "news": [
@@ -416,6 +416,6 @@
     "look": false
    }
   ],
-  "news_at": 1798078541
+  "news_at": 1798083039
  }
 }
