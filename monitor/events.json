@@ -7,12 +7,12 @@
   "dates_at": 1798137039,
   "news": [
    {
-    "t": 1798118876,
-    "title": "Meta Ordered To Halt Smart Glasses Sales In Netherlands — Gene Munster Sees ‘Little To No Impact’ On Meta, Apple",
-    "url": "https://finance.yahoo.com/technology/articles/meta-ordered-halt-smart-glasses-132756242.html",
-    "src": "Stocktwits",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
+    "t": 1798142686,
+    "title": "Apple Stock Forecast: Top Analyst Calls AAPL the ‘Toll Collector on the AI Highway,’ Sees 17% Upside Ahead",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-forecast-top-analyst-200446047.html",
+    "src": "TipRanks",
+    "tag": "תחזית",
+    "look": false
    },
    {
     "t": 1798123500,
@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798133908,
-    "title": "Dan Ives' Bold Google Stock Forecast Hinges on Two Bets",
-    "url": "https://finance.yahoo.com/technology/ai/articles/dan-ives-bold-google-stock-173828266.html",
-    "src": "GuruFocus.com",
-    "tag": "תחזית",
+    "t": 1798137120,
+    "title": "MP Materials (MP): Buy, Hold, or Sell After the Recent Rally in Rare Earth Stocks?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-buy-hold-183200461.html",
+    "src": "Zacks",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "BNB": {
   "news": [
@@ -78,36 +78,36 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "BTC": {
   "news": [
    {
-    "t": 1798140000,
-    "title": "Bitcoin Whales Resume Buying as Price Battles for $50,000, While ETF Demand Lags",
-    "url": "https://www.cryptoprowl.com/releases/bitcoin-whales-resume-buying-as-price-battles-for-50000-while-etf-demand-lags-8538?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798131960,
-    "title": "Russia’s Sberbank Launches Bitcoin, Ether Trading in Banking App",
-    "url": "https://www.cryptoprowl.com/releases/russias-sberbank-launches-bitcoin-ether-trading-in-banking-app-8536?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798130878,
-    "title": "Donald Trump’s company makes new Bitcoin move",
-    "url": "https://www.thestreet.com/crypto/markets/donald-trumps-company-makes-new-bitcoin-move?.tsrc=rss",
+    "t": 1798144200,
+    "title": "CZ: AI, quantum will kill a Bitcoin that never changes",
+    "url": "https://www.thestreet.com/crypto/markets/cz-ai-quantum-will-kill-a-bitcoin-that-never-changes?.tsrc=rss",
     "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798142400,
+    "title": "The future is becoming bitcoin's biggest challenge",
+    "url": "https://finance.yahoo.com/video/future-becoming-bitcoins-biggest-challenge-200000781.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798141149,
+    "title": "Inside Russia’s $480 Million Dark Web Bitcoin Economy",
+    "url": "https://beincrypto.com/russia-dark-web-bitcoin-480-million-investigation/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "NVDA": {
   "next": 1803502800,
@@ -264,15 +264,15 @@
     "look": false
    },
    {
-    "t": 1798139102,
-    "title": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
-    "url": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-alphabet-why-190502578.html",
-    "src": "Motley Fool",
+    "t": 1798135906,
+    "title": "S&P 500 Takes Off on a Christmas Eve Flight: Stock Market Today",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-takes-off-christmas-181146160.html",
+    "src": "Kiplinger",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798140639
+  "news_at": 1798145139
  }
 }
