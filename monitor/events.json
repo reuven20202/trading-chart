@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798137120,
-    "title": "MP Materials (MP): Buy, Hold, or Sell After the Recent Rally in Rare Earth Stocks?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-mp-buy-hold-183200461.html",
-    "src": "Zacks",
-    "tag": null,
+    "t": 1798147202,
+    "title": "Apple's New Way to Pay for an iPhone Could Keep Upgrades Coming in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apples-way-pay-iphone-could-212002509.html",
+    "src": "Motley Fool",
+    "tag": "אנליסטים",
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,6 +248,14 @@
   "dates_at": 1798137039,
   "news": [
    {
+    "t": 1798144578,
+    "title": "Trump Reportedly Backs Down From Veto Threat On Sweeping Chip Export Bill: Rare-Earth Stocks Rebound",
+    "url": "https://finance.yahoo.com/technology/ai/articles/trump-reportedly-backs-down-veto-203618060.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798137222,
     "title": "Trump says he'll sign sweeping AI chips export bill: Report",
     "url": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html",
@@ -256,23 +264,15 @@
     "look": false
    },
    {
-    "t": 1798135910,
-    "title": "Santa Claus Is Finally Giving Wall Street Something to Cheer About",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/santa-claus-finally-giving-wall-181150127.html",
-    "src": "Moby",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798135906,
-    "title": "S&P 500 Takes Off on a Christmas Eve Flight: Stock Market Today",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-takes-off-christmas-181146160.html",
-    "src": "Kiplinger",
+    "t": 1798147202,
+    "title": "Not Nvidia. Not Broadcom. This Stock Gets Paid Either Way in the AI Chip War.",
+    "url": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-broadcom-stock-212002283.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,10 +437,18 @@
     "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798146600,
+    "title": "Ripple veteran calls XRP-linked firm’s collapse ‘a punch in the gut’",
+    "url": "https://www.thestreet.com/crypto/markets/ripple-veteran-calls-xrp-linked-firms-collapse-a-punch-in-the-gut?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798123800,
     "title": "XRP Ledger targets 2027 vote on quantum protection",
@@ -456,16 +464,8 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798090638,
-    "title": "XRP Needs a 15% Rally in One Week to Avoid Its Worst Q4 Ever",
-    "url": "https://beincrypto.com/xrp-price-worst-q4-etf-outflows/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798145139
+  "news_at": 1798148739
  }
 }
