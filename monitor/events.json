@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798113660
+  "news_at": 1798118138
  },
  "BNB": {
   "news": [
@@ -86,10 +86,26 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798115392,
+    "title": "MicroStrategy technical levels: key support and resistance amid Bitcoin pressure",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/microstrategy-technical-levels-key-support-122952103.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798114229,
+    "title": "Strategy (MSTR) Says Bitcoin Quantum Protections Should Stay Voluntary As Holdings Grow",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/strategy-mstr-says-bitcoin-quantum-121029503.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798111936,
     "title": "ChatGPT Predicts Bitcoin’s Price Every Christmas Until 2030 — Its Bull Case May Surprise You",
@@ -97,25 +113,9 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798108236,
-    "title": "Bitcoin Faces $10,000 Make-or-Break Move as Analyst Flags Critical Price Levels — Crypto Bettors Wager on BTC’s Fate",
-    "url": "https://www.benzinga.com/markets/prediction-markets/26/12/64426649/bitcoin-faces-10000-make-or-break-move-as-analyst-flags-critical-price-levels-crypto-bettors-wager-on-btcs-fate?utm_source=yahooFinance&utm_campaign=partner_feed&utm_medium=referral&.tsrc=rss",
-    "src": "benzinga.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798099200,
-    "title": "Coinbase Just Erased $720 Billion From Its Stablecoin Forecast. Can Bitcoin Cope?",
-    "url": "https://beincrypto.com/coinbase-stablecoin-forecast-cut-bitcoin-demand/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "CDW": {
   "next": 1801661400,
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "CRWD": {
   "next": 1803994200,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "IREN": {
   "next": 1801774800,
@@ -230,15 +230,15 @@
     "look": false
    },
    {
-    "t": 1798067736,
-    "title": "Is First AI Cloud Launch Altering The Investment Case For IREN (IREN)?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/first-ai-cloud-launch-altering-231536254.html",
-    "src": "Simply Wall St.",
+    "t": 1798116383,
+    "title": "IREN Emerges as a Top 2027 Pick Despite Jim Cramer’s Skepticism",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-emerges-top-2027-pick-124623114.html",
+    "src": "Insider Monkey",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,6 +248,14 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798117200,
+    "title": "‘What can I say, I got had’: Jim Cramer admits he was duped by Jensen Huang, says the move now is to ‘get out of Nvidia’",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/got-had-jim-cramer-admits-130000323.html",
+    "src": "Moneywise",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798113480,
     "title": "Apple tipped to become first $6 trillion company by late August",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-tipped-become-first-6-115800506.html",
@@ -256,23 +264,15 @@
     "look": false
    },
    {
-    "t": 1798112085,
-    "title": "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell Thursday; Nvidia to Decline, SpaceX to Advance",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-mixed-113445191.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798110532,
-    "title": "Singapore To Reportedly Charge Nvidia Customer Megaspeed As Alleged China Chip-Smuggling Scandal Widens",
-    "url": "https://finance.yahoo.com/technology/ai/articles/singapore-reportedly-charge-nvidia-customer-110852778.html",
-    "src": "Stocktwits",
+    "t": 1798117269,
+    "title": "China Curbs Are “Economically Irrelevant for Nvidia at Worst,” per Gavin Baker. It Will Sell Every Rubin It Can Make",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/china-curbs-economically-irrelevant-nvidia-130109536.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "RVTY": {
   "next": 1801488600,
@@ -298,7 +298,7 @@
     "look": false
    }
   ],
-  "news_at": 1798113660
+  "news_at": 1798118138
  },
  "SN": {
   "next": 1802266200,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "SOL": {
   "news": [
@@ -361,7 +361,7 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "TSLA": {
   "next": 1801083600,
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  },
  "XRP": {
   "news": [
@@ -424,6 +424,6 @@
     "look": false
    }
   ],
-  "news_at": 1798114537
+  "news_at": 1798118138
  }
 }
