@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "BNB": {
   "news": [
@@ -78,36 +78,36 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "BTC": {
   "news": [
    {
-    "t": 1798128000,
-    "title": "Was there even a bitcoin supercycle after crypto hit 2026 bear market?",
-    "url": "https://finance.yahoo.com/video/was-there-even-a-bitcoin-supercycle-after-crypto-hit-2026-bear-market-162716489.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798131960,
+    "title": "Russia’s Sberbank Launches Bitcoin, Ether Trading in Banking App",
+    "url": "https://www.cryptoprowl.com/releases/russias-sberbank-launches-bitcoin-ether-trading-in-banking-app-8536?.tsrc=rss",
+    "src": "cryptoprowl.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798123306,
-    "title": "Large Bitcoin Holders Are Buying Again. Will Wall Street Follow?",
-    "url": "https://beincrypto.com/bitcoin-price-whales-buying-etf-demand/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
+    "t": 1798130878,
+    "title": "Donald Trump’s company makes new Bitcoin move",
+    "url": "https://www.thestreet.com/crypto/markets/donald-trumps-company-makes-new-bitcoin-move?.tsrc=rss",
+    "src": "thestreet.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798121700,
-    "title": "The NSA Warned About Elliptic Curves. What Does That Mean for Bitcoin?",
-    "url": "https://unchainedcrypto.com/the-nsa-warned-about-elliptic-curves-what-does-that-mean-for-bitcoin/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
+    "t": 1798130036,
+    "title": "Will bitcoin make the Christmas push back to $50K?",
+    "url": "http://videos.coindesk.com/previews/GSZjxHF2?.tsrc=rss",
+    "src": "videos.coindesk.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "CDW": {
   "next": 1801661400,
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "CRWD": {
   "next": 1803994200,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "IREN": {
   "next": 1801774800,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "NOK": {
   "next": 1801143000,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "NVDA": {
   "next": 1803502800,
@@ -282,31 +282,31 @@
   "dates_at": 1798125958,
   "news": [
    {
+    "t": 1798131478,
+    "title": "Cloud firm Megaspeed accused of smuggling Nvidia chips faces two charges in Singapore",
+    "url": "https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
+    "src": "NY Post",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798129558,
+    "title": "TomTom’s Buyback Gives Its Turnaround a Year-End Lift",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tomtom-buyback-gives-turnaround-end-162558255.html",
+    "src": "Moby",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798128000,
     "title": "Nvidia's 2026: A roller coaster of record highs and damaging lows",
     "url": "https://finance.yahoo.com/technology/article/nvidias-2026-a-roller-coaster-of-record-highs-and-damaging-lows-160000325.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798127283,
-    "title": "Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking",
-    "url": "https://finance.yahoo.com/markets/stocks/article/bradley-tusk-wants-jensen-huang-out-and-mohamed-el-erian-says-the-nvidia-ceo-should-stop-talking-150759489.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798126031,
-    "title": "Brad Gerstner Says Nvidia and CoreWeave Got ‘Too Cheap to Ignore.’ What if AI Chip Rents Keep Falling?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/brad-gerstner-says-nvidia-coreweave-152711213.html",
-    "src": "Benzinga Prediction Markets",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,6 +324,14 @@
     "look": false
    },
    {
+    "t": 1798128003,
+    "title": "What Makes Revvity (RVTY) a Strong Momentum Stock: Buy Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/makes-revvity-rvty-strong-momentum-160003010.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1797639002,
     "title": "Revvity: 3 Key Takeaways for Long-Term Investors",
     "url": "https://finance.yahoo.com/markets/stocks/articles/revvity-3-key-takeaways-long-001002444.html",
@@ -332,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "SN": {
   "next": 1802266200,
@@ -358,18 +366,26 @@
     "look": true
    },
    {
-    "t": 1798024184,
-    "title": "Stifel Adjusts Price Target on SharkNinja to $265 From $290",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/stifel-adjusts-price-target-sharkninja-110944574.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
+    "t": 1798129800,
+    "title": "SharkNinja sell-off over FDA mask inquiry presents buying opportunity, says Jefferies",
+    "url": "https://finance.yahoo.com/healthcare/articles/sharkninja-sell-off-over-fda-163000393.html",
+    "src": "Proactive",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798132080,
+    "title": "SOL Strategies Sells 35% of its Solana Holdings to Repay Debt",
+    "url": "https://www.cryptoprowl.com/releases/sol-strategies-sells-35-of-its-solana-holdings-to-repay-debt-8537?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798120863,
     "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
@@ -385,17 +401,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1797841749,
-    "title": "Forward Industries confirms $548M loss in audited 10-K as Solana treasury halves",
-    "url": "https://cryptonews.com/news/forward-industries-548m-loss-solana-treasury/?.tsrc=rss",
-    "src": "cryptonews.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "TSLA": {
   "next": 1801083600,
@@ -405,31 +413,31 @@
   "dates_at": 1798125958,
   "news": [
    {
+    "t": 1798129908,
+    "title": "Tesla’s First Cybercab Delivery Highlights Lead Over Autonomous Vehicle Rivals, Says Gary Black — Sees SpaceX Merger Talks Resuming After New Year",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-first-cybercab-delivery-highlights-163148024.html",
+    "src": "Stocktwits",
+    "tag": "רכישה או מיזוג",
+    "look": true
+   },
+   {
+    "t": 1798130400,
+    "title": "The Grinch's Portfolio: 3 Stocks to Consider Shorting in the New Year",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/grinchs-portfolio-3-stocks-consider-164000755.html",
+    "src": "MarketBeat",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798127236,
     "title": "Elon Musk's $29,990 Tesla Cybercab could be a wake-up call for investors",
     "url": "https://finance.yahoo.com/markets/stocks/article/elon-musks-29990-tesla-cybercab-could-be-a-wake-up-call-for-investors-150000284.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798125360,
-    "title": "Robinhood chief executive lands potential $17 billion pay package",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-chief-executive-lands-potential-151600442.html",
-    "src": "Proactive",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798122992,
-    "title": "Robinhood CEO Vlad Tenev could earn $17 billion in Musk-style pay deal",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-ceo-vlad-tenev-could-143632844.html",
-    "src": "Investing.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  },
  "XRP": {
   "news": [
@@ -458,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798129837
+  "news_at": 1798133438
  }
 }
