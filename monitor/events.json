@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "ANET": {
   "next": 1802206800,
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "CDW": {
   "next": 1801661400,
@@ -133,7 +133,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "CRWD": {
   "next": 1803994200,
@@ -167,7 +167,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "DOGE": {
   "news": [
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "IREN": {
   "next": 1801774800,
@@ -230,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "NVDA": {
   "next": 1803502800,
@@ -264,7 +264,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "SOL": {
   "news": [
@@ -353,7 +353,7 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "TSLA": {
   "next": 1801083600,
@@ -387,10 +387,18 @@
     "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798057752,
+    "title": "XRP Price Prediction: Bearish Outlook Persists After Rejected Climb Above $0.80",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-price-prediction-bearish-outlook-202912872.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798038797,
     "title": "Schwab favors Bitcoin, Ethereum over XRP Ledger, Avalanche heading into 2027",
@@ -406,16 +414,8 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1797949926,
-    "title": "XRP (XRP) Weekly Forecast: Downtrend Resumes After Liquidity Sweep at 80 Cents",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-xrp-weekly-forecast-downtrend-143206874.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798074040
+  "news_at": 1798078541
  }
 }
