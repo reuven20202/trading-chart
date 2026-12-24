@@ -7,6 +7,14 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798113480,
+    "title": "Apple tipped to become first $6 trillion company by late August",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-tipped-become-first-6-115800506.html",
+    "src": "Proactive",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798096620,
     "title": "Former Wall Street Analyst's ONYX Develops Software to Simplify Social Media Content Creation for Businesses",
     "url": "https://finance.yahoo.com/small-business/articles/former-wall-street-analysts-onyx-071700648.html",
@@ -21,17 +29,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798061401,
-    "title": "Wall St ends higher on Nvidia but trade choppy as inflation data spurs caution",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-steady-inflation-105125903.html",
-    "src": "Reuters",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "ANET": {
   "next": 1802206800,
@@ -70,10 +70,10 @@
  "BNB": {
   "news": [
    {
-    "t": 1798057095,
-    "title": "Binance, KGI Financial and BNB Chain sign agreement to explore tokenized banking and stablecoins",
-    "url": "https://www.thestreet.com/crypto/markets/binance-kgi-financial-and-bnb-chain-sign-agreement-to-explore-tokenized-banking-and-stablecoins?.tsrc=rss",
-    "src": "thestreet.com",
+    "t": 1798110502,
+    "title": "Binance, KGI Financial and BNB Chain agree on digital asset collaboration",
+    "url": "https://www.electronicpaymentsinternational.com/news/binance-kgi-financial-and-bnb-chain-agree-on-digital-asset-collaboration/?.tsrc=rss",
+    "src": "electronicpaymentsinternational.com",
     "tag": null,
     "look": false
    },
@@ -86,10 +86,18 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798111936,
+    "title": "ChatGPT Predicts Bitcoin’s Price Every Christmas Until 2030 — Its Bull Case May Surprise You",
+    "url": "https://www.ccn.com/news/crypto/chatgpt-bitcoins-price-christmas-2030-bull-case/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798108236,
     "title": "Bitcoin Faces $10,000 Make-or-Break Move as Analyst Flags Critical Price Levels — Crypto Bettors Wager on BTC’s Fate",
@@ -105,17 +113,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798096825,
-    "title": "Worldcoin Rallies, Outpaces Bitcoin — Sam Altman’s 5 Principles For A New US AI Safety Agency And Eightco’s Massive WLD Bet Draw Attention",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/why-is-worldcoin-rising-wld-eightco-sam-altman/cNdkZB9Ra7Y?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "CDW": {
   "next": 1801661400,
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "CRWD": {
   "next": 1803994200,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "IREN": {
   "next": 1801774800,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798102084,
-    "title": "‘Excited To Join Them And Support 10 Times More Open Source AI’ — Hugging Face CEO Says Nvidia Buyout On Track",
-    "url": "https://finance.yahoo.com/technology/ai/articles/excited-join-them-support-10-084804705.html",
-    "src": "Stocktwits",
-    "tag": "רכישה או מיזוג",
-    "look": true
+    "t": 1798113480,
+    "title": "Apple tipped to become first $6 trillion company by late August",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-tipped-become-first-6-115800506.html",
+    "src": "Proactive",
+    "tag": null,
+    "look": false
    },
    {
-    "t": 1798106191,
-    "title": "Market Chatter: Nvidia Chips at Center of Singapore Criminal Proceeds Case Against Megaspeed",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-nvidia-chips-center-095631695.html",
+    "t": 1798112085,
+    "title": "Social Buzz: Wallstreetbets Stocks Mixed Pre-Bell Thursday; Nvidia to Decline, SpaceX to Advance",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-mixed-113445191.html",
     "src": "MT Newswires",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798103870,
-    "title": "S&P 500 At 8,000 In Early 2027? Fund Manager Names NVDA, AVGO, AMZN Among Top Picks",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-8-000-early-091750833.html",
+    "t": 1798110532,
+    "title": "Singapore To Reportedly Charge Nvidia Customer Megaspeed As Alleged China Chip-Smuggling Scandal Widens",
+    "url": "https://finance.yahoo.com/technology/ai/articles/singapore-reportedly-charge-nvidia-customer-110852778.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "SOL": {
   "news": [
@@ -361,7 +361,7 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "TSLA": {
   "next": 1801083600,
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  },
  "XRP": {
   "news": [
@@ -424,6 +424,6 @@
     "look": false
    }
   ],
-  "news_at": 1798110253
+  "news_at": 1798114537
  }
 }
