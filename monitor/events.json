@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "ANET": {
   "next": 1802206800,
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "BTC": {
   "news": [
@@ -108,14 +108,14 @@
    },
    {
     "t": 1798094489,
-    "title": "Bitcoin holds near $47,600 as quantum-security push expands to banks",
+    "title": "Bitcoin climbs above $48,000 as quantum-security optimism supports crypto",
     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-holds-near-47-600-064129909.html?.tsrc=rss",
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "CDW": {
   "next": 1801661400,
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "CRWD": {
   "next": 1803994200,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "IREN": {
   "next": 1801774800,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798061437,
   "news": [
    {
-    "t": 1798100898,
-    "title": "’Seemingly impossible’: William Blair bullish on SpaceX after Starship milestone",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/seemingly-impossible-william-blair-bullish-082818975.html",
-    "src": "Investing.com",
-    "tag": null,
-    "look": false
+    "t": 1798102084,
+    "title": "‘Excited To Join Them And Support 10 Times More Open Source AI’ — Hugging Face CEO Says Nvidia Buyout On Track",
+    "url": "https://finance.yahoo.com/technology/ai/articles/excited-join-them-support-10-084804705.html",
+    "src": "Stocktwits",
+    "tag": "רכישה או מיזוג",
+    "look": true
    },
    {
-    "t": 1798097987,
-    "title": "‘Blackwell Will Be Obsolete In 15 Minutes, We Have Others Coming Along,’ Trump Says Amid Export Curbs Push — Beth Kindig Warns Of 2027 Supply Squeeze",
-    "url": "https://finance.yahoo.com/technology/articles/blackwell-obsolete-15-minutes-others-073947650.html",
+    "t": 1798103870,
+    "title": "S&P 500 At 8,000 In Early 2027? Fund Manager Names NVDA, AVGO, AMZN Among Top Picks",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-8-000-early-091750833.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798094564,
-    "title": "Nvidia Became the AI Boom's Banker. That Role Looks Riskier Now",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-became-ai-booms-banker-064244593.html",
-    "src": "BeInCrypto",
+    "t": 1798102283,
+    "title": "Trump warns China chip curbs bill risks trade war",
+    "url": "https://finance.yahoo.com/economy/policy/articles/trump-warns-china-chip-curbs-085123049.html",
+    "src": "IntelliNews",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "SOL": {
   "news": [
@@ -361,7 +361,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "TSLA": {
   "next": 1801083600,
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  },
  "XRP": {
   "news": [
@@ -424,6 +424,6 @@
     "look": false
    }
   ],
-  "news_at": 1798102839
+  "news_at": 1798106439
  }
 }
