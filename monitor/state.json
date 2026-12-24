@@ -248,7 +248,9 @@
   "status": "cancelled"
  },
  "NVDA|2026-12-23T19:55:40+00:00|0": {
-  "hit": [],
+  "hit": [
+   141.72
+  ],
   "near": false,
   "qty": 7,
   "sc": {
