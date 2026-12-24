@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798140000,
+    "title": "Bitcoin Whales Resume Buying as Price Battles for $50,000, While ETF Demand Lags",
+    "url": "https://www.cryptoprowl.com/releases/bitcoin-whales-resume-buying-as-price-battles-for-50000-while-etf-demand-lags-8538?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798131960,
     "title": "Russia’s Sberbank Launches Bitcoin, Ether Trading in Banking App",
@@ -97,17 +105,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798130036,
-    "title": "Will bitcoin make the Christmas push back to $50K?",
-    "url": "http://videos.coindesk.com/previews/GSZjxHF2?.tsrc=rss",
-    "src": "videos.coindesk.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,6 +248,14 @@
   "dates_at": 1798137039,
   "news": [
    {
+    "t": 1798137222,
+    "title": "Trump says he'll sign sweeping AI chips export bill: Report",
+    "url": "https://finance.yahoo.com/markets/article/trump-says-he-will-sign-sweeping-ai-chips-export-bill-report-183342997.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798135910,
     "title": "Santa Claus Is Finally Giving Wall Street Something to Cheer About",
     "url": "https://finance.yahoo.com/markets/stocks/articles/santa-claus-finally-giving-wall-181150127.html",
@@ -256,23 +264,15 @@
     "look": false
    },
    {
-    "t": 1798131478,
-    "title": "Cloud firm Megaspeed accused of smuggling Nvidia chips faces two charges in Singapore",
-    "url": "https://finance.yahoo.com/technology/articles/cloud-firm-megaspeed-accused-smuggling-165758428.html",
-    "src": "NY Post",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798136402,
-    "title": "Nvidia May Have a Big Problem (And No It Has Nothing to Do With the Jensen Huang Scandal or Violating Export Controls)",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-may-big-problem-no-182002653.html",
+    "t": 1798139102,
+    "title": "Not Nvidia. Not Alphabet. Why Micron May Be the Cheapest Artificial Intelligence (AI) Chip Stock Right Now",
+    "url": "https://finance.yahoo.com/technology/ai/articles/not-nvidia-not-alphabet-why-190502578.html",
     "src": "Motley Fool",
-    "tag": "חקירה, תביעה או אזהרה",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798137039
+  "news_at": 1798140639
  }
 }
