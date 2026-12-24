@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "ANET": {
   "next": 1802206800,
@@ -86,10 +86,18 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798099200,
+    "title": "Coinbase Just Erased $720 Billion From Its Stablecoin Forecast. Can Bitcoin Cope?",
+    "url": "https://beincrypto.com/coinbase-stablecoin-forecast-cut-bitcoin-demand/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798096825,
     "title": "Worldcoin Rallies, Outpaces Bitcoin — Sam Altman’s 5 Principles For A New US AI Safety Agency And Eightco’s Massive WLD Bet Draw Attention",
@@ -105,17 +113,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798092349,
-    "title": "Bitcoin’s Santa Rally Faces A Hurdle – Coinbase Premium Turns Negative Again As Traders Dump At A Loss",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-santa-rally-2026-coinbase-premium-us-demand/cNdkk94Ra7m?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "CDW": {
   "next": 1801661400,
@@ -125,6 +125,14 @@
   "dates_at": 1798061437,
   "news": [
    {
+    "t": 1798099794,
+    "title": "Will AI Leadership Shake Up Change CDW (CDW) Stock Narrative",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ai-leadership-shake-change-cdw-080954783.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798034640,
     "title": "CDW's Gross Margin Pressure: Can Services Growth Turn Things Around?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/cdws-gross-margin-pressure-services-140400208.html",
@@ -133,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "CRWD": {
   "next": 1803994200,
@@ -167,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "DOGE": {
   "news": [
@@ -196,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "IREN": {
   "next": 1801774800,
@@ -230,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "NVDA": {
   "next": 1803502800,
@@ -239,6 +247,14 @@
   "fund": false,
   "dates_at": 1798061437,
   "news": [
+   {
+    "t": 1798100898,
+    "title": "’Seemingly impossible’: William Blair bullish on SpaceX after Starship milestone",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/seemingly-impossible-william-blair-bullish-082818975.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798097987,
     "title": "‘Blackwell Will Be Obsolete In 15 Minutes, We Have Others Coming Along,’ Trump Says Amid Export Curbs Push — Beth Kindig Warns Of 2027 Supply Squeeze",
@@ -254,17 +270,9 @@
     "src": "BeInCrypto",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798093035,
-    "title": "Nvidia’s China Chip Trail: Report Uncovers $512 Million in Deals, a Blacklisted AI Developer and Vanishing Paper Trails",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-china-chip-trail-report-061715703.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "SOL": {
   "news": [
@@ -353,7 +361,7 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "TSLA": {
   "next": 1801083600,
@@ -387,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  },
  "XRP": {
   "news": [
@@ -416,6 +424,6 @@
     "look": false
    }
   ],
-  "news_at": 1798099239
+  "news_at": 1798102839
  }
 }
