@@ -5,8 +5,11 @@ Walks through time in quarter hours and checks what would be sent and how it is 
 """
 import datetime as dt, io, json, os, sys, tempfile, types, urllib.parse
 sys.dont_write_bytecode = True
-import monitor as M, dips as D
+import monitor as M, dips as D, set_rules
 K, NY, UTC = D.K, M.NY, dt.timezone.utc
+# his settings change on the site at any time, so the check has its own numbers
+OWN = {"account": 1000, "risk_usd": 20, "crypto_account": 1000, "crypto_risk_usd": 20, "stock_commission_per_share": .01, "stock_commission_min": 1.5, "free_orders": True, "crypto_fee_pct_per_side": .1, "min_reward_risk": 2}
+M.RULES.update(OWN); M.MIN_RR = 2
 NOW, SENT, FEED, LATE = [None], [], {}, set()   # the clock, the messages, {symbol: {day: (open, high, low, close)}}, days Yahoo publishes late
 
 
@@ -118,8 +121,17 @@ m = walk("2026-11-09T09:30", "2026-11-09T17:00", M.main); assert [x[0] for x in 
 assert J()[-1]["ok"] is False
 m = walk("2026-11-10T09:30", "2026-11-10T16:00", M.main); assert [x[0] for x in m] == ["🟢"], m                       # 106 is reached: hold
 j = J()[-1]; assert j["ok"] and j["tgt"] == 122 and j["outcome"] == "open", j
+# the order is the site's: the highest price that fits (103 + a quarter of the risk), and a quantity for that price, not for the price now (3)
+assert "קנייה מסוג Limit, כמות 2, מחיר 104.50$" in SENT[0] and "Take Profit / Stop, כמות 2, רווח 122.00$, סטופ 97.00$" in SENT[0] and "‎-$15.00" in SENT[0] and j["qty"] == 2 and j["free"], (SENT[0], j)
+M.RULES["free_orders"] = False                                              # his free orders end while he is in the trade: it was bought and is sold without commission
 m = walk("2026-11-11T09:30", "2026-11-11T16:00", M.main); assert [x[0] for x in m] == ["🎯"], m
-j = J()[-1]; assert j["outcome"] == "win" and abs(j["pnl"] - ((122 - j["entry"]) * j["qty"] - 3)) < .01, j
+j = J()[-1]; assert j["outcome"] == "win" and abs(j["pnl"] - (122 - j["entry"]) * j["qty"]) < .01 and M.usd(j["pnl"]) in SENT[0], (j, SENT)
+
+# the same plan by other settings: with the commission this kind lost money in the test, so it is never "enter"; a bigger account buys more
+for change, icons, line in (({"free_orders": False}, ["🟡"], "הפסידו בבדיקה כשמשלמים עמלה: 41% הצלחה, \u200e-$2.10"), ({"free_orders": True, "account": 2000, "risk_usd": 40}, ["👀", "🔔", "🟢"], "כמות 5, מחיר 104.50$")):
+    os.remove(M.STATE); os.remove(M.JOURNAL); M.RULES.update(change)
+    m = walk("2026-11-09T09:30", "2026-11-10T15:00", M.main); assert [x[0] for x in m] == icons and line in SENT[-1], (change, SENT)
+M.RULES.update(OWN)
 
 # the same plan, but the company reports in ten days, or has reported since the analysis (also when only the date we waited for is over): never "enter".
 # In a long-term plan it is only a warning, and in a day plan too, unless it is today
@@ -154,4 +166,14 @@ assert J()[-1]["ok"] is False and M.discipline_pause(J()) is None
 
 # 5. success is the money that is left: a target that doesn't even cover the commission is not a success
 r = {"kind": "stock", "outcome": "open", "entry": 100, "stop": 98, "qty": 2}; M.score(r, 101); assert r["outcome"] == "loss" and r["pnl"] == -1, r
+
+# 6. his settings from the site: every number gets to rules.json and nothing else changes there. A bad or partial message changes nothing
+old = open(set_rules.FILE, encoding="utf-8").read(); new = {**OWN, "account": 2500, "risk_usd": 37.5, "crypto_account": 700, "crypto_risk_usd": 7, "free_orders": False}
+got = set_rules.update(old, new); a, b = json.loads(old), json.loads(got); assert {k: b[k] for k in new} == new and {k: v for k, v in a.items() if k not in new} == {k: v for k, v in b.items() if k not in new}
+assert len([1 for x, y in zip(old.split("\n"), got.split("\n")) if x != y]) <= len(new) and set_rules.update(got, {k: a[k] for k in new}) == old
+for bad in ({}, [], {**new, "tested": {}}, {k: v for k, v in new.items() if k != "account"}, {**new, "account": -1}, {**new, "account": "2000"}, {**new, "risk_usd": float("nan")}, {**new, "account": True}, {**new, "free_orders": 1}):
+    try: set_rules.update(old, bad)
+    except ValueError: continue
+    raise AssertionError(bad)
+M.RULES.update(new); assert M.money("stock") == (2500, 37.5) and M.money("crypto") == (700, 7) and M.size("stock", 100, 97) == 11 and abs(M.size("crypto", 100, 90) - 7 / 10.19) < 1e-6 and M.size("crypto", 100, 99.9) < 7
 print("all checks passed")

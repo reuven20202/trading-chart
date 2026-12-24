@@ -40,8 +40,11 @@ site won't approve it. Run plan_backtest.py once per plan; never change the stop
 Think it through carefully. Every scenario MUST include "entry", "entry_op" ("above"/"below"), "entry_tf"
 ("15m"/"1h"/"4h"/"1d", matching the trigger text; swing and long use "1d" for the bull plan), "stop", "targets" (nearest first;
 the first at least as far as the stop).
-Bull = long plan; bear = exit warning for longs. His rules (rules.json): $1,000 account, $20 risk incl. commissions,
-stocks $0.01 per share with a $1.50 minimum per order (first 10 orders or 1000 shares are free; count the paid fee), crypto 0.1% per side, minimum reward:risk 2: say plainly whether the bull plan passes.
+Bull = long plan; bear = exit warning for longs. His rules are in rules.json and change whenever he changes them on the site, so read the file
+every time: `account` and `risk_usd` (coins: `crypto_account`, `crypto_risk_usd`), `free_orders` (true = no stock commission now), the commissions,
+`min_reward_risk`. **The published text never says how big his account is, how many shares fit, what the commission does or whether the plan passes his
+rules.** The site's card works all that out live from his settings, and a published text is wrong the moment he changes them. In the text give the plan
+itself: the risk per share and the reward:risk to each target before commissions. A dollar average from the backtest always comes with its risk ("‎+$3.94 לעסקה בסיכון של $40").
 Set "style" in the text JSON to swing, day or long (it decides what a coming company report does to the plan), and put it in Hebrew at the
 start of the headline (סווינג / מסחר יומי / טווח ארוך); then the first sentence is the bottom line in up to 15 plain words. Never say a price will go up or down; give bias,
 triggers, invalidation and honest historical odds (near 50% = no edge). Not investment advice.
@@ -53,7 +56,7 @@ message that the task's settings must allow pushing to main, and include the hea
 
 ## Tell him
 One short Hebrew message (he reads on his phone): symbol, style and depth, bias, bull trigger / stop / first target,
-whether it passes his rules and is a kind the site approves, the plan backtest success % with the average in dollars after commissions, any earnings date inside the holding time, the bear
+whether it passes his rules as they are now in rules.json and is a kind the site approves, the plan backtest success % with the average in dollars after commissions, any earnings date inside the holding time, the bear
 trigger, and https://reuven20202.github.io/trading-chart/#<KEY>. Say which data source failed, if any.
 
 Never place any order or touch any account other than this repository.

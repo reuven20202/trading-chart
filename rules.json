@@ -1,10 +1,13 @@
 {
- "_note": "Reuven's demo-account rules, used by the Telegram alerts to size trades and compute profit/loss.",
+ "_note": "Reuven's rules, used by the Telegram alerts and the analyses. account, risk, commissions, free_orders and min_reward_risk are his settings on the site: .github/workflows/sync-rules.yml writes them here whenever he changes them there. Change them on the site, not here.",
  "account": 1000,
  "risk_usd": 20,
+ "crypto_account": 1000,
+ "crypto_risk_usd": 20,
  "stock_commission_per_share": 0.01,
  "stock_commission_min": 1.5,
- "_commission_note": "Broker: 10 free orders or 1000 shares, then $0.01 per share, at least $1.50 per order. The alerts cannot see how many free orders are left, so they always count the paid commission.",
+ "free_orders": false,
+ "_commission_note": "Broker: 10 free orders or 1000 shares a month, then $0.01 per share, at least $1.50 per order. free_orders is the box he ticks on the site (נשארו לי פעולות בלי עמלה): true = no stock commission is counted. A trade keeps the commission it was approved with.",
  "crypto_fee_pct_per_side": 0.1,
  "min_reward_risk": 2,
  "max_consecutive_losses": 2,
@@ -14,11 +17,12 @@
  "report_days_swing": 14,
  "_report_note": "report_days_swing: no swing entry into a stock whose company reports within this many days (-1 = only a warning). An open swing trade is sold on the last trading day before the report day (monitor/dips.py): all daily breakouts together then had 40.5% success and +$1.04 a trade, against 38.6% and +$0.99 without the sale, and selling at other moments before the report gave the same. A day trade only stays away from the day of the report; long-term plans and dips only get a warning. Tested on 2005 to April 2025, with 7, 14 and 21 days. Daily breakouts: with a report within 14 days 38.5% success and -$0.12 a trade (8,794 trades), without 38.6% and +$0.99. Dips: with a report 75% and +$8.44 (only 36 trades), without 67% and +$2.31 (140 trades), so blocking them would not have helped.",
  "only_tested_winners": true,
+ "tested_risk_usd": 20,
  "tested": {
   "stock": {"15m": [5742, 41, -0.25, -3.27], "1h": [25209, 45, -0.77, -3.77], "4h": [5573, 35, -1.13, -3.98], "1d": [43782, 41, 1.04, -2.10]},
   "crypto": {"15m": [1050, 31, -2.50], "1h": [4386, 37, -1.60], "4h": [929, 35, -2.00], "1d": [407, 39, 2.10]},
   "dip": {"stock": [196, 66, 3.11, 0.11], "crypto": [53, 68, 1.90]},
   "report": {"swing": [4191, 78, 10.70, 28, 58, 10.21, 165], "dip": [34, 62, 1.88, 14, 68, 8.41, 29]}
  },
- "_tested_note": "What each kind of trade did in the past, on this account ($1,000, $20 risk): [trades, success %, average $ a trade, and for stocks the average with the $3 commission]. Breakouts: a close above the highest price of 20 candles, stop 1.5 ATR, target twice the risk; stocks on 15m and 1h are sold by the end of the day. Stocks 15m: Oct-Dec 2026; 1h and 4h: 2024-2026; 1d: S&P 500 members of the time, 2005 to April 2025, without a company report in the 14 days after the entry, and sold before a report that came later. 14 coins with the 0.1% fee a side, 15m: Oct-Dec 2026; 1h and 4h: 2025-2026; 1d: 2022-2026. dip: tools/strong-dip-finder, whole shares, 2005-2026; coins 2016-2026. report: stock trades that were still open when a company report was near, 2005 to April 2025: [trades; sold before it: success %, average $, biggest loss $; stayed by the rule: the same three]. swing = daily breakouts entered more than 14 days before the report, sold at the opening of the last session before the report day, never on a Friday; the averages are the same within the margin of error (+-0.83), what changes is the risk. dip = sold at the last close before the report; 34 trades are too few to decide by. only_tested_winners: the answer card and Telegram never approve a kind whose average is not positive; false = they approve it again and only show the numbers."
+ "_tested_note": "What each kind of trade did in the past, on an account of $1,000 with $20 risk (tested_risk_usd), whatever his account is now: [trades, success %, average $ a trade, and for stocks the average with the $3 commission]. Breakouts: a close above the highest price of 20 candles, stop 1.5 ATR, target twice the risk; stocks on 15m and 1h are sold by the end of the day. Stocks 15m: Oct-Dec 2026; 1h and 4h: 2024-2026; 1d: S&P 500 members of the time, 2005 to April 2025, without a company report in the 14 days after the entry, and sold before a report that came later. 14 coins with the 0.1% fee a side, 15m: Oct-Dec 2026; 1h and 4h: 2025-2026; 1d: 2022-2026. dip: tools/strong-dip-finder, whole shares, 2005-2026; coins 2016-2026. report: stock trades that were still open when a company report was near, 2005 to April 2025: [trades; sold before it: success %, average $, biggest loss $; stayed by the rule: the same three]. swing = daily breakouts entered more than 14 days before the report, sold at the opening of the last session before the report day, never on a Friday; the averages are the same within the margin of error (+-0.83), what changes is the risk. dip = sold at the last close before the report; 34 trades are too few to decide by. only_tested_winners: the answer card and Telegram never approve a kind whose average is not positive; false = they approve it again and only show the numbers."
 }

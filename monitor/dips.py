@@ -125,8 +125,8 @@ def before_report(sid, st, e, journal, now, cache):
     if swing and not is_open: return   # sold at a real price only
     st["told"] = day; key = c["key"]; t = M.RULES.get("tested", {}).get("report", {}).get("dip" if dip else "swing"); end = closes("stock", last).astimezone(M.IL)
     until = f"היום עד {end:%H:%M}" if last == now.astimezone(M.NY).date() else f"עד יום {WEEKDAY[end.weekday()]} {end.day}.{end.month} ב-{end:%H:%M}"
-    money = M.usd(M.pnl("stock", st["qty"], st.get("in_price", st["trig_price"]), price, dip))
-    test = ([f"בבדיקה על {t[0]:,} עסקאות כאלה" + (" בלבד" if t[0] < 100 else "") + ":", f"• מכרו לפני הדוח: {t[1]}% הצלחה, {M.usd(t[2])} לעסקה, ההפסד הגדול ${t[3]}",
+    money = M.usd(M.pnl("stock", st["qty"], st.get("in_price", st["trig_price"]), price, M.was_free(M.jget(journal, sid))))
+    test = ([f"בבדיקה על {t[0]:,} עסקאות כאלה" + (" בלבד" if t[0] < 100 else "") + f", בסיכון של ${M.TEST_RISK}:", f"• מכרו לפני הדוח: {t[1]}% הצלחה, {M.usd(t[2])} לעסקה, ההפסד הגדול ${t[3]}",
              f"• נשארו: {t[4]}% הצלחה, {M.usd(t[5])} לעסקה, ההפסד הגדול ${t[6]}"] if t else [])
     if swing:
         J = M.jget(journal, sid); M.score(J, price); st["status"] = "sold"   # the alerts stop here, and the results page shows this price
@@ -144,7 +144,7 @@ def before_report(sid, st, e, journal, now, cache):
 def scan(kind, book, state, journal, now, EV):
     day = last_candle(kind, now); old = book.get(kind, {})
     if old.get("day") == str(day): return
-    stock = kind == "stock"; account, risk = M.RULES["account"], M.RULES["risk_usd"]
+    stock = kind == "stock"; account, risk = M.money(kind)
     r = call(K.cmd_scan, only="stocks" if stock else "coins", symbols=None, json=True, account=account, risk=risk, free_left=10)
     late = stock and r["sp500"]["date"] != str(day)
     if late or r["checked"] < 0.9 * r["asked"]:   # the data isn't all there yet: try again in a quarter of an hour, and give up after six times
@@ -155,7 +155,7 @@ def scan(kind, book, state, journal, now, EV):
 
     od = next_day(kind, day); open_ = [s for k, s in state.items() if k.startswith("DIP|")]; staying = [s for s in open_ if not s.get("sell")]
     bought = sum(j.get("setup") == "dip" and j["kind"] == "stock" and str(j.get("triggered", ""))[:7] == str(od)[:7] for j in journal)
-    slots = min(MAX_OPEN - len(staying), MAX_BUYS - bought if stock else MAX_OPEN); cash = account - sum(s["qty"] * s["sc"]["entry"] for s in staying)
+    slots = min(MAX_OPEN - len(staying), MAX_BUYS - bought if stock else MAX_OPEN); cash = account - sum(s["qty"] * s["sc"]["entry"] for s in staying if s["sc"]["kind"] == kind)
     skipped = []
     if now > closes(kind, od) - dt.timedelta(hours=2): r["setups"] = []   # the scan itself came late: no time left for the order
     for x in r["setups"]:
@@ -174,8 +174,8 @@ def scan(kind, book, state, journal, now, EV):
         M.send("\n".join([f"🔵 {sym}: יש עסקה לפי הכלל שנבדק", f"{x['name']}: ירידה חדה במגמה חזקה, {x['above_200day_pct']}% מעל ממוצע 200 הימים",
             "1. מוותרים אם " + ("לא נשארו לך 2 פעולות בלי עמלה, או אם הכותרות מדברות על הונאה או רכישה" if stock else "יש חדשות על פריצה למטבע או מחיקה מבורסה"),
             f"2. פקודת קנייה בלימיט {M.fmt(lim)}, כמות: {M.qty_txt(kind, q)}. רק ל{when(kind, od)}",
-            f"3. סטופ {M.fmt(stop)} יחד עם הקנייה. ההפסד שם: {M.usd(M.pnl(kind, q, lim, stop, True))}", "4. לא נקנתה באותו יום? מבטלים ולא רודפים",
-            *([f"בבדיקה: {t[1]}% הצלחה, {M.usd(t[2])} לעסקה"] if t else []), *([events.report_line(e, c["symbol"])] if stock else [])]) + events.news_text(e) + f"\n{M.SITE}#{sym}", sid)
+            f"3. סטופ {M.fmt(stop)} {'מיד אחרי שנקנתה' if stock else 'יחד עם הקנייה'}. ההפסד שם: {M.usd(M.pnl(kind, q, lim, stop, True))}", "4. לא נקנתה באותו יום? מבטלים ולא רודפים",
+            *([f"בבדיקה, בסיכון של ${M.TEST_RISK}: {t[1]}% הצלחה, {M.usd(t[2])} לעסקה"] if t else []), *([events.report_line(e, c["symbol"])] if stock else [])]) + events.news_text(e) + f"\n{M.SITE}#{sym}", sid)
     book[kind] = {"day": str(day), "order_day": str(od), "checked": r["checked"], "strong": r["strong_total"], "skipped": skipped,
                   "watch": [{"symbol": w["symbol"], "above": w["above_200day_pct"], "rsi2": w["rsi2"]} for w in r["strong_but_no_dip_yet"][:5]]}
     if stock: book["sp500"] = {"ok": r["sp500"]["ok"], "close": r["sp500"]["last_close"], "average": r["sp500"]["average_200"], "rising": r["sp500"]["average_rising"]}

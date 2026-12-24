@@ -723,11 +723,11 @@ function renderFav() {
   b.title = t; b.setAttribute('aria-label', t);
 }
 let toastT = 0;
-function toast(t) {
+function toast(t, ms = 1800) {
   let el = $('toast');
   if (!el) { el = document.createElement('div'); el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); document.body.append(el); }
   el.textContent = t; el.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 1800);
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms);
 }
 $('favBtn').onclick = () => {
   if (!state.sym) return;
@@ -876,7 +876,7 @@ $('searchForm').addEventListener('submit', e => {
   pick(exact || chosen || { s: q });
 });
 $('settingsBtn').onclick = () => {
-  fillSettings(); syncUi();
+  fillSettings(); syncUi(); rulesUi(); repoJson('rules.json').then(R => { if (R) TRACK.rules = R; rulesUi(); });
   $('themeSel').value = themePref();
   $('settings').showModal();
 };
@@ -890,6 +890,7 @@ $('settings').addEventListener('close', () => {
     const old = store.get('tdKey', ''), k = $('tdKey').value.trim(); store.set('tdKey', k);
     const oldF = store.get('fhKey', ''), f = $('fhKey').value.trim(); store.set('fhKey', f);
     if (state.sym && (k !== old || f !== oldF)) load(state.sym.key); else if (!$('plan').hidden) calcPlan();
+    sendRules(true);
   }
 });
 // ---------- sync between devices (sync.js) ----------
@@ -908,6 +909,39 @@ function fillSettings() {
   $('tdKey').value = store.get('tdKey', ''); $('fhKey').value = store.get('fhKey', ''); $('ghToken').value = store.get('ghToken', '');
   const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sCps').value = r.cps; $('sCmin').value = r.cmin; $('sFee').value = r.fee; $('cAcct').value = r.cAcct || ''; $('cRiskPct').value = r.cRiskPct || ''; $('sMinRR').value = r.minRR;
 }
+// ---------- his settings -> Telegram and the analyses: they all work by one file, rules.json ----------
+// Sent only from the device he changed them on. sync-rules.yml checks the numbers and writes the file, in less than a minute.
+function myRules() {
+  const r = risk(), usdAt = (acct, pct) => +(acct * pct / 100).toFixed(2), coins = r.cAcct || r.acct;
+  return { account: r.acct, risk_usd: usdAt(r.acct, r.riskPct), crypto_account: coins, crypto_risk_usd: usdAt(coins, r.cRiskPct || r.riskPct),
+    stock_commission_per_share: r.cps, stock_commission_min: r.cmin, free_orders: $('pFree').checked, crypto_fee_pct_per_side: r.fee, min_reward_risk: r.minRR };
+}
+const sameRules = () => { const m = myRules(), R = TRACK.rules; return !!R && Object.keys(m).every(k => m[k] === R[k]); };
+const onTheWay = () => Date.now() - store.get('rulesAt', 0) < 180000;   // sent, and the file may still be the old one
+function rulesUi() {
+  $('rulesMsg').textContent = !TRACK.rules ? '' : sameRules() ? 'מסונכרן: טלגרם והניתוחים מחשבים לפי המספרים האלה.'
+    : onTheWay() ? 'נשלח לטלגרם ולניתוחים. מתעדכן תוך כדקה.' : 'טלגרם והניתוחים עוד לא מעודכנים במספרים האלה. לחץ "שמור" כדי לעדכן אותם.';
+}
+let rulesBusy = false;
+async function sendRules(byHim) {
+  if (byHim) {
+    store.set('rulesPending', true);   // until it is really sent: if it fails, the site tries again by itself
+    const R = await repoJson('rules.json');
+    if (R) { TRACK.rules = R; if (sameRules() && !onTheWay()) { localStorage.removeItem('rulesPending'); return; } }
+  }
+  if (rulesBusy) return;   // the request that is running sends the newest numbers when it ends
+  rulesBusy = true;
+  const rules = JSON.stringify(myRules()), why = await runWorkflow('sync-rules.yml', { rules });
+  rulesBusy = false;
+  if (!why) {
+    store.set('rulesAt', Date.now());
+    if (rules !== JSON.stringify(myRules())) return sendRules(byHim);
+    localStorage.removeItem('rulesPending');
+  }
+  if (byHim) toast(why ? `נשמר באתר, אבל טלגרם לא עודכן. ${why}` : 'נשמר. מעדכן גם את טלגרם ואת הניתוחים.', why ? 9000 : 3500);
+}
+const retryRules = () => { if (store.get('rulesPending', false)) sendRules(); };
+window.addEventListener('online', retryRules);
 // something changed on the other device: show it here right away
 window.addEventListener('sync-applied', ev => {
   const ch = ev.detail, has = k => ch.has(k);
@@ -1032,7 +1066,7 @@ function rrBar(E, S, T, rr) {
 }
 ['pEntry', 'pStop', 'pTarget', 'pRisk'].forEach(id => $(id).addEventListener('input', calcPlan));
 $('pFree').checked = store.get('freeOrders', true);
-$('pFree').addEventListener('change', () => { store.set('freeOrders', $('pFree').checked); calcPlan(); });
+$('pFree').addEventListener('change', () => { store.set('freeOrders', $('pFree').checked); calcPlan(); sendRules(true); });
 $('planClear').onclick = () => { clearPlanLines(); $('plan').hidden = true; try { localStorage.removeItem('plan_' + state.sym.key); } catch {} };
 function restorePlan() {
   clearPlanLines(); $('plan').hidden = true;
@@ -1042,6 +1076,17 @@ function restorePlan() {
 
 // ---------- "נתח עכשיו": GitHub Actions -> Claude routine ----------
 const REPO = 'reuven20202/trading-chart';
+async function runWorkflow(file, inputs) {   // null = started, or what went wrong
+  const tok = store.get('ghToken', ''); if (!tok) return 'צריך להגדיר פעם אחת טוקן גיטהאב בהגדרות.';
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${file}/dispatches`, {
+      method: 'POST',
+      headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: 'main', inputs }),
+    });
+    return r.status === 204 ? null : r.status === 401 ? 'טוקן הגיטהאב לא תקין או שפג תוקפו.' : (r.status === 403 || r.status === 404) ? 'לטוקן אין הרשאת Actions (Read and write) למאגר trading-chart.' : 'שגיאה ' + r.status + '.';
+  } catch { return 'אין חיבור לאינטרנט?'; }
+}
 
 // ---------- the answer: enter / wait / don't enter ----------
 // Same rules as monitor/monitor.py (the Telegram alerts): a candle must close past the trigger, no chasing, stop and targets.
@@ -1055,7 +1100,7 @@ const repoJson = p => fetch(`https://raw.githubusercontent.com/${REPO}/main/${p}
 function tested(kind, tf) {
   const R = TRACK.rules, t = R && R.tested && (R.tested[kind] || {})[tf]; if (!t) return null;
   const paid = t.length > 3 && !$('pFree').checked, avg = paid ? t[3] : t[2];
-  return { n: t[0], win: t[1], avg, paid, no: !!R.only_tested_winners && avg <= 0 };
+  return { n: t[0], win: t[1], avg, paid, risk: R.tested_risk_usd || 20, no: !!R.only_tested_winners && avg <= 0 };
 }
 // His discipline break (rules.json), counted from HIS trades: the ones he was told to enter ("ok"), without those he deleted on the
 // results page ("לא נכנסתי"), and the ones he recorded himself, by his own result. Read on every render, so deleting a trade there changes the answer here.
@@ -1324,7 +1369,7 @@ function renderDecision() {
     if (d.order) { const p = add(more, 'p', 'dNext'); add(p, 'b', '', 'הפקודות בבלינק: '); p.append(d.order.t); stepList(more, d.order.steps); }
     if (d.nums) numGrid(more, d.nums);
     if (d.checks) { const ul = add(more, 'ul', 'dChecks'); d.checks.forEach(([ok, t]) => { const li = add(ul, 'li', ok ? 'y' : 'n'); li.append(icon(ok ? 'check' : 'x', 'sm')); add(li, 'span', '', t); }); }
-    if (d.past) add(more, 'p', 'dSmall', `מה קרה בעבר לעסקאות כאלה: ${d.past.win}% הצליחו, ${usd(d.past.avg)} לעסקה${d.past.paid ? ' אחרי עמלה' : state.sym.kind === 'stock' ? ' בלי עמלה' : ' אחרי עמלה'} (${d.past.n.toLocaleString('en-US')} עסקאות).`);
+    if (d.past) add(more, 'p', 'dSmall', `מה קרה בעבר לעסקאות כאלה: ${d.past.win}% הצליחו, ${usd(d.past.avg)} לעסקה${d.past.paid ? ' אחרי עמלה' : state.sym.kind === 'stock' ? ' בלי עמלה' : ' אחרי עמלה'} (${d.past.n.toLocaleString('en-US')} עסקאות, בסיכון של ${d.past.risk}$).`);
     add(more, 'p', 'dSmall', 'התשובה בודקת את התנאים והכללים שלך. היא לא מבטיחה רווח, וההחלטה שלך.');
   }
   if (el.offsetHeight !== was) fitChart();
@@ -1423,7 +1468,7 @@ function renderToday() {
   const more = add(el, 'details', 'tdMore'); more.open = isPhone() || !!wasOpen; add(more, 'summary', '', 'איך זה עובד ומה הסיכוי');
   if (T && T.stock) {
     numGrid(more, [['הצליחו בבדיקה', T.stock[1] + '%'], ['ממוצע לעסקה', usd(T.stock[2])], ['עסקאות', String(T.stock[0])]]);
-    add(more, 'p', 'dSmall', `המספרים למניות מאז 2005, בסיכון של $${TRACK.rules.risk_usd} ובלי עמלה. עם עמלה של $3 הממוצע הוא ${usd(T.stock[3])}.${T.crypto ? ` במטבעות: ${T.crypto[1]}%, ${usd(T.crypto[2])} (${T.crypto[0]} עסקאות).` : ''} זו בדיקה של העבר, לא הבטחה.`);
+    add(more, 'p', 'dSmall', `המספרים למניות מאז 2005, בסיכון של $${TRACK.rules.tested_risk_usd || 20} ובלי עמלה. עם עמלה של $3 הממוצע הוא ${usd(T.stock[3])}.${T.crypto ? ` במטבעות: ${T.crypto[1]}%, ${usd(T.crypto[2])} (${T.crypto[0]} עסקאות).` : ''} זו בדיקה של העבר, לא הבטחה.`);
   }
   add(more, 'p', '', 'הכלל קונה מניה או מטבע חזקים מאוד אחרי ירידה חדה של יומיים-שלושה, ומוכר כשהמחיר קופץ בחזרה. זה קורה בערך פעם בחודש, וכשזה קורה תקבל הודעה בטלגרם.');
   const watch = [...(d.stock && d.stock.watch || []), ...(d.crypto && d.crypto.watch || [])];
@@ -1461,20 +1506,12 @@ function watchPending() {
 }
 $('askBtn').onclick = async () => {
   if (!state.sym) return;
-  const tok = store.get('ghToken', '');
-  if (!tok) { askMsg('צריך להגדיר פעם אחת טוקן גיטהאב: לחץ על כפתור ההגדרות (גלגל השיניים למעלה) והדבק אותו.', 'err'); return; }
+  if (!store.get('ghToken', '')) { askMsg('צריך להגדיר פעם אחת טוקן גיטהאב: לחץ על כפתור ההגדרות (גלגל השיניים למעלה) והדבק אותו.', 'err'); return; }
   const key = state.sym.key, style = $('askStyle').value, depth = $('askDepth').value; store.set('askDepth', depth);
   $('askBtn').disabled = true; askMsg('שולח את הבקשה…');
-  try {
-    const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/analyze-now.yml/dispatches`, {
-      method: 'POST',
-      headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: 'main', inputs: { symbol: key, style, depth } }),
-    });
-    if (r.status === 204) { store.set('ask_' + key, { at: Date.now(), style, depth }); watchPending(); return; }
-    const why = r.status === 401 ? 'טוקן הגיטהאב לא תקין או שפג תוקפו.' : (r.status === 403 || r.status === 404) ? 'לטוקן אין הרשאת Actions (Read and write) למאגר trading-chart.' : 'שגיאה ' + r.status + '.';
-    askMsg('הבקשה לא נשלחה: ' + why, 'err'); $('askBtn').disabled = false;
-  } catch { askMsg('הבקשה לא נשלחה: אין חיבור לאינטרנט?', 'err'); $('askBtn').disabled = false; }
+  const why = await runWorkflow('analyze-now.yml', { symbol: key, style, depth });
+  if (!why) { store.set('ask_' + key, { at: Date.now(), style, depth }); watchPending(); return; }
+  askMsg('הבקשה לא נשלחה: ' + why, 'err'); $('askBtn').disabled = false;
 };
 
 // ---------- phone: bottom tabs (chart / analysis / plan) ----------
@@ -1510,7 +1547,7 @@ setTab(['chart', 'ana', 'plan', 'today'].includes(store.get('tab', 'chart')) ? s
 
 try { $('askDepth').value = store.get('askDepth', 'quick'); } catch {}
 renderToggles();
-renderToday(); refreshDip(true);
+renderToday(); refreshDip(true); retryRules();
 loadIndex();
 load(decodeURIComponent(location.hash.slice(1)) || store.get('last', 'BTC'));
 setInterval(() => { if (state.sym && !document.hidden) { loadIndex(); loadAnalysis(state.sym.key, state.gen); } }, 5 * 60 * 1000);

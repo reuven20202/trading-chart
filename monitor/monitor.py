@@ -85,8 +85,8 @@ def stock_data(sym, tf):
     return closed, bars, float(price), reg.get("start", 0) <= NOW < reg.get("end", 0) and meta.get("regularMarketTime", 0) >= reg["start"]
 
 
-# ---------- sizing (rules.json) ----------
-RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_share": 0.01, "stock_commission_min": 1.5, "crypto_fee_pct_per_side": 0.1,
+# ---------- sizing (rules.json: his settings on the site, written there by set_rules.py whenever he saves them) ----------
+RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_share": 0.01, "stock_commission_min": 1.5, "free_orders": False, "crypto_fee_pct_per_side": 0.1,
          "max_consecutive_losses": 2, "pause_hours_after_streak": 24, "max_weekly_loss_usd": 60}
 try:
     RULES.update(json.load(open(os.path.join(ROOT, "rules.json"))))
@@ -94,37 +94,52 @@ except Exception:
     pass
 
 MIN_RR = float(RULES.get("min_reward_risk", 2))
+TEST_RISK = RULES.get("tested_risk_usd", 20)   # the averages in rules.json: tested were measured with this risk, whatever his is now
 
-def stock_fee(q):
-    """One order (buy or sell), after the broker's free orders are used up."""
+def money(kind):
+    """(account, dollars at risk in one trade). Coins can have their own, as in the site's settings."""
+    return tuple(RULES.get("crypto_" + k, RULES[k]) if kind == "crypto" else RULES[k] for k in ("account", "risk_usd"))
+
+def stock_fee(q, free=None):
+    """One order (buy or sell). free: whether the trade was approved without commission, or None = as he pays now."""
+    if RULES["free_orders"] if free is None else free: return 0
     return max(RULES["stock_commission_min"], RULES["stock_commission_per_share"] * q)
 
 def size(kind, E, S):
-    """Quantity that risks at most RULES.risk_usd at the stop, fees included, capped by the account."""
+    """Quantity that risks at most his risk at the stop, fees included, capped by the account."""
     if S <= 0 or S >= E: return 0
+    account, risk = money(kind)
     if kind == "crypto":
         f = RULES["crypto_fee_pct_per_side"] / 100
-        q = RULES["risk_usd"] / ((E - S) + (E + S) * f)
-        q = min(q, RULES["account"] / (E * (1 + f)))
+        q = risk / ((E - S) + (E + S) * f)
+        q = min(q, account / (E * (1 + f)))
         return math.floor(q * 1e6) / 1e6
-    q = min(math.floor((RULES["risk_usd"] - 2 * stock_fee(0)) / (E - S)), math.floor(RULES["account"] / E))
-    while q > 0 and ((E - S) * q + 2 * stock_fee(q) > RULES["risk_usd"] + 1e-9 or E * q + stock_fee(q) > RULES["account"]): q -= 1
+    q = min(math.floor((risk - 2 * stock_fee(0)) / (E - S)), math.floor(account / E))
+    while q > 0 and ((E - S) * q + 2 * stock_fee(q) > risk + 1e-9 or E * q + stock_fee(q) > account): q -= 1
     return max(0, q)
 
-def pnl(kind, q, E, X, free=False):
+def pnl(kind, q, E, X, free=None):
     if kind == "crypto":
         f = RULES["crypto_fee_pct_per_side"] / 100
         return (X - E) * q - (E + X) * q * f
-    return (X - E) * q - (0 if free else 2 * stock_fee(q))
+    return (X - E) * q - 2 * stock_fee(q, free)
+
+def was_free(J):
+    """An approved trade keeps the commission it was approved with. The dip rule buys stocks only with the broker's free orders."""
+    return bool(J and (J.get("setup") == "dip" or J.get("free")))
 
 def tested(c):
     """What breakouts like this one did in the past: [trades, success %, average $, average $ with the paid commission], or None."""
     return RULES.get("tested", {}).get(c["kind"], {}).get(c["entry_tf"])
 
+def average(t):
+    """The test's average that fits how he pays now: stocks also have one with the commission."""
+    return t[3] if len(t) > 3 and not RULES["free_orders"] else t[2]
+
 def losing(c):
     """This kind of breakout lost money in the test, so it is not approved."""
     t = tested(c)
-    return bool(RULES.get("only_tested_winners") and t and t[2] <= 0)
+    return bool(RULES.get("only_tested_winners") and t and average(t) <= 0)
 
 def report_block(c):
     """Why the company's reports rule out an entry now, or "". A day trade only stays away from the day of the report, and a long-term plan only
@@ -152,15 +167,23 @@ def max_entry(kind, S, targets, hi):
     """Highest entry price, up to hi, that still meets the minimum reward:risk (rounded down), or None."""
     good = lambda e: (best_target(kind, e, S, targets)[1] or 0) >= MIN_RR
     if not S or hi <= S: return None
-    if good(hi): return hi
-    lo = S + (hi - S) * 0.02
-    if not good(lo): return None
-    for _ in range(40):
-        m = (lo + hi) / 2
-        if good(m): lo = m
-        else: hi = m
+    lo = hi
+    if not good(hi):
+        lo = S + (hi - S) * 0.02
+        if not good(lo): return None
+        for _ in range(40):
+            m = (lo + hi) / 2
+            if good(m): lo = m
+            else: hi = m
     k = 1 if lo >= 1000 else 100 if lo >= 1 else 1e6
     return math.floor(lo * k) / k
+
+def blink_order(st, t):
+    """Stocks: (limit price, quantity) to type in Blink for target t, the same as on the site's answer card (blinkOrder in app.js): the
+    highest price that still fits his rules, and a quantity that keeps his risk even if the order is filled exactly there."""
+    c = st["sc"]; S, P = c["stop"], st.get("trig_price", c["entry"])
+    lim = max_entry("stock", S, [t], P + FRESH_R * (P - S))
+    return lim, size("stock", lim, S)
 
 def usd(v):
     return f"\u200e{'+' if v >= 0 else '-'}${abs(v):,.2f}"   # the mark keeps the sign on the left of the number in Hebrew text
@@ -286,7 +309,7 @@ def entry_check(st, price, is_open=True):
     if status != "triggered": return False, "התרחיש כבר לא פעיל", None
     if losing(c):
         t = tested(c)
-        return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הפסידו בבדיקה: {t[1]}% הצלחה, {usd(t[2])} לעסקה", None
+        return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הפסידו בבדיקה{' כשמשלמים עמלה' if average(t) != t[2] else ''}: {t[1]}% הצלחה, {usd(average(t))} לעסקה", None
     if report_block(c): return False, report_block(c), None
     if st.get("hit"): return False, f"היעד הראשון ({fmt(st['hit'][0])}) כבר הושג", None
     if S and price <= S: return False, f"המחיר עכשיו {fmt(price)}, כבר בסטופ ({fmt(S)}) או מתחתיו", None
@@ -296,7 +319,7 @@ def entry_check(st, price, is_open=True):
     # his own rule: enough reward for the risk, after commissions, at the price he would really pay
     cap = max_entry(c["kind"], S, c["targets"], limit)
     _, rr, q = best_target(c["kind"], price, S, c["targets"])
-    if not q: return False, f"גם יחידה אחת מסכנת יותר מ-${RULES['risk_usd']:.0f}", cap
+    if not q: return False, f"גם יחידה אחת מסכנת יותר מ-${money(c['kind'])[1]:.0f}", cap
     if rr is None: return False, "אין יעד מעל המחיר הזה", cap
     if rr <= 0: return False, "העמלות אוכלות את כל הרווח האפשרי", cap
     if rr < MIN_RR: return False, f"על כל $1 סיכון הרווח האפשרי הוא רק ${rr:.2f} (המינימום שלך ${MIN_RR:g})", cap
@@ -306,22 +329,29 @@ def entry_check(st, price, is_open=True):
 
 def approve(st, J, price):
     """He is told to enter now: from here on it is a real trade, scored from this price to the approved target or the stop."""
-    c = st["sc"]
+    c = st["sc"]; stock = c["kind"] == "stock"
     t, _, q = best_target(c["kind"], price, c["stop"], c["targets"])
+    if stock: q = blink_order(st, t)[1]
     st.update(in_price=price, tgt=t, qty=q)
     st.pop("stale", None); st.pop("limit", None)
-    if J: J.update(ok=True, triggered=iso(NOW), entry=price, tgt=t, qty=q)
+    if J: J.update(ok=True, triggered=iso(NOW), entry=price, tgt=t, qty=q, **({"free": bool(RULES["free_orders"])} if stock else {}))
 
 
 def entry_text(st, price, lim, head):
     """The whole trade in one message: the same numbers as the site's answer card."""
     c = st["sc"]; k, S = c["kind"], c["stop"]
     t, _, q = best_target(k, price, S, c["targets"])
-    lines = [head, f"קנייה: {fmt(price)}" + (f", לא מעל {fmt(lim)}" if lim else ""), f"כמות: {qty_txt(k, q)}",
-             f"סטופ: {fmt(S)} ({usd(pnl(k, q, price, S))})", f"יעד: {fmt(t)} ({usd(pnl(k, q, price, t))})",
-             "מוכרים רק ביעד" + (", בסטופ, או יום לפני דוח כספי (תקבל הודעה). את הסטופ והיעד לא מזיזים" if k == "stock" and c.get("style", "swing") == "swing" else " או בסטופ, ולא מזיזים אותם בדרך")]
+    if k == "stock":
+        L, q = blink_order(st, t)
+        order = [f"המחיר עכשיו: {fmt(price)}", "הפקודות בבלינק, לפי הסדר:", f"1. קנייה מסוג Limit, כמות {q}, מחיר {fmt(L)}$",
+                 f"2. מיד אחרי שנקנתה: Take Profit / Stop, כמות {q}, רווח {fmt(t)}$, סטופ {fmt(S)}$", "3. לא נקנתה היום? בטל אותה. בבלינק היא נשארת פתוחה עד 90 יום",
+                 f"הפסד אפשרי: {usd(pnl(k, q, L, S))}, רווח אפשרי: {usd(pnl(k, q, L, t))}"]
+    else:
+        order = [f"קנייה: {fmt(price)}" + (f", לא מעל {fmt(lim)}" if lim else ""), f"כמות: {qty_txt(k, q)}",
+                 f"סטופ: {fmt(S)} ({usd(pnl(k, q, price, S))})", f"יעד: {fmt(t)} ({usd(pnl(k, q, price, t))})"]
+    lines = [head, *order, "מוכרים רק ביעד" + (", בסטופ, או יום לפני דוח כספי (תקבל הודעה). את הסטופ והיעד לא מזיזים" if k == "stock" and c.get("style", "swing") == "swing" else " או בסטופ, ולא מזיזים אותם בדרך")]
     n = tested(c)
-    if n: lines.append(f"בבדיקה: {n[1]}% מהעסקאות מהסוג הזה הצליחו, {usd(n[2])} לעסקה" + (f". רק בלי עמלה: עם עמלה {usd(n[3])}" if len(n) > 3 else ""))
+    if n: lines.append(f"בבדיקה, בסיכון של ${TEST_RISK}: {n[1]}% מהעסקאות מהסוג הזה הצליחו, {usd(n[2])} לעסקה" + (f". רק בלי עמלה: עם עמלה {usd(n[3])}" if len(n) > 3 else ""))
     e = EVENTS.get(c["key"])
     if k == "stock": lines.append(events.report_line(e, c["symbol"]))
     return "\n".join(filter(None, lines)) + events.news_text(e)
@@ -386,7 +416,7 @@ def score(J, X):
     """Close a long trade at price X. Success = money left after commissions; R = that money against the loss planned at the stop."""
     if not J or J["outcome"] != "open": return
     k, q, P, S = J["kind"], J.get("qty") or 0, J["entry"], J["stop"]
-    free = J.get("setup") == "dip"   # the dip rule buys stocks only with the broker's free orders
+    free = was_free(J)
     v = pnl(k, q, P, X, free) if q else X - P
     J.update(outcome="win" if v > 0 else "loss", R=round(v / -(pnl(k, q, P, S, free) if q else S - P), 2), exit=X, closed=iso(NOW),
              pnl=round(v, 2) if q else None)
@@ -467,7 +497,7 @@ def main():
                 st["qty"], st["tgt"] = q, (t1 or next((t for t in T if t > P), None)) if bull else None
                 J = {"id": sid, "key": key, "kind": kind, "side": c["side"], "tf": tf, "published": c["published"],
                      "triggered": iso(hit["t"] + step), "entry": P, "stop": S, "t1": (T or [None])[0], "tgt": st["tgt"],
-                     "qty": q, "ok": False, "outcome": "open"}
+                     "qty": q, "ok": False, "outcome": "open", **({"free": bool(RULES["free_orders"])} if kind == "stock" else {})}
                 journal.append(J)
                 ok, why, lim = entry_check(st, price, is_open) if bull else (True, "", None)
                 if bull and is_shabbat() and not mute:
@@ -517,13 +547,13 @@ def main():
             if S and lo <= S:
                 X = min([S] + [b["open"] for b in since if b["low"] <= S][:1])   # a stock can open under the stop
                 st["status"] = "stopped"; score(J, X)
-                if not quiet: send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(S)} נגע" + (f" ({usd(pnl(kind, q, P, X))})" if q else "") + f"\n{link}", sid, "stop")
+                if not quiet: send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(S)} נגע" + (f" ({usd(pnl(kind, q, P, X, was_free(J)))})" if q else "") + f"\n{link}", sid, "stop")
                 continue
             for t in T:
                 if t > P and hi >= t and t not in st["hit"]: st["hit"].append(t)   # the Worker stops starting runs for it
             if not tgt or hi >= tgt:
                 st["status"] = "done"; score(J, tgt or P)
-                if not quiet: send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(tgt)} הושג" + (f" ({usd(pnl(kind, q, P, tgt))})" if q else "") + f"\n{link}", sid, "target")
+                if not quiet: send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(tgt)} הושג" + (f" ({usd(pnl(kind, q, P, tgt, was_free(J)))})" if q else "") + f"\n{link}", sid, "target")
                 continue
             if quiet and not is_shabbat():
                 ok, _, lim = entry_check(st, price, is_open)

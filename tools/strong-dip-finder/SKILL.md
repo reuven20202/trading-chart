@@ -14,7 +14,7 @@ python3 S/scripts/dip.py scan --free-left N      # N = commission-free actions h
 python3 S/scripts/dip.py check NVDA              # one symbol: which conditions pass, and the rule's own past on it
 python3 S/scripts/dip.py exit NVDA --bought 2026-12-14 --entry 132.4 --stop 118.2
 ```
-`scan` takes `--only stocks|coins`, `--symbols A,B`, `--account`, `--risk`, `--json`. Defaults: $1,000 and $20.
+`scan` takes `--only stocks|coins`, `--symbols A,B`, `--account`, `--risk`, `--json`. Give `--account` and `--risk` from `rules.json` (`account`, `risk_usd`; coins: `crypto_account`, `crypto_risk_usd`), which follows his settings on the site. Without them it uses $1,000 and $20, the numbers of the test.
 
 **When:** any time after the US close and before the next open (usually 23:05 to 16:30 Israel time). The script drops today's unfinished candle and rebuilds a candle that Yahoo publishes late; if it prints WARNING about a missing candle, say the result is a day old.
 

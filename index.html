@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261224-1">
+<link rel="stylesheet" href="style.css?v=20261224-2">
 </head>
 <body data-tab="chart">
 <!-- icons: one line set (Lucide, ISC license), self-hosted so nothing extra loads -->
@@ -165,7 +165,7 @@
     <label>טוקן גיטהאב (לכפתור "נתח עכשיו")
       <input id="ghToken" type="password" autocomplete="off" placeholder="github_pat_...">
     </label>
-    <p class="hint">מאפשר לאתר להפעיל את הניתוח ברקע.</p>
+    <p class="hint">מאפשר לאתר להפעיל את הניתוח ברקע, ולעדכן את טלגרם כשאתה משנה את גודל התיק.</p>
     <label>מראה
       <select id="themeSel">
         <option value="dark">כהה</option>
@@ -173,7 +173,8 @@
         <option value="auto">אוטומטי, לפי הטלפון</option>
       </select>
     </label>
-    <h3>כללי ניהול סיכונים (לתוכנית העסקה)</h3>
+    <h3>כללי ניהול סיכונים (באתר, בטלגרם ובניתוחים)</h3>
+    <p id="rulesMsg" class="hint" role="status"></p>
     <div class="pgrid">
       <label>חשבון מניות ($)<input id="sAcct" type="number" step="any" inputmode="decimal"></label>
       <label>סיכון לעסקה במניות (%)<input id="sRiskPct" type="number" step="any" inputmode="decimal"></label>
@@ -205,6 +206,6 @@
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
 <script src="sync.js?v=20261222-7"></script>
-<script src="app.js?v=20261224-6"></script>
+<script src="app.js?v=20261224-7"></script>
 </body>
 </html>
