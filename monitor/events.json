@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "BNB": {
   "news": [
@@ -76,20 +76,20 @@
     "src": "electronicpaymentsinternational.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1797523200,
-    "title": "Changpeng Zhao (CZ) Sends a Big BNB Signal After Buying the Bitcoin Dip",
-    "url": "https://beincrypto.com/changpeng-zhao-bnb-holdings-bitcoin-aster/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798128000,
+    "title": "Was there even a bitcoin supercycle after crypto hit 2026 bear market?",
+    "url": "https://finance.yahoo.com/video/was-there-even-a-bitcoin-supercycle-after-crypto-hit-2026-bear-market-162716489.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798123306,
     "title": "Large Bitcoin Holders Are Buying Again. Will Wall Street Follow?",
@@ -105,17 +105,9 @@
     "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798121645,
-    "title": "Bitcoin rally lifts Coinbase, Strategy and Robinhood shares",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-rally-lifts-coinbase-strategy-141405246.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "CDW": {
   "next": 1801661400,
@@ -124,6 +116,14 @@
   "fund": false,
   "dates_at": 1798125958,
   "news": [
+   {
+    "t": 1798125332,
+    "title": "Is Buying CDW Stock At A High A Mistake?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/buying-cdw-stock-high-mistake-151532447.html",
+    "src": "Trefis",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798099794,
     "title": "Will AI Leadership Shake Up Change CDW (CDW) Stock Narrative",
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "CRWD": {
   "next": 1803994200,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "IREN": {
   "next": 1801774800,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "NOK": {
   "next": 1801143000,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125958
+  "news_at": 1798129837
  },
  "NVDA": {
   "next": 1803502800,
@@ -282,31 +282,31 @@
   "dates_at": 1798125958,
   "news": [
    {
-    "t": 1798123785,
-    "title": "Market Chatter: Nvidia, SpaceX Join Frontier Model Forum as Trump Administration Seeks Stronger AI Safety Work",
-    "url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-spacex-join-144945250.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798123500,
-    "title": "Nvidia's Jensen Huang lost the crown as Apple's boring business keeps printing money",
-    "url": "https://finance.yahoo.com/markets/stocks/article/nvidias-jensen-huang-lost-the-crown-as-apples-boring-business-keeps-printing-money-144500356.html",
+    "t": 1798128000,
+    "title": "Nvidia's 2026: A roller coaster of record highs and damaging lows",
+    "url": "https://finance.yahoo.com/technology/article/nvidias-2026-a-roller-coaster-of-record-highs-and-damaging-lows-160000325.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798121400,
-    "title": "Nvidia's biggest fans keep buying the dip as the pros turn to Micron",
-    "url": "https://finance.yahoo.com/markets/article/nvidias-biggest-fans-keep-buying-the-dip-as-the-pros-turn-to-micron-141000669.html",
+    "t": 1798127283,
+    "title": "Bradley Tusk wants Jensen Huang out, and Mohamed El-Erian says the Nvidia CEO should stop talking",
+    "url": "https://finance.yahoo.com/markets/stocks/article/bradley-tusk-wants-jensen-huang-out-and-mohamed-el-erian-says-the-nvidia-ceo-should-stop-talking-150759489.html",
     "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798126031,
+    "title": "Brad Gerstner Says Nvidia and CoreWeave Got ‘Too Cheap to Ignore.’ What if AI Chip Rents Keep Falling?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/brad-gerstner-says-nvidia-coreweave-152711213.html",
+    "src": "Benzinga Prediction Markets",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "RVTY": {
   "next": 1801488600,
@@ -314,8 +314,25 @@
   "last": 1793712600,
   "fund": false,
   "dates_at": 1798125958,
-  "news": [],
-  "news_at": 1798125341
+  "news": [
+   {
+    "t": 1797933741,
+    "title": "Revvity Stock: Is RVTY Outperforming the Healthcare Sector?",
+    "url": "https://finance.yahoo.com/healthcare/articles/revvity-stock-rvty-outperforming-healthcare-100221884.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797639002,
+    "title": "Revvity: 3 Key Takeaways for Long-Term Investors",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/revvity-3-key-takeaways-long-001002444.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798129837
  },
  "SN": {
   "next": 1802266200,
@@ -349,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "SOL": {
   "news": [
@@ -378,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "TSLA": {
   "next": 1801083600,
@@ -388,10 +405,18 @@
   "dates_at": 1798125958,
   "news": [
    {
-    "t": 1798124400,
-    "title": "Elon Musk's $29,990 Tesla cybercab could be a wake-up call for investors",
+    "t": 1798127236,
+    "title": "Elon Musk's $29,990 Tesla Cybercab could be a wake-up call for investors",
     "url": "https://finance.yahoo.com/markets/stocks/article/elon-musks-29990-tesla-cybercab-could-be-a-wake-up-call-for-investors-150000284.html",
     "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798125360,
+    "title": "Robinhood chief executive lands potential $17 billion pay package",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-chief-executive-lands-potential-151600442.html",
+    "src": "Proactive",
     "tag": null,
     "look": false
    },
@@ -402,17 +427,9 @@
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798120800,
-    "title": "Chipmaker NXP landed Austin’s biggest office lease of 2026",
-    "url": "https://finance.yahoo.com/real-estate/articles/chipmaker-nxp-landed-austin-biggest-140000815.html",
-    "src": "The Real Deal",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  },
  "XRP": {
   "news": [
@@ -441,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798125341
+  "news_at": 1798129837
  }
 }
