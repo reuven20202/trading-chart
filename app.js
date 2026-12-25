@@ -1,4 +1,4 @@
-/* הגרף של ראובן — live charts (Binance / Finnhub / Twelve Data) + Claude's analysis overlay */
+/* רגע: live charts (Binance / Finnhub / Twelve Data) + Claude's analysis overlay */
 (() => {
 'use strict';
 const LW = window.LightweightCharts;
@@ -553,7 +553,7 @@ function showQuote() {
   }
   cg.textContent = r ? (dn ? '−' : '+') + Math.abs(r[0]).toFixed(2) + '%' : '';
   pill.hidden = !r; pill.className = 'chgPill ' + (dn ? 'dn' : 'up'); pill.querySelector('use').setAttribute('href', dn ? '#i-down' : '#i-up'); $('chgRef').textContent = r ? r[1] : '';
-  document.title = `${state.sym.key} ${t} · הגרף של ראובן`;
+  document.title = `${state.sym.key} ${t} · רגע`;
   moveBeads(last); levelNow(last);
 }
 // the live price on every stop-entry-target bar
