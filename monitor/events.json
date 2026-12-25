@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "BNB": {
   "news": [
@@ -78,36 +78,36 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "BTC": {
   "news": [
    {
-    "t": 1798172653,
-    "title": "What Happens to Bitcoin After a Long Dollar Index Streak Ends?",
-    "url": "https://beincrypto.com/dollar-index-streak-ends-bitcoin-history/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "t": 1798185798,
+    "title": "Bitcoin nears $50k as crypto extends Christmas rebound",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-nears-50k-crypto-extends-080318114.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798185557,
+    "title": "Bitcoin Reclaims $50,000 in Long-Awaited Santa Rally: Is $56,000 Next?",
+    "url": "https://beincrypto.com/bitcoin-price-santa-rally-50000/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
     "src": "beincrypto.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798158653,
-    "title": "Bitcoin’s Worst Nightmare: Satoshi’s Return and a $52 Billion Paradox",
-    "url": "https://beincrypto.com/satoshi-bitcoin-52-billion-paradox/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "t": 1798182447,
+    "title": "Bitcoin Is About to Do Something It Has Never Done. Can 2027 Fix It?",
+    "url": "https://beincrypto.com/bitcoin-price-breaking-yearly-pattern/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
     "src": "beincrypto.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798157700,
-    "title": "How Two Bitcoin Address Types Could Revive the Fight Over Satoshi’s Coins",
-    "url": "https://unchainedcrypto.com/how-two-bitcoin-address-types-could-revive-the-fight-over-satoshis-coins/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "NVDA": {
   "next": 1803502800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798184738
+  "news_at": 1798188338
  }
 }
