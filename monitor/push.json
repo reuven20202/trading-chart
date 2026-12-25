@@ -1,0 +1,6 @@
+{
+ "_note": "The phones that get the alerts as notifications. Written by monitor/push.py. The addresses are sealed with the bot's token.",
+ "key": "BH-8A3kIGRCajsFCI-3DfFoW9NYWN4wkok02H4DXvuSQgLg7_j0XXTxws4_zU-DJmiIp69p49Il2YUFi-PacfCg",
+ "devices": [],
+ "sealed": "U2FsdGVkX1+kNcJwY+rhlJGMpVuz2rIPHGrGIjSPNZ4oCC3/kQEzesweqVPVRN4ADzmVuxxvk3T5jZ5PvdaLPjSx5YUoJMmfLiClWZZkzdZE+cH7AJjAZuDNy4Gu8ifx"
+}
