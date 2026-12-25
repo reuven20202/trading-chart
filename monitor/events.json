@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "NVDA": {
   "next": 1803502800,
@@ -256,23 +256,23 @@
     "look": false
    },
    {
+    "t": 1798165162,
+    "title": "‘Not Doing Much Damage’: Trump Downplays Reports of Nvidia Chips Powering Iranian Drones Used Against US Troops",
+    "url": "https://finance.yahoo.com/technology/ai/articles/not-doing-much-damage-trump-021922448.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798163343,
     "title": "‘I’ll Sign It’: Trump Says US Will ‘Guard’ Elite Chips, as China Vows ‘Resolute Countermeasures’ Against Export Control Bill",
     "url": "https://finance.yahoo.com/technology/articles/ll-sign-trump-says-us-014903080.html",
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798154837,
-    "title": "Dan Ives Calls Chip Selloff Overdone Relative To AI Buildout Strength — Says Hyperscaler Capex Is The Next Catalyst",
-    "url": "https://finance.yahoo.com/technology/ai/articles/dan-ives-calls-chip-selloff-232717806.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798168539
+  "news_at": 1798173037
  }
 }
