@@ -11,6 +11,6 @@ jobs:
           CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "https://api.telegram.org/bot${TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=✅ ההתראות של הגרף של ראובן מחוברות. מעכשיו תקבל כאן התראות כניסה ויציאה.")
+            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=✅ ההתראות של רגע מחוברות. מעכשיו תקבל כאן התראות כניסה ויציאה.")
           echo "Telegram answered HTTP $code"
           [ "$code" = "200" ]
