@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "NVDA": {
   "next": 1803502800,
@@ -256,23 +256,23 @@
     "look": false
    },
    {
-    "t": 1798229461,
-    "title": "Should You Buy Amazon Stock After U.S. Retailers' Fastest Holiday Sales Growth Since 2022?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-amazon-stock-u-retailers-201101770.html",
-    "src": "Motley Fool",
-    "tag": null,
+    "t": 1798232565,
+    "title": "Every S&P 500 Sector Is Up This Quarter Except Tech, and It’s Dragging the Whole Market Down",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/every-p-500-sector-quarter-210245442.html",
+    "src": "24/7 Wall St.",
+    "tag": "תוצאות",
     "look": false
    },
    {
-    "t": 1798229385,
-    "title": "3 AI Chip Stocks to Watch After the $250 Billion Nvidia Demand Report",
-    "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-watch-200945838.html",
-    "src": "Simply Wall St.",
+    "t": 1798230764,
+    "title": "The VIX Just Fell 59% in Five Weeks, the Biggest Five-Week Drop on Weekly Closes Since 1990",
+    "url": "https://finance.yahoo.com/markets/options/articles/vix-just-fell-59-five-203244476.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798230638
+  "news_at": 1798234240
  }
 }
