@@ -3,13 +3,15 @@
 Self-check of the alerts, on made-up prices and without the internet: python3 monitor/check.py
 Walks through time in quarter hours and checks what would be sent and how it is scored. Nothing is sent and no file of the repo changes.
 """
-import datetime as dt, io, json, os, sys, tempfile, types, urllib.parse
+import contextlib, datetime as dt, io, json, os, sys, tempfile, types, urllib.parse
 sys.dont_write_bytecode = True
-import monitor as M, dips as D, set_rules
+os.environ["TELEGRAM_BOT_TOKEN"] = "made-up"   # what the amounts are sealed with
+import monitor as M, dips as D, set_rules, watchdog
 K, NY, UTC = D.K, M.NY, dt.timezone.utc
 # his settings change on the site at any time, so the check has its own numbers
-OWN = {"account": 1000, "risk_usd": 20, "crypto_account": 1000, "crypto_risk_usd": 20, "stock_commission_per_share": .01, "stock_commission_min": 1.5, "free_orders": True, "crypto_fee_pct_per_side": .1, "min_reward_risk": 2}
-M.RULES.update(OWN); M.MIN_RR = 2
+OWN = {"account": 1000, "risk_usd": 20, "crypto_account": 1000, "crypto_risk_usd": 20, "max_weekly_loss_usd": 60, "stock_commission_per_share": .01, "stock_commission_min": 1.5, "free_orders": True, "crypto_fee_pct_per_side": .1, "min_reward_risk": 2}
+M.RULES.update(OWN); M.MIN_RR = 2; M.MINE = True
+RIVALS = M.RULES["random"]; M.RULES["random"] = {}   # by the real numbers no breakout is approved (4b), and how an entry works has to be checked too
 NOW, SENT, FEED, LATE = [None], [], {}, set()   # the clock, the messages, {symbol: {day: (open, high, low, close)}}, days Yahoo publishes late
 
 
@@ -52,11 +54,11 @@ def walk(a, b, what):
     """Every quarter hour from a to b (New York), the way the workflow runs. Returns the messages, also those that wait for the end of Shabbat."""
     SENT.clear(); t = dt.datetime.fromisoformat(a).replace(tzinfo=NY); end = dt.datetime.fromisoformat(b).replace(tzinfo=NY)
     while t <= end:
-        NOW[0] = t; M.NOW = t.timestamp(); M.QUEUE.clear(); what(); SENT.extend(q["text"] for q in M.QUEUE); t += dt.timedelta(minutes=15)
+        NOW[0] = t; M.NOW = t.timestamp(); M.QUEUE.clear(); M.UNSENT.clear(); what(); SENT.extend(q["text"] for q in M.QUEUE); t += dt.timedelta(minutes=15)
     return [m.split("\n")[0] for m in SENT]
 
 
-tmp = tempfile.mkdtemp(); os.makedirs(tmp + "/analysis"); os.makedirs(tmp + "/monitor")
+REPO, send_ = M.ROOT, M._send; tmp = tempfile.mkdtemp(); os.makedirs(tmp + "/analysis"); os.makedirs(tmp + "/monitor")
 M.ROOT, M.STATE, M.JOURNAL, D.OUT = tmp, tmp + "/monitor/state.json", tmp + "/monitor/journal.json", tmp + "/monitor/dip.json"; M.DIPS = D.OUT
 E = M.events; update = E.update; E.OUT = tmp + "/monitor/events.json"; E.update = lambda book, symbols, **k: book; E.today = lambda: NOW[0].astimezone(NY).date()
 at = lambda day, hour=16: dt.datetime.fromisoformat(day).replace(hour=hour, tzinfo=NY).timestamp()
@@ -64,7 +66,13 @@ def reports(**days): json.dump({k: {"next": v and at(v), "sure": False, "last": 
 M.get = K.get = get; M._send = SENT.append; M.is_shabbat = lambda now=None: M._own_shabbat(now or NOW[0])
 bars_ = K.bars; K.bars = lambda s, days=420, now=None: bars_(s, days, NOW[0].astimezone(UTC))
 K.universe = lambda: {"MU": "Micron"}; K.COINS[:] = ["BTC"]
-J = lambda: json.load(open(M.JOURNAL)); book = lambda: json.load(open(D.OUT))
+SEEN, write_ = {}, M.write   # quantities and dollars are never in the public files, so they are caught here on their way
+def write(state, journal):
+    for j in journal: SEEN.setdefault(j["id"], {}).update({k: j[k] for k in ("qty", "pnl") if j.get(k) is not None})
+    write_(state, journal)
+    for f in (M.STATE, M.JOURNAL): assert not any(w in open(f, encoding="utf-8").read() for w in ('"qty"', '"pnl"', "_queue", "_unsent", "להיכנס עכשיו")), f
+M.write = write
+S = lambda: M.read()[0]; J = lambda: [{**j, **SEEN.get(j["id"], {})} for j in M.read()[1]]; book = lambda: json.load(open(D.OUT))
 days = [dt.date(2025, 9, 1) + i * D.DAY for i in range(520)]; days = [d for d in days if d.weekday() < 5 and str(d) not in K.HOLIDAYS]
 flat = lambda p: (p, p * 1.005, p * .995, p)
 
@@ -96,7 +104,7 @@ t = book()["trades"][0]; assert t["status"] == "order" and t["day"] == "2026-11-
 m = walk("2026-11-12T09:30", "2026-11-13T18:00", D.main); assert [x[0] for x in m] == ["✅", "🔔"] and "למכור בפתיחה, יום ב' 16.11" in m[1], m   # never on a Friday
 m = walk("2026-11-16T09:30", "2026-11-16T10:00", D.main); assert len(m) == 1 and "למכור עכשיו" in m[0], m
 j = J()[-1]; assert j["outcome"] == "win" and j["ok"] and j["exit"] == round(p * 1.02, 10) or abs(j["exit"] - p * 1.02) < 1e-6, j
-assert abs(j["pnl"] - (j["exit"] - j["entry"]) * j["qty"]) < .01 and book()["trades"] == [] and not [k for k in json.load(open(M.STATE)) if k.startswith("DIP|")]
+assert abs(j["pnl"] - (j["exit"] - j["entry"]) * j["qty"]) < .01 and book()["trades"] == [] and not [k for k in S() if k.startswith("DIP|")]
 
 # 2. an order that is not reached is cancelled, and a stop is a loss of about what was planned
 os.remove(M.STATE); os.remove(M.JOURNAL); os.remove(D.OUT); FEED["MU"][days[k + 3]] = (o, o * 1.01, o * .99, o)
@@ -128,7 +136,7 @@ m = walk("2026-11-11T09:30", "2026-11-11T16:00", M.main); assert [x[0] for x in 
 j = J()[-1]; assert j["outcome"] == "win" and abs(j["pnl"] - (122 - j["entry"]) * j["qty"]) < .01 and M.usd(j["pnl"]) in SENT[0], (j, SENT)
 
 # the same plan by other settings: with the commission this kind lost money in the test, so it is never "enter"; a bigger account buys more
-for change, icons, line in (({"free_orders": False}, ["🟡"], "הפסידו בבדיקה כשמשלמים עמלה: 41% הצלחה, \u200e-$2.10"), ({"free_orders": True, "account": 2000, "risk_usd": 40}, ["👀", "🔔", "🟢"], "כמות 5, מחיר 104.50$")):
+for change, icons, line in (({"free_orders": False}, ["🟡"], "הפסידו בבדיקה כשמשלמים עמלה: 39% הצלחה, \u200e-$2.02"), ({"free_orders": True, "account": 3000, "risk_usd": 60}, ["👀", "🔔", "🟢"], "כמות 8, מחיר 104.50$")):
     os.remove(M.STATE); os.remove(M.JOURNAL); M.RULES.update(change)
     m = walk("2026-11-09T09:30", "2026-11-10T15:00", M.main); assert [x[0] for x in m] == icons and line in SENT[-1], (change, SENT)
 M.RULES.update(OWN)
@@ -145,7 +153,7 @@ assert "⚠️ דוח כספי ב-20.11" in SENT[-1] and "FDA flags" in SENT[-1]
 for r, first, last in (("2026-11-12T08:30", "2026-11-11", "2026-11-11"), ("2026-11-12T16:00", "2026-11-11", "2026-11-12"), ("2026-11-16T08:30", "2026-11-12", "2026-11-12"),
         ("2026-11-16T16:00", "2026-11-12", "2026-11-16"), ("2026-11-27T08:30", "2026-11-25", "2026-11-25")):
     assert list(map(str, D.report_days({"next": dt.datetime.fromisoformat(r).replace(tzinfo=NY).timestamp()}))) == [first, last], r
-kept, rows = json.load(open(M.STATE)), J(); sid = next(k for k in kept if kept[k].get("in_price"))
+kept, rows = json.load(open(M.STATE)), json.load(open(M.JOURNAL)); sid = next(k for k in kept if k != "_sealed" and kept[k].get("in_price"))
 for change, icon, line in (({}, "📅", "רק תזכורת"), ({"style": "swing"}, "🔔", "4,191 עסקאות"), (None, "", "")):   # a long-term plan, a swing plan (sold), and one he was told not to enter
     st = json.loads(json.dumps(kept)); st[sid]["sc"].update(change or {})
     if change is None: del st[sid]["in_price"]
@@ -164,16 +172,82 @@ plan("BTC", "crypto", "15m", 40500, 39500, [43000, 44000], "2026-11-10T00:00:00+
 m = walk("2026-11-09T19:15", "2026-11-10T18:00", M.main); assert [x[0] for x in m] == ["🟡"] and "הפסידו בבדיקה" in SENT[0], SENT
 assert J()[-1]["ok"] is False and M.discipline_pause(J()) is None
 
+# 4b. by the real numbers no breakout does better than a random stock, so none is approved, also on daily candles and with free orders
+def start(*plans):
+    for f in (M.STATE, M.JOURNAL, D.OUT, E.OUT, *(f"{tmp}/analysis/{n}" for n in os.listdir(tmp + "/analysis"))):
+        if os.path.exists(f): os.remove(f)
+    for x in plans: plan(*x)
+FEED["TSLA"] = T; daily = ("TSLA", "stock", "1d", 102, 97, [106, 122])
+M.RULES["random"] = RIVALS; start((*daily, "2026-11-09T09:00:00+00:00")); m = walk("2026-11-09T09:30", "2026-11-11T16:00", M.main)
+assert [x[0] for x in m] == ["🟡"] and "ללימוד בלבד: בבדיקה 39% מהן הצליחו, ומניה בהגרלה באותו יום 40%" in SENT[0] and J()[-1]["ok"] is False, SENT
+assert M.losing({"kind": "crypto", "entry_tf": "1d"}); M.RULES["random"] = {}
+
+# 2b. a plan is over when its analysis is too old, the same as on the site, or when a newer one replaced it. It is only scored from then on
+start((*daily, "2026-10-26T09:00:00+00:00")); walk("2026-10-27T10:00", "2026-10-27T10:00", M.main); m = walk("2026-11-09T09:30", "2026-11-10T16:00", M.main); assert m == [] and J()[-1]["outcome"] == "expired", (m, J())   # 14 days and half an hour
+start((*daily, "2026-10-28T09:00:00+00:00")); m = walk("2026-11-09T09:30", "2026-11-10T16:00", M.main); assert [x[0] for x in m] == ["👀", "🔔", "🟢"], m
+away = FEED["TSLA"] = dict(T); away[days[k + 1]] = (110, 111, 109, 110); away[days[k + 2]] = (110, 111, 109, 110); away[days[k + 3]] = (104, 104.5, 102.5, 103)
+for replaced in (False, True):
+    start(("TSLA", "stock", "1d", 102, 97, [115, 125], "2026-11-09T09:00:00+00:00")); walk("2026-11-09T09:30", "2026-11-11T16:00", M.main)   # it triggered and ran away
+    if replaced: plan("TSLA", "stock", "1d", 130, 120, [150], "2026-11-12T09:00:00+00:00")
+    m = walk("2026-11-12T09:30", "2026-11-12T15:00", M.main); assert [x[0] for x in m] == ([] if replaced else ["🟢"]), (replaced, m)   # and came back
+FEED["TSLA"] = T
+
+# 4c. Telegram doesn't answer: the message waits, sealed, and is sent by the next run that can. A message from Friday waits for the end of Shabbat
+post = []; down = [True]; os.environ["TELEGRAM_CHAT_ID"] = "1"; M.time = types.SimpleNamespace(sleep=lambda x: None); real, M._send = M._send, send_
+def urlopen(r, timeout=0):
+    if down[0]: raise OSError("502")
+    post.append(urllib.parse.parse_qs(r.data.decode())["text"][0]); return io.BytesIO(b"{}")
+M.urllib.request.urlopen, web = urlopen, M.urllib.request.urlopen
+start((*daily, "2026-11-09T09:00:00+00:00")); out = io.StringIO()
+with contextlib.redirect_stdout(out):
+    walk("2026-11-10T09:45", "2026-11-10T10:15", M.main); assert post == [] and [x["text"][0] for x in S()["_unsent"]] == ["🟢"] and "_sealed" in json.load(open(M.STATE)), S()
+    down[0] = False; walk("2026-11-10T10:30", "2026-11-10T11:00", M.main)
+assert len(post) == 1 and post[0].startswith("📨 נשלח באיחור, מ-10/11 16:45:\n🟢 TSLA: להיכנס עכשיו") and "_unsent" not in S(), post
+assert "כמות" not in out.getvalue() and "$" not in out.getvalue(), out.getvalue()   # the log is public too
+M.urllib.request.urlopen, M._send = web, real; del os.environ["TELEGRAM_CHAT_ID"]
+
+# 5b. what the watchdog says, from the list of past runs (newest first): nothing about one failure, once about two, once when it is over
+t0 = dt.datetime(2026, 11, 10, 12, tzinfo=UTC); shabbat = lambda t: t >= dt.datetime(2026, 11, 13, 14, tzinfo=UTC) and t < dt.datetime(2026, 11, 14, 16, tzinfo=UTC)
+def runs(now, *x): return [{"id": i, "event": e, "conclusion": c, "created_at": (now - dt.timedelta(minutes=m)).isoformat().replace("+00:00", "Z")} for i, (m, e, c) in enumerate(x)]
+W, G, F_ = "workflow_dispatch", "schedule", "failure"; good = [(15 * i, W, "success") for i in range(1, 9)]
+says = lambda now, result, event, *x: (watchdog.news(runs(now, *x), now, -1, event, result, shabbat) or " ")[0]
+assert says(t0, F_, W, *good) == " " and says(t0, F_, W, (15, W, F_), (20, W, "cancelled"), *good[1:]) == "⚠" and says(t0, F_, W, (15, W, F_), (30, W, F_), *good[2:]) == " "
+assert says(t0, "success", W, (15, W, F_), *good[1:]) == " " and says(t0, "success", W, (15, W, F_), (30, W, F_), *good[2:]) == "✅" and says(t0, "success", G, *good) == " "
+assert says(t0, "success", G, (300, W, "success")) == "⚠" and says(t0, "success", G, (100, G, "success"), (300, W, "success")) == " " and says(t0, "success", G, (250, G, "success"), (300, W, "success")) == "⚠"
+night = dt.datetime(2026, 11, 14, 17, tzinfo=UTC); assert says(night, F_, W, (120, W, F_), (240, W, F_), (360, W, F_)) == "⚠" and says(night, "success", G, (300, G, "success"), (1500, W, "success")) == "⚠"   # it began on Shabbat
+
 # 5. success is the money that is left: a target that doesn't even cover the commission is not a success
 r = {"kind": "stock", "outcome": "open", "entry": 100, "stop": 98, "qty": 2}; M.score(r, 101); assert r["outcome"] == "loss" and r["pnl"] == -1, r
 
-# 6. his settings from the site: every number gets to rules.json and nothing else changes there. A bad or partial message changes nothing
-old = open(set_rules.FILE, encoding="utf-8").read(); new = {**OWN, "account": 2500, "risk_usd": 37.5, "crypto_account": 700, "crypto_risk_usd": 7, "free_orders": False}
-got = set_rules.update(old, new); a, b = json.loads(old), json.loads(got); assert {k: b[k] for k in new} == new and {k: v for k, v in a.items() if k not in new} == {k: v for k, v in b.items() if k not in new}
-assert len([1 for x, y in zip(old.split("\n"), got.split("\n")) if x != y]) <= len(new) and set_rules.update(got, {k: a[k] for k in new}) == old
-for bad in ({}, [], {**new, "tested": {}}, {k: v for k, v in new.items() if k != "account"}, {**new, "account": -1}, {**new, "account": "2000"}, {**new, "risk_usd": float("nan")}, {**new, "account": True}, {**new, "free_orders": 1}):
-    try: set_rules.update(old, bad)
-    except ValueError: continue
+# 6. coins: a quantity Binance accepts, or none; and an order under its minimum is not offered
+assert M.coin_qty("BTC", .000427, 45000) == .00042 and M.coin_qty("DOGE", 63.99, .0526) == 63 and M.coin_qty("DOGE", 18, .0526) == 0 and M.coin_qty("BTC", .0001, 45000) == 0 and M.coin_qty("ETH", .0029, 1800) == .0029
+days_ = [dt.date(2025, 9, 1) + i * D.DAY for i in range(520)]; C = FEED["BTC"] = {d: flat(20000 * 1.004 ** i) for i, d in enumerate(days_)}; k = days_.index(dt.date(2026, 11, 8)); p = C[days_[k - 1]][3]
+for i, x in enumerate((.97, .94, .91)): C[days_[k + i]] = (p * (x + .025), p * (x + .03), p * (x - .005), p * x)
+for acct, icons in ((1000, ["🔵"]), (5, [])):
+    start(); M.RULES.update(crypto_account=acct, crypto_risk_usd=acct * .02); m = [x for x in walk("2026-11-10T19:15", "2026-11-10T19:30", D.main) if "BTC" in x]; b = book()["crypto"]
+    assert [x[0] for x in m] == icons and (icons or b["skipped"] == [{"symbol": "BTC", "why": "בסיכון שהגדרת הפקודה קטנה מהמינימום של בינאנס"}]), (acct, m, b)
+FEED["BTC"] = {d: flat(40000) for d in days_}; M.RULES.update(OWN)
+
+# 7. the dip rule in stocks by his own size: with a small risk the commission eats it, so without free orders there is no order; with a bigger one there is
+k = days.index(dt.date(2026, 11, 9))
+for own, icons, line in (({"free_orders": True}, ["🔵"], "\u200e+$3.11 לעסקה. נגמרו לך הפעולות בלי עמלה? אז מוותרים"), ({"free_orders": False}, [], ""), ({"free_orders": True, "account": 3000, "risk_usd": 60}, ["🔵"], "\u200e+$9.33 לעסקה. נגמרו לך הפעולות בלי עמלה? אז זה \u200e+$5.8"),
+        ({"free_orders": False, "account": 3000, "risk_usd": 60}, ["🔵"], "\u200e+$5.86 לעסקה אחרי עמלה")):
+    start(); M.RULES.update({**OWN, **own}); m = walk("2026-11-11T16:15", "2026-11-11T16:15", D.main); assert [x[0] for x in m] == icons and (not line or line in SENT[0]), (own, SENT, book())
+    if not icons: assert "העמלה אוכלת" in book()["stock"]["skipped"][0]["why"]
+    else: q = next(iter(S().values()))["qty"]; assert "qty" not in book()["trades"][0] and f"כמות: {M.qty_txt('stock', q)}" in SENT[0]
+M.RULES.update(OWN)
+
+# 8. his settings from the site: what is public gets to rules.json and nothing else changes there, his amounts only sealed. A bad or partial message changes nothing
+old = open(os.path.join(REPO, "rules.json"), encoding="utf-8").read(); new = {**OWN, "account": 2500, "risk_usd": 37.5, "crypto_account": 700, "crypto_risk_usd": 7, "max_weekly_loss_usd": 112.5, "min_reward_risk": 1.5, "free_orders": False, "id": "0123456789abcdef"}
+set_rules.check(new); got = set_rules.public(old, new); a, b = json.loads(old), json.loads(got); shown = [*set_rules.MOST, "free_orders"]
+assert {k: b[k] for k in shown} == {k: new[k] for k in shown} and {k: v for k, v in a.items() if k not in shown} == {k: v for k, v in b.items() if k not in shown} and not set(set_rules.OWN) & set(b)
+assert len([1 for x, y in zip(old.split("\n"), got.split("\n")) if x != y]) <= len(shown) and set_rules.public(got, a) == old
+for bad in ({}, [], {**new, "tested": {}}, {k: v for k, v in new.items() if k != "account"}, {**new, "account": -1}, {**new, "account": "3000"}, {**new, "risk_usd": float("nan")}, {**new, "account": True}, {**new, "free_orders": 1}, {**new, "id": "x"}, {**new, "id": 5}):
+    try: set_rules.check(bad)
+    except ValueError as e: assert "3000" not in str(e); continue
     raise AssertionError(bad)
-M.RULES.update(new); assert M.money("stock") == (2500, 37.5) and M.money("crypto") == (700, 7) and M.size("stock", 100, 97) == 11 and abs(M.size("crypto", 100, 90) - 7 / 10.19) < 1e-6 and M.size("crypto", 100, 99.9) < 7
+box = M.seal({k: new[k] for k in set_rules.OWN}); assert "2500" not in box and M.unseal(box)["account"] == 2500; os.environ["TELEGRAM_BOT_TOKEN"] = "another"
+try: M.unseal(box); raise AssertionError("opened with another token")
+except ValueError: pass
+M.RULES.update({k: v for k, v in new.items() if k != "id"}); assert M.money("stock") == (2500, 37.5) and M.money("crypto") == (700, 7) and M.size("stock", 100, 97) == 11 and abs(M.size("crypto", 100, 90) - 7 / 10.19) < 1e-6 and M.size("crypto", 100, 99.9) < 7
 print("all checks passed")

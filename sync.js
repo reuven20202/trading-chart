@@ -4,7 +4,7 @@
 (() => {
 'use strict';
 const URL_ = 'https://trading-chart-sync.reuven20202.workers.dev/s/';
-const WHOLE = ['favs', 'risk', 'tdKey', 'fhKey', 'ghToken', 'freeOrders', 'recent'], PREFIX = ['plan_', 'alerts_'];
+const WHOLE = ['favs', 'risk', 'tdKey', 'fhKey', 'ghToken', 'freeOrders', 'recent', 'rulesSent'], PREFIX = ['plan_', 'alerts_'];
 const ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';   // no 0/O/1/I
 const get = k => { try { return localStorage.getItem(k); } catch { return null; } };
 const parse = (s, d) => { try { return JSON.parse(s) ?? d; } catch { return d; } };

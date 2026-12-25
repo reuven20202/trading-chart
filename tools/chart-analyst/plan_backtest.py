@@ -9,7 +9,7 @@ previous 20 bars; op=below: a close below the lowest low of the previous 20 bars
 plan with the SAME risk distance in ATR units and the SAME reward:risk as the plan you give:
 stop first = -1R, target first = +R (a bar touching both counts as a loss), no hit within the time
 limit = closed at the last close. Prints JSON: signals, win rate, average R, expectancy, median bars, and what is left after
-commissions on his account: the size, the risk and the commissions are his settings on the site, read from rules.json.
+commissions on the account of the tests ($1,000, $20 a trade), not on his: his amounts are private and what is published is not.
 Run it once per plan. Changing the stop or the target until the numbers look good only fits the plan to the past.
 """
 import argparse, json, os, sys
@@ -52,11 +52,11 @@ def main():
     n, mx = len(df), MAX_BARS.get(a.tf, 30)
     trades, money, i = [], [], max(a.lookback, 30)
     coin = "crypto_" if kind == "crypto" else ""
-    account, usd_risk = RULES[coin + "account"], RULES[coin + "risk_usd"]
+    account, usd_risk = 1000, RULES["tested_risk_usd"]
     fees = [0] if coin else [0, 2 * RULES["stock_commission_min"]]
 
     def left(R, e, r_, fee):
-        """Dollars left from one trade: his risk with the commissions inside it, and no more than his account in the position."""
+        """Dollars left from one trade: the risk with the commissions inside it, and no more than the account in the position."""
         f = 0.02 * RULES["crypto_fee_pct_per_side"] * e if coin else 0
         q = min(max(0, usd_risk - fee) / (r_ + f), account / e)
         return q * (R * r_ - f) - fee

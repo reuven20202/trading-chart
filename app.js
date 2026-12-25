@@ -4,7 +4,7 @@
 const LW = window.LightweightCharts;
 const $ = id => document.getElementById(id);
 // the browser may still hold the page of the version before this one: get the new page, once
-if (!$('topMark')) {
+if (!$('sWeek')) {
   let again = true; try { again = sessionStorage.fresh; sessionStorage.fresh = 1; } catch {}
   if (!again) fetch(location.pathname, { cache: 'reload' }).catch(() => {}).then(() => location.reload());
   return;
@@ -1000,7 +1000,7 @@ $('searchForm').addEventListener('submit', e => {
   pick(exact || chosen || { s: q });
 });
 $('settingsBtn').onclick = () => {
-  fillSettings(); syncUi(); rulesUi(); repoJson('rules.json').then(R => { if (R) TRACK.rules = R; rulesUi(); });
+  fillSettings(); syncUi(); rulesUi(); repoJson('monitor/settings.json').then(x => { TRACK.set = x || TRACK.set; rulesUi(); });
   $('themeSel').value = themePref();
   $('settings').returnValue = ''; $('settings').showModal(); $('settings').scrollTop = 0;
 };
@@ -1008,7 +1008,7 @@ document.querySelectorAll('#settings [data-close]').forEach(b => { b.onclick = (
 $('settings').addEventListener('close', () => {
   if ($('settings').returnValue === 'save') {
     const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
-    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), cps: n('sCps', 0.01), cmin: n('sCmin', 1.5), fee: n('sFee', 0.1), minRR: n('sMinRR', 2), cAcct: n('cAcct', 0), cRiskPct: n('cRiskPct', 0) });
+    store.set('risk', { acct: n('sAcct', 1000), riskPct: n('sRiskPct', 2), cps: n('sCps', 0.01), cmin: n('sCmin', 1.5), fee: n('sFee', 0.1), minRR: n('sMinRR', 2), cAcct: n('cAcct', 0), cRiskPct: n('cRiskPct', 0), week: n('sWeek', 60) });
     if (!$('plan').hidden && state.sym) $('pRisk').value = defRisk();
     store.set('ghToken', $('ghToken').value.trim());
     store.set('theme', $('themeSel').value); applyTheme();
@@ -1032,38 +1032,47 @@ $('syncCopy').onclick = async () => { try { await navigator.clipboard.writeText(
 $('syncStop').onclick = () => { Sync.stop(); syncUi('המכשיר הזה נותק. הנתונים שבו נשארו.'); };
 function fillSettings() {
   $('tdKey').value = store.get('tdKey', ''); $('fhKey').value = store.get('fhKey', ''); $('ghToken').value = store.get('ghToken', '');
-  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sCps').value = r.cps; $('sCmin').value = r.cmin; $('sFee').value = r.fee; $('cAcct').value = r.cAcct || ''; $('cRiskPct').value = r.cRiskPct || ''; $('sMinRR').value = r.minRR;
+  const r = risk(); $('sAcct').value = r.acct; $('sRiskPct').value = r.riskPct; $('sCps').value = r.cps; $('sCmin').value = r.cmin; $('sFee').value = r.fee; $('cAcct').value = r.cAcct || ''; $('cRiskPct').value = r.cRiskPct || ''; $('sMinRR').value = r.minRR; $('sWeek').value = r.week; weekUi();
 }
-// ---------- his settings -> Telegram and the analyses: they all work by one file, rules.json ----------
-// Sent only from the device he changed them on. sync-rules.yml checks the numbers and writes the file, in less than a minute.
+// how many full losses the weekly limit is, with the numbers in the form right now
+function weekUi() {
+  const one = $('sAcct').value * $('sRiskPct').value / 100, n = $('sWeek').value / one;
+  $('weekMsg').textContent = one > 0 && isFinite(n) ? `אחרי הפסד כזה בשבוע אחד האתר אומר לא להיכנס עד יום ראשון. הפסד מלא בעסקת מניות אצלך הוא \u200e$${+one.toFixed(2)}, אז המגבלה היא ${n < 1 ? 'פחות מהפסד אחד' : `${+n.toFixed(1)} הפסדים`}.` : '';
+}
+['sAcct', 'sRiskPct', 'sWeek'].forEach(id => $(id).addEventListener('input', weekUi));
+// ---------- his settings -> Telegram ----------
+// Sent only from the device he changed them on. sync-rules.yml checks the numbers and writes them, in less than a minute: his amounts only
+// encrypted (monitor/settings.json), because the repository is public. The random id is how his devices know which settings are there.
 function myRules() {
   const r = risk(), usdAt = (acct, pct) => +(acct * pct / 100).toFixed(2), coins = r.cAcct || r.acct;
   return { account: r.acct, risk_usd: usdAt(r.acct, r.riskPct), crypto_account: coins, crypto_risk_usd: usdAt(coins, r.cRiskPct || r.riskPct),
-    stock_commission_per_share: r.cps, stock_commission_min: r.cmin, free_orders: $('pFree').checked, crypto_fee_pct_per_side: r.fee, min_reward_risk: r.minRR };
+    max_weekly_loss_usd: r.week, stock_commission_per_share: r.cps, stock_commission_min: r.cmin, free_orders: $('pFree').checked, crypto_fee_pct_per_side: r.fee, min_reward_risk: r.minRR };
 }
-const sameRules = () => { const m = myRules(), R = TRACK.rules; return !!R && Object.keys(m).every(k => m[k] === R[k]); };
-const onTheWay = () => Date.now() - store.get('rulesAt', 0) < 180000;   // sent, and the file may still be the old one
+const rulesText = () => JSON.stringify(myRules());
+const sameRules = () => { const s = store.get('rulesSent', null); return !!s && !!TRACK.set && TRACK.set.id === s.id && s.text === rulesText(); };
+const onTheWay = () => Date.now() - store.get('rulesAt', 0) < 360000;   // sent, and GitHub may still show the file of before (it keeps a copy for 5 minutes)
 function rulesUi() {
-  $('rulesMsg').textContent = !TRACK.rules ? '' : sameRules() ? 'מסונכרן: טלגרם והניתוחים מחשבים לפי המספרים האלה.'
-    : onTheWay() ? 'נשלח לטלגרם ולניתוחים. מתעדכן תוך כדקה.' : 'טלגרם והניתוחים עוד לא מעודכנים במספרים האלה. לחץ "שמור" כדי לעדכן אותם.';
+  $('rulesMsg').textContent = !TRACK.set ? '' : sameRules() ? 'מסונכרן: טלגרם מחשב לפי המספרים האלה. הסכומים שלך שמורים שם מוצפנים.'
+    : onTheWay() ? 'נשלח לטלגרם. מתעדכן תוך כדקה.' : 'כדי שטלגרם יחשב לפי המספרים האלה, לחץ "שמור".';
 }
 let rulesBusy = false;
 async function sendRules(byHim) {
   if (byHim) {
     store.set('rulesPending', true);   // until it is really sent: if it fails, the site tries again by itself
-    const R = await repoJson('rules.json');
-    if (R) { TRACK.rules = R; if (sameRules() && !onTheWay()) { localStorage.removeItem('rulesPending'); return; } }
+    TRACK.set = await repoJson('monitor/settings.json') || TRACK.set;
+    if (sameRules()) { localStorage.removeItem('rulesPending'); return; }   // the id in the file is the one of the last message, so nothing newer is on its way
   }
   if (rulesBusy) return;   // the request that is running sends the newest numbers when it ends
   rulesBusy = true;
-  const rules = JSON.stringify(myRules()), why = await runWorkflow('sync-rules.yml', { rules });
+  const text = rulesText(), id = [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const why = await runWorkflow('sync-rules.yml', { rules: JSON.stringify({ ...JSON.parse(text), id }) });
   rulesBusy = false;
   if (!why) {
-    store.set('rulesAt', Date.now());
-    if (rules !== JSON.stringify(myRules())) return sendRules(byHim);
+    store.set('rulesSent', { id, text }); store.set('rulesAt', Date.now());
+    if (text !== rulesText()) return sendRules(byHim);
     localStorage.removeItem('rulesPending');
   }
-  if (byHim) toast(why ? `נשמר באתר, אבל טלגרם לא עודכן. ${why}` : 'נשמר. מעדכן גם את טלגרם ואת הניתוחים.', why ? 9000 : 3500);
+  if (byHim) toast(why ? `נשמר באתר, אבל טלגרם לא עודכן. ${why}` : 'נשמר. מעדכן גם את טלגרם.', why ? 9000 : 3500);
 }
 const retryRules = () => { if (store.get('rulesPending', false)) sendRules(); };
 window.addEventListener('online', retryRules);
@@ -1085,13 +1094,16 @@ chart.subscribeCrosshairMove(p => {
   const d = p && p.seriesData && p.seriesData.get(candles); if (!d) return;
   [['פתיחה', d.open], ['גבוה', d.high], ['נמוך', d.low], ['סגירה', d.close]].forEach(([k, v]) => { const i = add(el, 'span', '', k); add(i, 'b', '', fmt(v)); });
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && state.sym && state.sym.kind === 'crypto' && (!state.ws || state.ws.readyState > 1)) load(state.sym.key); });
+document.addEventListener('visibilitychange', () => { refreshDip(); if (!document.hidden && state.sym && state.sym.kind === 'crypto' && (!state.ws || state.ws.readyState > 1)) load(state.sym.key); });
 
 // ---------- risk settings + trade plan ----------
-const RISK_DEF = { acct: 1000, riskPct: 2, cps: 0.01, cmin: 1.5, fee: 0.1, minRR: 2 };   // stocks: cps $ per share, at least cmin $ per order, once the free orders are used up
+const RISK_DEF = { acct: 1000, riskPct: 2, cps: 0.01, cmin: 1.5, fee: 0.1, minRR: 2, week: 60 };   // stocks: cps $ per share, at least cmin $ per order, once the free orders are used up
 // crypto has its own account (Binance); an empty field falls back to the stock account's value
-const acctOf = () => { const r = risk(), c = state.sym && state.sym.kind === 'crypto'; return { acct: c && r.cAcct || r.acct, pct: c && r.cRiskPct || r.riskPct }; };
-const defRisk = () => { const a = acctOf(); return +(a.acct * a.pct / 100).toFixed(2); };
+const acctOf = (y = state.sym) => { const r = risk(), c = y && y.kind === 'crypto'; return { acct: c && r.cAcct || r.acct, pct: c && r.cRiskPct || r.riskPct }; };
+const defRisk = y => { const a = acctOf(y); return +(a.acct * a.pct / 100).toFixed(2); };
+// Binance: the smallest order, and the quantity rounded down to the digits it allows (rules.json: binance). The same as coin_qty in monitor.py
+const coinMin = key => { const b = TRACK.rules && TRACK.rules.binance || {}; return (b.min_usd_1 || []).includes(key) ? 1 : b.min_usd || 5; };
+const coinQty = (key, q) => { const d = (TRACK.rules && TRACK.rules.binance || { decimals: {} }).decimals[key] ?? 6, k = 10 ** d; return Math.floor(q * k + 1e-9) / k; };
 const risk = () => Object.assign({}, RISK_DEF, store.get('risk', {}));
 const TAG = { plan: [], ana: [], auto: [] };   // plan = the plan he opened, auto = the plan of the answer, ana = levels and today's trade
 const anaTags = () => { const plan = TAG.plan.length ? TAG.plan : TAG.auto, few = isPhone() && plan.length;   // on a phone the plan's tags are enough; the levels stay as thin lines
@@ -1109,10 +1121,10 @@ function openPlan(p, byTap, auto) {
   if (byTap) { if (isPhone()) setTab('plan'); else $('plan').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
 }
 // how many units risk at most R dollars at the stop, commissions included, and never more than the account can buy
-function sizeFor(E, S, R) {
-  const r = risk(), acct = acctOf().acct, crypto = state.sym.kind === 'crypto', free = !crypto && $('pFree').checked;
+function sizeFor(E, S, R, y = state.sym) {   // y = {kind, key}. small = what the order would be worth when Binance doesn't accept so little
+  const r = risk(), acct = acctOf(y).acct, crypto = y.kind === 'crypto', free = !crypto && $('pFree').checked;
   const stockFee = q => free ? 0 : Math.max(r.cmin, r.cps * q), feeOf = (price, q) => crypto ? price * q * r.fee / 100 : stockFee(q);
-  let q, capped = false;
+  let q, capped = false, small = 0;
   if (crypto) q = R / ((E - S) + (E + S) * r.fee / 100);
   else {
     q = Math.floor((R - 2 * stockFee(0)) / (E - S));
@@ -1120,19 +1132,21 @@ function sizeFor(E, S, R) {
   }
   const maxQ = crypto ? acct / (E * (1 + r.fee / 100)) : Math.floor((acct - stockFee(Math.floor(acct / E))) / E);
   if (q > maxQ) { q = maxQ; capped = true; }
-  if (crypto) q = Math.floor(q * 1e6) / 1e6;
-  return { q, capped, feeOf, stockFee };
+  if (crypto) { const all = q * E; q = coinQty(y.key, q); if (q * E < coinMin(y.key)) { small = all; q = 0; } }
+  return { q: Math.max(0, q), capped, feeOf, stockFee, small };
 }
 // reward:risk after commissions, for the first target that meets his minimum (of the first two), else the better one
 function bestTarget(E, S, targets) {
   const T = (targets || []).filter(t => t > E).sort((a, b) => a - b).slice(0, 2);
   if (!(E > S) || !T.length) return {};
-  const { q, feeOf } = sizeFor(E, S, defRisk());
-  if (!(q > 0)) return { q: 0 };
+  const { q, feeOf, small } = sizeFor(E, S, defRisk());
+  if (!(q > 0)) return { q: 0, small };
   const loss = (E - S) * q + feeOf(E, q) + feeOf(S, q);
   const L = T.map(t => { const prof = (t - E) * q - feeOf(E, q) - feeOf(t, q); return { t, q, loss, prof, rr: prof / loss }; });
   return L.find(x => x.rr >= risk().minRR) || L.reduce((a, b) => b.rr > a.rr ? b : a);
 }
+// how much he would have to risk for the smallest order Binance takes
+const tooSmall = (usd_, E, S, key = state.sym.key) => { const m = coinMin(key); return `הפקודה יוצאת \u200e$${usd_.toFixed(2)}, ובינאנס לא מקבלת פחות מ-\u200e$${m}. לעסקה הזו צריך סיכון של לפחות \u200e$${(Math.ceil(m * ((E - S) / E + risk().fee / 50) * 100) / 100).toFixed(2)}.`; };
 function calcPlan() {
   if (!state.sym) return;
   const r = { ...risk(), acct: acctOf().acct }, crypto = state.sym.kind === 'crypto';
@@ -1150,14 +1164,14 @@ function calcPlan() {
   if (S >= E) { verdict(false, 'בעסקת לונג הסטופ חייב להיות מתחת למחיר הכניסה.'); return; }
   const free = !crypto && $('pFree').checked;
   $('pFreeRow').hidden = crypto;
-  const { q, capped, feeOf, stockFee } = sizeFor(E, S, R);
+  const { q, capped, feeOf, stockFee, small } = sizeFor(E, S, R);
   const fq = v => crypto ? v.toFixed(6).replace(/0+$/, '').replace(/\.$/, '') : String(v);
   if (!planAuto) TAG.plan = planTags(E, S, T);   // a plan that came from the answer is already on the chart
   anaTags();
   if (!planAuto) store.set('plan_' + state.sym.key, { entry: E, stop: S, target: T, risk: R, targets: JSON.parse($('plan').dataset.targets || '[]') });
   if (!(q > 0)) {
     const one = (E - S) + (crypto ? 0 : 2 * stockFee(1));
-    verdict(false, crypto ? 'הסיכון קטן מדי לעסקה הזו.' : `הסיכון לא מספיק אפילו למניה אחת: מניה אחת מסכנת \u200e$${fmt(one)} כולל עמלות.`);
+    verdict(false, small ? tooSmall(small, E, S) : crypto ? 'הסיכון קטן מדי לעסקה הזו.' : `הסיכון לא מספיק אפילו למניה אחת: מניה אחת מסכנת \u200e$${fmt(one)} כולל עמלות.`);
     return;
   }
   const loss = (E - S) * q + feeOf(E, q) + feeOf(S, q);
@@ -1228,21 +1242,28 @@ const TF_HE = { '15m': 'רבע שעה', '1h': 'שעה', '4h': '4 שעות', '1d'
 const TF_S = { '15m': 900, '1h': 3600, '4h': 14400, '1d': 86400 };
 const MAX_AGE_H = { '15m': 24, '1h': 24, '4h': 120, '1d': 336 };   // after this an analysis is too old to act on
 const FRESH_R = 0.25;
-const TRACK = { id: '', at: 0, busy: false, st: null, journal: null, rules: null, stateOk: false };
+const TRACK = { id: '', at: 0, busy: false, st: null, journal: null, rules: null, set: null, stateOk: false };
 const repoJson = p => fetch(`https://raw.githubusercontent.com/${REPO}/main/${p}?v=${Math.floor(Date.now() / 10000)}`).then(r => r.ok ? r.json() : null).catch(() => null);
-// what this kind of trade did in the past, on his account (rules.json: tested). no = it lost money, so it is not approved
+// what this kind of trade did in the past, on his account (rules.json: tested), and what a random stock did on the same days (random).
+// no = it lost money or was not better than a random one, so it is not approved
 function tested(kind, tf) {
   const R = TRACK.rules, t = R && R.tested && (R.tested[kind] || {})[tf]; if (!t) return null;
-  const paid = t.length > 3 && !$('pFree').checked, avg = paid ? t[3] : t[2];
-  return { n: t[0], win: t[1], avg, paid, risk: R.tested_risk_usd || 20, no: !!R.only_tested_winners && avg <= 0 };
+  const paid = t.length > 3 && !$('pFree').checked, avg = paid ? t[3] : t[2], r = R.random && (R.random[kind] || {})[tf], study = !!r && t[2] <= r[1];
+  return { n: t[0], win: t[1], avg, paid, risk: R.tested_risk_usd || 20, luck: r && r[0], study, no: !!R.only_tested_winners && (avg <= 0 || study) };
+}
+// the average of the dip rule in the test, at his risk and after the commission he pays (inside the risk). The same as dip_average and dip_pays in monitor.py
+function dipAverage(kind, free) {
+  const R = TRACK.rules, t = R && R.tested && R.tested.dip && R.tested.dip[kind]; if (!t) return null;
+  const my = defRisk({ kind }), fee = free || kind === 'crypto' ? 0 : 2 * risk().cmin, avg = t[2] / (R.tested_risk_usd || 20) * (my - fee) - fee;
+  return { win: t[1], n: t[0], avg, my, pays: avg >= .05 * my };
 }
 // His discipline break (rules.json), counted from HIS trades: the ones he was told to enter ("ok"), without those he deleted on the
 // results page ("לא נכנסתי"), and the ones he recorded himself, by his own result. Read on every render, so deleting a trade there changes the answer here.
 function myPause(journal, rules, gone, fills, now = Date.now()) {
-  const R = { max_consecutive_losses: 2, pause_hours_after_streak: 24, max_weekly_loss_usd: 60, ...rules }, off = new Set(gone);
+  const R = { max_consecutive_losses: 2, pause_hours_after_streak: 24, ...rules }, week = risk().week, off = new Set(gone);
   const closed = (journal || []).filter(j => !off.has(j.id) && (j.ok || fills[j.id])).map(j => {
     const v = fills[j.id], at = Date.parse(j.closed || v && v.at || j.triggered || j.published);
-    if (!v) return { at, res: j.outcome, pnl: j.pnl || 0 };
+    if (!v) return { at, res: j.outcome, pnl: (j.R || 0) * defRisk(j) };
     if (v.x == null) return { at, res: 'open', pnl: 0 };
     const pnl = (v.x - v.e) * v.q - (v.fee || 0);
     return { at, res: pnl > 0 ? 'win' : 'loss', pnl };
@@ -1257,7 +1278,7 @@ function myPause(journal, rules, gone, fills, now = Date.now()) {
   }
   const sun = new Date(now); sun.setHours(0, 0, 0, 0); sun.setDate(sun.getDate() - sun.getDay());
   const wk = closed.filter(j => j.at >= sun.getTime()).reduce((a, j) => a + j.pnl, 0);
-  return R.max_weekly_loss_usd && wk <= -R.max_weekly_loss_usd ? `הפסד שבועי של $${Math.abs(wk).toFixed(0)} (המגבלה $${R.max_weekly_loss_usd}). הפסקה עד יום ראשון` : null;
+  return week && wk <= -week ? `הפסד שבועי של $${Math.abs(wk).toFixed(0)} (המגבלה $${week}). הפסקה עד יום ראשון` : null;
 }
 const lsJson = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
 const bullOf = a => { const i = (a && a.scenarios || []).findIndex(s => s.side === 'bull' && s.entry && s.stop && (s.entry_op || 'above') === 'above'); return i < 0 ? null : { ...a.scenarios[i], i, tf: a.scenarios[i].entry_tf || '4h' }; };
@@ -1424,8 +1445,10 @@ function decide() {
   if (st && st.status === 'stopped') return { c: 'no', t: 'לא להיכנס', why: `התוכנית נגמרה: המחיר ירד לסטופ (${fmt(sc.stop)}).`, next: again };
   if (st && st.status === 'sold') return { c: 'no', t: 'לא להיכנס', why: 'התוכנית נגמרה: העסקה נמכרה לפני הדוח הכספי.', next: 'חכה ליום שאחרי הדוח, ואז הרץ ניתוח חדש.' };
   if (st && st.status === 'hit') return { c: 'no', t: 'לא להיכנס', why: 'איחרת: המחיר כבר הגיע ליעד הראשון.', next: again };
+  if (past && past.no && past.study) return { c: 'no', t: 'לא להיכנס, ללימוד בלבד', short: 'אור ירוק ניתן רק ל"עסקת היום"', why: `פריצות ב${bar} לא היו טובות יותר מהגרלה: ${past.win}% מהן הצליחו בבדיקה, ו${state.sym.kind === 'crypto' ? 'מטבע שנבחר' : 'מניה שנבחרה'} בהגרלה באותו יום ${past.luck}%.`,
+    next: 'השתמש בניתוח כדי ללמוד רמות ומגמות. לקנייה, בדוק את "עסקת היום".' };
   if (past && past.no) return { c: 'no', t: 'לא להיכנס', why: `פריצות ב${bar} הפסידו בבדיקה${past.paid ? ' כשמשלמים עמלה' : ''}: ${past.win}% הצליחו, ${usd(past.avg)} לעסקה (${past.n.toLocaleString('en-US')} עסקאות).`,
-    next: past.paid && tested('stock', '1d') ? 'חכה לחודש הבא, כשיהיו שוב פעולות בלי עמלה.' : 'חפש עסקה בנר יומי (ניתוח מסוג סווינג), או בדוק את "עסקת היום".' };
+    next: 'השתמש בניתוח כדי ללמוד רמות ומגמות. לקנייה, בדוק את "עסקת היום".' };
   if (state.sym.kind === 'stock' && !EV.d) return { c: 'na', t: 'בודק…', why: 'בודק אם יש דוח כספי בקרוב.' };   // never green before this is known
   // the company's reports, like report_block in monitor.py: none since the analysis and none soon. A day trade only stays away from the day itself, a long-term plan only gets a warning
   const ev = state.sym.kind === 'stock' && EV.d && EV.d[state.sym.key], rd = daysToReport(ev), lim = { day: 0, long: -1 }[styleOf(a)] ?? (TRACK.rules || {}).report_days_swing ?? 14;
@@ -1448,7 +1471,7 @@ function decide() {
   const lv = b.t > sc.entry && [sc.stop, trig ? st.P : sc.entry, b.t];   // the plan as it is now, for the chart and for the bar in the card
   const checks = [
     [trig, trig ? `${bar} נסגר מעל ${sh(sc.entry)}` : `${bar} עוד לא נסגר מעל ${sh(sc.entry)}. המחיר עכשיו ${fmt(price)}${candleNote(sc, price)}`],
-    [rrOk, b.q === 0 ? 'הסיכון שהגדרת קטן מדי לעסקה הזו' : b.rr == null ? 'אין יעד מעל המחיר הזה' : `על כל \u200e$1 סיכון, רווח אפשרי של \u200e$${b.rr.toFixed(2)}. צריך לפחות \u200e$${min}`],
+    [rrOk, b.q === 0 ? (b.small ? tooSmall(b.small, E, sc.stop) : 'הסיכון שהגדרת קטן מדי לעסקה הזו') : b.rr == null ? 'אין יעד מעל המחיר הזה' : `על כל \u200e$1 סיכון, רווח אפשרי של \u200e$${b.rr.toFixed(2)}. צריך לפחות \u200e$${min}`],
   ];
   if (trig) checks.push([near, near ? 'המחיר עדיין קרוב לנקודת הכניסה' : `המחיר כבר ברח: ${fmt(price)}`]);
   if (rd > SOON) checks.push([true, `אין דוח כספי בשבועיים הקרובים. הבא: ${reportText(ev)}`]);
@@ -1460,7 +1483,7 @@ function decide() {
   if (!TRACK.journal) return { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם אתה בהפסקה אחרי הפסדים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.', checks };
   const pause = myPause(TRACK.journal, TRACK.rules, lsJson('notTaken', []), lsJson('fills', {}));
   if (pause) return { c: 'no', t: 'לא להיכנס', why: pause + '.', next: 'זה כלל המשמעת שלך: חכה לסוף ההפסקה. לא נכנסת לעסקאות האלה? מחק אותן בדף התוצאות.', checks };
-  if (!rrOk && !cap) return { c: 'no', t: 'לא להיכנס', why: b.q === 0 ? 'הסיכון שהגדרת קטן מדי בשביל העסקה הזו.' : 'הרווח האפשרי קטן מדי לעומת הסיכון.', next: again, checks };
+  if (!rrOk && !cap) return { c: 'no', t: 'לא להיכנס', why: b.q === 0 ? (b.small ? tooSmall(b.small, E, sc.stop) : 'הסיכון שהגדרת קטן מדי בשביל העסקה הזו.') : 'הרווח האפשרי קטן מדי לעומת הסיכון.', next: again, checks };
   if (!trig) {
     if (!rrOk) return { c: 'no', t: 'לא להיכנס', why: `הקנייה עוד לא אושרה, וגם במחיר ${fmt(sc.entry)} הרווח האפשרי קטן מדי לעומת הסיכון.`,
       next: `חכה לשני דברים, לפי הסדר: ${bar} שנסגר מעל ${sh(sc.entry)}, ואז ירידה של המחיר ל-${capTxt} או פחות. אל תשים פקודת קנייה לפני כן.`, checks };
@@ -1563,21 +1586,45 @@ async function refreshDip(force) {
   TRACK.rules = TRACK.rules || rules; TRACK.journal = TRACK.journal || journal;
   renderToday(); decideSoon();
 }
+// The server's data must be fresh: the candle of the last finished session (stocks) and of the last finished UTC day (coins), three hours after
+// it ended, and headlines from the last three hours (monitor.py refreshes them every hour). beat = when it was last seen working.
+const STALE = 3 * 3600;
+function serverState(d, now = realNow() / 1000) {
+  const iso = t => new Date(t * 1000).toISOString().slice(0, 10), beat = Math.max(0, ...Object.values(EV.d || {}).map(e => e.news_at || 0));
+  let last = ''; for (let i = 0; i < 12 && !last; i++) { const q = session((now - i * 86400) * 1000); if (q.trading && now > q.close + STALE) last = iso(q.day); }
+  const old = [['stock', last], ['crypto', iso(now - 86400 - STALE)]].filter(([k, day]) => d && !(d[k] && d[k].day >= day)).map(([k]) => d[k] && d[k].day || '');
+  const failed = d && ['stock', 'crypto'].some(k => d[k] && d[k].failed);
+  return { beat, late: old.length > 0 || beat > 0 && now - beat > STALE, since: old.sort()[0], failed };
+}
+const dayMonth = x => x.split('-').reverse().slice(0, 2).map(Number).join('.');
+const orderOver = t => t.status === 'order' && realNow() / 1000 > (t.kind === 'stock' ? session(Date.parse(t.day + 'T17:00:00Z')).close : Date.parse(t.day + 'T00:00:00Z') / 1000 + 86400);
 function dipDay(t) {   // the day of an order or a sale, in Israel time. Stocks: from the opening bell. Coins: their day starts at night
   const at = t.kind === 'stock' ? session(Date.parse(t.on + 'T17:00:00Z')).open * 1000 : Date.parse(t.on + 'T00:00:00Z');
   const f = o => new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23', ...o }).format(at);
   return { at, txt: `${f({ weekday: 'long' })} ${f({ day: 'numeric', month: 'numeric' })}, מ-${f({ hour: '2-digit', minute: '2-digit' })}` };
 }
+// his quantity for an order of the rule, with what the trades before it on the list left of the account. The same as scan in dips.py
+function dipSize(t) {
+  const y = { kind: t.kind, key: t.symbol }, z = sizeFor(t.entry, t.stop, defRisk(y), y), L = DIP.d.trades;
+  const before = L.slice(0, Math.max(0, L.indexOf(t))).filter(x => x.kind === t.kind && !x.sell).reduce((a, x) => a + dipSize(x).q * x.entry, 0), max = Math.max(0, acctOf(y).acct - before) / t.entry;
+  if (z.q <= max) return z;
+  const q = t.kind === 'crypto' ? coinQty(t.symbol, max) : Math.floor(max);
+  return t.kind === 'crypto' && q * t.entry < coinMin(t.symbol) ? { ...z, q: 0, small: max * t.entry } : { ...z, q };
+}
 function dipCard(t) {   // one order or open trade of the rule: the answer, and the steps
-  const coin = t.kind === 'crypto', dist = (t.entry - t.stop) * t.qty, nums = [[t.status === 'order' ? 'לימיט' : 'קנייה', fmt(t.entry)], ['סטופ', fmt(t.stop)], ['כמות', String(t.qty)]];
-  const soon = soonText(EV.d && EV.d[t.symbol]), warn = soon && [soon];   // only a warning: in the test these trades did not do worse
+  const coin = t.kind === 'crypto', y = { kind: t.kind, key: t.symbol }, nums = [[t.status === 'order' ? 'לימיט' : 'קנייה', fmt(t.entry)], ['סטופ', fmt(t.stop)]];
+  const soon = soonText(EV.d && EV.d[t.symbol]), old = serverState(DIP.d).late && 'השרת לא התעדכן בשעות האחרונות, אז אולי לא תגיע הודעה. בדוק את המחיר בעצמך.', warn = [old, soon].filter(Boolean);   // a report is only a warning: in the test these trades did not do worse
+  if (orderOver(t)) return { c: 'na', t: 'הפקודה כבר לא בתוקף', why: `היא הייתה רק ל${dipDay({ ...t, on: t.day }).txt.split(',')[0]}. אם היא עוד פתוחה אצלך, בטל אותה. אם קנית, הסטופ הוא ${fmt(t.stop)}.`, next: 'מחכים לעדכון של השרת.', nums };
   if (t.status === 'order') {
+    const { q, small, stockFee } = dipSize(t), A = dipAverage(t.kind, false), free = !coin && $('pFree').checked, loss = -((t.entry - t.stop) * q + (coin ? (t.entry + t.stop) * q * risk().fee / 100 : 2 * stockFee(q)));
+    if (!(q > 0)) return { c: 'no', t: 'לא להיכנס', why: `יש עסקה לפי הכלל, אבל ${small ? tooSmall(small, t.entry, t.stop, t.symbol) : 'אפילו מניה אחת גדולה מדי לחשבון או לסיכון שהגדרת.'}`, next: 'מוותרים, או משנים את הסיכון בהגדרות.', nums };
+    if (!coin && !free && A && !A.pays) return { c: 'no', t: 'לא להיכנס', why: `יש עסקה לפי הכלל, אבל בלי פעולות חינם ובסיכון של \u200e$${+A.my.toFixed(2)} העמלה אוכלת את הרווח.`, next: 'חכה לחודש הבא, כשיהיו שוב פעולות בלי עמלה.', nums };
     const day = dipDay({ ...t, on: t.day }), pause = TRACK.journal && myPause(TRACK.journal, TRACK.rules, lsJson('notTaken', []), lsJson('fills', {}));
     if (pause) return { c: 'no', t: 'לא להיכנס', why: `יש עסקה לפי הכלל, אבל ${pause}.`, next: 'חכה לסוף ההפסקה.', nums };
     return { c: 'go', t: soon ? 'יש עסקה, אבל יש דוח קרוב' : 'יש עסקה: קנייה בלימיט', warn, short: `לימיט ${fmt(t.entry)} · סטופ ${fmt(t.stop)} · רק ב-${day.txt.split(',')[0].split(' ').pop()}`, why: `ירידה חדה במגמה חזקה. הפקודה רק ל${day.txt}.`, next: 'עקוב אחרי הצעדים בלשונית "עסקת היום".',
-      nums: [...nums, ['סכום', '$' + Math.round(t.entry * t.qty)], ['הפסד בסטופ', usd(-dist)], ['מוכרים', 'תקבל הודעה']],
-      steps: [coin ? 'מוותרים אם יש חדשות על פריצה למטבע או מחיקה מבורסה.' : 'מוותרים אם לא נשארו לך 2 פעולות בלי עמלה החודש, או אם הכותרות כאן למטה מדברות על הונאה או רכישה.',
-        `שים פקודת קנייה בלימיט ${fmt(t.entry)}, רק ליום הזה.`, `שים סטופ ${fmt(t.stop)} ${coin ? 'יחד עם הקנייה' : 'מיד אחרי שנקנתה'}.`, 'לא נקנתה באותו יום? מבטלים ולא רודפים.'] };
+      nums: [...nums, ['כמות', String(q)], ['סכום', '$' + (t.entry * q >= 100 ? Math.round(t.entry * q) : (t.entry * q).toFixed(2))], ['הפסד בסטופ', usd(loss)], ['מוכרים', 'תקבל הודעה']],
+      steps: [coin ? 'מוותרים אם יש חדשות על פריצה למטבע או מחיקה מבורסה.' : 'מוותרים אם הכותרות כאן למטה מדברות על הונאה או רכישה' + (free && A && !A.pays ? ', או אם נגמרו לך הפעולות בלי עמלה.' : '.'),
+        `שים פקודת קנייה בלימיט ${fmt(t.entry)}, כמות\u00a0${q}, רק ליום הזה.`, `שים סטופ ${fmt(t.stop)} ${coin ? 'יחד עם הקנייה' : 'מיד אחרי שנקנתה'}.`, 'לא נקנתה באותו יום? מבטלים ולא רודפים.'] };
   }
   if (t.sell) {
     const day = dipDay({ ...t, on: t.sell });
@@ -1588,11 +1635,13 @@ function dipCard(t) {   // one order or open trade of the rule: the answer, and 
 const dipTrade = key => DIP.d && (DIP.d.trades || []).find(x => x.symbol === key);
 const dipAnswer = key => { const t = dipTrade(key); return t ? { ...dipCard(t), label: `${key}: עסקת היום` } : null; };
 function renderToday() {
-  const el = $('today'), d = DIP.d, T = TRACK.rules && TRACK.rules.tested && TRACK.rules.tested.dip, tr = d && d.trades || [];
+  const el = $('today'), d = DIP.d, tr = d && d.trades || [];
   el.textContent = '';
   document.body.classList.toggle('has-today', tr.length > 0); document.body.dataset.today = tr.length ? dipCard(tr[0]).c : 'na';
   const card = (x, label) => { const c = add(el, 'div', 'decision ' + x.c); answerHead(c, x, label); return c; };
   if (!d) { card(DIP.at ? { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם יש עסקה היום. האתר ינסה שוב לבד.' } : { c: 'na', t: 'בודק…' }, 'עסקת היום'); return; }
+  const V = serverState(d);
+  if (V.late) card({ c: 'na', icon: 'alert', t: 'הבדיקה לא מעודכנת', why: `${V.since ? `המחירים האחרונים שהשרת בדק הם של ${dayMonth(V.since)}` : V.beat ? `השרת בדק לאחרונה ${ago(V.beat)}` : 'השרת עוד לא בדק'}. עד שיתעדכן, אל תסתמך על המסך הזה.` }, 'עסקת היום');
   tr.forEach(t => {
     const x = dipCard(t), c = card(x, `${t.symbol} · ${t.name}\u200e`);   // the mark keeps the dot of "Inc." in its place
     warnLines(c, x.warn); numGrid(c, x.nums);
@@ -1602,7 +1651,8 @@ function renderToday() {
     if (t.kind === 'stock' && t.status === 'order') { const a = add(row, 'a', 'btn ghost sm', 'חדשות ודוחות'); a.href = 'https://finance.yahoo.com/quote/' + encodeURIComponent(t.symbol.replace('.', '-')); a.target = '_blank'; a.rel = 'noopener'; }
   });
   const S = d.sp500 || {}, skip = [...(d.stock && d.stock.skipped || []), ...(d.crypto && d.crypto.skipped || [])][0], n2 = v => Number(v).toFixed(0);
-  if (!tr.length) card({ c: 'na', icon: 'target', t: 'אין עסקה היום', why: skip ? `היה סימן ב-${skip.symbol}, אבל ${skip.why}.`
+  if (!V.late && !tr.length && V.failed) card({ c: 'na', icon: 'alert', t: 'הבדיקה לא הושלמה', why: 'חסרו מחירים להרבה מניות או מטבעות, ולכן אי אפשר לדעת אם יש היום עסקה. השרת ינסה שוב ביום המסחר הבא.' }, 'עסקת היום');
+  else if (!V.late && !tr.length) card({ c: 'na', icon: 'target', t: 'אין עסקה היום', why: skip ? `היה סימן ב-${skip.symbol}, אבל ${skip.why}.`
     : S.ok === false ? (S.close <= S.average ? `השוק חלש: קרן S&P 500 ב-${n2(S.close)}, מתחת לממוצע של 200 ימים (${n2(S.average)}). עד שתחזור מעליו, לא קונים מניות.` : 'ממוצע 200 הימים של S&P 500 יורד. עד שיעלה, לא קונים מניות.')
     : 'אין היום מניה או מטבע חזקים שירדו חזק ביומיים-שלושה האחרונים. כשתהיה עסקה, המסך הזה ידלק בירוק ותקבל הודעה.' }, 'עסקת היום');
   const more = add(el, 'div', 'tdMore');
@@ -1619,11 +1669,12 @@ function renderToday() {
     add(w, 'p', 'dSmall', 'כמה כל מניה מעל הממוצע שלה ב-200 ימים. לחיצה פותחת את הגרף.');
   }
   add(more, 'h2', 'h', 'מה הסיכוי'); const odds = add(more, 'div', 'card');
-  if (T && T.stock) numGrid(odds, [['הצליחו בבדיקה', T.stock[1] + '%'], ['ממוצע לעסקה', usd(T.stock[2])], ['עסקאות', String(T.stock[0])]]);
+  const A = dipAverage('stock', true), P = dipAverage('stock', false), K = dipAverage('crypto'), luck = TRACK.rules && TRACK.rules.random && (TRACK.rules.random.dip || {}).stock;
+  if (A) numGrid(odds, [['הצליחו בבדיקה', A.win + '%'], ['ממוצע לעסקה', usd(A.avg)], ['עסקאות', String(A.n)]]);
   add(odds, 'p', '', 'הכלל קונה מניה או מטבע חזקים מאוד אחרי ירידה חדה של יומיים-שלושה, ומוכר כשהמחיר קופץ בחזרה. זה קורה בערך פעם בחודש, וכשזה קורה תקבל הודעה בטלגרם.');
-  if (T && T.stock) add(odds, 'p', 'dSmall', `המספרים למניות מאז 2005, בסיכון של \u200e$${TRACK.rules.tested_risk_usd || 20} ובלי עמלה. עם עמלה של \u200e$3 הממוצע הוא ${usd(T.stock[3])}.${T.crypto ? ` במטבעות: ${T.crypto[1]}%, ${usd(T.crypto[2])} (${T.crypto[0]} עסקאות).` : ''} זו בדיקה של העבר, לא הבטחה.`);
-  const dd = x => x.split('-').reverse().slice(0, 2).map(Number).join('.');
-  if (d.stock && d.stock.day) add(odds, 'p', 'dSmall', `נבדקו ${d.stock.checked} מניות (הנר של ${dd(d.stock.day)})` + (d.crypto && d.crypto.day ? ` ו-${d.crypto.checked} מטבעות (הנר של ${dd(d.crypto.day)}).` : '.'));
+  if (A) add(odds, 'p', 'dSmall', `הממוצע הוא לסיכון שהגדרת במניות (\u200e$${+A.my.toFixed(2)}), מאז 2005 ובלי עמלה. עם עמלה של \u200e$${+(2 * risk().cmin).toFixed(2)} הוא ${usd(P.avg)}${P.pays ? '' : ', ואז לא כדאי'}.`
+    + (luck ? ` אותן פקודות במניה שנבחרה בהגרלה: ${usd(luck[1] / (TRACK.rules.tested_risk_usd || 20) * A.my)}.` : '') + (K ? ` במטבעות: ${K.win}%, ${usd(K.avg)} לסיכון של \u200e$${+K.my.toFixed(2)} (${K.n} עסקאות).` : '') + ' זו בדיקה של העבר, לא הבטחה.');
+  if (d.stock && d.stock.day) add(odds, 'p', 'dSmall', `נבדקו ${d.stock.checked} מניות (הנר של ${dayMonth(d.stock.day)})` + (d.crypto && d.crypto.day ? ` ו-${d.crypto.checked} מטבעות (הנר של ${dayMonth(d.crypto.day)}).` : '.') + (V.beat ? ` השרת עבד לאחרונה ${ago(V.beat)}.` : ''));
 }
 function askMsg(t, cls) { const el = $('askStatus'); el.hidden = !t; el.className = 'askStatus ' + (cls || ''); el.textContent = t || ''; }
 let askPoll = null;

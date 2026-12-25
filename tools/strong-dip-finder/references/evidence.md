@@ -46,6 +46,26 @@ Breakout above the last 20 candles, target equal to the risk, fees included, Dec
 
 On an hourly BTC candle the fee alone is about 0.4 of the risk; on a daily candle about 0.06. The daily rows are not statistically certain.
 
+## Checked again with separate code, and against a random stock (25 Dec 2026)
+New code, new download: S&P 500 membership from fja05680/sp500 (the December 2026 rebuild), Yahoo prices with the splits undone, so whole shares are bought at the price of the day, and report dates from SEC 8-K filings (FinzData/sec-earnings-release-dates on Hugging Face). Same rules, 0.05% slippage a side, no commission, $20 risk on $1,000 unless it says otherwise. "Random" = another S&P 500 member of that day, bought on the same day with the same orders. The ranges are 95%, from resampling whole months, because trades of one month move together.
+
+| | Trades | Success | Average a trade | Random: success, average | Difference |
+|---|---|---|---|---|---|
+| **Dip rule**, fractions | 232 | 68% | +$3.73 | 66%, +$1.66 | **+$2.07** (+$0.4 to +$3.7) |
+| Dip rule, whole shares | 188 | 66% | +$3.02 | 66%, +$1.47 | +$1.55 (-$0.1 to +$3.2) |
+| Dip rule, whole shares, double the account and the risk | 216 | 68% | +$7.09 | 66%, +$2.98 | +$4.11 (+$0.9 to +$7.5) |
+| The same with the $3 commission inside the risk | 216 | 63% | +$3.46 | 60%, -$0.16 | +$3.62 (+$0.7 to +$6.6) |
+| **Daily breakout**, S&P 500, 2005-2026 | 53,968 | 39% | +$1.14 | 40%, +$1.64 | **-$0.50** (-$0.8 to -$0.2) |
+| Daily breakout, 2,670 other stocks, 2010-2026 | 103,111 | 37% | -$0.54 | 38%, +$0.04 | -$0.58 (-$0.9 to -$0.2) |
+| Daily breakout, 14 coins, 2022-2026 | 618 | 36% | +$0.83 | 37%, +$1.02 | -$0.18 (-$1.7 to +$1.4) |
+
+- The first table's numbers for the dip rule came out the same, so they can be trusted.
+- **Breakouts add nothing.** What they earned came from the market going up. The same is true with the site's exact entry rule (only at a price that still gives 2:1): 39%, +$1.75, against 40%, +$2.09 for the same order in a random stock. Filters by trend did not change it. Since then the site and Telegram approve only the dip rule.
+- **The success rate comes mostly from the kind of orders** (a buy limit under the price, a quick sale). The advantage of the rule is in the average, which is twice the random one.
+- **More stocks don't help.** The rule, unchanged, on about 4,000 other liquid US stocks too, 2017-2026, with double the account and the risk: 34 trades a year instead of 12, but 59% success instead of 66%, the same money a year ($65 against $70) and three times the worst fall. So the list stays the S&P 500.
+- With double the account and the risk the rule made about $70 a year, 3.5% of the account. An S&P 500 fund with dividends made 10.6% a year in the same 22 years.
+- Prices exist for 55% of the members in 2005 and 99% in 2026. The missing ones were bought or went bust, so the early years look a little better than they were. The comparison with a random stock suffers from this less, because both sides miss the same companies.
+
 ## Where the idea comes from
 - Larry Connors' RSI(2) dip in an uptrend, a published method.
 - `mean-reversion-scan` (github.com/mthli/skills, MIT). Its author replayed 57,241 signals over six years: plain dips hit their target before the stop 84% of the time, but earned only what the S&P 500 did on the same days. The one part that did better was stocks far above their 200-day average after a violent drop. This skill keeps that part. The test engine here gave 85% and +0.30% a signal on the same convention, against the published 84% and +0.32%.

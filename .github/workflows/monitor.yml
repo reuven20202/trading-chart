@@ -2,7 +2,7 @@ name: Trade alerts
 on:
   schedule:
     # Backup only. The Cloudflare Worker "trading-chart-alerts" (cloudflare/alerts-cron.js) starts this
-    # workflow on time (quarter hours, stops and targets); GitHub's own schedule often runs 30-60 minutes late.
+    # workflow on time (quarter hours, stops and targets); GitHub's own schedule really comes once in 4 to 6 hours.
     - cron: "7,37 * * * *"
   workflow_dispatch:
   # A new analysis is checked right away, so the site has an answer without waiting for the next quarter hour.
@@ -12,6 +12,7 @@ on:
     paths: ["analysis/*.json"]
 permissions:
   contents: write
+  actions: read   # watchdog.py looks at the past runs
 concurrency:
   group: monitor
   cancel-in-progress: false
@@ -24,14 +25,17 @@ jobs:
         with:
           ref: main   # always the newest state.json, so a queued run never re-sends an alert
       - name: Check scenarios and send Telegram alerts
+        id: alerts
         env:
           PYTHONDONTWRITEBYTECODE: "1"
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 monitor/monitor.py
       # Twice a day this looks at about 500 stocks and 14 coins (under a minute); the rest of the time it only follows open dip trades.
-      # If it fails or takes too long, the alerts above are still saved and it tries again in a quarter of an hour.
+      # If it fails or takes too long, the alerts above are still saved and it tries again in a quarter of an hour. It also runs when they failed.
       - name: Strong dips (tested rule)
+        id: dips
+        if: always()
         continue-on-error: true
         timeout-minutes: 3
         env:
@@ -40,12 +44,23 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python3 monitor/dips.py
       - name: Save state
+        id: save
         if: always()
         run: |
-          if [ -n "$(git status --porcelain monitor/*.json)" ]; then
-            git config user.name "trade-alerts"
-            git config user.email "actions@users.noreply.github.com"
-            git add monitor/*.json
-            git commit -m "alerts state [skip ci]"
-            git pull --rebase --autostash -q origin main && git push -q origin HEAD:main
-          fi
+          [ -n "$(git status --porcelain monitor/*.json)" ] || exit 0
+          git config user.name "trade-alerts"
+          git config user.email "actions@users.noreply.github.com"
+          git add monitor/*.json
+          git commit -m "alerts state [skip ci]"
+          # an analysis or his settings can reach main at the same second. Without the saved state the next run would send everything again
+          for i in 1 2 3 4 5; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && exit 0; sleep 3; done
+          exit 1
+      - name: Are the alerts themselves working?
+        if: always()
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.alerts.outcome == 'success' && steps.dips.outcome == 'success' && steps.save.outcome == 'success' && 'success' || 'failure' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 monitor/watchdog.py

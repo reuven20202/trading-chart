@@ -112,7 +112,7 @@
         </div>
         <button id="askBtn" class="cta"><span>נתח עכשיו עם Claude</span><span class="ball"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span></button>
         <div id="askStatus" class="askStatus" hidden></div>
-        <p class="hint">Claude מנתח ברקע עם כל הכלים. התוצאה מופיעה כאן.</p>
+        <p class="hint">Claude מנתח ברקע עם כל הכלים, והתוצאה מופיעה כאן. הניתוח הוא ללימוד: אור ירוק לקנייה ניתן רק ב"עסקת היום".</p>
       </section>
 
       <div id="plan" class="plan" hidden>
@@ -206,7 +206,7 @@
         <option value="auto">אוטומטי, לפי הטלפון</option>
       </select>
     </label>
-    <h3>כללי ניהול סיכונים (באתר, בטלגרם ובניתוחים)</h3>
+    <h3>כללי ניהול סיכונים (באתר ובטלגרם)</h3>
     <p id="rulesMsg" class="hint" role="status"></p>
     <div class="pgrid">
       <label>חשבון מניות ($)<input id="sAcct" type="number" step="any" inputmode="decimal"></label>
@@ -217,7 +217,9 @@
       <label>סיכון לעסקה בקריפטו (%)<input id="cRiskPct" type="number" step="any" inputmode="decimal" placeholder="כמו במניות"></label>
       <label>עמלת קריפטו לכל צד (%)<input id="sFee" type="number" step="any" inputmode="decimal"></label>
       <label>יחס סיכוי-סיכון מינימלי<input id="sMinRR" type="number" step="any" inputmode="decimal"></label>
+      <label>הפסד שבועי מקסימלי ($)<input id="sWeek" type="number" step="any" inputmode="decimal" aria-describedby="weekMsg"></label>
     </div>
+    <p id="weekMsg" class="hint"></p>
     <div class="stick">
       <button type="button" data-close class="ghost">ביטול</button>
       <button value="save" id="saveSettings" class="cta"><span>שמור</span><span class="ball"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></button>
@@ -238,8 +240,8 @@
 
 <footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a><br>נתונים: Binance, Finnhub, Twelve Data</footer>
 
-<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
-<script src="sync.js?v=20261222-7"></script>
-<script src="app.js?v=20261225-2"></script>
+<script src="vendor/lightweight-charts-5.0.8.js"></script>
+<script src="sync.js?v=20261225-8"></script>
+<script src="app.js?v=20261225-3"></script>
 </body>
 </html>

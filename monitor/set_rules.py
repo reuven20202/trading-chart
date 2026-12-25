@@ -1,30 +1,40 @@
 #!/usr/bin/env python3
 """
-Writes his settings from the site into rules.json, so Telegram and the analyses work by the same numbers.
-.github/workflows/sync-rules.yml runs this when he changes them on the site (sendRules in app.js), with the settings as JSON in RULES.
-Only these fields can change, and all of them come together. One missing, unknown or impossible value stops it, and the old numbers stay.
+Writes his settings from the site, so Telegram works by the same numbers. .github/workflows/sync-rules.yml runs this when he saves them there
+(sendRules in app.js). They come as the input of the run and are read from the event file, because the log of a public repository is public.
+  * what is not personal (commissions, the free-orders box, the reward for a dollar of risk) goes into rules.json
+  * his amounts go into monitor/settings.json, sealed with the bot's token (monitor.py: seal). "id" is a random number from the site: it lets
+    his phone see that these are the settings it sent, and says nothing about them
+All the fields come together. One missing, unknown or impossible value stops it, and the old numbers stay.
 """
 import json, os, re, sys
+import monitor as M
 
-FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "rules.json")
-MOST = {"account": 1e7, "risk_usd": 1e7, "crypto_account": 1e7, "crypto_risk_usd": 1e7, "stock_commission_per_share": 100, "stock_commission_min": 1000,
-        "crypto_fee_pct_per_side": 50, "min_reward_risk": 100}   # each one is from 0 up to this
+RULES, SETTINGS = os.path.join(M.ROOT, "rules.json"), os.path.join(M.ROOT, "monitor", "settings.json")
+MOST = {"stock_commission_per_share": 100, "stock_commission_min": 1000, "crypto_fee_pct_per_side": 50, "min_reward_risk": 100}   # each one is from 0 up to this
+OWN = dict.fromkeys(("account", "risk_usd", "crypto_account", "crypto_risk_usd", "max_weekly_loss_usd"), 1e7)
 
 
-def update(text, new):
-    """The text of rules.json with the new numbers. Everything else in it stays as it is."""
-    if not isinstance(new, dict) or set(new) != {*MOST, "free_orders"}: raise ValueError("the fields must be exactly " + ", ".join([*MOST, "free_orders"]))
+def check(new):
+    if not isinstance(new, dict) or set(new) != {*MOST, *OWN, "free_orders", "id"}: raise ValueError("the fields must be exactly " + ", ".join([*MOST, *OWN, "free_orders", "id"]))
     for k, v in new.items():
-        if not (isinstance(v, bool) if k == "free_orders" else type(v) in (int, float) and 0 <= v <= MOST[k]): raise ValueError(f"{k} cannot be {v!r}")
-        text, n = re.subn(rf'(?m)^( "{k}": )[^,\n]+', lambda m: m[1] + json.dumps(v), text)
+        ok = isinstance(v, bool) if k == "free_orders" else isinstance(v, str) and re.fullmatch("[0-9a-f]{16}", v) if k == "id" else type(v) in (int, float) and 0 <= v <= {**MOST, **OWN}[k]
+        if not ok: raise ValueError(f"{k} is not a possible value")   # without the value itself: this is printed in a public log
+
+def public(text, new):
+    """The text of rules.json with the new numbers. Everything else in it stays as it is."""
+    for k in (*MOST, "free_orders"):
+        text, n = re.subn(rf'(?m)^( "{k}": )[^,\n]+', lambda m: m[1] + json.dumps(new[k]), text)
         if n != 1: raise ValueError(f"{k} is missing in rules.json")
     json.loads(text)
     return text
 
 
 if __name__ == "__main__":
-    old = open(FILE, encoding="utf-8").read()
-    try: new = update(old, json.loads(os.environ.get("RULES", "")))
-    except ValueError as e: sys.exit(f"rules.json was not changed: {e}")
-    if new != old: open(FILE, "w", encoding="utf-8").write(new)
-    print("rules.json updated" if new != old else "nothing changed")
+    try:
+        new = json.loads(json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))["inputs"]["rules"]); check(new)
+        text = public(open(RULES, encoding="utf-8").read(), new); box = M.seal({k: new[k] for k in OWN})
+    except (ValueError, KeyError) as e: sys.exit(f"the settings were not changed: {e}")
+    open(RULES, "w", encoding="utf-8").write(text)
+    json.dump({"_note": "His amounts, sealed with the bot's token. Written by monitor/set_rules.py whenever he saves his settings on the site.", "id": new["id"], "sealed": box}, open(SETTINGS, "w", encoding="utf-8"), indent=1)
+    print("settings saved")

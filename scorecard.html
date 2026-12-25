@@ -72,7 +72,7 @@ summary .ic{width:18px;height:18px;color:var(--ink2);transition:transform .35s v
   <section>
     <h2 class="h">לפי שיטה, מול הבדיקה על העבר</h2>
     <div class="card list" id="methods"></div>
-    <p class="sub">הדולרים בבדיקה הם לסיכון של ‎$20 בעסקה. אצלך הם לפי הסיכון שהגדרת.</p>
+    <p class="sub">הדולרים בבדיקה הם לסיכון של ‎$20 בעסקה. אצלך הם לפי הסיכון שמוגדר עכשיו בהגדרות. "הגרלה" = אותן פקודות, באותו יום, במניה או במטבע שנבחרו בהגרלה.</p>
   </section>
   <section><h2 class="h">עסקאות פתוחות</h2><div class="card list" id="open"></div></section>
   <section><h2 class="h">עסקאות שנסגרו</h2><div class="card list" id="closed"></div></section>
@@ -82,9 +82,9 @@ summary .ic{width:18px;height:18px;color:var(--ink2);transition:transform .35s v
   <details class="card more" id="never" hidden><summary><span></span><svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary><p>תוכניות שבוטלו או הוחלפו לפני שהטריגר הופעל. לא היה במה להצליח או להיכשל.</p><div></div></details>
   <details class="card more" id="gone" hidden><summary><span></span><svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary><p>מחקת אותן כי לא נכנסת אליהן.</p><div></div></details>
   <details class="card more"><summary><span>איך מחשבים</span><svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary>
-    <p>הצלחה = נשאר רווח אחרי עמלות. עסקה שהגיעה ליעד קטן והעמלה אכלה את הרווח היא לא הצלחה. הכניסה נרשמת במחיר שבו האתר אמר "להיכנס", והיציאה ביעד שאושר או בסטופ. הסיכון בכל עסקה הוא זה שהיה בהגדרות שלך כשהיא אושרה.</p>
+    <p>הצלחה = נשאר רווח אחרי עמלות. עסקה שהגיעה ליעד קטן והעמלה אכלה את הרווח היא לא הצלחה. הכניסה נרשמת במחיר שבו האתר אמר "להיכנס", והיציאה ביעד שאושר או בסטופ. הסכום בדולרים מחושב כאן, בדפדפן שלך, לפי הסיכון שמוגדר עכשיו, כי הסכומים שלך לא נשמרים בקובץ הציבורי. רשמת מחירים וכמות בעצמך? אז הוא לפי מה שרשמת.</p>
     <p>"כדי לא להפסיד" הוא אחוז ההצלחה שבו הרווחים מכסים את ההפסדים. כשיעד הרווח כפול מהסיכון, מספיק להצליח בעסקה אחת מכל שלוש.</p>
-    <p>בעסקאות "ירידה חדה" במניות החישוב הוא בלי עמלה, כי הכלל תקף רק כשנשארו לך פעולות חינם. בשאר המניות העמלה נספרת לפי מה שהיה מסומן ב"נשארו לי פעולות בלי עמלה" כשהעסקה אושרה, אלא אם רשמת אחרת.</p>
+    <p>במניות העמלה נספרת לפי מה שהיה מסומן ב"נשארו לי פעולות בלי עמלה" כשהעסקה אושרה, אלא אם רשמת אחרת.</p>
     <p>מה שרשמת ומה שמחקת נשמר בדפדפן, ועובר מוצפן למכשיר השני אם הפעלת סנכרון. עסקה שנכנסת אליה והפסידה, אל תמחק: אחרת האחוז לא יהיה אמיתי.</p>
   </details>
 </main>
@@ -98,7 +98,7 @@ summary .ic{width:18px;height:18px;color:var(--ink2);transition:transform .35s v
   <a href="scorecard.html" aria-current="page"><svg class="ic on" aria-hidden="true"><use href="#i-score-on"/></svg>תוצאות</a>
 </nav>
 
-<script src="sync.js?v=20261222-7"></script>
+<script src="sync.js?v=20261225-8"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -120,8 +120,10 @@ function autoFee(kind, e, x, q) {   // both sides, by the fees in the chart page
   if (kind === 'crypto') return (e + x) * q * k.fee / 100;
   return ls('freeOrders', true) ? 0 : 2 * Math.max(k.cmin, k.cps * q);
 }
+// the public journal has only R (the result against the loss planned at the stop). The dollars are worked out here, by the risk in his settings
+const myRisk = kind => { const k = { acct: 1000, riskPct: 2, ...ls('risk', {}) }, c = kind === 'crypto'; return (c && k.cAcct || k.acct) * (c && k.cRiskPct || k.riskPct) / 100; };
 function real(j, F) {
-  const v = F[j.id]; if (!v) return j;
+  const v = F[j.id]; if (!v) return j.R == null || j.side !== 'bull' ? j : { ...j, pnl: j.R * myRisk(j.kind) };
   const o = { ...j, mine: true, entry: v.e, qty: v.q, exit: v.x ?? null, pnl: null, outcome: 'open', triggered: j.triggered || j.published };
   if (v.x != null) { o.pnl = (v.x - v.e) * v.q - v.fee; o.outcome = o.pnl > 0 ? 'win' : 'loss'; o.closed = v.at || j.closed; }
   return o;
@@ -173,12 +175,12 @@ function render() {
   $('nums').innerHTML = [[n ? Math.round(wins.length / n * 100) + '%' : '—', n ? `${wins.length} מתוך ${n} הצליחו` : 'הצליחו'], [n ? usd(total / n) : '—', 'ממוצע לעסקה'], [Math.ceil(need * 100) + '%', 'צריך להצליח כדי לא להפסיד']]
     .map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('few').hidden = n >= 30; $('few').querySelector('span').textContent = n ? `${n === 1 ? 'עסקה אחת היא' : `${n} עסקאות הן`} מעט מדי. עד בערך 30 עסקאות האחוז הוא בעיקר מזל, אז עוד אי אפשר ללמוד ממנו.` : 'האחוז יתחיל להגיד משהו אחרי בערך 30 עסקאות.';
-  const T = RULES.tested || {}, S = T.stock || {}, C = T.crypto || {}, D = T.dip || {}, past = t => `${t[1]}% הצליחו, ${usd(t[2])} לעסקה`;
+  const T = RULES.tested || {}, S = T.stock || {}, C = T.crypto || {}, D = T.dip || {}, L = RULES.random || {}, past = (t, r) => `${t[1]}% הצליחו, ${usd(t[2])} לעסקה` + (r ? ` (הגרלה: ${r[0]}%, ${usd(r[1])})` : '');
   const rate = a => { const c = closed.filter(a), w = c.filter(j => j.outcome === 'win').length; return c.length ? `${w} מתוך ${c.length} הצליחו, ${usd(sum(c, 'pnl') / c.length)} לעסקה` : 'עוד אין'; };
   const short = [...['15m', '1h', '4h'].map(k => S[k]), ...['15m', '1h', '4h'].map(k => C[k])].filter(Boolean).map(t => t[1]);
   list('methods', [
-    ['ירידה חדה במגמה חזקה ("עסקת היום")', j => j.setup === 'dip', D.stock ? past(D.stock) : '—'],
-    ['פריצה בנר יומי', j => j.setup !== 'dip' && j.tf === '1d', S['1d'] ? `מניות ${past(S['1d'])}` + (C['1d'] ? `. מטבעות ${past(C['1d'])}` : '') : '—'],
+    ['ירידה חדה במגמה חזקה ("עסקת היום")', j => j.setup === 'dip', D.stock ? past(D.stock, (L.dip || {}).stock) : '—'],
+    ['פריצה בנר יומי', j => j.setup !== 'dip' && j.tf === '1d', S['1d'] ? `מניות ${past(S['1d'], (L.stock || {})['1d'])}` + (C['1d'] ? `. מטבעות ${past(C['1d'], (L.crypto || {})['1d'])}` : '') + (RULES.only_tested_winners && L.stock ? '. לא טוב יותר מהגרלה, ולכן האתר לא מאשר אותן' : '') : '—'],
     ['פריצה בנר קצר (15 דק׳ עד 4 שעות)', j => j.setup !== 'dip' && j.tf !== '1d', short.length ? `${Math.min(...short)}% עד ${Math.max(...short)}% הצליחו, וכולן הפסידו בממוצע.${RULES.only_tested_winners ? ' האתר כבר לא מאשר אותן' : ''}` : '—'],
   ].map(([name, a, t]) => `<div class="item"><b>${name}</b><div class="two"><div><span>אצלך</span>${rate(a)}</div><div><span>בבדיקה על העבר</span>${t}</div></div></div>`));
   list('open', open.map(j => item(j, '<span class="res">פתוחה</span>', true)), 'אין עסקאות פתוחות כרגע.');

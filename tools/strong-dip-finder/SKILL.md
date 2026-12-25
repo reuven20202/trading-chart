@@ -14,7 +14,7 @@ python3 S/scripts/dip.py scan --free-left N      # N = commission-free actions h
 python3 S/scripts/dip.py check NVDA              # one symbol: which conditions pass, and the rule's own past on it
 python3 S/scripts/dip.py exit NVDA --bought 2026-12-14 --entry 132.4 --stop 118.2
 ```
-`scan` takes `--only stocks|coins`, `--symbols A,B`, `--account`, `--risk`, `--json`. Give `--account` and `--risk` from `rules.json` (`account`, `risk_usd`; coins: `crypto_account`, `crypto_risk_usd`), which follows his settings on the site. Without them it uses $1,000 and $20, the numbers of the test.
+`scan` takes `--only stocks|coins`, `--symbols A,B`, `--account`, `--risk`, `--json`. Give `--account` and `--risk` if he told you his amounts in this chat (they are private, so they are not in the repository). Without them it uses $1,000 and $20, the numbers of the test; the site and Telegram work out his real quantity.
 
 **When:** any time after the US close and before the next open (usually 23:05 to 16:30 Israel time). The script drops today's unfinished candle and rebuilds a candle that Yahoo publishes late; if it prints WARNING about a missing candle, say the result is a day old.
 
@@ -41,16 +41,17 @@ Limits that were part of the test: at most 3 open trades, 5 buys a month, no sto
 
 **An open trade:** run `exit` and answer with one word first: להחזיק or למכור, then why.
 
-**No free actions left** (`--free-left` under 2): say that with the $3 commission the rule's average is about zero, so it is better to wait for next month.
+**No free actions left** (`--free-left` under 2): it depends on his risk. The average is about 0.16 of the risk, and the $3 commission comes off it: at $20 a trade nothing is left, so it is better to wait for next month; from about $33 a trade it stays worth it (at $40: 63% success and about +$3 a trade in the test). The site and Telegram already decide this by his settings.
 
 ## What to say about the success rate
+- A random S&P 500 stock bought on the same days with the same orders also succeeded 66% of the time, but earned less than half (+$1.7 against +$3.7). So the percentage comes from the kind of orders, and the advantage of the rule is in the average. Say so if he compares percentages.
 - "בבדיקה על 22 שנה, 67% מהעסקאות הסתיימו ברווח" together with the average (+$3.6 at $20 risk) and how rare it is. Never the percentage alone, never as a promise.
 - It does not beat holding an index fund. If he asks about total profit, say it plainly (see references/evidence.md).
 - `check` shows the rule's past on one symbol. Under 30 trades means nothing by itself; don't pick symbols by it.
 - Track his own results from the first trade. Judge after 20 to 30, and until then treat it as practice on the demo account.
 
 ## If he wants to day trade a coin
-First tell him the tested numbers: breakouts on hourly BTC candles succeeded 46% of the time and lost $3.1 a trade after fees; on 15 minutes, 41%. The fee is the reason: on short candles it eats about 40% of the risk. Daily candles did better. Then help with what he decides.
+First tell him the tested numbers: breakouts on hourly BTC candles succeeded 46% of the time and lost $3.1 a trade after fees; on 15 minutes, 41%. The fee is the reason: on short candles it eats about 40% of the risk. Daily candles lost less, but were not better than a random coin. Then help with what he decides.
 
 ## Don't
 - Don't publish this as a regular bull scenario with chart-analyst: the site finds and follows these trades by itself.

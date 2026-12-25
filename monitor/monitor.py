@@ -3,26 +3,29 @@
 Watches the scenarios in analysis/*.json and sends Telegram alerts:
   👀 price is getting close to an entry trigger
   🟢 entry trigger fired (a candle CLOSED beyond the level on the scenario's timeframe)
-     ...unless breakouts on that candle size lost money in the test (rules.json: tested), the price already ran more than
-     FRESH_R x risk past it, the reward:risk after commissions is below RULES.min_reward_risk, the company reports within two weeks
+     ...unless breakouts on that candle size lost money in the test or did no better than a random stock (rules.json: tested, random; since
+     25 Dec 2026 that is all of them, so only the dip rule in dips.py is approved), the price already ran more than FRESH_R x risk past it, the reward:risk after commissions is below RULES.min_reward_risk, the company reports within two weeks
      (a long-term plan only gets a warning) or has reported since the analysis (monitor/events.py), or the US market is closed
      (🟡 "don't enter now"; 🟢 later, if the price is a good entry and the market is open)
   🎯 the plan's target was reached  /  ⛔ the stop was hit  (only for trades he was told to enter)
   🔴 bearish scenario fired (exit warning for something he holds; an approved trade keeps its own stop and target)
   ⚪ scenario cancelled before it triggered
+A plan is followed only while its analysis is the newest one and not too old (MAX_AGE_H, the same as on the site).
 
 Runs from .github/workflows/monitor.yml, started by a Cloudflare Worker (cloudflare/alerts-cron.js) every 15 minutes, and within
 a minute when an open plan reaches its stop, a target or a price that is good to enter again,
 with GitHub's own schedule as a slower backup. Runs never overlap (concurrency group) and always read the newest state.
 Shabbat / Yom Tov: alerts are queued and sent after havdalah; queued "enter now" alerts are re-checked against
 the live price first (⏸ if it's no longer a good entry), and heads-ups from Shabbat are dropped.
-Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Without them it only prints (dry run).
+Secrets: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID. Without them it only prints and saves nothing (dry run).
 State: monitor/state.json (committed back by the workflow when it changes). monitor/dips.py runs after this file and keeps
 its own trades there too, under "DIP|".
+Private: this repository and its logs are public. His amounts (monitor/settings.json), the quantities and the messages that wait are
+sealed with the bot's token (seal), the journal has only R, and the log shows only the first line of a message.
 Scores (monitor/journal.json): success = money left after commissions. "ok" marks the trades he was told to enter: they are
 held to the approved target ("tgt") or to the stop, because moving the stop or selling early did worse in the test.
 """
-import json, os, sys, time, glob, math, urllib.request, urllib.parse, datetime as dt
+import json, os, subprocess, sys, time, glob, math, urllib.request, urllib.parse, datetime as dt
 from zoneinfo import ZoneInfo
 import events
 
@@ -34,6 +37,7 @@ TF_SEC = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
 TF_HE = {"15m": "15 דקות", "1h": "שעה", "4h": "4 שעות", "1d": "יומי"}
 NY = ZoneInfo("America/New_York")
 NEAR_PCT = 0.6  # heads-up when within this % of the trigger
+MAX_AGE_H = {"15m": 24, "1h": 24, "4h": 120, "1d": 336}   # after this an analysis is too old to act on (the same list in app.js)
 EVENTS = {}     # {symbol: next report, headlines}, filled in main()
 
 
@@ -85,13 +89,25 @@ def stock_data(sym, tf):
     return closed, bars, float(price), reg.get("start", 0) <= NOW < reg.get("end", 0) and meta.get("regularMarketTime", 0) >= reg["start"]
 
 
-# ---------- sizing (rules.json: his settings on the site, written there by set_rules.py whenever he saves them) ----------
+# ---------- his amounts, unreadable to anyone without the bot's token ----------
+def _openssl(text, *how):
+    r = subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-a", "-A", "-pass", "env:TELEGRAM_BOT_TOKEN", *how], input=text.encode(), capture_output=True)
+    if r.returncode: raise ValueError("cannot seal or open: is TELEGRAM_BOT_TOKEN the one it was sealed with?")
+    return r.stdout.decode()
+
+def seal(x): return _openssl(json.dumps(x), "-salt")
+def unseal(text): return json.loads(_openssl(text, "-d"))
+
+
+# ---------- sizing (his settings on the site, written by set_rules.py whenever he saves them: rules.json, and his amounts in settings.json) ----------
 RULES = {"account": 1000, "risk_usd": 20, "stock_commission_per_share": 0.01, "stock_commission_min": 1.5, "free_orders": False, "crypto_fee_pct_per_side": 0.1,
          "max_consecutive_losses": 2, "pause_hours_after_streak": 24, "max_weekly_loss_usd": 60}
+MINE = True   # False: his amounts could not be read, so the ones above are used, and a message with a quantity says so
 try:
     RULES.update(json.load(open(os.path.join(ROOT, "rules.json"))))
-except Exception:
-    pass
+    RULES.update(unseal(json.load(open(os.path.join(ROOT, "monitor", "settings.json")))["sealed"]))
+except Exception as e:
+    MINE = False; print("his amounts could not be read:", e)
 
 MIN_RR = float(RULES.get("min_reward_risk", 2))
 TEST_RISK = RULES.get("tested_risk_usd", 20)   # the averages in rules.json: tested were measured with this risk, whatever his is now
@@ -118,15 +134,29 @@ def size(kind, E, S):
     while q > 0 and ((E - S) * q + 2 * stock_fee(q) > risk + 1e-9 or E * q + stock_fee(q) > account): q -= 1
     return max(0, q)
 
+def coin_qty(sym, q, price):
+    """The quantity Binance accepts: rounded down to the digits it allows, or 0 if the order is under its minimum. The same as coinQty in app.js."""
+    b = RULES.get("binance", {}); k = 10 ** b.get("decimals", {}).get(sym, 6); q = math.floor(q * k + 1e-9) / k
+    return q if q * price >= (1 if sym in b.get("min_usd_1", []) else b.get("min_usd", 5)) else 0
+
 def pnl(kind, q, E, X, free=None):
     if kind == "crypto":
         f = RULES["crypto_fee_pct_per_side"] / 100
         return (X - E) * q - (E + X) * q * f
     return (X - E) * q - 2 * stock_fee(q, free)
 
+def dip_average(kind, free):
+    """The dip rule's average a trade in the test, at his risk and after the commission he pays (inside the risk). The same as dipAverage in app.js."""
+    t = RULES.get("tested", {}).get("dip", {}).get(kind); risk = money(kind)[1]; fee = 0 if free or kind == "crypto" else 2 * RULES["stock_commission_min"]
+    return t[2] / TEST_RISK * (risk - fee) - fee if t else 0
+
+def dip_pays(kind, free):
+    """Is something worth having left after the commission: 5 cents on every dollar of risk."""
+    return dip_average(kind, free) >= .05 * money(kind)[1]
+
 def was_free(J):
-    """An approved trade keeps the commission it was approved with. The dip rule buys stocks only with the broker's free orders."""
-    return bool(J and (J.get("setup") == "dip" or J.get("free")))
+    """An approved trade keeps the commission it was approved with."""
+    return bool(J and J.get("free"))
 
 def tested(c):
     """What breakouts like this one did in the past: [trades, success %, average $, average $ with the paid commission], or None."""
@@ -136,10 +166,14 @@ def average(t):
     """The test's average that fits how he pays now: stocks also have one with the commission."""
     return t[3] if len(t) > 3 and not RULES["free_orders"] else t[2]
 
+def rival(c):
+    """[success %, average $] of a random stock or coin bought on the same day with the same orders, or None where that was not measured."""
+    return RULES.get("random", {}).get(c["kind"], {}).get(c["entry_tf"])
+
 def losing(c):
-    """This kind of breakout lost money in the test, so it is not approved."""
-    t = tested(c)
-    return bool(RULES.get("only_tested_winners") and t and average(t) <= 0)
+    """This kind of breakout lost money in the test, or did no better than a random stock, so it is not approved."""
+    t, r = tested(c), rival(c)
+    return bool(RULES.get("only_tested_winners") and t and (average(t) <= 0 or r and t[2] <= r[1]))
 
 def report_block(c):
     """Why the company's reports rule out an entry now, or "". A day trade only stays away from the day of the report, and a long-term plan only
@@ -245,7 +279,8 @@ def _own_shabbat(now):
         return now < sunset(loc.date()) + dt.timedelta(minutes=50)    # after havdalah
     return False
 
-QUEUE = []
+QUEUE = []    # messages that wait for the end of Shabbat
+UNSENT = []   # messages Telegram did not take: the next run sends them again
 
 
 # ---------- telegram ----------
@@ -253,22 +288,28 @@ def send(text, sid=None, typ="info"):
     """Send now, or queue it for after Shabbat / Yom Tov.
     typ: entry (long entry), near (heads-up), target, stop, exit_warn (bearish), cancel, info."""
     if is_shabbat():
-        print("SHABBAT, queued:\n" + text + "\n")
+        print("SHABBAT, queued:", text.split("\n")[0])
         QUEUE.append({"text": text, "sid": sid, "type": typ, "t": NOW})
         return
     _send(text)
 
 
-def _send(text):
+def _send(text, since=None):
+    """Send now. Telegram doesn't answer sometimes: three tries, and then the message waits in the state for the next run (since = when it was first tried)."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
-    print("ALERT:\n" + text + "\n")
-    if not tok or not chat or "--dry" in sys.argv:
-        return
-    data = urllib.parse.urlencode({"chat_id": chat, "text": text, "disable_web_page_preview": "true"}).encode()
-    try:
-        urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data), timeout=20)
-    except Exception as e:
-        print("telegram send failed:", type(e).__name__)
+    if not tok or not chat or "--dry" in sys.argv: return print("ALERT:\n" + text + "\n")
+    print("ALERT:", text.split("\n")[0])
+    late = f"📨 נשלח באיחור, מ-{dt.datetime.fromtimestamp(since, IL).strftime('%d/%m %H:%M')}:\n" if since else ""
+    data = urllib.parse.urlencode({"chat_id": chat, "text": late + text, "disable_web_page_preview": "true"}).encode()
+    for wait in () if UNSENT else (2, 5, 0):   # once one message failed, the rest of this run waits too
+        try: return urllib.request.urlopen(urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data=data), timeout=20)
+        except Exception as e: print("telegram send failed:", type(e).__name__); time.sleep(wait)
+    UNSENT.append({"text": text, "t": since or NOW})
+
+def send_again(unsent):
+    """What an earlier run could not send. After two days it is only history."""
+    for m in unsent:
+        if NOW - m["t"] < 2 * 86400: _send(m["text"], m["t"])
 
 
 def discipline_pause(journal):
@@ -287,7 +328,7 @@ def discipline_pause(journal):
             return f"{streak} הפסדים ברצף. הפסקה עד {until.astimezone(IL).strftime('%d/%m %H:%M')}"
     loc = dt.datetime.now(IL)
     week_start = (loc - dt.timedelta(days=(loc.weekday() + 1) % 7)).replace(hour=0, minute=0, second=0, microsecond=0)
-    wk = sum(j.get("pnl") or 0 for j in closed if dt.datetime.fromisoformat(j["closed"]) >= week_start)
+    wk = sum((j.get("R") or 0) * money(j["kind"])[1] for j in closed if dt.datetime.fromisoformat(j["closed"]) >= week_start)
     lim = float(RULES.get("max_weekly_loss_usd", 0) or 0)
     if lim and wk <= -lim:
         return f"הפסד שבועי של ${abs(wk):.0f} (המגבלה ${lim:.0f}). הפסקה עד יום ראשון"
@@ -308,7 +349,8 @@ def entry_check(st, price, is_open=True):
     if status == "done": return False, "היעדים כבר הושגו", None
     if status != "triggered": return False, "התרחיש כבר לא פעיל", None
     if losing(c):
-        t = tested(c)
+        t, r = tested(c), rival(c)
+        if r and t[2] <= r[1]: return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הן ללימוד בלבד: בבדיקה {t[1]}% מהן הצליחו, ו{'מטבע' if c['kind'] == 'crypto' else 'מניה'} בהגרלה באותו יום {r[0]}%", None
         return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הפסידו בבדיקה{' כשמשלמים עמלה' if average(t) != t[2] else ''}: {t[1]}% הצלחה, {usd(average(t))} לעסקה", None
     if report_block(c): return False, report_block(c), None
     if st.get("hit"): return False, f"היעד הראשון ({fmt(st['hit'][0])}) כבר הושג", None
@@ -409,6 +451,29 @@ DIPS = os.path.join(ROOT, "monitor", "dip.json")
 def jget(journal, jid):
     return next((j for j in journal if j["id"] == jid), None)
 
+def read():
+    """The saved state and journal, with what is sealed (quantities, messages that wait) back in its place."""
+    state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {}
+    journal = json.load(open(JOURNAL, encoding="utf-8")) if os.path.exists(JOURNAL) else []
+    box = state.pop("_sealed", None)
+    try: box = unseal(box) if box else {}
+    except ValueError as e: box = {}; print("the saved quantities could not be read:", e)
+    state.update({k: box[k] for k in ("_queue", "_unsent") if box.get(k)})
+    for sid, st in state.items():
+        if sid[0] == "_" or st.get("status") not in ("triggered", "order"): continue
+        if st["sc"]["side"] == "bull": st["qty"] = box.get("qty", {}).get(sid) or st.get("qty") or size(st["sc"]["kind"], st["sc"]["entry"], st["sc"]["stop"])
+        J = jget(journal, sid)
+        if J and "qty" in st: J["qty"] = st["qty"]
+    return state, journal
+
+def write(state, journal):
+    if not os.environ.get("TELEGRAM_BOT_TOKEN"): return print("dry run: nothing saved")
+    box = {k: state[k] for k in ("_queue", "_unsent") if state.get(k)} | {"qty": {k: st["qty"] for k, st in state.items() if k[0] != "_" and st.get("qty")}}
+    out = {k: {a: b for a, b in st.items() if a != "qty"} for k, st in state.items() if k[0] != "_"}
+    if any(box.values()): out["_sealed"] = seal(box)
+    json.dump(out, open(STATE, "w", encoding="utf-8"), indent=1, sort_keys=True)
+    json.dump([{a: b for a, b in j.items() if a not in ("qty", "pnl")} for j in journal], open(JOURNAL, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
 def iso(t):
     return dt.datetime.fromtimestamp(t, dt.timezone.utc).isoformat(timespec="minutes")
 
@@ -424,10 +489,10 @@ def score(J, X):
 
 # ---------- main ----------
 def main():
-    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    journal = json.load(open(JOURNAL, encoding="utf-8")) if os.path.exists(JOURNAL) else []
-    before = json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True)
-    queued = state.pop("_queue", [])
+    state, journal = read()
+    before = json.dumps([state, journal], sort_keys=True)
+    queued, unsent = state.pop("_queue", []), state.pop("_unsent", [])
+    if not is_shabbat(): send_again(unsent); unsent = []
     dips = {k: state.pop(k) for k in list(state) if k.startswith("DIP|")}   # monitor/dips.py follows these
     cache = {}
     analyses = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(ROOT, "analysis", "*.json"))) if not p.endswith("index.json")]
@@ -451,6 +516,7 @@ def main():
     for a in analyses:
         for i, sc in enumerate(a.get("scenarios", [])):
             if not sc.get("entry") or not sc.get("entry_op"): continue
+            if NOW - dt.datetime.fromisoformat(a["updated"]).timestamp() > MAX_AGE_H.get(sc.get("entry_tf", "4h"), 120) * 3600: continue   # too old to act on
             sid = f"{a['key']}|{a['updated']}|{i}"; live.add(sid)
             if sid not in state:
                 state[sid] = {"status": "waiting", "hit": [], "near": False, "sc": {
@@ -459,7 +525,7 @@ def main():
                     "entry": float(sc["entry"]), "entry_op": sc["entry_op"], "entry_tf": sc.get("entry_tf", "4h"),
                     "stop": float(sc.get("stop") or 0), "targets": [float(x) for x in sc.get("targets", [])]}}
 
-    # old analyses: waiting scenarios expire, open trades keep being followed
+    # old or replaced analyses: waiting scenarios expire, open trades keep being followed
     for sid in list(state):
         if sid in live: continue
         st = state[sid]
@@ -471,7 +537,7 @@ def main():
         del state[sid]
 
     pause = discipline_pause(journal)
-    if pause: print("losing streak over the approved trades:", pause)
+    if pause: print("losses over the approved trades: a break")
     for sid, st in state.items():
         if st["status"] in ("done", "stopped", "cancelled", "sold") or "sc" not in st: continue   # sold = before a company report, by dips.py
         c = st["sc"]; key, kind, tf = c["key"], c["kind"], c["entry_tf"]
@@ -555,7 +621,7 @@ def main():
                 st["status"] = "done"; score(J, tgt or P)
                 if not quiet: send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(tgt)} הושג" + (f" ({usd(pnl(kind, q, P, tgt, was_free(J)))})" if q else "") + f"\n{link}", sid, "target")
                 continue
-            if quiet and not is_shabbat():
+            if quiet and sid in live and not is_shabbat():   # a plan whose analysis was replaced or is too old is only scored
                 ok, _, lim = entry_check(st, price, is_open)
                 # the Worker watches this price every minute and starts a run when it is reached
                 if lim and not ok: st["limit"] = lim
@@ -585,10 +651,11 @@ def main():
         if sid not in live and state[sid].get("status") != "triggered": del state[sid]
     if queued or QUEUE:
         state["_queue"] = queued + QUEUE
+    if unsent or UNSENT:
+        state["_unsent"] = unsent + UNSENT
     state.update(dips)
-    if json.dumps(state, sort_keys=True) + json.dumps(journal, sort_keys=True) != before:
-        json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
-        json.dump(journal, open(JOURNAL, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    if json.dumps([state, journal], sort_keys=True) != before:
+        write(state, journal)
         print("state changed")
     events.save(EVENTS, follow)
 
