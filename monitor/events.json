@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "NOK": {
   "next": 1801143000,
@@ -212,33 +212,8 @@
   "last": null,
   "fund": false,
   "dates_at": 1798224337,
-  "news": [
-   {
-    "t": 1797951420,
-    "title": "OpenSync Customer Premises Equipment (CPE) Firmware Market Forecast to Grow from $1.95 Billion (2026) to $3.55 Billion by 2030, Profiling Plume, Nokia, Sagemcom & 19 Other Key Players",
-    "url": "https://finance.yahoo.com/technology/articles/opensync-customer-premises-equipment-cpe-145700784.html",
-    "src": "GlobeNewswire",
-    "tag": "תחזית",
-    "look": false
-   },
-   {
-    "t": 1797931093,
-    "title": "Nokia Defense Signs Procurement Deal With Finnish Border Guard for Connectivity, 5G Services",
-    "url": "https://finance.yahoo.com/technology/articles/nokia-defense-signs-procurement-deal-091813733.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1797924325,
-    "title": "ASTS Stock Gets Another Boost After Big Three Carrier Win As Nokia Pushes FCC To Approve 96-Satellite Broadband Plan",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/asts-stock-gets-another-boost-072525097.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798234240
+  "news": [],
+  "news_at": 1798238737
  },
  "NVDA": {
   "next": 1803502800,
@@ -256,23 +231,23 @@
     "look": false
    },
    {
-    "t": 1798232565,
-    "title": "Every S&P 500 Sector Is Up This Quarter Except Tech, and It’s Dragging the Whole Market Down",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/every-p-500-sector-quarter-210245442.html",
-    "src": "24/7 Wall St.",
-    "tag": "תוצאות",
+    "t": 1798237501,
+    "title": "Prediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-top-performing-magnificent-seven-222501989.html",
+    "src": "Motley Fool",
+    "tag": null,
     "look": false
    },
    {
-    "t": 1798230764,
-    "title": "The VIX Just Fell 59% in Five Weeks, the Biggest Five-Week Drop on Weekly Closes Since 1990",
-    "url": "https://finance.yahoo.com/markets/options/articles/vix-just-fell-59-five-203244476.html",
-    "src": "24/7 Wall St.",
+    "t": 1798237501,
+    "title": "If You Invest $300 a Month in the Vanguard Morningstar Growth ETF Starting in January 2027, Here's What History Says You Could Have in 25 Years",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/invest-300-month-vanguard-morningstar-222501983.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +281,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +315,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +349,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "SOL": {
   "news": [
@@ -403,7 +378,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +412,7 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  },
  "XRP": {
   "news": [
@@ -466,6 +441,6 @@
     "look": false
    }
   ],
-  "news_at": 1798234240
+  "news_at": 1798238737
  }
 }
