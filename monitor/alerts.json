@@ -1,6 +1,8 @@
 {
  "_note": "The price alerts he set on the site, closed. Written by monitor/set_alerts.py.",
- "ids": [],
- "sealed": "U2FsdGVkX1+QvMfMriRhzORAy22wWr/nUOI4DyLR86VaNMDJs9jK0StCi1cSaoFY",
- "worker": "BEIFEk37rTDKfgQD5e3Yz29pJO9q63fLwFyGdbrs1L3H-WC2zQyug2PR1A9WtM_ubGWjypi0eLif5elpkWhoo5U.nNkcg-rrE9gmci5B.RVwqSOtD0i6wx_hlC2ParIDO"
+ "ids": [
+  "f5b20067996fca55"
+ ],
+ "sealed": "U2FsdGVkX1+3nhGdfVz3zBqRno2bavbbH3UTWK8f4gLq9n+7Si8v7qkbUMYOu8p5cOX1+OaF2xaeRo3WrIQ9kAGSGlpuVNSKJq+VAwHKePeT9xr/YCjxqMzJ75Ka77qvMuI/63btM/461BPhxka9wCZNbQK78oX9Zx1jdlMegfw1aphF6ga5ENYKgwIcKaud",
+ "worker": "BAXTCviIaFMrJIqvPYkCx9JUy3W1ZfAh95DZa_s1dLTZD8iU7TMmRVp70tuFSSBX9x39WmMrNNpvW1seSh2-s2k.iitj3OB7Tuk44_e7.hzMriXxT3RfArr3qy6igmRn1tt6t5Axwwr1lwNIa0ajPe422wPvoIefly4U9WBvdnD4-CoE2TW4MsFj3LRB8x2Kskq3S7UXI3fjc0SwXZaGRHvEPX-pp6-4CeL5lrF4LpqMdmEt0CQHzp5L9ctcAlaxUo2Vxfn5clJy0"
 }
