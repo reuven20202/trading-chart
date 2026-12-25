@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798227120,
+    "title": "China Moves to Expand Bitcoin Mining Ban to Hardware Makers, Repair Firms",
+    "url": "https://www.cryptoprowl.com/releases/china-moves-to-expand-bitcoin-mining-ban-to-hardware-makers-repair-firms-8540?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798208100,
     "title": "Why Bitcoin’s Strongest Protection May Not Suit Someone With Only $50 of BTC",
@@ -97,17 +105,9 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798205873,
-    "title": "If you invested $1,000 in Bitcoin, gold last Christmas, here’s what it’s worth today",
-    "url": "https://www.thestreet.com/crypto/investing/if-you-invested-1000-in-bitcoin-gold-last-christmas-heres-what-its-worth-today?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "NVDA": {
   "next": 1803502800,
@@ -256,23 +256,23 @@
     "look": false
    },
    {
-    "t": 1798224541,
-    "title": "The 3 Best Stocks to Buy Before the New Year",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/3-best-stocks-buy-184901921.html",
+    "t": 1798229461,
+    "title": "Should You Buy Amazon Stock After U.S. Retailers' Fastest Holiday Sales Growth Since 2022?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-amazon-stock-u-retailers-201101770.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798223791,
-    "title": "Singapore Will Charge Megaspeed, Which Bought $4.8 Billion of Nvidia Chips. A Senator Wants Nvidia’s Tax Answers by Jan",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/singapore-charge-megaspeed-bought-4-183631863.html",
-    "src": "TIKR",
+    "t": 1798229385,
+    "title": "3 AI Chip Stocks to Watch After the $250 Billion Nvidia Demand Report",
+    "url": "https://finance.yahoo.com/technology/ai/articles/3-ai-chip-stocks-watch-200945838.html",
+    "src": "Simply Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798227038
+  "news_at": 1798230638
  }
 }
