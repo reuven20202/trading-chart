@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798172653,
+    "title": "What Happens to Bitcoin After a Long Dollar Index Streak Ends?",
+    "url": "https://beincrypto.com/dollar-index-streak-ends-bitcoin-history/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798158653,
     "title": "Bitcoin’s Worst Nightmare: Satoshi’s Return and a $52 Billion Paradox",
@@ -97,17 +105,9 @@
     "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798153200,
-    "title": "Analyst spots bullish Bitcoin signal after 2 months",
-    "url": "https://www.thestreet.com/crypto/markets/analyst-spots-bullish-bitcoin-signal-after-2-months?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798137039,
   "news": [
+   {
+    "t": 1798172525,
+    "title": "Softbank puts AI data center IPO plans on hold amid funding questions- Bloomberg",
+    "url": "https://finance.yahoo.com/technology/ai/articles/softbank-puts-ai-data-center-042205341.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798167753,
     "title": "Asian markets mixed as US-China trade truce offsets chip tensions",
@@ -262,17 +270,9 @@
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798163343,
-    "title": "‘I’ll Sign It’: Trump Says US Will ‘Guard’ Elite Chips, as China Vows ‘Resolute Countermeasures’ Against Export Control Bill",
-    "url": "https://finance.yahoo.com/technology/articles/ll-sign-trump-says-us-014903080.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798173037
+  "news_at": 1798176643
  }
 }
