@@ -1251,6 +1251,12 @@ function tested(kind, tf) {
   const paid = t.length > 3 && !$('pFree').checked, avg = paid ? t[3] : t[2], r = R.random && (R.random[kind] || {})[tf], study = !!r && t[2] <= r[1];
   return { n: t[0], win: t[1], avg, paid, risk: R.tested_risk_usd || 20, luck: r && r[0], study, no: !!R.only_tested_winners && (avg <= 0 || study) };
 }
+// how often this very plan succeeded in the past (publish.py writes it into the analysis): on the same symbol, and the same stop and target everywhere. The same as plan_success in monitor.py
+function ownPast(sc) {
+  const p = sc.past, coin = state.sym.kind === 'crypto'; if (!p) return {};
+  return { nums: [[`הצלחה ב-\u2060${state.sym.key}`, p.n ? (coin || $('pFree').checked ? p.win : p.win_paid) + '%' : 'אין נתון'], ['פעמים דומות', String(p.n)], ...(p.all ? [[coin ? 'הצלחה ב-14 מטבעות' : 'הצלחה בכל המניות', p.all + '%']] : [])],
+    note: `אחוזי ההצלחה הם של התוכנית הזו: סטופ ${fmt(p.stop)}, יעד ${fmt(p.target)}.` + (!p.all ? '' : coin ? ' על המספר של 14 המטבעות אפשר לסמוך יותר: הוא מבוסס על הרבה יותר עסקאות.' : ' על המספר של כל המניות אפשר לסמוך יותר: בבדיקה, מניה עם עבר טוב לא הצליחה יותר בעסקה הבאה.') };
+}
 // the average of the dip rule in the test, at his risk and after the commission he pays (inside the risk). The same as dip_average and dip_pays in monitor.py
 function dipAverage(kind, free) {
   const R = TRACK.rules, t = R && R.tested && R.tested.dip && R.tested.dip[kind]; if (!t) return null;
@@ -1445,10 +1451,10 @@ function decide() {
   if (st && st.status === 'stopped') return { c: 'no', t: 'לא להיכנס', why: `התוכנית נגמרה: המחיר ירד לסטופ (${fmt(sc.stop)}).`, next: again };
   if (st && st.status === 'sold') return { c: 'no', t: 'לא להיכנס', why: 'התוכנית נגמרה: העסקה נמכרה לפני הדוח הכספי.', next: 'חכה ליום שאחרי הדוח, ואז הרץ ניתוח חדש.' };
   if (st && st.status === 'hit') return { c: 'no', t: 'לא להיכנס', why: 'איחרת: המחיר כבר הגיע ליעד הראשון.', next: again };
-  if (past && past.no && past.study) return { c: 'no', t: 'לא להיכנס, ללימוד בלבד', short: 'אור ירוק ניתן רק ל"עסקת היום"', why: `פריצות ב${bar} לא היו טובות יותר מהגרלה: ${past.win}% מהן הצליחו בבדיקה, ו${state.sym.kind === 'crypto' ? 'מטבע שנבחר' : 'מניה שנבחרה'} בהגרלה באותו יום ${past.luck}%.`,
-    next: 'השתמש בניתוח כדי ללמוד רמות ומגמות. לקנייה, בדוק את "עסקת היום".' };
-  if (past && past.no) return { c: 'no', t: 'לא להיכנס', why: `פריצות ב${bar} הפסידו בבדיקה${past.paid ? ' כשמשלמים עמלה' : ''}: ${past.win}% הצליחו, ${usd(past.avg)} לעסקה (${past.n.toLocaleString('en-US')} עסקאות).`,
-    next: 'השתמש בניתוח כדי ללמוד רמות ומגמות. לקנייה, בדוק את "עסקת היום".' };
+  const study = 'השתמש בניתוח כדי ללמוד. אור ירוק לקנייה ניתן רק ב"עסקת היום". נכנס בכל זאת? שים סטופ ויעד מיד, כי לא תגיע הודעה כשהמחיר מגיע אליהם.', one = state.sym.kind === 'crypto' ? 'מטבע שנבחר' : 'מניה שנבחרה';
+  if (past && past.no && past.study) return { c: 'no', t: 'לא להיכנס, ללימוד בלבד', short: 'אור ירוק ניתן רק ל"עסקת היום"', next: study, ...ownPast(sc),
+    why: sc.past && sc.past.all ? `פריצות ב${bar} לא הצליחו בבדיקה יותר מ${one} בהגרלה באותו יום.` : `פריצות ב${bar} לא היו טובות יותר מהגרלה: ${past.win}% מהן הצליחו בבדיקה, ו${one} בהגרלה באותו יום ${past.luck}%.` };
+  if (past && past.no) return { c: 'no', t: 'לא להיכנס', why: `פריצות ב${bar} הפסידו בבדיקה${past.paid ? ' כשמשלמים עמלה' : ''}: ${past.win}% הצליחו, ${usd(past.avg)} לעסקה (${past.n.toLocaleString('en-US')} עסקאות).`, next: study, ...ownPast(sc) };
   if (state.sym.kind === 'stock' && !EV.d) return { c: 'na', t: 'בודק…', why: 'בודק אם יש דוח כספי בקרוב.' };   // never green before this is known
   // the company's reports, like report_block in monitor.py: none since the analysis and none soon. A day trade only stays away from the day itself, a long-term plan only gets a warning
   const ev = state.sym.kind === 'stock' && EV.d && EV.d[state.sym.key], rd = daysToReport(ev), lim = { day: 0, long: -1 }[styleOf(a)] ?? (TRACK.rules || {}).report_days_swing ?? 14;
@@ -1527,6 +1533,7 @@ function renderDecision() {
     if (d.next) { const n = add(more, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(d.next); }
     if (d.order) { const p = add(more, 'p', 'dNext'); add(p, 'b', '', 'הפקודות בבלינק: '); p.append(d.order.t); stepList(more, d.order.steps); }
     if (d.nums) numGrid(more, d.nums);
+    if (d.note) add(more, 'p', 'dSmall', d.note);
     if (d.checks) { const ul = add(more, 'ul', 'dChecks'); d.checks.forEach(([ok, t]) => { const li = add(ul, 'li', ok ? 'y' : 'n'); add(li, 'span').append(icon(ok ? 'check' : 'clock')); add(li, 'div', '', t); }); }
     if (d.past) add(more, 'p', 'dSmall', `מה קרה בעבר לעסקאות כאלה: ${d.past.win}% הצליחו, ${usd(d.past.avg)} לעסקה${d.past.paid ? ' אחרי עמלה' : state.sym.kind === 'stock' ? ' בלי עמלה' : ' אחרי עמלה'} (${d.past.n.toLocaleString('en-US')} עסקאות, בסיכון של \u200e$${d.past.risk}).`);
     add(more, 'p', 'dSmall', 'התשובה בודקת את התנאים והכללים שלך. היא לא מבטיחה רווח, וההחלטה שלך.');

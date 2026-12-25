@@ -43,7 +43,8 @@ the first at least as far as the stop).
 Bull = long plan; bear = exit warning for longs. `min_reward_risk` and the commissions are in rules.json. His amounts are private: they are not in
 this repository, which is public, so **never write his account, risk, quantities or dollars into a file, a commit message or a log.** In the text give
 the plan itself: the risk per share and the reward:risk to each target before commissions. A dollar average from the backtest is for a risk of $20 and
-always says so ("‎+$1.97 לעסקה בסיכון של $20"), and it is the one of the target with a reward of 2 or more for each dollar of risk.
+always says so ("‎+$1.97 לעסקה בסיכון של $20"), and it is the one of the target with a reward of 2 or more for each dollar of risk. publish.py writes the success rate of the bull plan into the analysis
+by itself, for the site's card and the Telegram message (if it prints a WARNING that it is missing, publish again).
 Set "style" in the text JSON to swing, day or long (it decides what a coming company report does to the plan), and put it in Hebrew at the
 start of the headline (סווינג / מסחר יומי / טווח ארוך); then the first sentence is the bottom line in up to 15 plain words. Never say a price will go up or down; give bias,
 triggers, invalidation and honest historical odds (near 50% = no edge). Not investment advice.
@@ -55,7 +56,7 @@ message that the task's settings must allow pushing to main, and include the hea
 
 ## Tell him
 One short Hebrew message (he reads on his phone): symbol, style and depth, bias, bull trigger / stop / first target,
-that the plan is for learning (what the site approves is "עסקת היום"), the plan backtest success % with the average in dollars after commissions for a risk of $20, any earnings date inside the holding time, the bear
+that the plan is for learning (what the site approves is "עסקת היום"), the plan backtest success % on this symbol with the average in dollars after commissions for a risk of $20, and the success of the same plan everywhere (`same_plan_everywhere_pct`, the better guess), any earnings date inside the holding time, the bear
 trigger, and https://reuven20202.github.io/trading-chart/#<KEY>. Say which data source failed, if any.
 
 Never place any order or touch any account other than this repository.

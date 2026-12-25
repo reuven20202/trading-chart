@@ -89,7 +89,15 @@
    "entry": 396,
    "entry_op": "above",
    "entry_tf": "1d",
-   "stop": 384.5
+   "stop": 384.5,
+   "past": {
+    "stop": 384.5,
+    "target": 431.7,
+    "n": 47,
+    "win": 36,
+    "win_paid": 36,
+    "all": 26
+   }
   },
   {
    "side": "bear",

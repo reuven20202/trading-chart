@@ -16,8 +16,11 @@ Publish an analysis to Reuven's chart site (GitHub repo reuven20202/trading-char
     "drop_levels": [prices to remove]                                                            (optional)
   }
 Writes analysis/<KEY>.json and updates analysis/index.json. With --push it commits and pushes.
+It also runs plan_backtest.py on the bull plan and writes the result into the scenario ("past"): the site's card and the Telegram message show it.
 """
-import argparse, json, os, subprocess, datetime as dt
+import argparse, json, os, subprocess, sys, datetime as dt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import plan_backtest as B
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--summary", required=True)
@@ -46,6 +49,10 @@ out = {
     "levels": levels, "trendlines": trend, "markers": T.get("markers", []),
     "scenarios": T.get("scenarios", []), "sections": T.get("sections", []),
 }
+for sc in out["scenarios"]:
+    if sc.get("side") != "bull" or not (sc.get("entry") and sc.get("stop") and sc.get("targets")): continue
+    try: sc["past"] = B.plan_past(S["symbol"], sc); print("success of the bull plan in the past:", sc["past"])
+    except (Exception, SystemExit) as e: print("WARNING: the success rate of the bull plan is missing, so he will not see it. Publish again.", type(e).__name__, e)
 d = os.path.join(a.repo, "analysis"); os.makedirs(d, exist_ok=True)
 with open(os.path.join(d, key + ".json"), "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)

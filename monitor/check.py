@@ -180,6 +180,15 @@ def start(*plans):
 FEED["TSLA"] = T; daily = ("TSLA", "stock", "1d", 102, 97, [106, 122])
 M.RULES["random"] = RIVALS; start((*daily, "2026-11-09T09:00:00+00:00")); m = walk("2026-11-09T09:30", "2026-11-11T16:00", M.main)
 assert [x[0] for x in m] == ["🟡"] and "ללימוד בלבד: בבדיקה 39% מהן הצליחו, ומניה בהגרלה באותו יום 40%" in SENT[0] and J()[-1]["ok"] is False, SENT
+assert "אחוז ההצלחה" not in SENT[0] and "נכנס בכל זאת? שים סטופ ויעד מיד" in SENT[0], SENT
+# he may enter anyway, so the message has the success of this very plan, also when it is written into an analysis that is already followed
+def measured(past): f = f"{tmp}/analysis/TSLA.json"; x = json.load(open(f)); x["scenarios"][0]["past"] = past; json.dump(x, open(f, "w"))
+OWN_PAST = {"stop": 97, "target": 122, "n": 32, "win": 25, "win_paid": 22, "all": 35}
+for past, change, yes, no in ((OWN_PAST, {}, ["לא הצליחו יותר ממניה שנבחרה בהגרלה", "(סטופ 97.00, יעד 122.00)", "• ב-TSLA: 25%, מתוך 32 פעמים", "S&P 500: 35%", "נכנס בכל זאת"], ["39%"]), (OWN_PAST, {"free_orders": False}, ["• ב-TSLA: 22%"], ["25%"]),
+        ({"stop": 97, "target": 122, "n": 0, "all": 35}, {}, ["עוד לא היה מקרה דומה", "35%"], ["None"]), ({"stop": 97, "target": 122, "n": 12, "win": 58, "win_paid": 50}, {}, ["• ב-TSLA: 58%, מתוך 12", "39% מהן הצליחו"], ["S&P"])):
+    start((*daily, "2026-11-09T09:00:00+00:00")); M.RULES.update(change); walk("2026-11-09T09:30", "2026-11-09T09:45", M.main); measured(past); m = walk("2026-11-09T10:00", "2026-11-11T16:00", M.main)
+    assert [x[0] for x in m] == ["🟡"] and all(w in SENT[0] for w in yes) and not any(w in SENT[0] for w in no), (past, SENT); M.RULES.update(OWN)
+assert "• ב-BTC: 45%" in M.plan_success({"key": "BTC", "kind": "crypto", "past": {"stop": 1, "target": 2, "n": 29, "win": 45, "all": 32}}) and "14 מטבעות: 32%" in M.plan_success({"key": "BTC", "kind": "crypto", "past": {"stop": 1, "target": 2, "n": 29, "win": 45, "all": 32}})
 assert M.losing({"kind": "crypto", "entry_tf": "1d"}); M.RULES["random"] = {}
 
 # 2b. a plan is over when its analysis is too old, the same as on the site, or when a newer one replaced it. It is only scored from then on

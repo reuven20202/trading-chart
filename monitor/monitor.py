@@ -349,8 +349,9 @@ def entry_check(st, price, is_open=True):
     if status == "done": return False, "היעדים כבר הושגו", None
     if status != "triggered": return False, "התרחיש כבר לא פעיל", None
     if losing(c):
-        t, r = tested(c), rival(c)
-        if r and t[2] <= r[1]: return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הן ללימוד בלבד: בבדיקה {t[1]}% מהן הצליחו, ו{'מטבע' if c['kind'] == 'crypto' else 'מניה'} בהגרלה באותו יום {r[0]}%", None
+        t, r, one = tested(c), rival(c), "מטבע" if c["kind"] == "crypto" else "מניה"
+        if r and t[2] <= r[1]: return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הן ללימוד בלבד: בבדיקה " + (f"הן לא הצליחו יותר מ{one} שנבחר{'' if one == 'מטבע' else 'ה'} בהגרלה"
+                                       if (c.get("past") or {}).get("all") else f"{t[1]}% מהן הצליחו, ו{one} בהגרלה באותו יום {r[0]}%"), None   # with its own numbers (plan_success) these would only confuse
         return False, f"פריצות בנר {TF_HE.get(c['entry_tf'], c['entry_tf'])} הפסידו בבדיקה{' כשמשלמים עמלה' if average(t) != t[2] else ''}: {t[1]}% הצלחה, {usd(average(t))} לעסקה", None
     if report_block(c): return False, report_block(c), None
     if st.get("hit"): return False, f"היעד הראשון ({fmt(st['hit'][0])}) כבר הושג", None
@@ -404,6 +405,18 @@ def later(why, lim, stop):
     if not lim: return ""
     if why == CLOSED: return f"\nכשהמסחר ייפתח אבדוק שוב, ואם המחיר לא יהיה מעל {fmt(lim)} תקבל כאן הודעה להיכנס"
     return f"\nכניסה רק אם המחיר יחזור עד {fmt(lim)}, סטופ {fmt(stop)}"
+
+
+def plan_success(c):
+    """How often this very plan succeeded in the past (publish.py writes it into the analysis): on the same symbol, and the same stop and target
+    everywhere. He asked to see it next to "don't enter", because he may decide to enter. The same as ownPast in app.js."""
+    p, stock = c.get("past"), c["kind"] == "stock"
+    if not p: return ""
+    win = p.get("win" if not stock or RULES["free_orders"] else "win_paid")
+    text = f"\n📊 אחוז ההצלחה של הניתוח שלך (סטופ {fmt(p['stop'])}, יעד {fmt(p['target'])}):\n• ב-{c['key']}: " + (f"{win}%, מתוך {p['n']} פעמים דומות" if p["n"] else "עוד לא היה מקרה דומה")
+    if p.get("all"): text += f"\n• {'אותה תוכנית בכל מניות S&P 500' if stock else 'אותה תוכנית ב-14 מטבעות'}: {p['all']}%. על המספר הזה אפשר לסמוך יותר: " + (
+        "בבדיקה, מניה עם עבר טוב לא הצליחה יותר בעסקה הבאה" if stock else "הוא מבוסס על הרבה יותר עסקאות")
+    return text
 
 
 def data_for(c, cache):
@@ -524,6 +537,7 @@ def main():
                     "published": a["updated"], "side": sc.get("side", "bull"), "title": sc.get("title", ""), "style": style_of(a),
                     "entry": float(sc["entry"]), "entry_op": sc["entry_op"], "entry_tf": sc.get("entry_tf", "4h"),
                     "stop": float(sc.get("stop") or 0), "targets": [float(x) for x in sc.get("targets", [])]}}
+            state[sid]["sc"]["past"] = sc.get("past")
 
     # old or replaced analyses: waiting scenarios expire, open trades keep being followed
     for sid in list(state):
@@ -573,7 +587,8 @@ def main():
                     st["stale"] = True
                     if mute and is_shabbat(): continue   # "don't enter" from yesterday helps nobody
                     head = "🔔 {}: הקנייה אושרה, מחכים לפתיחת המסחר" if why == CLOSED else "🟡 {}: הטריגר הופעל, אבל לא להיכנס" + ("" if mute else " עכשיו")
-                    send(f"{head.format(key)}\nנר {tfl} נסגר ב-{fmt(P)}\n{why}{later(why, lim, S)}\n{link}")
+                    send(f"{head.format(key)}\nנר {tfl} נסגר ב-{fmt(P)}\n{why}{later(why, lim, S)}{plan_success(c)}"
+                         + ("\nנכנס בכל זאת? שים סטופ ויעד מיד, כי על תוכנית שלא אושרה לא תגיע הודעה כשהמחיר מגיע אליהם" if mute else "") + f"\n{link}")
                 elif bull:
                     fresh_news(c)
                     text = entry_text(st, price, lim, f"🟢 {key}: להיכנס עכשיו")
