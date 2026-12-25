@@ -3,157 +3,189 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#050506">
 <script>/* theme before first paint: dark (default), light, or auto = follow the phone */
-(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('theme'))||'dark'}catch(e){}if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');if(t==='light')document.querySelector('meta[name=theme-color]').setAttribute('content','#f3f5f9')})();</script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('theme'))||'dark'}catch(e){}if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');if(t==='light')document.querySelector('meta[name=theme-color]').setAttribute('content','#edf0f4')})();</script>
 <title>הגרף של ראובן</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261224-2">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261225-1">
 </head>
-<body data-tab="chart">
-<!-- icons: one line set (Lucide, ISC license), self-hosted so nothing extra loads -->
+<body data-tab="chart" data-tone="na">
+<!-- icons: one light set (Phosphor, MIT license), self-hosted so nothing extra loads -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-score" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
-  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></symbol>
-  <symbol id="i-candles" viewBox="0 0 24 24"><path d="M9 5v4"/><rect width="4" height="6" x="7" y="9" rx="1"/><path d="M9 15v2"/><path d="M17 3v2"/><rect width="4" height="8" x="15" y="5" rx="1"/><path d="M17 13v3"/><path d="M3 3v18h18"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
-  <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
-  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
-  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
-  <symbol id="i-next" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-search" viewBox="0 0 256 256"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 256 256"><path d="M40,86H74.6a30,30,0,0,0,58.8,0H216a6,6,0,0,0,0-12H133.4a30,30,0,0,0-58.8,0H40a6,6,0,0,0,0,12Zm64-24A18,18,0,1,1,86,80,18,18,0,0,1,104,62ZM216,170H197.4a30,30,0,0,0-58.8,0H40a6,6,0,0,0,0,12h98.6a30,30,0,0,0,58.8,0H216a6,6,0,0,0,0-12Zm-48,24a18,18,0,1,1,18-18A18,18,0,0,1,168,194Z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 256 256"><path d="M237.28,97.87A14.18,14.18,0,0,0,224.76,88l-60.25-4.87-23.22-56.2a14.37,14.37,0,0,0-26.58,0L91.49,83.11,31.24,88a14.18,14.18,0,0,0-12.52,9.89A14.43,14.43,0,0,0,23,113.32L69,152.93l-14,59.25a14.4,14.4,0,0,0,5.59,15,14.1,14.1,0,0,0,15.91.6L128,196.12l51.58,31.71a14.1,14.1,0,0,0,15.91-.6,14.4,14.4,0,0,0,5.59-15l-14-59.25L233,113.32A14.43,14.43,0,0,0,237.28,97.87Zm-12.14,6.37-48.69,42a6,6,0,0,0-1.92,5.92l14.88,62.79a2.35,2.35,0,0,1-.95,2.57,2.24,2.24,0,0,1-2.6.1L131.14,184a6,6,0,0,0-6.28,0L70.14,217.61a2.24,2.24,0,0,1-2.6-.1,2.35,2.35,0,0,1-1-2.57l14.88-62.79a6,6,0,0,0-1.92-5.92l-48.69-42a2.37,2.37,0,0,1-.73-2.65,2.28,2.28,0,0,1,2.07-1.65l63.92-5.16a6,6,0,0,0,5.06-3.69l24.63-59.6a2.35,2.35,0,0,1,4.38,0l24.63,59.6a6,6,0,0,0,5.06,3.69l63.92,5.16a2.28,2.28,0,0,1,2.07,1.65A2.37,2.37,0,0,1,225.14,104.24Z"/></symbol>
+  <symbol id="i-star-on" viewBox="0 0 256 256"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 256 256"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 256 256"><path d="M13,109.21l112,64a6,6,0,0,0,6,0l112-64a6,6,0,0,0,0-10.42l-112-64a6,6,0,0,0-6,0l-112,64a6,6,0,0,0,0,10.42Zm115-62.3L227.91,104,128,161.09,28.09,104ZM245.21,141a6,6,0,0,1-2.23,8.19l-112,64a6,6,0,0,1-6,0l-112-64a6,6,0,0,1,6-10.42l109,62.3,109-62.3A6,6,0,0,1,245.21,141Z"/></symbol>
+  <symbol id="i-candles" viewBox="0 0 256 256"><path d="M230,208a6,6,0,0,1-6,6H32a6,6,0,0,1-6-6V48a6,6,0,0,1,12,0V161.52l53.76-53.76a6,6,0,0,1,8.48,0L128,135.51,185.52,78H160a6,6,0,0,1,0-12h40a6,6,0,0,1,6,6v40a6,6,0,0,1-12,0V86.48l-61.76,61.76a6,6,0,0,1-8.48,0L96,120.49l-58,58V202H224A6,6,0,0,1,230,208Z"/></symbol>
+  <symbol id="i-candles-on" viewBox="0 0 256 256"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM200,192H56a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v76.69l34.34-34.35a8,8,0,0,1,11.32,0L128,132.69,172.69,88H144a8,8,0,0,1,0-16h48a8,8,0,0,1,8,8v48a8,8,0,0,1-16,0V99.31l-50.34,50.35a8,8,0,0,1-11.32,0L104,131.31l-40,40V176H200a8,8,0,0,1,0,16Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 256 256"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></symbol>
+  <symbol id="i-doc-on" viewBox="0 0 256 256"><path d="M208,144a15.78,15.78,0,0,1-10.42,14.94L146,178l-19,51.62a15.92,15.92,0,0,1-29.88,0L78,178l-51.62-19a15.92,15.92,0,0,1,0-29.88L78,110l19-51.62a15.92,15.92,0,0,1,29.88,0L146,110l51.62,19A15.78,15.78,0,0,1,208,144ZM152,48h16V64a8,8,0,0,0,16,0V48h16a8,8,0,0,0,0-16H184V16a8,8,0,0,0-16,0V32H152a8,8,0,0,0,0,16Zm88,32h-8V72a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0V96h8a8,8,0,0,0,0-16Z"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm6,191.8V184a6,6,0,0,0-12,0v33.8A90.15,90.15,0,0,1,38.2,134H72a6,6,0,0,0,0-12H38.2A90.15,90.15,0,0,1,122,38.2V72a6,6,0,0,0,12,0V38.2A90.15,90.15,0,0,1,217.8,122H184a6,6,0,0,0,0,12h33.8A90.15,90.15,0,0,1,134,217.8Z"/></symbol>
+  <symbol id="i-calc-on" viewBox="0 0 256 256"><path d="M176,136h23.54A72.11,72.11,0,0,1,136,199.54V176a8,8,0,0,0-16,0v23.54A72.11,72.11,0,0,1,56.46,136H80a8,8,0,0,0,0-16H56.46A72.11,72.11,0,0,1,120,56.46V80a8,8,0,0,0,16,0V56.46A72.11,72.11,0,0,1,199.54,120H176a8,8,0,0,0,0,16Zm56-8A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 256 256"><path d="M213.84,118.63a6,6,0,0,0-3.73-4.25L150.88,92.17l15-75a6,6,0,0,0-10.27-5.27l-112,120a6,6,0,0,0,2.28,9.71l59.23,22.21-15,75a6,6,0,0,0,3.14,6.52A6.07,6.07,0,0,0,96,246a6,6,0,0,0,4.39-1.91l112-120A6,6,0,0,0,213.84,118.63ZM106,220.46l11.85-59.28a6,6,0,0,0-3.77-6.8l-55.6-20.85,91.46-98L138.12,94.82a6,6,0,0,0,3.77,6.8l55.6,20.85Z"/></symbol>
+  <symbol id="i-target-on" viewBox="0 0 256 256"><path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></symbol>
+  <symbol id="i-score" viewBox="0 0 256 256"><path d="M232,66H206V48a6,6,0,0,0-6-6H56a6,6,0,0,0-6,6V66H24A14,14,0,0,0,10,80V96a38,38,0,0,0,38,38h5.14A78,78,0,0,0,122,189.75V218H96a6,6,0,0,0,0,12h64a6,6,0,0,0,0-12H134V189.75c32.44-2.52,59.43-25.3,68.62-55.75H208a38,38,0,0,0,38-38V80A14,14,0,0,0,232,66ZM48,122A26,26,0,0,1,22,96V80a2,2,0,0,1,2-2H50v34a80.87,80.87,0,0,0,.65,10Zm146-10.9c0,36.62-29.38,66.63-65.5,66.9A66,66,0,0,1,62,112V54H194ZM234,96a26,26,0,0,1-26,26h-2.77a78.45,78.45,0,0,0,.77-10.9V78h26a2,2,0,0,1,2,2Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 256 256"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 256 256"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 256 256"><path d="M198,75.64V40a14,14,0,0,0-14-14H72A14,14,0,0,0,58,40V76a14.06,14.06,0,0,0,5.6,11.2L118,128,63.6,168.8A14.06,14.06,0,0,0,58,180v36a14,14,0,0,0,14,14H184a14,14,0,0,0,14-14V180.36a14.08,14.08,0,0,0-5.56-11.17L138,128l54.49-41.19A14.08,14.08,0,0,0,198,75.64ZM70,40a2,2,0,0,1,2-2H184a2,2,0,0,1,2,2V75.64a2,2,0,0,1-.79,1.6L178.9,82H76.67L70.8,77.6A2,2,0,0,1,70,76Zm58,80.49L92.67,94H163Zm58,59.87V216a2,2,0,0,1-2,2H72a2,2,0,0,1-2-2V180a2,2,0,0,1,.8-1.6L122,140v28a6,6,0,0,0,12,0V140.06l51.21,38.7A2,2,0,0,1,186,180.36Z"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 256 256"><path d="M222,48V96a6,6,0,0,1-6,6H168a6,6,0,0,1,0-12h33.52L183.47,72a81.51,81.51,0,0,0-57.53-24h-.46A81.5,81.5,0,0,0,68.19,71.28a6,6,0,1,1-8.38-8.58,93.38,93.38,0,0,1,65.67-26.76H126a93.45,93.45,0,0,1,66,27.53l18,18V48a6,6,0,0,1,12,0ZM187.81,184.72a81.5,81.5,0,0,1-57.29,23.34h-.46a81.51,81.51,0,0,1-57.53-24L54.48,166H88a6,6,0,0,0,0-12H40a6,6,0,0,0-6,6v48a6,6,0,0,0,12,0V174.48l18,18.05a93.45,93.45,0,0,0,66,27.53h.52a93.38,93.38,0,0,0,65.67-26.76,6,6,0,1,0-8.38-8.58Z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 256 256"><path d="M235.07,189.09,147.61,37.22h0a22.75,22.75,0,0,0-39.22,0L20.93,189.09a21.53,21.53,0,0,0,0,21.72A22.35,22.35,0,0,0,40.55,222h174.9a22.35,22.35,0,0,0,19.6-11.19A21.53,21.53,0,0,0,235.07,189.09ZM224.66,204.8a10.46,10.46,0,0,1-9.21,5.2H40.55a10.46,10.46,0,0,1-9.21-5.2,9.51,9.51,0,0,1,0-9.72L118.79,43.21a10.75,10.75,0,0,1,18.42,0l87.46,151.87A9.51,9.51,0,0,1,224.66,204.8ZM122,144V104a6,6,0,0,1,12,0v40a6,6,0,0,1-12,0Zm16,36a10,10,0,1,1-10-10A10,10,0,0,1,138,180Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 256 256"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 256 256"><path d="M200,88V192a8,8,0,0,1-8,8H88a8,8,0,0,1,0-16h84.69L58.34,69.66A8,8,0,0,1,69.66,58.34L184,172.69V88a8,8,0,0,1,16,0Z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+  <symbol id="i-close" viewBox="0 0 256 256"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 256 256"><path d="M216,50H174V40a22,22,0,0,0-22-22H104A22,22,0,0,0,82,40V50H40a6,6,0,0,0,0,12H50V208a14,14,0,0,0,14,14H192a14,14,0,0,0,14-14V62h10a6,6,0,0,0,0-12ZM94,40a10,10,0,0,1,10-10h48a10,10,0,0,1,10,10V50H94ZM194,208a2,2,0,0,1-2,2H64a2,2,0,0,1-2-2V62H194ZM110,104v64a6,6,0,0,1-12,0V104a6,6,0,0,1,12,0Zm48,0v64a6,6,0,0,1-12,0V104a6,6,0,0,1,12,0Z"/></symbol>
 </svg>
+<div class="glow" aria-hidden="true"></div>
+<i id="topMark" aria-hidden="true"></i>
+
 <header class="top" id="top">
-  <div class="quote">
-    <div class="qMain"><b id="symTitle">—</b><span id="lastPrice" class="price">—</span><span id="chg" class="chg"></span></div>
-    <div class="qSub"><span id="chgRef"></span><span id="live" class="live" title="מצב חיבור">●</span></div>
-  </div>
-  <button id="favBtn" class="fav" type="button" aria-pressed="false" aria-label="הוסף למועדפים" title="הוסף למועדפים"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button>
+  <nav class="chips" id="watch" aria-label="מועדפים"></nav>
+  <h1 class="ownTitle">עסקת היום</h1>
   <form id="searchForm" class="search" autocomplete="off">
     <div class="sbox">
       <input id="symInput" type="search" enterkeyhint="search" autocapitalize="characters" autocorrect="off" spellcheck="false"
-        placeholder="סמל או שם: TSLA, אפל, ביטקוין" aria-label="חיפוש סמל"
+        placeholder="TSLA, אפל, ביטקוין" aria-label="חיפוש מניה או מטבע"
         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sugg">
       <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
       <ul id="sugg" class="sugg" role="listbox" hidden></ul>
     </div>
     <button type="submit">פתח</button>
   </form>
-  <button id="searchBtn" class="icon" type="button" aria-expanded="false" aria-controls="searchForm" aria-label="חיפוש מניה או מטבע"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
-  <a href="scorecard.html" class="icon scoreLink" aria-label="תוצאות" title="תוצאות: כמה זה באמת מצליח"><svg class="ic" aria-hidden="true"><use href="#i-score"/></svg></a>
-  <button id="settingsBtn" class="icon" type="button" aria-label="הגדרות" title="הגדרות"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></button>
+  <div class="island">
+    <button id="favBtn" class="ib fav" type="button" aria-pressed="false" aria-label="הוסף למועדפים" title="הוסף למועדפים"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></button>
+    <button id="searchBtn" class="ib" type="button" aria-expanded="false" aria-controls="searchForm" aria-label="חיפוש מניה או מטבע"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+    <a href="scorecard.html" class="ib scoreLink" aria-label="תוצאות" title="תוצאות: כמה זה באמת מצליח"><svg class="ic" aria-hidden="true"><use href="#i-score"/></svg></a>
+    <button id="settingsBtn" class="ib" type="button" aria-label="הגדרות" title="הגדרות"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></button>
+  </div>
 </header>
 
-<nav class="chips" id="watch" aria-label="מועדפים"></nav>
+<main class="layoutBox"><div class="layout">
+  <div class="mainCol">
+    <section class="quote" aria-label="המחיר">
+      <h1 id="tabTitle" class="tabTitle">ניתוח</h1>
+      <div class="qTop"><span class="qName"><b id="symTitle">—</b><span id="symName"></span></span><span id="live" class="live" title="מצב חיבור">●</span></div>
+      <div id="lastPrice" class="price">—</div>
+      <div class="qSub"><span id="chgPill" class="chgPill" hidden><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span id="chg" class="chg"></span></span><span id="chgRef"></span><div id="legend" class="legend"></div></div>
+    </section>
 
-<div class="bar" id="bar">
-  <div class="seg" id="tfs" role="group" aria-label="גודל הנר"></div>
-  <button id="indBtn" class="icon" type="button" aria-expanded="false" aria-controls="toggles" aria-label="מה להציג על הגרף"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
-  <div class="seg" id="toggles" role="group" aria-label="מה להציג על הגרף"></div>
-</div>
+    <section class="chartWrap">
+      <div id="chart"></div>
+      <div id="msg" class="msg" hidden></div>
+    </section>
 
-<main class="layout">
-  <section id="decision" class="decision" aria-label="להיכנס או לא" hidden></section>
-
-  <section class="chartWrap">
-    <div id="chart"></div>
-    <div id="legend" class="legend"></div>
-    <div id="msg" class="msg" hidden></div>
-  </section>
-
-  <aside class="panel" id="panel">
-    <section id="today" class="today" aria-label="עסקת היום"></section>
-    <div class="ask">
-      <select id="askStyle" aria-label="סוג ניתוח">
-        <option value="swing">סווינג (שבועות)</option>
-        <option value="day">יומי (לתרגול)</option>
-        <option value="long">חודשים</option>
-      </select>
-      <select id="askDepth" aria-label="עומק הניתוח">
-        <option value="quick">מהיר</option>
-        <option value="full">מלא (כל הכלים)</option>
-      </select>
-      <button id="askBtn"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg>נתח עכשיו עם Claude</button>
-      <p class="hint" style="grid-column:1/-1;margin:0">Claude מנתח ברקע עם כל הכלים. התוצאה מופיעה כאן.</p>
+    <div class="bar" id="bar">
+      <div class="seg" id="tfs" role="group" aria-label="גודל הנר"></div>
+      <button id="indBtn" class="ib" type="button" aria-expanded="false" aria-controls="toggles" aria-label="מה להציג על הגרף"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></button>
+      <div class="menu" id="toggles" role="group" aria-label="מה להציג על הגרף"></div>
     </div>
-    <div id="askStatus" class="askStatus" hidden></div>
-    <section id="events" class="events" aria-label="דוחות וחדשות" hidden></section>
-    <div id="anaEmpty" class="empty">
-      <h2>עוד אין ניתוח לסמל הזה</h2>
-      <p>כתוב ל-Claude בצ'אט: <b id="askCmd">נתח BTC</b><br>הניתוח, הקווים והרמות יופיעו כאן ועל הגרף.</p>
-    </div>
-    <div id="ana" hidden>
-      <div class="anaHead">
-        <div id="biasBadge" class="badge"></div>
-        <div class="meta" id="anaMeta"></div>
-      </div>
-      <h2 id="headline"></h2>
-      <p id="headRest" class="headRest"></p>
-      <div class="meter"><span id="meterFill"></span></div>
-      <div class="meterLbl"><span>דובי</span><span>ניטרלי</span><span>שורי</span></div>
-      <h3>תרחישים</h3>
-      <div id="scenarios" class="scen"></div>
-      <div id="plan" class="plan" hidden>
-        <div class="planHead"><b>תוכנית עסקה</b><button id="planClear" class="ghost sm">נקה מהגרף</button></div>
-        <div class="pgrid">
-          <label>כניסה<input id="pEntry" type="number" step="any" inputmode="decimal"></label>
-          <label>סטופ<input id="pStop" type="number" step="any" inputmode="decimal"></label>
-          <label>יעד<input id="pTarget" type="number" step="any" inputmode="decimal"></label>
-          <label>סיכון מקסימלי ($)<input id="pRisk" type="number" step="any" inputmode="decimal"></label>
+  </div>
+
+  <div class="sideCol">
+    <section id="decision" class="decision" aria-label="להיכנס או לא" hidden></section>
+
+    <aside class="panel" id="panel">
+      <section id="today" class="today" aria-label="עסקת היום"></section>
+
+      <section class="ask">
+        <h2 class="h">ניתוח חדש</h2>
+        <div class="two">
+          <select id="askStyle" aria-label="סוג ניתוח">
+            <option value="swing">סווינג (שבועות)</option>
+            <option value="day">יומי (לתרגול)</option>
+            <option value="long">חודשים</option>
+          </select>
+          <select id="askDepth" aria-label="עומק הניתוח">
+            <option value="quick">מהיר</option>
+            <option value="full">מלא (כל הכלים)</option>
+          </select>
         </div>
-        <label id="pFreeRow" class="freeRow"><input id="pFree" type="checkbox">נשארו לי פעולות בלי עמלה</label>
+        <button id="askBtn" class="cta"><span>נתח עכשיו עם Claude</span><span class="ball"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg></span></button>
+        <div id="askStatus" class="askStatus" hidden></div>
+        <p class="hint">Claude מנתח ברקע עם כל הכלים. התוצאה מופיעה כאן.</p>
+      </section>
+
+      <div id="plan" class="plan" hidden>
+        <div class="planHead"><h2 class="h">תוכנית עסקה</h2><button id="planClear" class="ghost sm">נקה מהגרף</button></div>
+        <section id="pHero" class="card pHero" hidden></section>
+        <section class="card">
+          <div class="pgrid">
+            <label>כניסה<input id="pEntry" type="number" step="any" inputmode="decimal"></label>
+            <label>סטופ<input id="pStop" type="number" step="any" inputmode="decimal"></label>
+            <label>יעד<input id="pTarget" type="number" step="any" inputmode="decimal"></label>
+            <label>סיכון מקסימלי ($)<input id="pRisk" type="number" step="any" inputmode="decimal"></label>
+          </div>
+          <label id="pFreeRow" class="freeRow"><span>נשארו לי פעולות בלי עמלה</span><input id="pFree" type="checkbox" role="switch" class="sw"></label>
+        </section>
         <div id="pOut" class="pout"></div>
         <p class="hint">החישוב כולל עמלות לפי ההגדרות. סיכון = ההפסד אם הסטופ נוגע, כולל עמלות.</p>
       </div>
-      <h3>רמות מפתח</h3>
-      <div id="levels" class="lvls"></div>
-      <div id="sections"></div>
-      <p class="disc">ניתוח טכני לימודי, לא המלצת השקעה. אף אחד לא יודע בוודאות לאן המחיר ילך.</p>
-    </div>
 
-    <p id="planEmpty" class="planEmpty">אין עדיין תוכנית עסקה לסמל הזה.<br>בלשונית "ניתוח", בתרחיש שורי, לחץ "תוכנית עסקה".</p>
+      <div id="anaEmpty" class="card empty">
+        <h2>עוד אין ניתוח לסמל הזה</h2>
+        <p>לחץ "נתח עכשיו", או כתוב ל-Claude בצ'אט: <b id="askCmd">נתח BTC</b><br>הניתוח, הקווים והרמות יופיעו כאן ועל הגרף.</p>
+      </div>
+      <div id="ana" class="ana" hidden>
+        <section class="card">
+          <div class="anaHead"><strong id="biasBadge" class="badge"></strong><span id="scoreTxt" class="meta"></span></div>
+          <div class="meter"><span id="meterFill"></span></div>
+          <div class="meterLbl"><span>ירידה</span><span>ניטרלי</span><span>עלייה</span></div>
+          <h2 id="headline"></h2>
+          <p id="headRest" class="headRest"></p>
+          <p class="meta" id="anaMeta"></p>
+        </section>
+        <h2 class="h">שני תרחישים</h2>
+        <div id="scenarios" class="scen"></div>
+        <h2 class="h">רמות מפתח</h2>
+        <div id="levels" class="card lvls"></div>
+        <div id="sections" class="card secs"></div>
+        <p class="hint disc">ניתוח טכני לימודי, לא המלצת השקעה. אף אחד לא יודע בוודאות לאן המחיר ילך.</p>
+      </div>
 
-    <details class="alerts">
-      <summary><svg class="ic" aria-hidden="true"><use href="#i-bell"/></svg>התראות מחיר</summary>
-      <form id="alertForm" class="row">
-        <input id="alertPrice" type="number" step="any" inputmode="decimal" placeholder="מחיר" aria-label="מחיר להתראה">
-        <button type="submit">הוסף</button>
-      </form>
-      <ul id="alertList"></ul>
-      <p class="hint">ההתראה מצלצלת כשהאתר פתוח. להתראות כשהוא סגור, קבע אותן גם באפליקציית TradingView.</p>
-    </details>
-  </aside>
-</main>
+      <section id="events" class="events" aria-label="דוחות וחדשות" hidden></section>
+
+      <p id="planEmpty" class="planEmpty">אין עכשיו תוכנית עסקה לסמל הזה.<br>כשיש תרחיש שורי בתוקף התוכנית שלו מופיעה כאן, ואפשר גם לפתוח אותה מהלשונית "ניתוח".</p>
+
+      <section class="alerts">
+        <h2 class="h">התראות מחיר</h2>
+        <div class="card">
+          <form id="alertForm" class="row">
+            <input id="alertPrice" type="number" step="any" inputmode="decimal" placeholder="מחיר" aria-label="מחיר להתראה">
+            <button type="submit" class="soft">הוסף</button>
+          </form>
+          <ul id="alertList"></ul>
+          <p class="hint">ההתראה מצלצלת כשהאתר פתוח. להתראות כשהוא סגור, קבע אותן גם באפליקציית TradingView.</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div></main>
 
 <dialog id="settings">
   <form method="dialog" id="settingsForm">
-    <h2>הגדרות</h2>
+    <div class="dlgHead"><h2>הגדרות</h2><button type="button" data-close class="ib" aria-label="סגור בלי לשמור"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
     <h3>סנכרון בין הטלפון למחשב</h3>
     <div id="syncOff">
       <p class="hint">מכשיר ראשון (זה שיש בו את הנתונים): לחץ "הפעל סנכרון" ותקבל קוד. מכשיר שני: הדבק את הקוד ולחץ "חבר".</p>
-      <button type="button" id="syncStart">הפעל סנכרון</button>
-      <div class="row" style="margin-top:8px"><input id="syncIn" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="קוד מהמכשיר הראשון" aria-label="קוד סנכרון"><button type="button" id="syncJoin" class="ghost">חבר</button></div>
+      <button type="button" id="syncStart" class="soft">הפעל סנכרון</button>
+      <div class="row"><input id="syncIn" type="text" dir="ltr" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="קוד מהמכשיר הראשון" aria-label="קוד סנכרון"><button type="button" id="syncJoin" class="ghost">חבר</button></div>
     </div>
     <div id="syncOn" hidden>
       <p class="hint">הקוד שלך. במכשיר השני: הגדרות, הדבק, "חבר". אל תשתף אותו: מי שיש לו את הקוד רואה את כל הנתונים והמפתחות.</p>
       <div id="syncCode" class="syncCode" dir="ltr"></div>
-      <div class="row" style="margin-top:8px"><button type="button" id="syncCopy">העתק קוד</button><button type="button" id="syncStop" class="ghost">נתק מכשיר זה</button></div>
+      <div class="row"><button type="button" id="syncCopy" class="soft">העתק קוד</button><button type="button" id="syncStop" class="ghost">נתק מכשיר זה</button></div>
     </div>
     <p id="syncMsg" class="hint" role="status"></p>
+    <h3>מפתחות</h3>
     <label>מפתח Twelve Data (למניות)
       <input id="tdKey" type="password" autocomplete="off" placeholder="הדבק כאן את המפתח">
     </label>
@@ -185,27 +217,28 @@
       <label>עמלת קריפטו לכל צד (%)<input id="sFee" type="number" step="any" inputmode="decimal"></label>
       <label>יחס סיכוי-סיכון מינימלי<input id="sMinRR" type="number" step="any" inputmode="decimal"></label>
     </div>
-    <div class="row end stick">
-      <button value="cancel" class="ghost">ביטול</button>
-      <button value="save" id="saveSettings">שמור</button>
+    <div class="stick">
+      <button type="button" data-close class="ghost">ביטול</button>
+      <button value="save" id="saveSettings" class="cta"><span>שמור</span><span class="ball"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span></button>
     </div>
   </form>
 </dialog>
 
 <nav class="tabs" aria-label="תצוגה">
+  <span class="pill" aria-hidden="true"></span>
   <div role="tablist">
-    <button type="button" role="tab" data-tab-btn="chart" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-candles"/></svg>גרף</button>
-    <button type="button" role="tab" data-tab-btn="ana" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>ניתוח</button>
-    <button type="button" role="tab" data-tab-btn="plan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>תוכנית</button>
-    <button type="button" role="tab" data-tab-btn="today" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>עסקת היום<span class="pip" aria-hidden="true"></span></button>
+    <button type="button" role="tab" data-tab-btn="chart" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-candles"/></svg><svg class="ic on" aria-hidden="true"><use href="#i-candles-on"/></svg>גרף</button>
+    <button type="button" role="tab" data-tab-btn="ana" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg><svg class="ic on" aria-hidden="true"><use href="#i-doc-on"/></svg>ניתוח</button>
+    <button type="button" role="tab" data-tab-btn="plan" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg><svg class="ic on" aria-hidden="true"><use href="#i-calc-on"/></svg>תוכנית</button>
+    <button type="button" role="tab" data-tab-btn="today" aria-selected="false"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><svg class="ic on" aria-hidden="true"><use href="#i-target-on"/></svg>עסקת היום<span class="pip" aria-hidden="true"></span></button>
   </div>
   <a href="scorecard.html"><svg class="ic" aria-hidden="true"><use href="#i-score"/></svg>תוצאות</a>
 </nav>
 
-<footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a> · נתונים: Binance, Finnhub, Twelve Data</footer>
+<footer class="foot">גרפים: <a href="https://www.tradingview.com/" target="_blank" rel="noopener">TradingView Lightweight Charts™</a><br>נתונים: Binance, Finnhub, Twelve Data</footer>
 
 <script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
 <script src="sync.js?v=20261222-7"></script>
-<script src="app.js?v=20261224-7"></script>
+<script src="app.js?v=20261225-1"></script>
 </body>
 </html>

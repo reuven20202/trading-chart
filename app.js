@@ -3,6 +3,12 @@
 'use strict';
 const LW = window.LightweightCharts;
 const $ = id => document.getElementById(id);
+// the browser may still hold the page of the version before this one: get the new page, once
+if (!$('topMark')) {
+  let again = true; try { again = sessionStorage.fresh; sessionStorage.fresh = 1; } catch {}
+  if (!again) fetch(location.pathname, { cache: 'reload' }).catch(() => {}).then(() => location.reload());
+  return;
+}
 const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
@@ -11,6 +17,8 @@ const store = {
 // ---------- symbols ----------
 const CRYPTO = ['BTC','ETH','SOL','XRP','BNB','ADA','DOGE','AVAX','DOT','LINK','POL','LTC','TRX','SHIB','TON','SUI','PEPE','NEAR','ATOM','UNI','ARB','OP','APT','XLM','BCH','HBAR','FIL','INJ','RNDR','RENDER','WIF','BONK','SEI','TIA','FET'];
 const ALIAS = {'ביטקוין':'BTC','אתריום':'ETH','סולנה':'SOL','ריפל':'XRP','דוג':'DOGE','טסלה':'TSLA','אפל':'AAPL','אנבידיה':'NVDA','מיקרוסופט':'MSFT','אמזון':'AMZN','גוגל':'GOOGL','מטא':'META','נטפליקס':'NFLX','פלנטיר':'PLTR','אסאנדפי':'SPY','נאסדק':'QQQ'};
+// shown next to the symbol. Anything else takes its name from the symbols file (nameOf)
+const NAMES = { BTC: 'Bitcoin', ETH: 'Ethereum', SOL: 'Solana', XRP: 'XRP', BNB: 'BNB', DOGE: 'Dogecoin', ADA: 'Cardano', AVAX: 'Avalanche', LINK: 'Chainlink', DOT: 'Polkadot', LTC: 'Litecoin', TRX: 'Tron', SHIB: 'Shiba Inu', TSLA: 'Tesla', NVDA: 'NVIDIA', AAPL: 'Apple', MSFT: 'Microsoft', AMZN: 'Amazon', GOOGL: 'Google', META: 'Meta', NFLX: 'Netflix', PLTR: 'Palantir', AMD: 'AMD', NOK: 'Nokia', IREN: 'IREN', SPY: 'S&P 500', QQQ: 'Nasdaq 100' };
 const DEFAULT_WATCH = ['BTC','ETH','SOL','TSLA','NVDA','AAPL','SPY','QQQ'];
 
 function resolve(raw) {
@@ -34,13 +42,15 @@ const TFS = [
   { id: '1w', label: '1W', bn: '1w', td: '1week', sec: 604800 },
 ];
 const IND = [
-  { id: 'ema', label: 'EMA' }, { id: 'bb', label: 'BB' }, { id: 'vol', label: 'Vol' },
-  { id: 'rsi', label: 'RSI' }, { id: 'macd', label: 'MACD' }, { id: 'ana', label: 'ניתוח' },
+  { id: 'ema', label: 'EMA', he: 'ממוצעים (EMA)' }, { id: 'bb', label: 'BB', he: 'רצועות בולינגר' }, { id: 'vol', label: 'Vol', he: 'נפח מסחר' },
+  { id: 'rsi', label: 'RSI', he: 'RSI' }, { id: 'macd', label: 'MACD', he: 'MACD' }, { id: 'ana', label: 'ניתוח', he: 'קווי הניתוח' },
 ];
+// the glass look starts with a clean chart: once, turn off the two that were on by default. He turns them on again from the layers button
+if (store.get('look', 0) < 2) { const on = store.get('ind', null); if (on) store.set('ind', { ...on, ema: false, rsi: false }); store.set('look', 2); }
 
 const state = {
   sym: null, tf: store.get('tf', '4h'),
-  on: store.get('ind', { ema: true, bb: false, vol: true, rsi: true, macd: false, ana: true }),
+  on: store.get('ind', { ema: false, bb: false, vol: true, rsi: false, macd: false, ana: true }),
   bars: [], ws: null, poll: null, gen: 0, analysis: null, index: {},
   // favorites (⭐): his own list, kept in this browser. First time: start from the old chips bar so nothing disappears.
   favs: store.get('favs', null) || store.get('watch', DEFAULT_WATCH),
@@ -53,30 +63,40 @@ function icon(name, cls) {
   const u = document.createElementNS(NS, 'use'); u.setAttribute('href', '#i-' + name); s.append(u); return s;
 }
 const add = (p, tag, cls, t) => { const x = document.createElement(tag); if (cls) x.className = cls; if (t != null) x.textContent = t; p.append(x); return x; };
-const usd = v => '\u200e' + (v < 0 ? '-' : '+') + '$' + Math.abs(v).toFixed(2);   // the mark keeps the sign on the left inside Hebrew text
+const usd = v => '\u200e' + (v < 0 ? '−' : '+') + '\u2060$' + Math.abs(v).toFixed(2);   // the marks keep the sign on the left inside Hebrew text, and on the same line as the number
 
 // ---------- theme: dark (default) / light / auto ----------
-const THEME = {
-  dark: { bg: '#161a22', ink: '#c7cdd8', grid: '#1f2430', border: '#2a3040', page: '#0f1115' },
-  light: { bg: '#ffffff', ink: '#3a4250', grid: '#eef1f5', border: '#d9dee7', page: '#f3f5f9' },
+const LOOK = {
+  dark: { page: '#050506', axis: '#9aa2af', sep: 'rgba(255,255,255,.1)', up: '#4fe0a6', dn: '#ff8493', volUp: 'rgba(79,224,166,.28)', volDn: 'rgba(255,132,147,.28)', ema: ['#ffd479', '#7db7ff', '#c79bff'], bb: '#8e97a6', rsi: '#c9b3ff', macd: ['#7db7ff', '#ffb27d'],
+    trend: ['#7db7ff', '#ffb27d'], fib: '#8e97a6', cross: 'rgba(255,255,255,.45)', crossTag: '#2b2f37', dot: '#ffffff', area: { wait: '255,190,92', go: '63,221,160', no: '255,107,125', na: '157,180,211' }, areaTop: .2,
+    line: { e: '#ffbe5c', s: '#ff8493', t: '#4fe0a6', r: '#ff8493', u: '#4fe0a6', f: '#8e97a6' },
+    tag: { p: ['#ffffff', '#08090b'], e: ['#42300f', '#ffd79a'], s: ['#3e1a20', '#ffb0ba'], t: ['#16342a', '#8ff0c6'], r: ['#3e1a20', '#ffb0ba'], u: ['#16342a', '#8ff0c6'], f: ['#23262c', '#c9d0da'] } },
+  light: { page: '#edf0f4', axis: '#474f5c', sep: 'rgba(14,19,27,.12)', up: '#17b580', dn: '#f0506a', volUp: 'rgba(23,181,128,.3)', volDn: 'rgba(240,80,106,.28)', ema: ['#e08a00', '#2f6bff', '#8a4fe0'], bb: '#7c899d', rsi: '#7a4fe0', macd: ['#2f6bff', '#e08a00'],
+    trend: ['#2f6bff', '#e08a00'], fib: '#7c899d', cross: 'rgba(14,19,27,.4)', crossTag: '#333d4b', dot: '#0e131b', area: { wait: '245,161,10', go: '23,181,128', no: '224,60,88', na: '100,116,141' }, areaTop: .16,
+    line: { e: '#e99700', s: '#e03c58', t: '#12a272', r: '#e03c58', u: '#12a272', f: '#7c899d' },
+    tag: { p: ['#0e131b', '#ffffff'], e: ['#ffe6b5', '#6b3c00'], s: ['#fde4e8', '#a81f37'], t: ['#ddf6eb', '#07633f'], r: ['#fde4e8', '#a81f37'], u: ['#ddf6eb', '#07633f'], f: ['#dfe5ee', '#38475e'] } },
 };
+let LK = LOOK.dark;   // the one in use now
 const themePref = () => store.get('theme', 'dark');
 const themeNow = () => { const t = themePref(); return t === 'auto' ? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark') : (t === 'light' ? 'light' : 'dark'); };
+const CLEAR = 'rgba(0,0,0,0)';
+// the numbers of the price axis are drawn by priceTags below (CLEAR here only keeps their room); the panes under the chart use the normal ones
 const chartLook = T => ({
-  layout: { background: { color: T.bg }, textColor: T.ink, panes: { separatorColor: T.border } },
-  grid: { vertLines: { color: T.grid }, horzLines: { color: T.grid } },
-  rightPriceScale: { borderColor: T.border }, timeScale: { borderColor: T.border },
+  layout: { background: { color: CLEAR }, textColor: T.axis, panes: { separatorColor: T.sep, separatorHoverColor: T.sep } },
+  grid: { vertLines: { visible: false }, horzLines: { visible: false } },
+  rightPriceScale: { borderVisible: false, minimumWidth: 64, textColor: CLEAR }, timeScale: { borderVisible: false },
+  crosshair: { vertLine: { color: T.cross, labelBackgroundColor: T.crossTag }, horzLine: { color: T.cross, labelBackgroundColor: T.crossTag } },
 });
+const candleLook = T => ({ upColor: T.up, downColor: T.dn, borderUpColor: T.up, borderDownColor: T.dn, wickUpColor: T.up, wickDownColor: T.dn });
 function applyTheme() {
-  const t = themeNow(), T = THEME[t];
+  const t = themeNow(); LK = LOOK[t];
   document.documentElement.setAttribute('data-theme', t);
-  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', T.page);
-  try { chart.applyOptions(chartLook(T)); } catch {}   // chart exists from the first call on
+  const m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', LK.page);
+  try { chart.applyOptions(chartLook(LK)); candles.applyOptions(candleLook(LK)); glowTone(true); if (state.bars.length) { buildInd(); drawAnalysis(); } } catch {}   // before the first chart there is nothing to paint
 }
 try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (themePref() === 'auto') applyTheme(); }); } catch {}
 
 // ---------- chart ----------
-const C = { up: '#26a69a', dn: '#ef5350' };
 // chart times in Israel time (summer/winter clock handled by the browser). Daily and weekly bars are dates, not hours.
 const ilFmt = o => { const f = new Intl.DateTimeFormat('he-IL', { timeZone: 'Asia/Jerusalem', hourCycle: 'h23', ...o }); return t => f.format(new Date(t * 1000)); };
 const IL = {
@@ -85,18 +105,90 @@ const IL = {
 };
 const chart = LW.createChart($('chart'), {
   autoSize: true,
-  layout: { fontFamily: 'Heebo, system-ui, sans-serif' },
+  layout: { fontFamily: "Geist, 'Google Sans', system-ui, sans-serif", fontSize: 12 },
+  rightPriceScale: { scaleMargins: { top: .07, bottom: .17 } },
   timeScale: { timeVisible: true, secondsVisible: false, rightOffset: 8,
     tickMarkFormatter: (t, type) => type === LW.TickMarkType.Year ? IL.year(t) : type === LW.TickMarkType.Month ? IL.month(t) : type === LW.TickMarkType.DayOfMonth ? IL.day(t) : IL.time(t) },
   crosshair: { mode: LW.CrosshairMode.Normal },
   localization: { locale: 'he-IL', timeFormatter: t => state.tf === '1d' || state.tf === '1w' ? IL.date(t) : IL.date(t) + ' ' + IL.time(t) },
 });
+// a soft light under the candles, in the color of the answer. Drawn first, so it stays behind them
+const glowS = chart.addSeries(LW.AreaSeries, { lineColor: CLEAR, lineWidth: 1, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+const candles = chart.addSeries(LW.CandlestickSeries, { priceLineVisible: false, lastValueVisible: false });
+let toneNow = 'na';
+function glowTone(force) {
+  const t = document.body.dataset.tone || 'na'; if (t === toneNow && !force) return;
+  toneNow = t; glowS.applyOptions({ topColor: `rgba(${LK.area[t]},${LK.areaTop})`, bottomColor: `rgba(${LK.area[t]},0)` });
+}
+const setCandles = b => { candles.setData(b); glowS.setData(b.map(x => ({ time: x.time, value: x.close }))); };
+
+// ---------- the price axis: round tags ----------
+// The live price, the plan, the levels and the axis numbers are all drawn here, so they share one look and never cover each other.
+// lines: { price, k: the color (e = entry, s = stop, t = target, r = resistance, u = support, f = other), dash, tag: with a round tag, name: written on the line }
+const priceTags = (() => {
+  let lines = [], series, redraw = () => {}, Y = [], dot = null, price = null, steps = [];
+  const PILL = 21, GAP = 24;
+  const last = () => state.bars[state.bars.length - 1];
+  const tagText = p => p >= 10000 ? Math.round(p).toLocaleString('en-US') : p >= 1000 ? p.toLocaleString('en-US', { maximumFractionDigits: 1 }) : p >= 1 ? (Number.isInteger(p) ? String(p) : p.toFixed(2)) : p.toPrecision(4);
+  const font = w => `${w} 12.5px Geist, 'Google Sans', system-ui, sans-serif`;
+  const pane = { zOrder: () => 'normal', renderer: () => ({ draw: t => t.useMediaCoordinateSpace(({ context: c, mediaSize: { width: W, height: H } }) => {
+    c.save(); c.lineWidth = 1.25; c.direction = 'rtl'; const used = [];
+    [...Y].reverse().forEach(q => { if (q.y == null || q.y < -2 || q.y > H + 2) return; c.strokeStyle = LK.line[q.k]; c.globalAlpha = q.dash ? .55 : .95; c.setLineDash(q.dash || []); c.beginPath(); c.moveTo(0, q.y); c.lineTo(W, q.y); c.stroke();
+      const ny = q.y < 18 ? q.y + 14 : q.y - 5;   // the name is above the line, or under it at the very top. A low picture names only the lines that have a tag
+      if (q.name && W > 560 && H > 140 && (H > 260 || q.tag) && used.every(u => Math.abs(u - ny) > 15)) { used.push(ny); c.setLineDash([]); c.globalAlpha = 1; c.font = font(500); c.fillStyle = LK.line[q.k]; c.textAlign = 'right'; c.textBaseline = 'alphabetic'; c.fillText(q.name, W - 8, ny); } });
+    c.setLineDash([]); c.globalAlpha = 1;
+    if (dot && dot.x != null && dot.y != null && dot.x <= W) [[8, .2], [3.5, 1]].forEach(([r, a]) => { c.globalAlpha = a; c.fillStyle = LK.dot; c.beginPath(); c.arc(dot.x, dot.y, r, 0, 7); c.fill(); });
+    c.restore();
+  }) }) };
+  const axis = { zOrder: () => 'normal', renderer: () => ({ draw: t => t.useMediaCoordinateSpace(({ context: c, mediaSize: { width: W, height: H } }) => {
+    // tags that are too close are pushed apart; one whose line is out of the picture is not drawn
+    const T = Y.filter(q => q.tag && q.y != null && q.y > -4 && q.y < H + 4).map(q => ({ k: q.k, y: q.y, t: tagText(q.price) }));
+    if (price != null && dot && dot.y != null) T.push({ k: 'p', y: Math.max(0, Math.min(H, dot.y)), t: tagText(price) });
+    T.sort((a, b) => a.y - b.y);
+    for (let n = 0; n < 40; n++) for (let i = 1; i < T.length; i++) { const d = GAP - (T[i].y - T[i - 1].y); if (d > .1) { T[i].y += d / 2; T[i - 1].y -= d / 2; } }
+    const lo = PILL / 2 + 1; T.forEach((q, i) => { q.y = Math.max(q.y, lo + i * GAP); }); for (let i = T.length - 1, m = H - lo; i >= 0; i--, m -= GAP) T[i].y = Math.min(T[i].y, m);
+    c.save(); c.textAlign = 'center'; c.textBaseline = 'middle'; c.font = font(500); c.fillStyle = LK.axis;
+    steps.forEach(q => { if (q.y > 9 && q.y < H - 9 && T.every(z => Math.abs(z.y - q.y) > 20)) c.fillText(q.t, W / 2, q.y + 1); });
+    c.font = font(600);
+    T.forEach(q => { const [bg, ink] = LK.tag[q.k]; c.fillStyle = bg; c.beginPath(); if (c.roundRect) c.roundRect(3, q.y - PILL / 2, W - 6, PILL, PILL / 2); else c.rect(3, q.y - PILL / 2, W - 6, PILL); c.fill(); c.fillStyle = ink; c.fillText(q.t, W / 2, q.y + 1); });
+    c.restore();
+  }) }) };
+  const paneL = [pane], axisL = [axis];
+  return {
+    set(v) { lines = v; redraw(); }, redraw: () => redraw(),
+    attached(p) { series = p.series; redraw = p.requestUpdate; }, detached() { redraw = () => {}; },
+    updateAllViews() {
+      const b = last(), y = p => series.priceToCoordinate(p);
+      Y = lines.map(q => ({ ...q, y: y(q.price) }));
+      price = b ? b.close : null; dot = b ? { x: chart.timeScale().timeToCoordinate(b.time), y: y(b.close) } : null;
+      // about one round number for every 56 pixels
+      steps = []; const H = chart.panes()[0].getHeight(), hi = series.coordinateToPrice(0), lo = series.coordinateToPrice(H); if (hi == null || lo == null || !(hi > lo)) return;
+      const raw = (hi - lo) / Math.max(2, H / 56), mg = 10 ** Math.floor(Math.log10(raw)), st = [1, 2, 2.5, 5, 10].map(q => q * mg).find(q => q >= raw - 1e-12), dg = Math.max(0, -Math.floor(Math.log10(st) + 1e-9) + (/^25/.test(String(st).replace(/[.0]/g, '')) ? 1 : 0));
+      for (let p = Math.ceil(lo / st) * st; p <= hi && steps.length < 40; p += st) steps.push({ y: y(p), t: p.toLocaleString('en-US', { minimumFractionDigits: dg, maximumFractionDigits: dg }) });
+    },
+    paneViews: () => paneL, priceAxisPaneViews: () => axisL,
+    // the plan belongs in the picture: make room for a line that is just outside of it
+    autoscaleInfo(from, to) {
+      const v = state.bars.slice(Math.max(0, Math.floor(from)), Math.max(0, Math.ceil(to) + 1)); if (!v.length) return null;
+      let lo = Infinity, hi = -Infinity; v.forEach(b => { lo = Math.min(lo, b.low); hi = Math.max(hi, b.high); });
+      const room = (hi - lo) * .35, p = lines.filter(q => q.fit).map(q => q.price).filter(q => q > lo - room && q < hi + room);
+      return p.length ? { priceRange: { minValue: Math.min(lo, ...p), maxValue: Math.max(hi, ...p) } } : null;
+    },
+  };
+})();
+candles.attachPrimitive(priceTags);
+// RSI and MACD: their name, and the last value in a round tag
+function paneTag(key, name, color, text) {
+  const ser = ind[key]; let y = null, t = '';
+  const at = draw => [{ zOrder: () => 'top', renderer: () => ({ draw: q => q.useMediaCoordinateSpace(({ context: c, mediaSize: { width: W, height: H } }) => { c.save(); c.textBaseline = 'middle'; draw(c, W, H); c.restore(); }) }) }];
+  const pv = at((c, W) => { c.font = "500 12px Geist, 'Google Sans', sans-serif"; c.textAlign = 'right'; c.fillStyle = color; c.fillText(name, W - 8, 12); });
+  const av = at((c, W, H) => { if (y == null) return; const Y = Math.max(11, Math.min(H - 11, y)); c.globalAlpha = .18; c.fillStyle = color; c.beginPath(); if (c.roundRect) c.roundRect(3, Y - 10.5, W - 6, 21, 10.5); else c.rect(3, Y - 10.5, W - 6, 21); c.fill(); c.globalAlpha = 1; c.font = "600 12.5px Geist, 'Google Sans', sans-serif"; c.textAlign = 'center'; c.fillText(t, W / 2, Y + 1); });
+  ser.attachPrimitive({ updateAllViews() { const d = ser.data(), l = d.length && d[d.length - 1].value; y = l == null || l === 0 && !d.length ? null : ser.priceToCoordinate(l); t = l == null ? '' : text(l); }, paneViews: () => pv, priceAxisPaneViews: () => av });
+}
 applyTheme();
-const candles = chart.addSeries(LW.CandlestickSeries, {
-  upColor: C.up, downColor: C.dn, borderUpColor: C.up, borderDownColor: C.dn, wickUpColor: C.up, wickDownColor: C.dn,
-});
+try { document.fonts.ready.then(() => priceTags.redraw()); } catch {}
 let ind = {};       // indicator series
-let ana = { lines: [], series: [], markers: null };
+let ana = { series: [], markers: null };
 
 // ---------- math ----------
 function emaArr(v, n) { const k = 2 / (n + 1); const o = []; let p; v.forEach((x, i) => { p = i === 0 ? x : x * k + p * (1 - k); o.push(i < n - 1 ? null : p); }); return o; }
@@ -128,31 +220,31 @@ function buildInd() {
   let pane = 1;
   const add = (key, type, opt, p = 0) => (ind[key] = chart.addSeries(type, Object.assign({ priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }, opt), p));
   if (state.on.ema) {
-    add('e20', LW.LineSeries, { color: '#ffca28', lineWidth: 1 });
-    add('e50', LW.LineSeries, { color: '#42a5f5', lineWidth: 1 });
-    add('e200', LW.LineSeries, { color: '#ab47bc', lineWidth: 2 });
+    add('e20', LW.LineSeries, { color: LK.ema[0], lineWidth: 1 });
+    add('e50', LW.LineSeries, { color: LK.ema[1], lineWidth: 1 });
+    add('e200', LW.LineSeries, { color: LK.ema[2], lineWidth: 2 });
   }
   if (state.on.bb) {
-    add('bbu', LW.LineSeries, { color: '#78909c', lineWidth: 1, lineStyle: 2 });
-    add('bbd', LW.LineSeries, { color: '#78909c', lineWidth: 1, lineStyle: 2 });
+    add('bbu', LW.LineSeries, { color: LK.bb, lineWidth: 1, lineStyle: 2 });
+    add('bbd', LW.LineSeries, { color: LK.bb, lineWidth: 1, lineStyle: 2 });
   }
   if (state.on.vol) {
     add('vol', LW.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' } });
-    chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+    chart.priceScale('vol').applyOptions({ scaleMargins: { top: 0.87, bottom: 0 } });
   }
   if (state.on.rsi) {
-    add('rsi', LW.LineSeries, { color: '#ce93d8', lineWidth: 1, lastValueVisible: true }, pane);
-    ind.rsi.createPriceLine({ price: 70, color: '#ef535088', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
-    ind.rsi.createPriceLine({ price: 30, color: '#26a69a88', lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
+    add('rsi', LW.LineSeries, { color: LK.rsi, lineWidth: 1, priceFormat: { type: 'price', precision: 0, minMove: 1 } }, pane); paneTag('rsi', 'RSI', LK.rsi, v => String(Math.round(v)));
+    ind.rsi.createPriceLine({ price: 70, color: LK.volDn, lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
+    ind.rsi.createPriceLine({ price: 30, color: LK.volUp, lineStyle: 2, lineWidth: 1, axisLabelVisible: false });
     pane++;
   }
   if (state.on.macd) {
     add('mh', LW.HistogramSeries, {}, pane);
-    add('m', LW.LineSeries, { color: '#42a5f5', lineWidth: 1 }, pane);
-    add('ms', LW.LineSeries, { color: '#ff9100', lineWidth: 1 }, pane);
+    add('m', LW.LineSeries, { color: LK.macd[0], lineWidth: 1 }, pane); paneTag('m', 'MACD', LK.macd[0], v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 100 ? a.toFixed(0) : a >= 1 ? a.toFixed(2) : a.toPrecision(2)); });
+    add('ms', LW.LineSeries, { color: LK.macd[1], lineWidth: 1 }, pane);
     pane++;
   }
-  const sizePanes = () => { try { const ps = chart.panes(), h = $('chart').clientHeight, sub = Math.max(90, Math.round(h * 0.17)); for (let i = 1; i < ps.length; i++) ps[i].setHeight(sub); } catch {} };
+  const sizePanes = () => { try { const ps = chart.panes(), h = $('chart').clientHeight, sub = isPhone() ? Math.max(48, Math.round(h * 0.2)) : Math.max(90, Math.round(h * 0.17)); ps.forEach((p, i) => p.setStretchFactor(i ? sub : Math.max(120, h - 28 - sub * (ps.length - 1)))); } catch {} };
   sizePanes(); requestAnimationFrame(sizePanes); setTimeout(sizePanes, 300);
   updInd();
 }
@@ -161,7 +253,7 @@ function updInd() {
   const c = b.map(x => x.close);
   if (ind.e20) { ind.e20.setData(toLine(emaArr(c, 20))); ind.e50.setData(toLine(emaArr(c, 50))); ind.e200.setData(toLine(emaArr(c, 200))); }
   if (ind.bbu) { const k = bbArr(c); ind.bbu.setData(toLine(k.u)); ind.bbd.setData(toLine(k.d)); }
-  if (ind.vol) ind.vol.setData(b.map(x => ({ time: x.time, value: x.volume, color: x.close >= x.open ? '#26a69a55' : '#ef535055' })));
+  if (ind.vol) ind.vol.setData(b.map(x => ({ time: x.time, value: x.volume, color: x.close >= x.open ? LK.volUp : LK.volDn })));
   if (ind.rsi) ind.rsi.setData(toLine(rsiArr(c)));
   if (ind.m) {
     const e12 = emaArr(c, 12), e26 = emaArr(c, 26);
@@ -170,7 +262,7 @@ function updInd() {
     const sig = Array(c.length).fill(null);
     if (first >= 0) emaArr(m.slice(first), 9).forEach((v, i) => sig[first + i] = v);
     ind.m.setData(toLine(m)); ind.ms.setData(toLine(sig));
-    ind.mh.setData(b.map((x, i) => m[i] == null || sig[i] == null ? { time: x.time } : { time: x.time, value: m[i] - sig[i], color: m[i] - sig[i] >= 0 ? '#26a69a99' : '#ef535099' }));
+    ind.mh.setData(b.map((x, i) => m[i] == null || sig[i] == null ? { time: x.time } : { time: x.time, value: m[i] - sig[i], color: m[i] - sig[i] >= 0 ? LK.volUp : LK.volDn }));
   }
 }
 
@@ -377,7 +469,7 @@ function tick(bar) {
 function flush() {
   flushPending = false; if (dirty == null || !state.bars.length) return;
   let i = state.bars.length - 1; while (i > 0 && state.bars[i - 1].time >= dirty) i--;
-  for (; i < state.bars.length; i++) candles.update(state.bars[i]);
+  for (; i < state.bars.length; i++) { const x = state.bars[i]; candles.update(x); glowS.update({ time: x.time, value: x.close }); }
   const h = tickHi, l = tickLo; dirty = null; tickHi = -Infinity; tickLo = Infinity;
   checkAlerts(h); if (l !== h) checkAlerts(l);
   showQuote(); decideSoon();
@@ -391,7 +483,7 @@ function mergeBars(rows) {
   state.bars = old.filter(x => x.time < rows[0].time).concat(rows.slice(0, -1), [R], old.filter(x => x.time > R.time));
   const ts = chart.timeScale(), range = ts.getVisibleLogicalRange(), added = state.bars.length - old.length;
   const atEdge = range && range.to >= old.length - 1;
-  candles.setData(state.bars);
+  setCandles(state.bars);
   if (range) ts.setVisibleLogicalRange(atEdge ? { from: range.from + added, to: range.to + added } : range);
   dirty = null; tickHi = -Infinity; tickLo = Infinity;
   checkAlerts(R.close); showQuote(); updInd(); drawAnalysisLines();
@@ -443,21 +535,31 @@ function changePct() {   // crypto: rolling 24h from Binance. stocks: since the 
   if (state.sym.kind === 'crypto') {
     return state.ch24 != null ? [state.ch24, '24 שעות'] : null;   // arrives within a second of connecting
   }
+  const word = session((state.tf === '1d' ? L.time + 16 * 3600 : L.time) * 1000).day === session(Date.now()).day ? 'היום' : 'ביום המסחר האחרון';
   if (FH.pc && FH.pcDay === session(Date.now()).day) return [(L.close / FH.pc - 1) * 100, 'היום'];
   if (state.tf === '1w') return b.length > 1 ? [(L.close / b[b.length - 2].close - 1) * 100, 'השבוע'] : null;
   const start = state.tf === '1d' ? L.time : session(L.time * 1000).open;   // last bar before the current trading day
   const p = b.findLast(x => x.time < start);
-  if (p) return [(L.close / p.close - 1) * 100, 'היום'];
+  if (p) return [(L.close / p.close - 1) * 100, word];
   return null;
 }
 function showQuote() {
-  const b = state.bars; if (!b.length) return;
-  const last = b[b.length - 1].close, r = changePct(), cg = $('chg');
-  $('lastPrice').textContent = fmt(last);
-  cg.textContent = r ? (r[0] >= 0 ? '+' : '') + r[0].toFixed(2) + '%' : '';
-  cg.className = 'chg ' + (r && r[0] < 0 ? 'dn' : 'up'); $('chgRef').textContent = r ? r[1] : '';
-  document.title = `${state.sym.key} ${fmt(last)} · הגרף של ראובן`;
+  const b = state.bars, pr = $('lastPrice'), cg = $('chg'), pill = $('chgPill');
+  if (!b.length) { pr.textContent = '—'; pr.dataset.t = ''; pr.style.setProperty('--n', 9); pill.hidden = true; $('chgRef').textContent = ''; return; }
+  const last = b[b.length - 1].close, r = changePct(), t = fmt(last), dot = t.lastIndexOf('.'), dn = r && r[0] < 0;
+  if (pr.dataset.t !== t) {
+    pr.dataset.t = t; pr.textContent = dot < 0 ? t : t.slice(0, dot); if (dot >= 0) add(pr, 'i', '', t.slice(dot));
+    pr.style.setProperty('--n', ([...t].reduce((a, c) => a + (c >= '0' && c <= '9' ? .57 : .25), 0)).toFixed(2));   // how wide it is, so a long price gets a smaller size (style.css)
+  }
+  cg.textContent = r ? (dn ? '−' : '+') + Math.abs(r[0]).toFixed(2) + '%' : '';
+  pill.hidden = !r; pill.className = 'chgPill ' + (dn ? 'dn' : 'up'); pill.querySelector('use').setAttribute('href', dn ? '#i-down' : '#i-up'); $('chgRef').textContent = r ? r[1] : '';
+  document.title = `${state.sym.key} ${t} · הגרף של ראובן`;
+  moveBeads(last); levelNow(last);
 }
+// the live price on every stop-entry-target bar
+function moveBeads(p) { document.querySelectorAll('.rr[data-s]').forEach(el => { const S = +el.dataset.s, T = +el.dataset.t; el.style.setProperty('--pc', Math.max(0, Math.min(100, (p - S) / (T - S) * 100)).toFixed(1) + '%'); }); }
+// inside a sentence: a price without useless zeros
+const sh = p => p >= 1 ? fmt(p).replace(/\.00$/, '') : fmt(p);
 const fmt = p => p == null || isNaN(p) ? '—' : p >= 1000 ? p.toLocaleString('en-US', { maximumFractionDigits: 2 }) : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
 
 // ---------- load ----------
@@ -473,6 +575,14 @@ function loadError(e, sym) {   // [what failed, seconds until the next try; 0 = 
   if (/symbol|figi|HTTP 4|אין נתונים/i.test(t)) return [`לא נמצאו נתונים ל-${sym.key}. בדוק שהסמל נכון.`, 0];
   return ['אין חיבור לנתונים כרגע. האתר ינסה שוב לבד.', 15];
 }
+// the name next to the symbol: from the short list, or from the symbols file when the phone has a free moment
+function showName(k) {
+  const el = $('symName'), n = NAMES[k]; el.textContent = n && n !== k ? n : ''; if (n || CRYPTO.includes(k)) return;
+  (window.requestIdleCallback || (f => setTimeout(f, 1500)))(() => { if (state.sym && state.sym.key === k) loadSymbols().then(L => {
+    const it = L.find(x => x.s === k); NAMES[k] = it ? it.n.replace(/,? (Inc|Incorporated|Corporation|Corp|Company|Co|Limited|Ltd|PLC|plc|N\.V|S\.A|SE|AG|Holdings?|Trust|Common|Class|Sponsored|American Depositary|Ordinary|Series)\b.*$/, '') : k;
+    if (state.sym && state.sym.key === k) el.textContent = NAMES[k] === k ? '' : NAMES[k];
+  }); });
+}
 async function load(raw, tfId, keep) {   // keep = same symbol, just reconnecting: don't blank or move the chart
   const sym = resolve(raw); if (!sym) return;
   if (tfId) state.tf = tfId;
@@ -482,12 +592,13 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
   clearTimeout(state.poll); clearInterval(state.fhTimer); clearTimeout(state.fhRetry);
   dirty = null; tickHi = -Infinity; tickLo = Infinity;
   if (!keep) { state.ch24 = null; state.tradeAt = 0; state.ext = null; }
-  if (!state.sym || state.sym.key !== sym.key) { state.noAna = false; if (state.analysis && state.analysis.key !== sym.key) state.analysis = null; }
+  if (!state.sym || state.sym.key !== sym.key) { state.noAna = false; if (state.analysis && state.analysis.key !== sym.key) state.analysis = null; TAG.plan = []; TAG.auto = []; $('plan').hidden = true; clearAnalysis(); }
   state.sym = sym; store.set('last', sym.key); decideSoon(); store.set('tf', state.tf);
   if (location.hash !== '#' + sym.key) history.replaceState(null, '', '#' + sym.key);
   const st = $('symTitle'); st.textContent = sym.key;
-  if (sym.kind === 'crypto') { const pr = document.createElement('small'); pr.textContent = '/USDT'; st.append(pr); }
-  if (!keep) { $('lastPrice').textContent = '…'; $('chg').textContent = $('chgRef').textContent = ''; }
+  if (sym.kind === 'crypto') add(st, 'small', '', '/USDT');
+  showName(sym.key);
+  if (!keep) { const pr = $('lastPrice'); pr.textContent = '…'; pr.dataset.t = ''; pr.style.setProperty('--n', 6); $('chgPill').hidden = true; $('chgRef').textContent = ''; }
   $('askCmd').textContent = 'נתח ' + sym.key;
   renderTf(); renderWatch(); if (!keep) { msg(''); renderDecision(); renderEvents(); } setLive('wait'); try { watchPending(); } catch {}
   try {
@@ -501,10 +612,10 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
     else {
     state.bars = bars; state.barsId = id; msg('');
     candles.priceScale().applyOptions({ autoScale: true });   // dragging the price axis locks its range; a new chart must find its own candles
-    candles.setData(bars);
+    setCandles(bars);
     candles.applyOptions({ priceFormat: { type: 'price', precision: bars[bars.length - 1].close < 1 ? 6 : 2, minMove: bars[bars.length - 1].close < 1 ? 0.000001 : 0.01 } });
     buildInd(); showQuote(); try { fitChart(); } catch {}
-    chart.timeScale().setVisibleLogicalRange({ from: bars.length - 160, to: bars.length + (isPhone() ? 6 : 20) });   // on a wide screen the level names get their own space
+    chart.timeScale().setVisibleLogicalRange(isPhone() ? { from: bars.length - 66, to: bars.length + 1.5 } : { from: bars.length - 160, to: bars.length + 12 });   // on a wide screen the level names get their own space
     }
     if (sym.kind === 'crypto') bnStream(sym.binance, tf, gen); else {
       tdPoll(sym.td, tf, gen); fhStart(sym.td, tf, gen);
@@ -516,7 +627,7 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
       tdPoll(sym.td, tf, gen); state.tdOk = false; fhStart(sym.td, tf, gen); return;   // candles source is down or out of quota: the live price must still run
     }
     if (keep && state.bars.length) { setLive('off'); state.poll = setTimeout(() => gen === state.gen && resume(), 15000); return; }
-    state.bars = []; candles.setData([]); clearInd(); setLive('off');
+    state.bars = []; setCandles([]); clearInd(); showQuote(); setLive('off');
     if (e.message === 'NOKEY') msg('כדי לראות מניות חיות צריך להדביק פעם אחת מפתח Twelve Data.', true, ['פתח הגדרות', 'settings', () => $('settingsBtn').click()]);
     else {
       const [why, wait] = loadError(e, sym); msg(why, false, ['נסה שוב', 'retry', () => load(sym.key)]);
@@ -546,41 +657,38 @@ async function loadAnalysis(key, gen) {
   refreshTrack(true); renderDecision();
 }
 function clearAnalysis() {
-  ana.lines.forEach(l => { try { candles.removePriceLine(l); } catch {} });
   ana.series.forEach(s => { try { chart.removeSeries(s); } catch {} });
   if (ana.markers) ana.markers.setMarkers([]);
-  ana = { lines: [], series: [], markers: ana.markers };
+  ana = { series: [], markers: ana.markers }; TAG.ana = []; anaTags();
 }
 function drawAnalysis() {
   clearAnalysis();
   const a = state.analysis, dip = state.sym && dipTrade(state.sym.key); if (!state.bars.length) return;
-  if (dip) [[dip.status === 'order' ? 'לימיט' : 'קנייה', dip.entry, '#2962ff'], ['סטופ', dip.stop, '#ff1744']].forEach(([title, price, color]) =>
-    ana.lines.push(candles.createPriceLine({ price, color, lineWidth: 2, lineStyle: 0, axisLabelVisible: true, title })));
-  if (!a || !state.on.ana) return;
+  if (dip) TAG.ana = [{ k: 'e', price: dip.entry, name: dip.status === 'order' ? 'לימיט' : 'קנייה', tag: true, fit: true, keep: true }, { k: 's', price: dip.stop, name: 'סטופ', tag: true, fit: true, keep: true }];
+  autoPlan();
+  if (!a || !state.on.ana) return anaTags();
   // the closest levels on each side get a label (one for levels that are almost the same price); the full list is in the analysis
   const lastC = state.bars[state.bars.length - 1].close, phone = isPhone(), side = up => (a.levels || []).filter(l => l.price >= lastC === up && !(phone && l.type === 'fib'))
     .sort((x, y) => Math.abs(x.price - lastC) - Math.abs(y.price - lastC))
     .reduce((o, l) => o.some(x => Math.abs(l.price / x.price - 1) < .006) ? o : o.concat(l), []).slice(0, phone ? 2 : 3);
   const near = new Set([...side(true), ...side(false)]);
-  (a.levels || []).filter(l => !phone || near.has(l)).forEach(l => ana.lines.push(candles.createPriceLine({
-    price: l.price, color: l.type === 'resistance' ? '#ef5350' : l.type === 'support' ? '#26a69a' : '#90a4ae',
-    lineWidth: 1, lineStyle: l.type === 'fib' ? 3 : 2, axisLabelVisible: near.has(l), title: !phone && near.has(l) ? l.label || '' : '',
-  })));
-  (a.trendlines || []).filter(t => Math.abs(t.p2 / lastC - 1) < 0.15).forEach(t => {
-    const s = chart.addSeries(LW.LineSeries, { color: t.color || (t.kind === 'support' ? '#00e5ff' : '#ff9100'), lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, autoscaleInfoProvider: () => null });
+  TAG.ana.push(...(a.levels || []).filter(l => !phone || near.has(l)).map(l => ({ price: l.price, k: l.type === 'resistance' ? 'r' : l.type === 'support' ? 'u' : 'f', dash: l.type === 'fib' ? [2, 5] : [5, 5], tag: near.has(l), name: near.has(l) ? l.label || '' : '' })));
+  anaTags();
+  (a.trendlines || []).filter(t => Math.abs(t.p2 / lastC - 1) < 0.15 && t.t1 < (state.bars[Math.max(0, state.bars.length - 12)] || {}).time).forEach(t => {
+    const s = chart.addSeries(LW.LineSeries, { color: LK.trend[t.kind === 'support' ? 0 : 1], lineWidth: 2, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false, autoscaleInfoProvider: () => null });
     s._t = t; ana.series.push(s);
   });
   drawAnalysisLines();
   const times = state.bars.map(b => b.time);
   const snap = t => { if (t <= times[0]) return null; let lo = 0, hi = times.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (times[m] <= t) lo = m; else hi = m - 1; } return times[lo]; };
-  const mk = (a.markers || []).map(m => ({ time: snap(m.time), position: m.position || 'aboveBar', color: m.color || '#ffca28', shape: m.shape || 'circle', text: m.text || '' })).filter(m => m.time != null).sort((x, y) => x.time - y.time);
+  const mk = (a.markers || []).map(m => ({ time: snap(m.time), position: m.position || 'aboveBar', color: m.color || LK.line.e, shape: m.shape || 'circle', text: m.text || '' })).filter(m => m.time != null).sort((x, y) => x.time - y.time);
   if (!ana.markers) ana.markers = LW.createSeriesMarkers(candles, mk); else ana.markers.setMarkers(mk);
 }
 function drawAnalysisLines() {
   ana.series.forEach(s => {
-    const t = s._t, slope = (t.p2 - t.p1) / (t.t2 - t.t1);
-    const pts = state.bars.filter(b => b.time >= t.t1).map(b => ({ time: b.time, value: t.p1 + slope * (b.time - t.t1) }));
-    s.setData(pts);
+    // straight on the screen: from candle to candle, like in TradingView. By the clock, every weekend would make a step in the line
+    const t = s._t, B = state.bars, at = x => { let i = B.length - 1; while (i > 0 && B[i].time > x) i--; return i; }, i1 = Math.max(0, B.findIndex(b => b.time >= t.t1)), i2 = at(t.t2), slope = (t.p2 - t.p1) / Math.max(1, i2 - i1);
+    s.setData(B.slice(i1).map((b, i) => ({ time: b.time, value: t.p1 + slope * i })));
   });
 }
 function renderPanel(a) {
@@ -588,48 +696,55 @@ function renderPanel(a) {
   const bias = a.bias || 'neutral';
   const bb = $('biasBadge');
   bb.className = 'badge ' + (bias === 'bullish' ? 'bull' : bias === 'bearish' ? 'bear' : 'neu');
-  bb.textContent = { bullish: 'נטייה שורית', bearish: 'נטייה דובית', neutral: 'ניטרלי' }[bias] + (a.bias_strength != null ? ` · ${a.bias_strength}%` : '');
+  bb.textContent = { bullish: 'נטייה לעלייה', bearish: 'נטייה לירידה', neutral: 'ניטרלי' }[bias];
   const when = a.updated ? new Date(a.updated) : null;
   const [, kind, body] = (a.headline || '').match(/^((?:[⚡\s]*(?:ניתוח מהיר|ניתוח מלא|מסחר יומי|סווינג|טווח ארוך)[\s|·:]*)*)([^]*)$/);
   const text = body.startsWith(a.key + ':') ? body.slice(a.key.length + 1).trim() : body, cut = text.match(/^([^]*?[.!?])\s+([^]+)$/) || [0, text, ''];
   $('headline').textContent = cut[1]; $('headRest').textContent = cut[2];
-  $('anaMeta').textContent = [...kind.split(/[|·:⚡]/).map(x => x.trim()).filter(Boolean), when ? 'עודכן ' + when.toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }) : '', 'במחיר ' + fmt(a.price)].filter(Boolean).join(' · ');
+  $('anaMeta').textContent = [...kind.split(/[|·:⚡]/).map(x => x.trim()).filter(Boolean), when ? 'עודכן ' + when.toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' }) : '', 'כשהמחיר היה ' + fmt(a.price), a.bias_strength != null ? `חוזק הנטייה ${a.bias_strength}%` : ''].filter(Boolean).join(' · ');
   const score = a.score == null ? 50 : Math.max(0, Math.min(100, a.score));
   $('meterFill').style.left = score + '%';
+  const sx = $('scoreTxt'); sx.textContent = 'ציון '; add(sx, 'span', 'scoreNum', String(Math.round(score))); sx.append(' מתוך 100');
   const sc = $('scenarios'); sc.textContent = '';
   (a.scenarios || []).forEach(s => {
-    const d = document.createElement('div'); d.className = 'sc ' + (s.side === 'bull' ? 'bull' : s.side === 'bear' ? 'bear' : '');
-    const t = document.createElement('b'); t.textContent = s.title; d.append(t);
-    [['טריגר', s.trigger], ['יעדים', (s.targets || []).map(fmt).join(' ← ')], ['ביטול', s.invalidation], ['', s.text]].forEach(([k, v]) => {
-      if (!v) return; const p = document.createElement('div'); p.className = k ? 'k' : '';
-      p.textContent = k ? `${k}: ${v}` : v; d.append(p);
-    });
+    const side = s.side === 'bull' ? 'bull' : s.side === 'bear' ? 'bear' : '', d = add(sc, 'div', 'card sc ' + side);
+    if (side) { const h = add(d, 'div', 'scHead'); add(h, 'span').append(icon(side === 'bull' ? 'up' : 'down')); add(h, 'span', '', side === 'bull' ? 'אם עולה' : 'אם יורד'); }
+    add(d, 'h3', '', side ? s.title.replace(/^(תרחיש )?(שורי|דובי): /, '') : s.title);
+    const dl = add(d, 'dl');
+    if (s.trigger) { add(dl, 'dt', '', 'טריגר'); add(dl, 'dd', '', s.trigger); }
+    if ((s.targets || []).length) { add(dl, 'dt', '', 'יעדים'); const t = add(dl, 'dd', 'tgs'); s.targets.forEach(x => add(t, 'b', '', sh(x))); }
+    if (s.invalidation) { add(dl, 'dt', '', 'ביטול'); add(dl, 'dd', '', s.invalidation); }
+    if (s.text) add(d, 'p', '', s.text);
     if (s.entry && s.stop && s.side === 'bull') {
-      const btn = document.createElement('button'); btn.className = 'sm act'; btn.textContent = 'תוכנית עסקה'; btn.append(icon('next', 'sm'));
+      const btn = add(d, 'button', 'act'); btn.type = 'button'; add(btn, 'span', '', 'פתח תוכנית עסקה'); add(btn, 'span', 'ball').append(icon('next', 'sm'));
       btn.onclick = () => openPlan({ entry: s.entry, stop: s.stop, target: bestTarget(s.entry, s.stop, s.targets).t || (s.targets || [])[0], targets: s.targets || [] }, true);
-      d.append(btn);
-    } else if (s.entry && s.side === 'bear') {
-      const p = document.createElement('div'); p.className = 'k';
-      p.textContent = `אם אתה בעסקה לונג: סגירה ${s.entry_op === 'below' ? 'מתחת ל' : 'מעל '}-${fmt(s.entry)} היא סימן יציאה.`;
-      d.append(p);
-    }
-    sc.append(d);
+    } else if (s.entry && s.side === 'bear') add(d, 'p', '', `אם אתה בעסקה לונג: סגירה ${s.entry_op === 'below' ? 'מתחת ל' : 'מעל '}-${sh(s.entry)} היא סימן יציאה.`);
   });
-  const lv = $('levels'); lv.textContent = '';
-  (a.levels || []).filter(l => l.type !== 'fib').sort((x, y) => y.price - x.price).forEach(l => {
-    const d = document.createElement('div'); d.className = 'lv ' + (l.type === 'resistance' ? 'res' : 'sup');
-    const n = document.createElement('span'); n.textContent = l.label || (l.type === 'resistance' ? 'התנגדות' : 'תמיכה');
-    const p = document.createElement('span'); p.className = 'p'; p.textContent = fmt(l.price);
-    d.append(n, p); lv.append(d);
-  });
+  renderLevels(a);
   const ss = $('sections'); ss.textContent = '';
-  (a.sections || []).forEach(s => {
-    const w = document.createElement('div'); w.className = 'sect';
-    const h = document.createElement('h3'); h.textContent = s.title; w.append(h);
-    if (s.items) { const ul = document.createElement('ul'); s.items.forEach(i => { const li = document.createElement('li'); li.textContent = i; ul.append(li); }); w.append(ul); }
-    (s.body || '').split('\n').filter(Boolean).forEach(par => { const p = document.createElement('p'); p.textContent = par; w.append(p); });
-    ss.append(w);
+  (a.sections || []).forEach((s, i) => {
+    const w = add(ss, 'details', 'sect'), h = add(w, 'summary'), id = a.key + s.title; add(h, 'span', '', s.title); h.append(icon('caret'));
+    w.open = OPEN.has(id) ? OPEN.get(id) : i === 0; w.addEventListener('toggle', () => OPEN.set(id, w.open));   // the panel is drawn again every 5 minutes: what he opened stays open
+    if (s.items) { const ul = add(w, 'ul'); s.items.forEach(q => add(ul, 'li', '', q)); }
+    (s.body || '').split('\n').filter(Boolean).forEach(par => add(w, 'p', '', par));
   });
+}
+const OPEN = new Map();
+function renderLevels(a) {   // the levels from high to low, with the live price in its place between them
+  const lv = $('levels'), b = state.bars, now = b.length ? b[b.length - 1].close : null; lv.textContent = '';
+  const L = (a.levels || []).filter(l => l.type !== 'fib').map(l => ({ p: l.price, res: l.type === 'resistance', t: l.label || (l.type === 'resistance' ? 'התנגדות' : 'תמיכה') }));
+  if (now != null && L.length) L.push({ p: now, now: true, t: 'המחיר עכשיו' });
+  L.sort((x, y) => y.p - x.p).forEach(l => {
+    const d = add(lv, 'div', 'lv ' + (l.now ? 'nowRow' : l.res ? 'res' : 'sup')); d.dataset.p = l.p;
+    add(d, 'span', '', l.t.replace(/^(התנגדות|תמיכה) \((\d+)\)$/, (_, w, n) => `${w}, ${n === '1' ? 'נגיעה אחת' : n + ' נגיעות'}`)); add(d, 'span', 'p', fmt(l.p));
+  });
+}
+// the price moved: write it, and draw the list again only when it crossed a level
+function levelNow(p) {
+  const lv = $('levels'), row = lv.querySelector('.nowRow'); if (!row || $('ana').hidden || !state.analysis) return;
+  const up = row.previousElementSibling, dn = row.nextElementSibling;
+  if ((up && p > +up.dataset.p) || (dn && p < +dn.dataset.p)) return renderLevels(state.analysis);
+  row.lastChild.textContent = fmt(p);
 }
 
 // ---------- alerts ----------
@@ -638,8 +753,8 @@ function renderAlerts() {
   const ul = $('alertList'); ul.textContent = '';
   store.get(alertKey(), []).forEach((a, i) => {
     const li = document.createElement('li'); const s = document.createElement('span');
-    s.textContent = `${a.dir === 'up' ? '↑ מעל' : '↓ מתחת'} ${fmt(a.price)}${a.hit ? ' · הופעלה' : ''}`;
-    const x = document.createElement('button'); x.textContent = 'מחק';
+    s.append(a.dir === 'up' ? 'עולה מעל ' : 'יורד מתחת ל-'); add(s, 'b', '', fmt(a.price)); if (a.hit) s.append(' · הופעלה');
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'ib'; x.setAttribute('aria-label', `מחק את ההתראה ב-${fmt(a.price)}`); x.append(icon('trash'));
     x.onclick = () => { const l = store.get(alertKey(), []); l.splice(i, 1); store.set(alertKey(), l); renderAlerts(); };
     li.append(s, x); ul.append(li);
   });
@@ -677,14 +792,18 @@ function renderTf() {
 function renderToggles() {
   const w = $('toggles'); w.textContent = '';
   IND.forEach(t => {
-    const b = document.createElement('button'); b.textContent = t.label; b.className = state.on[t.id] ? 'on' : ''; b.setAttribute('aria-pressed', !!state.on[t.id]);
-    b.onclick = () => { state.on[t.id] = !state.on[t.id]; store.set('ind', state.on); renderToggles(); if (t.id === 'ana') drawAnalysis(); else { buildInd(); } };
+    const b = document.createElement('button'); b.type = 'button'; b.className = state.on[t.id] ? 'on' : ''; b.setAttribute('aria-pressed', !!state.on[t.id]); b.dataset.i = t.id;
+    add(b, 'span', 'shortName', t.label); add(b, 'span', 'longName', t.he); add(b, 'i', 'sw');
+    b.onclick = () => { state.on[t.id] = !state.on[t.id]; store.set('ind', state.on); renderToggles(); w.querySelector(`[data-i=${t.id}]`).focus({ preventScroll: true }); if (t.id === 'ana') drawAnalysis(); else buildInd(); };
     w.append(b);
   });
 }
-$('indBtn').onclick = () => { const o = $('bar').classList.toggle('open'); $('indBtn').setAttribute('aria-expanded', o); fitChart(); };
+const openMenu = o => { $('bar').classList.toggle('open', o); $('indBtn').setAttribute('aria-expanded', o); };
+$('indBtn').onclick = () => openMenu(!$('bar').classList.contains('open'));
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#bar')) openMenu(false); });   // a tap anywhere else closes the list
+document.addEventListener('keydown', e => { if (e.key === 'Escape') openMenu(false); });
 function renderWatch() {
-  const w = $('watch'); w.textContent = '';
+  const w = $('watch'), at = w.scrollLeft, sym = state.sym && state.sym.key; w.textContent = '';
   const chip = (k, fav) => {
     const b = document.createElement('button');
     b.className = state.sym && state.sym.key === k ? 'on' : '';
@@ -696,28 +815,33 @@ function renderWatch() {
       const d = document.createElement('span'); d.className = 'bias ' + cls; d.textContent = sym; d.setAttribute('aria-hidden', 'true'); b.append(d);
       b.title = `${k}: ${word}`; b.setAttribute('aria-label', `${k}${fav ? ', מועדף' : ''}, ${word}`);
     }
+    if (k === sym) b.setAttribute('aria-current', 'true');
     b.onclick = () => load(k);
     w.append(b);
   };
+  if (sym && !state.favs.includes(sym)) chip(sym, false);   // the symbol on the screen is always in the row, first when it isn't a favorite
   if (!state.favs.length) {
-    const h = document.createElement('span'); h.className = 'favHint'; h.textContent = 'אין עדיין מועדפים: פתח סמל ולחץ על הכוכב ליד המחיר';
+    const h = document.createElement('span'); h.className = 'favHint'; h.textContent = 'אין עדיין מועדפים: לחץ על הכוכב';
     w.append(h);
   }
   state.favs.forEach(k => chip(k, true));
   // symbols Claude analyzed that aren't favorites, after a divider
-  const rest = Object.keys(state.index).filter(k => !state.favs.includes(k));
+  const rest = Object.keys(state.index).filter(k => k !== sym && !state.favs.includes(k));
   if (rest.length) {
     const sep = document.createElement('span'); sep.className = 'sep'; sep.textContent = 'נותחו:'; w.append(sep);
     rest.forEach(k => chip(k, false));
   }
   renderFav();
-  try { fitChart(); } catch {}
+  // keep the row where he left it; bring the chosen symbol to the middle when it changes
+  w.scrollLeft = at;
+  if (sym && sym !== renderWatch.sym) { const first = !renderWatch.sym; renderWatch.sym = sym; const el = w.querySelector('.on'); if (el) { const r = el.getBoundingClientRect(), z = w.getBoundingClientRect(); w.scrollBy({ left: r.left + r.width / 2 - z.left - z.width / 2, behavior: first || calmMQ.matches ? 'auto' : 'smooth' }); } }
 }
+const calmMQ = matchMedia('(prefers-reduced-motion: reduce)');
 // ---------- favorites (⭐) ----------
 function renderFav() {
   const b = $('favBtn'); if (!b) return;
   const on = !!state.sym && state.favs.includes(state.sym.key);
-  b.classList.toggle('on', on);
+  b.classList.toggle('on', on); b.querySelector('use').setAttribute('href', on ? '#i-star-on' : '#i-star');
   b.setAttribute('aria-pressed', on ? 'true' : 'false');
   const t = on ? 'הסר מהמועדפים' : 'הוסף למועדפים';
   b.title = t; b.setAttribute('aria-label', t);
@@ -855,7 +979,7 @@ function pick(it) {
 function searchMode(on) {
   $('top').classList.toggle('searching', on);
   const b = $('searchBtn'); b.setAttribute('aria-expanded', on); b.setAttribute('aria-label', on ? 'סגור חיפוש' : 'חיפוש מניה או מטבע');
-  b.querySelector('use').setAttribute('href', on ? '#i-close' : '#i-search');
+  b.querySelector('use').setAttribute('href', on ? '#i-close' : '#i-search'); if (on) openMenu(false);
   if (on) $('symInput').focus(); else $('symInput').value = '';
 }
 $('searchBtn').onclick = () => searchMode(!$('top').classList.contains('searching'));
@@ -878,8 +1002,9 @@ $('searchForm').addEventListener('submit', e => {
 $('settingsBtn').onclick = () => {
   fillSettings(); syncUi(); rulesUi(); repoJson('rules.json').then(R => { if (R) TRACK.rules = R; rulesUi(); });
   $('themeSel').value = themePref();
-  $('settings').showModal();
+  $('settings').returnValue = ''; $('settings').showModal(); $('settings').scrollTop = 0;
 };
+document.querySelectorAll('#settings [data-close]').forEach(b => { b.onclick = () => $('settings').close('cancel'); });
 $('settings').addEventListener('close', () => {
   if ($('settings').returnValue === 'save') {
     const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : d; };
@@ -958,7 +1083,7 @@ window.addEventListener('hashchange', () => { const k = location.hash.slice(1); 
 chart.subscribeCrosshairMove(p => {
   const el = $('legend'); el.textContent = '';
   const d = p && p.seriesData && p.seriesData.get(candles); if (!d) return;
-  [['O', d.open], ['H', d.high], ['L', d.low], ['C', d.close]].forEach(([k, v]) => { const i = document.createElement('i'); i.textContent = `${k} ${fmt(v)}`; el.append(i); });
+  [['פתיחה', d.open], ['גבוה', d.high], ['נמוך', d.low], ['סגירה', d.close]].forEach(([k, v]) => { const i = add(el, 'span', '', k); add(i, 'b', '', fmt(v)); });
 });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && state.sym && state.sym.kind === 'crypto' && (!state.ws || state.ws.readyState > 1)) load(state.sym.key); });
 
@@ -968,9 +1093,15 @@ const RISK_DEF = { acct: 1000, riskPct: 2, cps: 0.01, cmin: 1.5, fee: 0.1, minRR
 const acctOf = () => { const r = risk(), c = state.sym && state.sym.kind === 'crypto'; return { acct: c && r.cAcct || r.acct, pct: c && r.cRiskPct || r.riskPct }; };
 const defRisk = () => { const a = acctOf(); return +(a.acct * a.pct / 100).toFixed(2); };
 const risk = () => Object.assign({}, RISK_DEF, store.get('risk', {}));
-let planLines = [];
-function clearPlanLines() { planLines.forEach(l => { try { candles.removePriceLine(l); } catch {} }); planLines = []; }
-function openPlan(p, byTap) {
+const TAG = { plan: [], ana: [], auto: [] };   // plan = the plan he opened, auto = the plan of the answer, ana = levels and today's trade
+const anaTags = () => { const plan = TAG.plan.length ? TAG.plan : TAG.auto, few = isPhone() && plan.length;   // on a phone the plan's tags are enough; the levels stay as thin lines
+  // a level at the same price as a line of the plan is not drawn twice
+  priceTags.set([...TAG.ana.filter(q => q.keep || !plan.some(z => Math.abs(z.price / q.price - 1) < .002)).map(q => few && !q.keep ? { ...q, tag: false } : q), ...plan]); };
+const planTags = (E, S, T) => [['s', S, 'סטופ'], ['e', E, 'כניסה'], ['t', T, 'יעד']].filter(q => q[1] > 0).map(([k, price, name]) => ({ k, price, name, tag: true, fit: true }));
+function clearPlanLines() { TAG.plan = []; anaTags(); }
+let planAuto = false, planHold = false;   // auto = filled from the analysis, not by him: shown, but not saved. hold = he touched the commission switch in it, so it stays on the screen
+function openPlan(p, byTap, auto) {
+  planAuto = !!auto; planHold = false; $('plan').classList.toggle('auto', planAuto);
   $('pEntry').value = p.entry; $('pStop').value = p.stop; $('pTarget').value = p.target || '';
   $('pRisk').value = p.risk || defRisk();
   $('plan').hidden = false; $('plan').dataset.targets = JSON.stringify(p.targets || []);
@@ -1007,14 +1138,13 @@ function calcPlan() {
   const r = { ...risk(), acct: acctOf().acct }, crypto = state.sym.kind === 'crypto';
   decideSoon();
   const E = +$('pEntry').value, S = +$('pStop').value, T = +$('pTarget').value, R = +$('pRisk').value;
-  const out = $('pOut'); out.textContent = '';
-  // the decision goes on top, then the risk/reward bar, then the numbers
-  const top = document.createElement('div'), rows = document.createElement('div');
-  top.style.display = rows.style.display = 'grid'; top.style.gap = '6px'; rows.style.gap = '4px';
-  out.append(top, rows);
-  const row = (k, v) => { const d = document.createElement('div'); d.className = 'row2'; const a = document.createElement('span'); a.textContent = k; const b = document.createElement('span'); b.textContent = v; d.append(a, b); rows.append(d); };
-  const note = t => { const d = document.createElement('div'); d.className = 'planNote'; d.textContent = t; rows.append(d); };
-  const verdict = (ok, t) => { const d = document.createElement('div'); d.className = 'verdict ' + (ok ? 'ok' : 'bad'); d.setAttribute('role', 'status'); d.append(icon(ok ? 'check' : 'alert')); const sp = document.createElement('span'); sp.textContent = t; d.append(sp); top.append(d); };
+  const out = $('pOut'), hero = $('pHero'); out.textContent = hero.textContent = ''; hero.hidden = true;
+  // the reward for every dollar of risk goes on top; under the numbers he can change: may he enter with them, and what comes out
+  const card = document.createElement('section'); card.className = 'card'; let has = false;
+  const put = () => { if (!has) { has = true; out.prepend(card); } };
+  const row = (k, v) => { put(); const d = add(card, 'div', 'row2'); add(d, 'span', '', k); add(d, 'span', '', v); };
+  const note = t => { put(); add(card, 'div', 'planNote', t); };
+  const verdict = (ok, t, sub) => { put(); const d = document.createElement('div'); d.className = 'verdict ' + (ok ? 'ok' : 'bad'); d.setAttribute('role', 'status'); add(d, 'span').append(icon(ok ? 'check' : 'x')); const q = add(d, 'span'); add(q, 'b', '', t); if (sub) add(q, 'small', '', sub); card.prepend(d); };
   clearPlanLines();
   if (!(E > 0 && S > 0)) return;
   if (S >= E) { verdict(false, 'בעסקת לונג הסטופ חייב להיות מתחת למחיר הכניסה.'); return; }
@@ -1022,56 +1152,60 @@ function calcPlan() {
   $('pFreeRow').hidden = crypto;
   const { q, capped, feeOf, stockFee } = sizeFor(E, S, R);
   const fq = v => crypto ? v.toFixed(6).replace(/0+$/, '').replace(/\.$/, '') : String(v);
-  planLines.push(candles.createPriceLine({ price: E, color: '#2962ff', lineWidth: 2, lineStyle: 0, title: 'כניסה' }));
-  planLines.push(candles.createPriceLine({ price: S, color: '#ff1744', lineWidth: 2, lineStyle: 0, title: 'סטופ' }));
-  if (T > 0) planLines.push(candles.createPriceLine({ price: T, color: '#00e676', lineWidth: 2, lineStyle: 0, title: 'יעד' }));
-  store.set('plan_' + state.sym.key, { entry: E, stop: S, target: T, risk: R, targets: JSON.parse($('plan').dataset.targets || '[]') });
+  if (!planAuto) TAG.plan = planTags(E, S, T);   // a plan that came from the answer is already on the chart
+  anaTags();
+  if (!planAuto) store.set('plan_' + state.sym.key, { entry: E, stop: S, target: T, risk: R, targets: JSON.parse($('plan').dataset.targets || '[]') });
   if (!(q > 0)) {
     const one = (E - S) + (crypto ? 0 : 2 * stockFee(1));
-    verdict(false, crypto ? 'הסיכון קטן מדי לעסקה הזו.' : `הסיכון לא מספיק אפילו למניה אחת: מניה אחת מסכנת ${fmt(one)}$ כולל עמלות.`);
+    verdict(false, crypto ? 'הסיכון קטן מדי לעסקה הזו.' : `הסיכון לא מספיק אפילו למניה אחת: מניה אחת מסכנת \u200e$${fmt(one)} כולל עמלות.`);
     return;
   }
   const loss = (E - S) * q + feeOf(E, q) + feeOf(S, q);
   row(crypto ? 'כמות' : 'מספר מניות', fq(q));
-  row('שווי הפוזיציה', `${fmt(E * q)}$ (${(E * q / r.acct * 100).toFixed(0)}% מהחשבון)`);
-  row('הפסד אם הסטופ נוגע (נטו)', `-${loss.toFixed(2)}$`);
-  if (!crypto) row('עמלות (קנייה + מכירה)', free ? `0$ (בלי ההטבה: ${(2 * Math.max(r.cmin, r.cps * q)).toFixed(2)}$)` : `${(2 * stockFee(q)).toFixed(2)}$`);
+  row('שווי הפוזיציה', `$${sh(E * q)}`);
+  row('כמה מהחשבון', `${(E * q / r.acct * 100).toFixed(0)}%`);
+  row('עמלות, קנייה ומכירה', `$${(crypto ? feeOf(E, q) + feeOf(T > E ? T : E, q) : 2 * stockFee(q)).toFixed(2)}`);
+  if (free) note(`בלי ההטבה העמלות היו \u200e$${(2 * Math.max(r.cmin, r.cps * q)).toFixed(2)}.`);
   let rr = null;
   const tg = [...new Set([T, ...JSON.parse($('plan').dataset.targets || '[]')].filter(x => x > E))].sort((a, b) => a - b);
-  tg.forEach((t, i) => {
-    const prof = (t - E) * q - feeOf(E, q) - feeOf(t, q), x = prof / loss;
-    if (t === T || (rr == null && !(T > 0))) rr = x;
-    row(`רווח ביעד ${fmt(t)} (נטו)`, `${prof >= 0 ? '+' : ''}${prof.toFixed(2)}$ · ${x.toFixed(2)}R`);
+  let win = null; const tc = document.createElement('section'); tc.className = 'card';
+  tg.forEach(t => {
+    const prof = (t - E) * q - feeOf(E, q) - feeOf(t, q), x = prof / loss, d = add(tc, 'div', 'tRow'), $$ = v => (v < 0 ? '−' : '+') + '$' + Math.abs(v).toFixed(2);
+    if (t === T || (rr == null && !(T > 0))) { rr = x; win = $$(prof); }
+    const n = add(d, 'span'); add(n, 'b', '', sh(t)); add(d, 'small', '', t === T ? 'היעד שלך' : ''); const w = add(d, 'span', 'w ' + (prof >= 0 ? 'up' : 'dn'), $$(prof)); add(w, 'small', '', ` · ${x.toFixed(2)}R`);
   });
-  if (T > E) top.append(rrBar(E, S, T, rr));
+  if (tg.length) { add(out, 'h2', 'h', 'רווח בכל יעד, אחרי עמלות'); out.append(tc); }
+  if (T > E && rr != null) {
+    hero.hidden = false; const h = add(hero, 'div', 'heroTop'), l = add(h, 'div'); add(l, 'span', '', 'על כל $1 סיכון, אפשר להרוויח'); add(l, 'span', 'heroBig', '$' + rr.toFixed(2));
+    const m = add(h, 'div', 'heroSide'); add(m, 'span', 'up', win); add(m, 'span', 'dn', '−$' + loss.toFixed(2)); hero.append(rrBar(E, S, T));
+    const b = state.bars; if (b.length) moveBeads(b[b.length - 1].close);
+  }
   if (capped) note('לידיעה, לא חוסם: הכמות הוקטנה לסכום שיש בחשבון, ולכן ההפסד האפשרי קטן מהמקסימום שהגדרת.');
-  if (rr != null && rr < r.minRR) verdict(false, `לא להיכנס במספרים האלה: על כל 1$ סיכון מרוויחים רק ${rr.toFixed(2)}$, והמינימום שלך הוא ${r.minRR}$.`);
-  else if (rr != null) verdict(true, `המספרים עומדים בכללים שלך: סיכון ${loss.toFixed(2)}$, יחס ${rr.toFixed(2)}. מתי להיכנס? רק כשהתשובה למעלה ירוקה.`);
+  if (rr != null && rr < r.minRR) verdict(false, 'לא להיכנס במספרים האלה', `המינימום שלך הוא \u200e$${r.minRR} על כל \u200e$1 סיכון, וכאן יש רק \u200e$${rr.toFixed(2)}.`);
+  else if (rr != null) verdict(true, 'המספרים עומדים בכללים שלך', 'נכנסים רק כשהתשובה במסך הגרף ירוקה.');
 }
-// risk vs reward at a glance: red = distance to the stop, green = distance to the target
-function rrBar(E, S, T, rr) {
-  const w = document.createElement('div'); w.className = 'rr';
-  w.setAttribute('aria-label', `סטופ ${fmt(S)}, כניסה ${fmt(E)}, יעד ${fmt(T)}`);
-  const tr = document.createElement('div'); tr.className = 'track';
-  const span = T - S, rk = Math.max(8, Math.min(92, (E - S) / span * 100));
-  const a = document.createElement('i'); a.className = 'risk'; a.style.width = rk + '%';
-  const m = document.createElement('i'); m.className = 'entry';
-  const b = document.createElement('i'); b.className = 'rew'; b.style.flex = '1';
-  tr.append(a, m, b);
-  const lb = document.createElement('div'); lb.className = 'lbl';
-  [['סטופ', S], ['כניסה', E], ['יעד', T]].forEach(([k, v]) => { const s = document.createElement('span'); s.textContent = k + ' '; const bb = document.createElement('b'); bb.textContent = fmt(v); s.append(bb); lb.append(s); });
-  w.append(tr, lb);
-  if (rr != null) { const r = document.createElement('div'); r.className = 'ratio'; r.textContent = `על כל 1$ סיכון, ${rr.toFixed(2)}$ רווח אפשרי (אחרי עמלות)`; w.append(r); }
+// stop, entry and target on one line; the bead is the live price (moveBeads)
+function rrBar(E, S, T) {
+  const w = document.createElement('div'); w.className = 'rr'; w.dataset.s = S; w.dataset.t = T; w.style.setProperty('--pe', ((E - S) / (T - S) * 100).toFixed(1) + '%');
+  w.setAttribute('role', 'img'); w.setAttribute('aria-label', `סטופ ${fmt(S)}, כניסה ${fmt(E)}, יעד ${fmt(T)}`);
+  const tr = add(w, 'div', 'track'); add(tr, 'i', 'ent'); add(tr, 'i', 'now');
+  const lb = add(w, 'div', 'lbl'); [['s', 'סטופ', S], ['e', 'כניסה', E], ['t', 'יעד', T]].forEach(([c, k, v]) => { const q = add(lb, 'span', c, k + ' '); add(q, 'b', '', fmt(v)); });
   return w;
 }
-['pEntry', 'pStop', 'pTarget', 'pRisk'].forEach(id => $(id).addEventListener('input', calcPlan));
+['pEntry', 'pStop', 'pTarget', 'pRisk'].forEach(id => $(id).addEventListener('input', () => { planAuto = false; $('plan').classList.remove('auto'); calcPlan(); }));   // his own numbers: from now on this plan is his, and it is saved
 $('pFree').checked = store.get('freeOrders', true);
-$('pFree').addEventListener('change', () => { store.set('freeOrders', $('pFree').checked); calcPlan(); sendRules(true); });
-$('planClear').onclick = () => { clearPlanLines(); $('plan').hidden = true; try { localStorage.removeItem('plan_' + state.sym.key); } catch {} };
+$('pFree').addEventListener('change', () => { planHold = true; store.set('freeOrders', $('pFree').checked); calcPlan(); sendRules(true); });
+$('planClear').onclick = () => { planAuto = false; clearPlanLines(); $('plan').hidden = true; try { localStorage.removeItem('plan_' + state.sym.key); } catch {} planTab(); };
 function restorePlan() {
   clearPlanLines(); $('plan').hidden = true;
   const p = state.sym && store.get('plan_' + state.sym.key, null);
-  if (p && state.bars.length) openPlan(p);
+  if (p && state.bars.length) openPlan(p); else planTab();
+}
+// the plan tab with no plan of his own: show the one of the answer, while the answer is "wait" or "enter". It is saved only if he changes it
+function planTab() {
+  if (document.body.dataset.tab !== 'plan' || !$('plan').hidden || !state.sym || !state.bars.length || store.get('plan_' + state.sym.key, null)) return;
+  const sc = bullOf(state.analysis), d = decide(); if (!sc || !d.lv || state.analysis.key !== state.sym.key) return;
+  openPlan({ entry: d.lim || sc.entry, stop: sc.stop, target: d.lv[2], targets: sc.targets || [] }, false, true);   // the same numbers as in the answer
 }
 
 // ---------- "נתח עכשיו": GitHub Actions -> Claude routine ----------
@@ -1284,13 +1418,13 @@ function decide() {
   if (price == null) return { c: 'na', t: 'אין תשובה כרגע', why: 'אין מחיר חי, ולכן אי אפשר לבדוק.', next: 'אל תיכנס עד שהמחיר יחזור.' };
   const srv = TRACK.id === a.key + '|' + a.updated ? TRACK.st : null;
   const st = state.sym.kind === 'stock' ? pickTrack(srv, localTrack(a, sc)) : srv;
-  const again = 'לחץ "נתח עכשיו" כדי לחפש הזדמנות חדשה.', tfn = TF_HE[sc.tf] || sc.tf, past = tested(state.sym.kind, sc.tf);
+  const again = 'לחץ "נתח עכשיו" כדי לחפש הזדמנות חדשה.', tfn = TF_HE[sc.tf] || sc.tf, bar = sc.tf === '1d' ? 'נר יומי' : 'נר של ' + tfn, past = tested(state.sym.kind, sc.tf);
   if (!st && TRACK.busy) return { c: 'na', t: 'בודק…', why: 'בודק מה קרה מאז הניתוח.' };
   if (st && st.status === 'cancelled') return { c: 'no', t: 'לא להיכנס', why: `התוכנית בוטלה: נר נסגר מתחת ל-${fmt(sc.stop)}.`, next: again };
   if (st && st.status === 'stopped') return { c: 'no', t: 'לא להיכנס', why: `התוכנית נגמרה: המחיר ירד לסטופ (${fmt(sc.stop)}).`, next: again };
   if (st && st.status === 'sold') return { c: 'no', t: 'לא להיכנס', why: 'התוכנית נגמרה: העסקה נמכרה לפני הדוח הכספי.', next: 'חכה ליום שאחרי הדוח, ואז הרץ ניתוח חדש.' };
   if (st && st.status === 'hit') return { c: 'no', t: 'לא להיכנס', why: 'איחרת: המחיר כבר הגיע ליעד הראשון.', next: again };
-  if (past && past.no) return { c: 'no', t: 'לא להיכנס', why: `פריצות בנר של ${tfn} הפסידו בבדיקה${past.paid ? ' כשמשלמים עמלה' : ''}: ${past.win}% הצליחו, ${usd(past.avg)} לעסקה (${past.n.toLocaleString('en-US')} עסקאות).`,
+  if (past && past.no) return { c: 'no', t: 'לא להיכנס', why: `פריצות ב${bar} הפסידו בבדיקה${past.paid ? ' כשמשלמים עמלה' : ''}: ${past.win}% הצליחו, ${usd(past.avg)} לעסקה (${past.n.toLocaleString('en-US')} עסקאות).`,
     next: past.paid && tested('stock', '1d') ? 'חכה לחודש הבא, כשיהיו שוב פעולות בלי עמלה.' : 'חפש עסקה בנר יומי (ניתוח מסוג סווינג), או בדוק את "עסקת היום".' };
   if (state.sym.kind === 'stock' && !EV.d) return { c: 'na', t: 'בודק…', why: 'בודק אם יש דוח כספי בקרוב.' };   // never green before this is known
   // the company's reports, like report_block in monitor.py: none since the analysis and none soon. A day trade only stays away from the day itself, a long-term plan only gets a warning
@@ -1311,9 +1445,10 @@ function decide() {
   const cap = maxEntry(sc, trig ? chase : sc.entry), capTxt = cap && fmt(down(cap, cap));
   const o = blinkOrder(sc, b.t, trig ? st.P : sc.entry);
   const order = o && { t: `עכשיו לא שולחים כלום${!trig && price <= o.lim ? ', כי Limit תקנה מיד' : ''}. כשהתשובה תהיה ירוקה, לפי הסדר:`, steps: o.steps };
+  const lv = b.t > sc.entry && [sc.stop, trig ? st.P : sc.entry, b.t];   // the plan as it is now, for the chart and for the bar in the card
   const checks = [
-    [trig, trig ? `נר של ${tfn} נסגר מעל ${fmt(sc.entry)}` : `עוד לא: נר של ${tfn} צריך להיסגר מעל ${fmt(sc.entry)}. המחיר עכשיו ${fmt(price)}${candleNote(sc, price)}`],
-    [rrOk, b.q === 0 ? 'הסיכון שהגדרת קטן מדי לעסקה הזו' : b.rr == null ? 'אין יעד מעל המחיר הזה' : `על כל 1$ סיכון, רווח אפשרי של ${b.rr.toFixed(2)}$. צריך לפחות ${min}$`],
+    [trig, trig ? `${bar} נסגר מעל ${sh(sc.entry)}` : `${bar} עוד לא נסגר מעל ${sh(sc.entry)}. המחיר עכשיו ${fmt(price)}${candleNote(sc, price)}`],
+    [rrOk, b.q === 0 ? 'הסיכון שהגדרת קטן מדי לעסקה הזו' : b.rr == null ? 'אין יעד מעל המחיר הזה' : `על כל \u200e$1 סיכון, רווח אפשרי של \u200e$${b.rr.toFixed(2)}. צריך לפחות \u200e$${min}`],
   ];
   if (trig) checks.push([near, near ? 'המחיר עדיין קרוב לנקודת הכניסה' : `המחיר כבר ברח: ${fmt(price)}`]);
   if (rd > SOON) checks.push([true, `אין דוח כספי בשבועיים הקרובים. הבא: ${reportText(ev)}`]);
@@ -1321,22 +1456,22 @@ function decide() {
   const first = [look && { t: `יש כותרת מהשבוע האחרון על ${look.tag}. קרא אותה לפני שאתה נכנס:`, n: look },
     soonText(ev),
     rd == null && state.sym.kind === 'stock' && !(ev && ev.fund) && 'לא מצאתי את תאריך הדוח הבא. בדוק אותו לפני הקנייה.'].filter(Boolean);
-  if (price <= sc.stop) return { c: 'no', t: 'לא להיכנס', why: `המחיר (${fmt(price)}) נמצא מתחת לסטופ (${fmt(sc.stop)}).`, next: trig ? again : `חכה. התוכנית חוזרת להיות רלוונטית רק אם נר של ${tfn} נסגר מעל ${fmt(sc.entry)}.`, checks };
+  if (price <= sc.stop) return { c: 'no', t: 'לא להיכנס', why: `המחיר (${fmt(price)}) נמצא מתחת לסטופ (${fmt(sc.stop)}).`, next: trig ? again : `חכה. התוכנית חוזרת להיות רלוונטית רק אם ${bar} נסגר מעל ${sh(sc.entry)}.`, checks };
   if (!TRACK.journal) return { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם אתה בהפסקה אחרי הפסדים.', next: 'אל תיכנס בינתיים. האתר ינסה שוב לבד.', checks };
   const pause = myPause(TRACK.journal, TRACK.rules, lsJson('notTaken', []), lsJson('fills', {}));
   if (pause) return { c: 'no', t: 'לא להיכנס', why: pause + '.', next: 'זה כלל המשמעת שלך: חכה לסוף ההפסקה. לא נכנסת לעסקאות האלה? מחק אותן בדף התוצאות.', checks };
   if (!rrOk && !cap) return { c: 'no', t: 'לא להיכנס', why: b.q === 0 ? 'הסיכון שהגדרת קטן מדי בשביל העסקה הזו.' : 'הרווח האפשרי קטן מדי לעומת הסיכון.', next: again, checks };
   if (!trig) {
     if (!rrOk) return { c: 'no', t: 'לא להיכנס', why: `הקנייה עוד לא אושרה, וגם במחיר ${fmt(sc.entry)} הרווח האפשרי קטן מדי לעומת הסיכון.`,
-      next: `חכה לשני דברים, לפי הסדר: נר של ${tfn} שנסגר מעל ${fmt(sc.entry)}, ואז ירידה של המחיר ל-${capTxt} או פחות. אל תשים פקודת קנייה לפני כן.`, checks };
-    return { c: 'wait', t: 'לחכות', short: `נכנסים רק אם נר של ${tfn} נסגר מעל ${fmt(sc.entry)}`, why: 'המספרים עומדים בכללים שלך, אבל הקנייה עוד לא אושרה.', next: `נכנסים רק אחרי שנר של ${tfn} נסגר מעל ${fmt(sc.entry)}. אם זה לא קורה, לא עושים כלום.`, order, checks, past };
+      next: `חכה לשני דברים, לפי הסדר: ${bar} שנסגר מעל ${sh(sc.entry)}, ואז ירידה של המחיר ל-${capTxt} או פחות. אל תשים פקודת קנייה לפני כן.`, checks };
+    return { c: 'wait', t: 'לחכות', short: `נכנסים רק אם ${bar} נסגר מעל\u00a0${sh(sc.entry)}.`, why: 'המספרים עומדים בכללים שלך, אבל הקנייה עוד לא אושרה.', next: `נכנסים רק אחרי ש${bar} נסגר מעל ${sh(sc.entry)}. אם זה לא קורה, לא עושים כלום.`, order, checks, past, lv };
   }
   if (!near || !rrOk) return { c: 'wait', t: 'לחכות, לא לרדוף', short: cap ? `נכנסים רק אם המחיר חוזר ל-${capTxt} או פחות` : '', why: !near ? 'הקנייה אושרה, אבל המחיר כבר ברח למעלה.' : 'הקנייה אושרה, אבל במחיר של עכשיו הרווח האפשרי קטן מדי.',
-    next: cap ? `נכנסים רק אם המחיר חוזר ל-${capTxt} או פחות, כל עוד הוא מעל ${fmt(sc.stop)}.` : again, order, checks };
-  if (state.sym.kind === 'stock' && !inSession(Date.now())) return { c: 'wait', t: 'לחכות', why: 'התנאים מתקיימים, אבל המסחר בארה"ב סגור עכשיו.', next: 'בדוק שוב כשהמסחר נפתח. המחיר יכול לקפוץ בפתיחה.', order, checks };
-  if (!TRACK.stateOk || !['on', 'poll'].includes(state.live)) return { c: 'wait', t: 'לחכות', why: 'התנאים נראים טוב, אבל אין כרגע חיבור מלא לנתונים.', next: 'אל תיכנס עד שהחיבור חוזר.', order, checks };
+    next: cap ? `נכנסים רק אם המחיר חוזר ל-${capTxt} או פחות, כל עוד הוא מעל ${fmt(sc.stop)}.` : again, order, checks, lv };
+  if (state.sym.kind === 'stock' && !inSession(Date.now())) return { c: 'wait', t: 'לחכות', why: 'התנאים מתקיימים, אבל המסחר בארה"ב סגור עכשיו.', next: 'בדוק שוב כשהמסחר נפתח. המחיר יכול לקפוץ בפתיחה.', order, checks, lv };
+  if (!TRACK.stateOk || !['on', 'poll'].includes(state.live)) return { c: 'wait', t: 'לחכות', why: 'התנאים נראים טוב, אבל אין כרגע חיבור מלא לנתונים.', next: 'אל תיכנס עד שהחיבור חוזר.', order, checks, lv };
   const sell = state.sym.kind === 'stock' && styleOf(a) === 'swing' ? 'ביעד, בסטופ, או יום לפני דוח כספי. תקבל הודעה בטלגרם' : 'ביעד או בסטופ', n = o || b;
-  return { c: 'go', t: first.length ? 'אפשר להיכנס, אבל קודם בדוק' : 'אפשר להיכנס', short: `קנייה עד ${o ? fmt(o.lim) : capTxt} · סטופ ${fmt(sc.stop)} · יעד ${fmt(b.t)}`, why: 'כל התנאים בתוכנית ובכללים שלך מתקיימים עכשיו.',
+  return { c: 'go', t: first.length ? 'אפשר להיכנס, אבל קודם בדוק' : 'אפשר להיכנס', lv, lim: o && o.lim, short: `קנייה\u00a0עד\u00a0${o ? fmt(o.lim) : capTxt}, סטופ\u00a0${fmt(sc.stop)}, יעד\u00a0${fmt(b.t)}`, why: 'כל התנאים בתוכנית ובכללים שלך מתקיימים עכשיו.',
     next: o ? `קונים לפי הפקודות כאן למטה, ומוכרים רק ${sell}.` : `לא לקנות מעל ${capTxt}. שים סטופ מיד עם הקנייה, ומכור רק ${sell}.`, checks, past,
     order: o && { t: 'אם אתה נכנס, שלח אותן לפי הסדר.', steps: [...o.steps, 'לא נקנתה היום? בטל אותה. בבלינק היא נשארת פתוחה עד 90 יום.'] },
     nums: [o ? ['לימיט', fmt(o.lim)] : ['קנייה', fmt(price)], ['סטופ', fmt(sc.stop)], ['יעד', fmt(b.t)], ['כמות', String(n.q)], ['הפסד אפשרי', usd(-n.loss)], ['רווח אפשרי', usd(n.prof)]],
@@ -1344,37 +1479,42 @@ function decide() {
 }
 let decT = 0, decSig = '';
 function decideSoon() { if (!decT) decT = setTimeout(() => { decT = 0; refreshTrack(); refreshCandles(); renderDecision(); }, 1000); }
-const ICON = { go: 'check', wait: 'clock', no: 'x', na: 'info' };
+const ICON = { go: 'check', wait: 'clock', no: 'x', na: 'retry' };
 function answerHead(el, d, label) {   // the same card for "enter or not" and for today's trade
-  const h = add(el, 'div', 'dHead'); h.append(icon(ICON[d.c]));
+  const h = add(el, 'div', 'dHead'); add(h, 'span', 'dBall').append(icon(d.icon || ICON[d.c]));
   const tx = add(h, 'div', 'dText'); if (label) add(tx, 'small', '', label); add(tx, 'strong', '', d.t);
   if (d.short) add(tx, 'p', 'dShort', d.short);   // the one-line version above the chart on a phone: the numbers themselves
   if (d.why) add(tx, 'p', 'dWhy', d.why);
   return h;
 }
-function numGrid(el, nums) { const g = add(el, 'div', 'dNums'); nums.forEach(([k, v]) => { const c = add(g, 'div'); add(c, 'span', '', k); add(c, 'b', '', v); }); }
+function numGrid(el, nums) { const g = add(el, 'div', 'dNums'); nums.forEach(([k, v]) => { const c = add(g, 'div'); add(c, 'span', '', k); add(c, 'b', /[א-ת]/.test(v) ? 'txt' : '', v); }); }
 function stepList(el, steps) { const ol = add(el, 'ol', 'steps'); steps.forEach(q => add(ol, 'li', '', q)); }
 function warnLines(el, list) { (list || []).forEach(w => { const p = add(el, 'p', 'dWarn'); p.append(icon('alert', 'sm')); const s = add(p, 'span', '', w.t || w); if (w.n) newsLink(s, w.n); }); }
 function renderDecision() {
   const el = $('decision'), d = state.sym ? decide() : null, sig = JSON.stringify(d);
   if (sig === decSig) return;   // redraw only when something really changed
   decSig = sig; const was = el.offsetHeight;
-  el.hidden = !d; el.textContent = '';
+  el.hidden = !d; el.textContent = ''; document.body.dataset.tone = d ? d.c : 'na'; glowTone(); autoPlan(d); anaTags();
   if (d) {
     el.className = 'decision ' + d.c;
-    const go = add(answerHead(el, d, d.label || `${state.sym.key}: להיכנס עכשיו?`), 'button', 'dGo'); go.type = 'button'; go.setAttribute('aria-label', 'כל הפרטים'); go.append(icon('next'));
+    const go = add(answerHead(el, d, d.label || `${state.sym.key}: להיכנס עכשיו?`), 'button', 'dGo'); go.type = 'button'; go.setAttribute('aria-label', 'כל הפרטים'); add(go, 'span').append(icon('next'));
+    if (d.lv) { el.append(rrBar(d.lv[1], d.lv[0], d.lv[2])); if (state.bars.length) moveBeads(state.bars[state.bars.length - 1].close); }
     const more = add(el, 'div', 'dMore');
     warnLines(more, d.warn);
     if (d.next) { const n = add(more, 'p', 'dNext'); add(n, 'b', '', 'מה עושים: '); n.append(d.next); }
     if (d.order) { const p = add(more, 'p', 'dNext'); add(p, 'b', '', 'הפקודות בבלינק: '); p.append(d.order.t); stepList(more, d.order.steps); }
     if (d.nums) numGrid(more, d.nums);
-    if (d.checks) { const ul = add(more, 'ul', 'dChecks'); d.checks.forEach(([ok, t]) => { const li = add(ul, 'li', ok ? 'y' : 'n'); li.append(icon(ok ? 'check' : 'x', 'sm')); add(li, 'span', '', t); }); }
-    if (d.past) add(more, 'p', 'dSmall', `מה קרה בעבר לעסקאות כאלה: ${d.past.win}% הצליחו, ${usd(d.past.avg)} לעסקה${d.past.paid ? ' אחרי עמלה' : state.sym.kind === 'stock' ? ' בלי עמלה' : ' אחרי עמלה'} (${d.past.n.toLocaleString('en-US')} עסקאות, בסיכון של ${d.past.risk}$).`);
+    if (d.checks) { const ul = add(more, 'ul', 'dChecks'); d.checks.forEach(([ok, t]) => { const li = add(ul, 'li', ok ? 'y' : 'n'); add(li, 'span').append(icon(ok ? 'check' : 'clock')); add(li, 'div', '', t); }); }
+    if (d.past) add(more, 'p', 'dSmall', `מה קרה בעבר לעסקאות כאלה: ${d.past.win}% הצליחו, ${usd(d.past.avg)} לעסקה${d.past.paid ? ' אחרי עמלה' : state.sym.kind === 'stock' ? ' בלי עמלה' : ' אחרי עמלה'} (${d.past.n.toLocaleString('en-US')} עסקאות, בסיכון של \u200e$${d.past.risk}).`);
     add(more, 'p', 'dSmall', 'התשובה בודקת את התנאים והכללים שלך. היא לא מבטיחה רווח, וההחלטה שלך.');
   }
   if (el.offsetHeight !== was) fitChart();
+  if (planAuto && !planHold && !$('plan').hidden && !(d && d.lv)) { $('plan').hidden = true; syncPlanState(); }   // the answer no longer stands behind that plan
+  planTab();
 }
-$('decision').onclick = () => { if (isPhone() && document.body.dataset.tab === 'chart') setTab(dipAnswer(state.sym.key) ? 'today' : 'ana'); };
+// the plan of the answer, as lines on the chart (when he didn't open a plan of his own)
+function autoPlan(d) { if (d === undefined) d = state.sym && state.bars.length ? decide() : null; TAG.auto = d && d.lv && state.on.ana ? planTags(d.lv[1], d.lv[0], d.lv[2]) : []; }
+$('decision').onclick = () => { if (isPhone() && ['chart', 'plan'].includes(document.body.dataset.tab)) setTab(dipAnswer(state.sym.key) ? 'today' : 'ana'); };
 setInterval(() => { if (!document.hidden) { decideSoon(); refreshDip(); } }, 15000);
 // ---------- the company's next report and the latest headlines (monitor/events.py -> monitor/events.json) ----------
 const EV = { d: null }, SOON = 14;   // d: null = not loaded yet. SOON, in days: from here on the next report gets a warning sign
@@ -1406,7 +1546,7 @@ let evSig = '';
 function renderEvents() {
   const el = $('events'), y = state.sym; if (!y) return;
   const sig = y.key + JSON.stringify(EV.d && EV.d[y.key]) + Math.floor(realNow() / 300000); if (sig === evSig) return;
-  evSig = sig; el.textContent = ''; add(el, 'h3', '', 'דוחות וחדשות'); el.hidden = !newsList(el, y.key, y.kind === 'crypto');
+  evSig = sig; el.textContent = ''; add(el, 'h2', 'h', 'דוחות וחדשות'); el.hidden = !newsList(add(el, 'div', 'card'), y.key, y.kind === 'crypto');
 }
 
 // ---------- today's trade: the tested dip rule, found and followed by the server (monitor/dips.py -> monitor/dip.json) ----------
@@ -1449,8 +1589,8 @@ const dipTrade = key => DIP.d && (DIP.d.trades || []).find(x => x.symbol === key
 const dipAnswer = key => { const t = dipTrade(key); return t ? { ...dipCard(t), label: `${key}: עסקת היום` } : null; };
 function renderToday() {
   const el = $('today'), d = DIP.d, T = TRACK.rules && TRACK.rules.tested && TRACK.rules.tested.dip, tr = d && d.trades || [];
-  const wasOpen = el.querySelector('details') && el.querySelector('details').open; el.textContent = '';
-  document.body.classList.toggle('has-today', tr.length > 0);
+  el.textContent = '';
+  document.body.classList.toggle('has-today', tr.length > 0); document.body.dataset.today = tr.length ? dipCard(tr[0]).c : 'na';
   const card = (x, label) => { const c = add(el, 'div', 'decision ' + x.c); answerHead(c, x, label); return c; };
   if (!d) { card(DIP.at ? { c: 'na', t: 'אין תשובה כרגע', why: 'לא הצלחתי לבדוק אם יש עסקה היום. האתר ינסה שוב לבד.' } : { c: 'na', t: 'בודק…' }, 'עסקת היום'); return; }
   tr.forEach(t => {
@@ -1462,24 +1602,28 @@ function renderToday() {
     if (t.kind === 'stock' && t.status === 'order') { const a = add(row, 'a', 'btn ghost sm', 'חדשות ודוחות'); a.href = 'https://finance.yahoo.com/quote/' + encodeURIComponent(t.symbol.replace('.', '-')); a.target = '_blank'; a.rel = 'noopener'; }
   });
   const S = d.sp500 || {}, skip = [...(d.stock && d.stock.skipped || []), ...(d.crypto && d.crypto.skipped || [])][0], n2 = v => Number(v).toFixed(0);
-  if (!tr.length) card({ c: 'na', t: 'אין עסקה היום', why: skip ? `היה סימן ב-${skip.symbol}, אבל ${skip.why}.`
+  if (!tr.length) card({ c: 'na', icon: 'target', t: 'אין עסקה היום', why: skip ? `היה סימן ב-${skip.symbol}, אבל ${skip.why}.`
     : S.ok === false ? (S.close <= S.average ? `השוק חלש: קרן S&P 500 ב-${n2(S.close)}, מתחת לממוצע של 200 ימים (${n2(S.average)}). עד שתחזור מעליו, לא קונים מניות.` : 'ממוצע 200 הימים של S&P 500 יורד. עד שיעלה, לא קונים מניות.')
-    : 'אין היום מניה או מטבע חזקים שירדו חזק ביומיים-שלושה האחרונים.' }, 'עסקת היום');
-  const more = add(el, 'details', 'tdMore'); more.open = isPhone() || !!wasOpen; add(more, 'summary', '', 'איך זה עובד ומה הסיכוי');
-  if (T && T.stock) {
-    numGrid(more, [['הצליחו בבדיקה', T.stock[1] + '%'], ['ממוצע לעסקה', usd(T.stock[2])], ['עסקאות', String(T.stock[0])]]);
-    add(more, 'p', 'dSmall', `המספרים למניות מאז 2005, בסיכון של $${TRACK.rules.tested_risk_usd || 20} ובלי עמלה. עם עמלה של $3 הממוצע הוא ${usd(T.stock[3])}.${T.crypto ? ` במטבעות: ${T.crypto[1]}%, ${usd(T.crypto[2])} (${T.crypto[0]} עסקאות).` : ''} זו בדיקה של העבר, לא הבטחה.`);
-  }
-  add(more, 'p', '', 'הכלל קונה מניה או מטבע חזקים מאוד אחרי ירידה חדה של יומיים-שלושה, ומוכר כשהמחיר קופץ בחזרה. זה קורה בערך פעם בחודש, וכשזה קורה תקבל הודעה בטלגרם.');
-  const watch = [...(d.stock && d.stock.watch || []), ...(d.crypto && d.crypto.watch || [])];
-  if (watch.length) {
-    add(more, 'h3', '', 'חזקים עכשיו, מחכים לירידה'); const w = add(more, 'div', 'watchRow');
-    watch.slice(0, 6).forEach(x => { const b = add(w, 'button', 'ghost sm', x.symbol), look = lookNews(EV.d && EV.d[x.symbol]); b.type = 'button'; b.title = `${x.above}% מעל ממוצע 200 הימים` + (look ? `. יש כותרת על ${look.tag}` : ''); if (look) { b.append(icon('alert', 'sm')); b.setAttribute('aria-label', `${x.symbol}, ${b.title}`); } b.onclick = () => { load(x.symbol); setTab('chart'); }; });
+    : 'אין היום מניה או מטבע חזקים שירדו חזק ביומיים-שלושה האחרונים. כשתהיה עסקה, המסך הזה ידלק בירוק ותקבל הודעה.' }, 'עסקת היום');
+  const more = add(el, 'div', 'tdMore');
+  const watch = [...(d.stock && d.stock.watch || []), ...(d.crypto && d.crypto.watch || [])].sort((a, b) => b.above - a.above).slice(0, 6);
+  if (watch.length) {   // how far each one is above its 200-day average; a tap opens its chart
+    add(more, 'h2', 'h', 'חזקים עכשיו, מחכים לירידה'); const w = add(more, 'div', 'card watchCard'), top = Math.max(...watch.map(x => x.above), 1);
+    watch.forEach(x => {
+      const b = add(w, 'button', 'wRow'), look = lookNews(EV.d && EV.d[x.symbol]), k = add(b, 'b'); b.type = 'button'; if (look) k.append(icon('alert')); k.append(x.symbol);
+      add(b, 'i').style.setProperty('--w', Math.round(x.above / top * 100) + '%'); add(b, 'span', '', `+${x.above}%`);
+      b.title = `${x.above}% מעל ממוצע 200 הימים` + (look ? `. יש כותרת על ${look.tag}` : ''); b.setAttribute('aria-label', `${x.symbol}, ${b.title}`); b.onclick = () => { load(x.symbol); setTab('chart'); };
+    });
     // why a symbol has the sign: the topic, and the headline itself as a link
-    warnLines(more, watch.slice(0, 6).map(x => ({ x, n: lookNews(EV.d && EV.d[x.symbol]) })).filter(q => q.n).map(({ x, n }) => ({ t: `${x.symbol}: ${n.tag}. כדאי לקרוא לפני שקונים.`, n })));
+    warnLines(w, watch.map(x => ({ x, n: lookNews(EV.d && EV.d[x.symbol]) })).filter(q => q.n).map(({ x, n }) => ({ t: `${x.symbol}: ${n.tag}. כדאי לקרוא לפני שקונים.`, n })));
+    add(w, 'p', 'dSmall', 'כמה כל מניה מעל הממוצע שלה ב-200 ימים. לחיצה פותחת את הגרף.');
   }
+  add(more, 'h2', 'h', 'מה הסיכוי'); const odds = add(more, 'div', 'card');
+  if (T && T.stock) numGrid(odds, [['הצליחו בבדיקה', T.stock[1] + '%'], ['ממוצע לעסקה', usd(T.stock[2])], ['עסקאות', String(T.stock[0])]]);
+  add(odds, 'p', '', 'הכלל קונה מניה או מטבע חזקים מאוד אחרי ירידה חדה של יומיים-שלושה, ומוכר כשהמחיר קופץ בחזרה. זה קורה בערך פעם בחודש, וכשזה קורה תקבל הודעה בטלגרם.');
+  if (T && T.stock) add(odds, 'p', 'dSmall', `המספרים למניות מאז 2005, בסיכון של \u200e$${TRACK.rules.tested_risk_usd || 20} ובלי עמלה. עם עמלה של \u200e$3 הממוצע הוא ${usd(T.stock[3])}.${T.crypto ? ` במטבעות: ${T.crypto[1]}%, ${usd(T.crypto[2])} (${T.crypto[0]} עסקאות).` : ''} זו בדיקה של העבר, לא הבטחה.`);
   const dd = x => x.split('-').reverse().slice(0, 2).map(Number).join('.');
-  if (d.stock && d.stock.day) add(more, 'p', 'dSmall', `נבדקו ${d.stock.checked} מניות (הנר של ${dd(d.stock.day)})` + (d.crypto && d.crypto.day ? ` ו-${d.crypto.checked} מטבעות (הנר של ${dd(d.crypto.day)}).` : '.'));
+  if (d.stock && d.stock.day) add(odds, 'p', 'dSmall', `נבדקו ${d.stock.checked} מניות (הנר של ${dd(d.stock.day)})` + (d.crypto && d.crypto.day ? ` ו-${d.crypto.checked} מטבעות (הנר של ${dd(d.crypto.day)}).` : '.'));
 }
 function askMsg(t, cls) { const el = $('askStatus'); el.hidden = !t; el.className = 'askStatus ' + (cls || ''); el.textContent = t || ''; }
 let askPoll = null;
@@ -1515,30 +1659,39 @@ $('askBtn').onclick = async () => {
 };
 
 // ---------- phone: bottom tabs (chart / analysis / plan) ----------
-const phoneMQ = matchMedia('(max-width: 900px)');
+const phoneMQ = matchMedia('(max-width: 900px), (max-width: 1000px) and (max-height: 500px)'), sideMQ = matchMedia('(min-width: 560px) and (max-width: 1000px) and (max-height: 500px)');   // sideMQ: the phone is on its side
 function isPhone() { return phoneMQ.matches; }
+const TAB_NAME = { ana: 'ניתוח', plan: 'תוכנית' };
 function setTab(t) {
-  document.body.dataset.tab = t; store.set('tab', t); searchMode(false);
+  document.body.dataset.tab = t; store.set('tab', t); searchMode(false); openMenu(false);
+  $('tabTitle').textContent = TAB_NAME[t] || '';
   document.querySelectorAll('[data-tab-btn]').forEach(b => b.setAttribute('aria-selected', b.dataset.tabBtn === t ? 'true' : 'false'));
   if (isPhone()) window.scrollTo(0, 0);
-  fitChart();
+  fitChart(); planTab();
 }
 document.querySelectorAll('[data-tab-btn]').forEach(b => b.onclick = () => setTab(b.dataset.tabBtn));
-// on the phone the chart fills the screen down to the tabs, so nothing needs scrolling
+// on the phone the chart takes the room that is left between the price and the answer, so nothing needs scrolling.
+// On a short screen the answer gives up its stop-entry-target bar first (the same prices are on the chart).
 function fitChart() {
-  const el = $('chart');
-  if (!isPhone() || document.body.dataset.tab !== 'chart') { el.style.height = ''; return; }
-  const top = el.getBoundingClientRect().top + window.scrollY;
-  const tabs = document.querySelector('.tabs'), th = tabs ? tabs.getBoundingClientRect().height : 0;
-  el.style.height = Math.max(260, Math.round(window.innerHeight - top - th - 14)) + 'px';
+  const el = $('chart'), B = document.body;
+  if (!isPhone() || B.dataset.tab !== 'chart') { el.style.height = ''; return; }
+  const tabs = document.querySelector('.tabs').getBoundingClientRect(), side = sideMQ.matches, room = () => {
+    if (side) return Math.round(tabs.top - 6 - (el.getBoundingClientRect().top + window.scrollY));
+    const a = $('decision'), below = 8 + $('bar').offsetHeight + (a.hidden ? 0 : 12 + a.offsetHeight);
+    return Math.round(tabs.top - 12 - (el.getBoundingClientRect().top + window.scrollY) - below);
+  };
+  B.classList.remove('tight'); let h = room();
+  if (h < 210 && !side) { B.classList.add('tight'); h = room(); }
+  el.style.height = Math.max(side ? 150 : 190, Math.min(460, h)) + 'px';
 }
+new IntersectionObserver(([e]) => document.body.classList.toggle('scrolled', !e.isIntersecting)).observe($('topMark'));
 window.addEventListener('resize', fitChart);
 try { phoneMQ.addEventListener('change', () => { fitChart(); drawAnalysis(); renderToday(); }); } catch {}
 try { document.fonts.ready.then(fitChart); } catch {}
 // plan tab: show a hint when there is no plan
 function syncPlanState() {
   const has = !$('ana').hidden && !$('plan').hidden;
-  $('planEmpty').hidden = has;
+  $('planEmpty').hidden = has; $('panel').classList.toggle('noAna', $('ana').hidden);
 }
 new MutationObserver(syncPlanState).observe($('ana'), { attributes: true, attributeFilter: ['hidden'] });
 new MutationObserver(syncPlanState).observe($('plan'), { attributes: true, attributeFilter: ['hidden'] });

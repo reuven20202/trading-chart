@@ -3,84 +3,107 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#050506">
 <script>/* same look as the chart page: dark (default), light, or auto */
-(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('theme'))||'dark'}catch(e){}if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');if(t==='light')document.querySelector('meta[name=theme-color]').setAttribute('content','#f3f5f9')})();</script>
+(function(){var t='dark';try{t=JSON.parse(localStorage.getItem('theme'))||'dark'}catch(e){}if(t==='auto')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');if(t==='light')document.querySelector('meta[name=theme-color]').setAttribute('content','#edf0f4')})();</script>
 <title>תוצאות · הגרף של ראובן</title>
 <link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
-<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261224-2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Google+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261225-1">
 <style>
-body{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
-.wrap{max-width:820px;margin:0 auto;padding:0 12px 4px}
-.wrap>.top{padding-inline:0}
-.back{color:var(--ink2);text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:4px;min-height:44px}
-.back .ic{transform:scaleX(-1)}
-h1{font-size:26px;line-height:1.25;margin:4px 0 2px}
-.sub{color:var(--mute);margin:0 0 12px}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.nums div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.nums b{display:block;font-size:22px;line-height:1.3;font-variant-numeric:tabular-nums}
-.nums span{color:var(--mute);font-size:13px;display:block;line-height:1.35}
-.few{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;color:var(--ink2)}.few .ic{margin-top:2px;color:var(--mute)}.few[hidden]{display:none}
-h2{font-size:17px;margin:24px 0 8px}
-.list{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
-.line{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.line b{font-size:16px}.line .res{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-.res.win{color:var(--up)}.res.loss{color:var(--dn)}
-.item p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;font-size:14px}.two span{color:var(--mute);display:block;font-size:13px}
-.none{color:var(--mute);margin:0;padding:12px 0}
-details.more{margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 14px}
-details.more>summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:700}
-details.more[hidden]{display:none}
-details.more>p{color:var(--ink2);margin:0 0 12px}
-.fill>summary{min-height:44px;display:inline-flex;align-items:center;cursor:pointer;color:var(--acc-ink);font-weight:500;font-size:14px;list-style:none}.fill>summary::-webkit-details-marker{display:none}
-.fill .err{color:var(--bad-ink);margin:8px 0 0}.fill .row{flex-wrap:wrap;margin:10px 0 4px}
-.undo:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--sel);border-radius:12px;padding:6px 12px;margin-bottom:10px}
+.wrap{display:flex;flex-direction:column;gap:18px;max-width:720px;margin:0 auto;padding:12px 14px 8px}
+.top .ownTitle{display:block}
+.wrap>section{display:flex;flex-direction:column;gap:12px}
+.hero{display:block!important}
+#title{font-size:16px;line-height:1.4;font-weight:400;color:var(--ink1)}
+#big{display:block;margin-top:2px;direction:ltr;text-align:right;font-size:60px;line-height:1.05;font-weight:300;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+#nums>div{justify-content:flex-start}
+.sub{margin:0 8px;font-size:14px;line-height:1.45;color:var(--ink2)}
+.few{display:flex;gap:10px;margin-top:18px;padding:12px 14px;border-radius:18px;background:var(--glass);font-size:15px;line-height:1.45;color:var(--ink1)}.few .ic{color:var(--am)}
+.list{padding-block:4px}
+.item{padding:14px 0}.item+.item{border-top:1px solid var(--line)}
+.line{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.line b{font-size:18px;font-weight:600}
+.res{font-size:19px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ink1)}.res.win{color:var(--up)}.res.loss{color:var(--dn)}
+.item p{margin-top:2px;font-size:15px;line-height:1.45;color:var(--ink2)}
+.item>b{font-size:17px;font-weight:600}
+.item .two{gap:14px;margin-top:10px;font-size:15px;line-height:1.45}.item .two span{display:block;font-size:14px;color:var(--ink2)}
+.none{padding:14px 0;color:var(--ink2)}
+.more{padding-block:0}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+.more>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;font-weight:600}
+summary .ic{width:18px;height:18px;color:var(--ink2);transition:transform .35s var(--ease)}details[open]>summary .ic{transform:rotate(180deg)}
+.more>p{margin:0 0 14px;font-size:15px;line-height:1.55;color:var(--ink1)}
+.fill>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px;font-weight:500;color:var(--link)}.fill>summary .ic{color:inherit}
+.fill form{padding:4px 0 6px}.fill .err{margin-top:10px;color:var(--dn)}.fill .row{flex-wrap:wrap}
+.undo:not(:empty){display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 18px 8px 8px;border-radius:30px;background:var(--glass);box-shadow:var(--ring)}
+.back{display:none}
+@media(min-width:1001px),(min-width:901px) and (min-height:501px){.top{max-width:748px;margin:0 auto;background:none}.back{display:flex;align-items:center;gap:8px}.back .ic{width:18px;height:18px}}
 </style>
 </head>
-<body>
+<body data-tab="score" data-tone="na">
+<!-- icons: one light set (Phosphor, MIT license), self-hosted so nothing extra loads -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-next" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
-  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-candles" viewBox="0 0 256 256"><path d="M230,208a6,6,0,0,1-6,6H32a6,6,0,0,1-6-6V48a6,6,0,0,1,12,0V161.52l53.76-53.76a6,6,0,0,1,8.48,0L128,135.51,185.52,78H160a6,6,0,0,1,0-12h40a6,6,0,0,1,6,6v40a6,6,0,0,1-12,0V86.48l-61.76,61.76a6,6,0,0,1-8.48,0L96,120.49l-58,58V202H224A6,6,0,0,1,230,208Z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 256 256"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm6,191.8V184a6,6,0,0,0-12,0v33.8A90.15,90.15,0,0,1,38.2,134H72a6,6,0,0,0,0-12H38.2A90.15,90.15,0,0,1,122,38.2V72a6,6,0,0,0,12,0V38.2A90.15,90.15,0,0,1,217.8,122H184a6,6,0,0,0,0,12h33.8A90.15,90.15,0,0,1,134,217.8Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 256 256"><path d="M213.84,118.63a6,6,0,0,0-3.73-4.25L150.88,92.17l15-75a6,6,0,0,0-10.27-5.27l-112,120a6,6,0,0,0,2.28,9.71l59.23,22.21-15,75a6,6,0,0,0,3.14,6.52A6.07,6.07,0,0,0,96,246a6,6,0,0,0,4.39-1.91l112-120A6,6,0,0,0,213.84,118.63ZM106,220.46l11.85-59.28a6,6,0,0,0-3.77-6.8l-55.6-20.85,91.46-98L138.12,94.82a6,6,0,0,0,3.77,6.8l55.6,20.85Z"/></symbol>
+  <symbol id="i-score-on" viewBox="0 0 256 256"><path d="M232,64H208V48a8,8,0,0,0-8-8H56a8,8,0,0,0-8,8V64H24A16,16,0,0,0,8,80V96a40,40,0,0,0,40,40h3.65A80.13,80.13,0,0,0,120,191.61V216H96a8,8,0,0,0,0,16h64a8,8,0,0,0,0-16H136V191.58c31.94-3.23,58.44-25.64,68.08-55.58H208a40,40,0,0,0,40-40V80A16,16,0,0,0,232,64ZM48,120A24,24,0,0,1,24,96V80H48v32q0,4,.39,8ZM232,96a24,24,0,0,1-24,24h-.5a81.81,81.81,0,0,0,.5-8.9V80h24Z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 256 256"><path d="M165.66,202.34a8,8,0,0,1-11.32,11.32l-80-80a8,8,0,0,1,0-11.32l80-80a8,8,0,0,1,11.32,11.32L91.31,128Z"/></symbol>
+  <symbol id="i-info" viewBox="0 0 256 256"><path d="M142,176a6,6,0,0,1-6,6,14,14,0,0,1-14-14V128a2,2,0,0,0-2-2,6,6,0,0,1,0-12,14,14,0,0,1,14,14v40a2,2,0,0,0,2,2A6,6,0,0,1,142,176ZM124,94a10,10,0,1,0-10-10A10,10,0,0,0,124,94Zm106,34A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"/></symbol>
+  <symbol id="i-caret" viewBox="0 0 256 256"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
 </svg>
-<div class="wrap">
-  <header class="top"><a class="back" href="./"><svg class="ic" aria-hidden="true"><use href="#i-next"/></svg>חזרה לגרף</a></header>
-  <h1 id="title">בודק את התוצאות…</h1>
-  <p class="sub">אחרי עמלות. נספרות רק עסקאות שהאתר אישר להיכנס אליהן, או כאלה שרשמת בעצמך.</p>
+<div class="glow" aria-hidden="true"></div>
+<i id="topMark" aria-hidden="true"></i>
+<header class="top"><h1 class="ownTitle">תוצאות</h1><a class="btn ghost sm back" href="./">חזרה לגרף<svg class="ic" aria-hidden="true"><use href="#i-next"/></svg></a></header>
+<main class="wrap">
   <div id="undo" class="undo" role="status"></div>
-  <div class="nums" id="nums"></div>
-  <p class="few" id="few" hidden><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span></span></p>
+  <section class="card hero">
+    <h2 id="title">בודק את התוצאות…</h2>
+    <strong id="big"></strong>
+    <div class="dNums" id="nums"></div>
+    <p class="few" id="few" hidden><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span></span></p>
+  </section>
+  <p class="sub">אחרי עמלות. נספרות רק עסקאות שהאתר אישר להיכנס אליהן, או כאלה שרשמת בעצמך.</p>
 
-  <h2>לפי שיטה, מול הבדיקה על העבר</h2>
-  <p class="sub">הדולרים בבדיקה הם לסיכון של $20 בעסקה. אצלך הם לפי הסיכון שהגדרת.</p>
-  <div class="list" id="methods"></div>
-  <h2>עסקאות פתוחות</h2>
-  <div class="list" id="open"></div>
-  <h2>עסקאות שנסגרו</h2>
-  <div class="list" id="closed"></div>
+  <section>
+    <h2 class="h">לפי שיטה, מול הבדיקה על העבר</h2>
+    <div class="card list" id="methods"></div>
+    <p class="sub">הדולרים בבדיקה הם לסיכון של ‎$20 בעסקה. אצלך הם לפי הסיכון שהגדרת.</p>
+  </section>
+  <section><h2 class="h">עסקאות פתוחות</h2><div class="card list" id="open"></div></section>
+  <section><h2 class="h">עסקאות שנסגרו</h2><div class="card list" id="closed"></div></section>
 
-  <details class="more" id="refused" hidden><summary></summary><p>הטריגר הופעל, אבל האתר אמר לא להיכנס, ולכן הן לא נספרות. נכנסת בכל זאת? רשום, והיא תיספר.</p><div></div></details>
-  <details class="more" id="exits" hidden><summary></summary><p>אזהרות ירידה מהניתוחים. "נכון" = המחיר הגיע ליעד שלמטה לפני שחזר למעלה. הן לא חלק מאחוז ההצלחה של הקניות.</p><div></div></details>
-  <details class="more" id="never" hidden><summary></summary><p>תוכניות שבוטלו או הוחלפו לפני שהטריגר הופעל. לא היה במה להצליח או להיכשל.</p><div></div></details>
-  <details class="more" id="gone" hidden><summary></summary><p>מחקת אותן כי לא נכנסת אליהן.</p><div></div></details>
-  <details class="more"><summary>איך מחשבים</summary>
+  <details class="card more" id="refused" hidden><summary><span></span><svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary><p>הטריגר הופעל, אבל האתר אמר לא להיכנס, ולכן הן לא נספרות. נכנסת בכל זאת? רשום, והיא תיספר.</p><div></div></details>
+  <details class="card more" id="exits" hidden><summary><span></span><svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary><p>אזהרות ירידה מהניתוחים. "נכון" = המחיר הגיע ליעד שלמטה לפני שחזר למעלה. הן לא חלק מאחוז ההצלחה של הקניות.</p><div></div></details>
+  <details class="card more" id="never" hidden><summary><span></span><svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary><p>תוכניות שבוטלו או הוחלפו לפני שהטריגר הופעל. לא היה במה להצליח או להיכשל.</p><div></div></details>
+  <details class="card more" id="gone" hidden><summary><span></span><svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary><p>מחקת אותן כי לא נכנסת אליהן.</p><div></div></details>
+  <details class="card more"><summary><span>איך מחשבים</span><svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary>
     <p>הצלחה = נשאר רווח אחרי עמלות. עסקה שהגיעה ליעד קטן והעמלה אכלה את הרווח היא לא הצלחה. הכניסה נרשמת במחיר שבו האתר אמר "להיכנס", והיציאה ביעד שאושר או בסטופ. הסיכון בכל עסקה הוא זה שהיה בהגדרות שלך כשהיא אושרה.</p>
     <p>"כדי לא להפסיד" הוא אחוז ההצלחה שבו הרווחים מכסים את ההפסדים. כשיעד הרווח כפול מהסיכון, מספיק להצליח בעסקה אחת מכל שלוש.</p>
     <p>בעסקאות "ירידה חדה" במניות החישוב הוא בלי עמלה, כי הכלל תקף רק כשנשארו לך פעולות חינם. בשאר המניות העמלה נספרת לפי מה שהיה מסומן ב"נשארו לי פעולות בלי עמלה" כשהעסקה אושרה, אלא אם רשמת אחרת.</p>
     <p>מה שרשמת ומה שמחקת נשמר בדפדפן, ועובר מוצפן למכשיר השני אם הפעלת סנכרון. עסקה שנכנסת אליה והפסידה, אל תמחק: אחרת האחוז לא יהיה אמיתי.</p>
   </details>
-</div>
+</main>
+
+<nav class="tabs" aria-label="תצוגה">
+  <span class="pill" aria-hidden="true"></span>
+  <a href="./" data-go="chart"><svg class="ic" aria-hidden="true"><use href="#i-candles"/></svg>גרף</a>
+  <a href="./" data-go="ana"><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg>ניתוח</a>
+  <a href="./" data-go="plan"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg>תוכנית</a>
+  <a href="./" data-go="today"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>עסקת היום</a>
+  <a href="scorecard.html" aria-current="page"><svg class="ic on" aria-hidden="true"><use href="#i-score-on"/></svg>תוצאות</a>
+</nav>
+
 <script src="sync.js?v=20261222-7"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const f = p => p == null ? '—' : p >= 1000 ? Math.round(p).toLocaleString('en-US') : p >= 1 ? p.toFixed(2) : p.toPrecision(4);
-const usd = v => '\u200e' + (v < 0 ? '-' : '+') + '$' + Math.abs(v).toFixed(2);   // the mark keeps the sign on the left inside Hebrew text
+const usd = v => '\u200e' + (v < 0 ? '−' : '+') + '\u2060$' + Math.abs(v).toFixed(2);   // the mark keeps the sign on the left inside Hebrew text
 const day = s => s ? new Date(s).toLocaleDateString('he-IL', { day: 'numeric', month: 'numeric' }) : '';
 const TF = { '15m': '15 דק׳', '1h': 'שעה', '4h': '4 שעות', '1d': 'יום' };
 const ls = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
@@ -106,7 +129,7 @@ const what = j => `${j.key} מ-${day(j.triggered || j.published)}`;
 const how = j => j.setup === 'dip' ? 'ירידה חדה' : `פריצה, נר של ${TF[j.tf] || j.tf}`;
 const actions = j => {
   const v = fills()[j.id] || {}, inp = (n, l, val, ph) => `<label>${l}<input name="${n}" type="number" step="any" min="0" inputmode="decimal" value="${val ?? ''}" placeholder="${ph}"></label>`;
-  return `<details class="fill"><summary>${v.e ? 'ערוך את מה שרשמת' : 'נכנסת? לא נכנסת? עדכן'}</summary><form data-fill="${esc(j.id)}" data-kind="${esc(j.kind)}" novalidate><div class="pgrid">`
+  return `<details class="fill"><summary>${v.e ? 'ערוך את מה שרשמת' : 'נכנסת? לא נכנסת? עדכן'}<svg class="ic" aria-hidden="true"><use href="#i-caret"/></svg></summary><form data-fill="${esc(j.id)}" data-kind="${esc(j.kind)}" novalidate><div class="pgrid">`
     + inp('e', 'מחיר כניסה ($)', v.e, f(j.entry)) + inp('q', j.kind === 'crypto' ? `כמות (${esc(j.key)})` : 'מספר מניות', v.q, j.qty || '')
     + inp('x', 'מחיר יציאה ($)', v.x, 'ריק = עוד פתוחה') + inp('fee', 'עמלות, סה"כ ($)', v.auto ? '' : v.fee, v.auto && v.fee != null ? `חושב: ${v.fee.toFixed(2)}` : 'ריק = חישוב לבד')
     + `</div><p class="err" role="alert" hidden></p><div class="row"><button type="submit" class="sm">שמור את המחירים שלי</button>${v.e ? `<button type="button" class="ghost sm" data-clear="${esc(j.id)}">נקה את הרישום</button>` : ''}`
@@ -126,6 +149,9 @@ document.addEventListener('click', e => {
   if (b.dataset.del) { g.add(b.dataset.del); last = b.dataset.del; } else { g.delete(b.dataset.back); last = null; }
   setGone(g);
 });
+// the five tabs: open the chart page on the one he tapped
+document.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('tab', JSON.stringify(a.dataset.go)); } catch {} }));
+new IntersectionObserver(([e]) => document.body.classList.toggle('scrolled', !e.isIntersecting)).observe($('topMark'));
 window.addEventListener('sync-applied', () => { if (!document.querySelector('.fill[open]')) render(); });   // don't wipe a form he is filling
 
 const done = j => j.outcome === 'win' || j.outcome === 'loss';
@@ -133,7 +159,7 @@ const sum = (a, k) => a.reduce((s, j) => s + (j[k] || 0), 0);
 const res = j => j.pnl == null ? `<span class="res ${j.outcome}">${j.outcome === 'win' ? 'רווח' : 'הפסד'}</span>` : `<span class="res ${j.outcome}">${usd(j.pnl)}</span>`;
 const item = (j, right, act) => `<div class="item"><div class="line"><b>${esc(j.key)}</b>${right}</div><p>${esc(how(j))} · ${esc(day(j.triggered || j.published))} · ${done(j) ? `מ-${esc(f(j.entry))} ל-${esc(f(j.exit))}` : `כניסה ${esc(f(j.entry))} · סטופ ${esc(f(j.stop))}${j.tgt ? ` · יעד ${esc(f(j.tgt))}` : ''}`}${j.before_report ? ' · נמכרה לפני דוח כספי' : ''}${j.mine ? ' · לפי מה שרשמת' : ''}</p>${act ? actions(j) : ''}</div>`;
 const list = (id, rows, none) => { $(id).innerHTML = rows.join('') || `<p class="none">${none}</p>`; };
-function fold(id, title, rows) { const d = $(id); d.hidden = !rows.length; d.querySelector('summary').textContent = `${title} (${rows.length})`; d.querySelector('div').innerHTML = rows.join(''); }
+function fold(id, title, rows) { const d = $(id); d.hidden = !rows.length; d.querySelector('summary span').textContent = `${title} (${rows.length})`; d.querySelector('div').innerHTML = rows.join(''); }
 
 function render() {
   const g = gone(), F = fills(), J = ALL.filter(j => !g.has(j.id)).map(j => real(j, F)).reverse(), del = ALL.filter(j => g.has(j.id));
@@ -141,7 +167,8 @@ function render() {
   const n = closed.length, wins = closed.filter(j => j.outcome === 'win'), losses = closed.filter(j => j.outcome === 'loss'), total = sum(closed, 'pnl');
   // break-even success rate: from his own average win and loss, or one in three while there is nothing to average (target = twice the risk)
   const aw = wins.length ? sum(wins, 'pnl') / wins.length : 0, al = losses.length ? -sum(losses, 'pnl') / losses.length : 0, need = aw && al ? al / (aw + al) : 1 / 3;
-  $('title').textContent = !n ? 'עוד אין עסקאות שנסגרו' : `${total < 0 ? 'הפסד' : 'רווח'} של $${Math.abs(total).toFixed(2)} ${n === 1 ? 'בעסקה אחת' : `ב-${n} עסקאות`}`;
+  $('title').textContent = !n ? 'עוד אין עסקאות שנסגרו' : `${total < 0 ? 'הפסד' : 'רווח'} ${n === 1 ? 'בעסקה אחת' : `ב-${n} עסקאות`}`;
+  $('big').textContent = n ? usd(total) : ''; $('big').className = total < 0 ? 'dn' : 'up';
   $('nums').innerHTML = [[n ? Math.round(wins.length / n * 100) + '%' : '—', n ? `${wins.length} מתוך ${n} הצליחו` : 'הצליחו'], [n ? usd(total / n) : '—', 'ממוצע לעסקה'], [Math.ceil(need * 100) + '%', 'צריך להצליח כדי לא להפסיד']]
     .map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   $('few').hidden = n >= 30; $('few').querySelector('span').textContent = n ? `${n === 1 ? 'עסקה אחת היא' : `${n} עסקאות הן`} מעט מדי. עד בערך 30 עסקאות האחוז הוא בעיקר מזל, אז עוד אי אפשר ללמוד ממנו.` : 'האחוז יתחיל להגיד משהו אחרי בערך 30 עסקאות.';
@@ -164,7 +191,7 @@ function render() {
 }
 const load = p => fetch(p + '?v=' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); });
 Promise.all([load('monitor/journal.json'), load('rules.json').catch(() => ({}))]).then(([j, r]) => { ALL = j; RULES = r; render(); })
-  .catch(() => { $('title').textContent = 'לא הצלחתי לטעון את התוצאות. רענן את הדף כדי לנסות שוב'; });
+  .catch(() => { $('title').textContent = 'לא הצלחתי לטעון את התוצאות. רענן את הדף כדי לנסות שוב.'; });
 }
 </script>
 </body>
