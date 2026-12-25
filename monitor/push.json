@@ -1,6 +1,8 @@
 {
  "_note": "The phones that get the alerts as notifications. Written by monitor/push.py. The addresses are sealed with the bot's token.",
  "key": "BH-8A3kIGRCajsFCI-3DfFoW9NYWN4wkok02H4DXvuSQgLg7_j0XXTxws4_zU-DJmiIp69p49Il2YUFi-PacfCg",
- "devices": [],
- "sealed": "U2FsdGVkX1+kNcJwY+rhlJGMpVuz2rIPHGrGIjSPNZ4oCC3/kQEzesweqVPVRN4ADzmVuxxvk3T5jZ5PvdaLPjSx5YUoJMmfLiClWZZkzdZE+cH7AJjAZuDNy4Gu8ifx"
+ "devices": [
+  "7089c4d97b06a6f1"
+ ],
+ "sealed": "U2FsdGVkX18zUA7by1KQtP99zs8PkTCNWNH9OOqwI4ftQAFy+l3+13m1bOVfrX6bKpQDxjwXi+D3OaWp//YEApO+oWzdjfH1LeVL1RO3MhvNAAGc1bTfsE1010RXSKGu910Qql/KIiUIZDHKA4f2VkRLtrubU2lRdDpv3mTIlpXeLSFbY4Rx0iDBu+eqmOE5TIO3tKXa3YFYUehnAsiAXOjn9kg/htdQaO3z+IUHFlA8mOM6oycycAW4AdGaoLHrBnO21d9B0ZDwJnrpirPI5Y3rMhvyXcZpC/+B9j9uEtQdjsXosNwdjyC5h5shk7IG50kASRsITrLKIcu8RPC9AwOenQMYS2BYkm/wvtlDj2zhJSh6MXw4EdzDwREfUo4kCizJ8HlVH5RfDznJfeqoYKdPS0da2dQ8OMqBZsM3M/UAyyoAXRifAT2HiJMi8iuqffpq++OceQlN5fTgJKtDqt8ztAj7mD+mrJ1TC7QU+kzMiwBTHMxHe8yK7tJhj6nm9JtXE3WrLEHCkVb69olwB2ppn65POKmMoj3MavFICKnTEeAPbLKkOHDNTWOEiboYEolamHX2VwR9FYaljO/gOaWtzlfgAN1vP/mupGV5fIM="
 }
