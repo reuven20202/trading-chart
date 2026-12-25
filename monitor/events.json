@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798137039,
   "news": [
    {
+    "t": 1798167753,
+    "title": "Asian markets mixed as US-China trade truce offsets chip tensions",
+    "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-mixed-us-china-030233380.html",
+    "src": "AFP",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798163343,
+    "title": "‘I’ll Sign It’: Trump Says US Will ‘Guard’ Elite Chips, as China Vows ‘Resolute Countermeasures’ Against Export Control Bill",
+    "url": "https://finance.yahoo.com/technology/articles/ll-sign-trump-says-us-014903080.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798154837,
     "title": "Dan Ives Calls Chip Selloff Overdone Relative To AI Buildout Strength — Says Hyperscaler Capex Is The Next Catalyst",
     "url": "https://finance.yahoo.com/technology/ai/articles/dan-ives-calls-chip-selloff-232717806.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798150620,
-    "title": "Jim Cramer splits Nvidia and AMD stocks with blunt CEO warning",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/jim-cramer-splits-nvidia-amd-221700566.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798148922,
-    "title": "Explainer-Here's what's in the China chip curbs bill Trump will sign",
-    "url": "https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html",
-    "src": "Reuters",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "TSLA": {
   "next": 1801083600,
@@ -421,23 +421,23 @@
     "look": true
    },
    {
-    "t": 1798130400,
-    "title": "The Grinch's Portfolio: 3 Stocks to Consider Shorting in the New Year",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/grinchs-portfolio-3-stocks-consider-164000755.html",
-    "src": "MarketBeat",
+    "t": 1798166220,
+    "title": "Uber founder sends Elon Musk a rare message",
+    "url": "https://finance.yahoo.com/technology/articles/uber-founder-sends-elon-musk-023700088.html",
+    "src": "TheStreet",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798127236,
-    "title": "Elon Musk's $29,990 Tesla Cybercab could be a wake-up call for investors",
-    "url": "https://finance.yahoo.com/markets/stocks/article/elon-musks-29990-tesla-cybercab-could-be-a-wake-up-call-for-investors-150000284.html",
-    "src": "Yahoo Finance",
+    "t": 1798162204,
+    "title": "Tesla Plans Thousands of New Jobs in Germany’s Giga Berlin Facility as Elon Musk Ramps Up Cybercab Ambitions",
+    "url": "https://finance.yahoo.com/technology/articles/tesla-plans-thousands-jobs-germany-013004664.html",
+    "src": "Benzinga",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798164939
+  "news_at": 1798168539
  }
 }
