@@ -7,7 +7,7 @@ Watches the scenarios in analysis/*.json and sends alerts, to Telegram and as no
      25 Dec 2026 that is all of them, so only the dip rule in dips.py is approved), the price already ran more than FRESH_R x risk past it, the reward:risk after commissions is below RULES.min_reward_risk, the company reports within two weeks
      (a long-term plan only gets a warning) or has reported since the analysis (monitor/events.py), or the US market is closed
      (🟡 "don't enter now"; 🟢 later, if the price is a good entry and the market is open)
-  🎯 the plan's target was reached  /  ⛔ the stop was hit  (only for trades he was told to enter)
+  🎯 the plan's target was reached  /  ⛔ the stop was hit  (trades he was told to enter; "if you entered" for plans that are not approved)
   🔴 bearish scenario fired (exit warning for something he holds; an approved trade keeps its own stop and target)
   ⚪ scenario cancelled before it triggered
 A plan is followed only while its analysis is the newest one and not too old (MAX_AGE_H, the same as on the site).
@@ -416,10 +416,17 @@ def plan_success(c):
     p, stock = c.get("past"), c["kind"] == "stock"
     if not p: return ""
     win = p.get("win" if not stock or RULES["free_orders"] else "win_paid")
-    text = f"\n📊 אחוז ההצלחה של הניתוח שלך (סטופ {fmt(p['stop'])}, יעד {fmt(p['target'])}):\n• ב-{c['key']}: " + (f"{win}%, מתוך {p['n']} פעמים דומות" if p["n"] else "עוד לא היה מקרה דומה")
+    text = f"\n📊 אחוז ההצלחה של הניתוח שלך:\n• ב-{c['key']}: " + (f"{win}%, מתוך {p['n']} פעמים דומות" if p["n"] else "עוד לא היה מקרה דומה")
     if p.get("all"): text += f"\n• {'אותה תוכנית בכל מניות S&P 500' if stock else 'אותה תוכנית ב-14 מטבעות'}: {p['all']}%. על המספר הזה אפשר לסמוך יותר: " + (
         "בבדיקה, מניה עם עבר טוב לא הצליחה יותר בעסקה הבאה" if stock else "הוא מבוסס על הרבה יותר עסקאות")
     return text
+
+
+def if_he_enters(c, st):
+    """The end of a message about a plan that is not approved: what he needs if he enters anyway. The exits are sent too (main, before_report in dips.py)."""
+    block = report_block(c) if losing(c) else ""   # when the kind itself is approved, the report is already the reason he got
+    report = f"⚠️ {block}" if block else events.report_line(EVENTS.get(c["key"]), c["symbol"]) if c["kind"] == "stock" else ""
+    return f"\nנכנס בכל זאת? שים מיד סטופ {fmt(c['stop'])}" + (f" ויעד {fmt(st['tgt'])}. אודיע לך כשהמחיר יגיע לאחד מהם" if st["tgt"] else ". אודיע לך אם המחיר יגיע אליו") + (f"\n{report}" if report else "")
 
 
 def data_for(c, cache):
@@ -431,15 +438,17 @@ def data_for(c, cache):
 
 def release_queue(queued, state, journal, cache):
     """After Shabbat: send what was queued, re-checking every "enter now" against the live price."""
-    _send("📬 שבוע טוב! מה שקרה בשבת / בחג:")
-    entry_sids = {q.get("sid") for q in queued if isinstance(q, dict) and q.get("type") == "entry"}
+    began = {q.get("sid") for q in queued if isinstance(q, dict) and q.get("type") in ("entry", "study")}
+    def old(q):   # says nothing now: a heads-up from yesterday, a plan for learning that began and ended on Shabbat, or the end of an entry that is summed up below
+        typ, sid = q.get("type"), q.get("sid")
+        return typ == "near" or typ in ("target", "stop") and sid in began or typ == "study" and (state.get(sid) or {}).get("status") != "triggered"
+    queued = [q for q in queued if not isinstance(q, dict) or not old(q)]
+    if queued: _send("📬 שבוע טוב! מה שקרה בשבת / בחג:")
     for q in queued:
         if not isinstance(q, dict):  # old format (plain text)
             _send(q); continue
         when = dt.datetime.fromtimestamp(q.get("t", NOW), IL).strftime("%d/%m %H:%M")
         sid, typ = q.get("sid"), q.get("type", "info")
-        if typ == "near": continue                                   # a heads-up from yesterday means nothing now
-        if typ in ("target", "stop") and sid in entry_sids: continue  # summed up with its entry below
         if typ != "entry":
             _send(f"🕯 מהשבת ({when}):\n{q['text']}"); continue
         st = state.get(sid)
@@ -513,9 +522,9 @@ def main():
     cache = {}
     analyses = [json.load(open(p, encoding="utf-8")) for p in sorted(glob.glob(os.path.join(ROOT, "analysis", "*.json"))) if not p.endswith("index.json")]
 
-    # the next report and the headlines: of every fresh analysis, of approved trades that are still open, and of what the dip rule follows or waits for
+    # the next report and the headlines: of every fresh analysis, of trades he may still be in, and of what the dip rule follows or waits for
     follow = {a["key"]: a.get("symbol", a["key"]) for a in analyses if NOW - dt.datetime.fromisoformat(a["updated"]).timestamp() < 14 * 86400}
-    follow |= {st["sc"]["key"]: st["sc"]["symbol"] for st in state.values() if st.get("in_price")}
+    follow |= {st["sc"]["key"]: st["sc"]["symbol"] for st in state.values() if st.get("in_price") or st.get("study")}
     dip = json.load(open(DIPS, encoding="utf-8")) if os.path.exists(DIPS) else {}
     for kind in ("stock", "crypto"):
         for x in dip.get(kind, {}).get("watch", []) + [t for t in dip.get("trades", []) if t["kind"] == kind]:
@@ -577,7 +586,8 @@ def main():
                 P = hit["close"]
                 st.update(status="triggered", trig_t=hit["t"], trig_price=P)
                 t1, _, q = best_target(kind, P, S, T) if bull else (None, None, 0)
-                st["qty"], st["tgt"] = q, (t1 or next((t for t in T if t > P), None)) if bull else None
+                own = mute and (c.get("past") or {}).get("target") or 0   # the target of the success rate he gets with the message
+                st["qty"], st["tgt"] = q, (own if own > P else t1 or next((t for t in T if t > P), None)) if bull else None
                 J = {"id": sid, "key": key, "kind": kind, "side": c["side"], "tf": tf, "published": c["published"],
                      "triggered": iso(hit["t"] + step), "entry": P, "stop": S, "t1": (T or [None])[0], "tgt": st["tgt"],
                      "qty": q, "ok": False, "outcome": "open", **({"free": bool(RULES["free_orders"])} if kind == "stock" else {})}
@@ -588,10 +598,9 @@ def main():
                     send(f"🟢 {key}: נר {tfl} נסגר ב-{fmt(P)}, מעל {fmt(E)}", sid, "entry")
                 elif bull and not ok:
                     st["stale"] = True
-                    if mute and is_shabbat(): continue   # "don't enter" from yesterday helps nobody
                     head = "🔔 {}: הקנייה אושרה, מחכים לפתיחת המסחר" if why == CLOSED else "🟡 {}: הטריגר הופעל, אבל לא להיכנס" + ("" if mute else " עכשיו")
-                    send(f"{head.format(key)}\nנר {tfl} נסגר ב-{fmt(P)}\n{why}{later(why, lim, S)}{plan_success(c)}"
-                         + ("\nנכנס בכל זאת? שים סטופ ויעד מיד, כי על תוכנית שלא אושרה לא תגיע הודעה כשהמחיר מגיע אליהם" if mute else "") + f"\n{link}")
+                    send(f"{head.format(key)}\nנר {tfl} נסגר ב-{fmt(P)}\n{why}{later(why, lim, S)}{plan_success(c)}{if_he_enters(c, st) if mute else ''}\n{link}", sid, "study" if mute else "info")
+                    st["study"] = mute
                 elif bull:
                     fresh_news(c)
                     text = entry_text(st, price, lim, f"🟢 {key}: להיכנס עכשיו")
@@ -625,19 +634,21 @@ def main():
         lo = min([b["low"] for b in since] + [price])
         risk_pu = abs(P - S) or 1e-9
         if bull:
-            quiet = bool(st.get("stale"))  # he was told not to enter: no "exit" messages for a trade he isn't in
+            quiet, study = bool(st.get("stale")), bool(st.get("study"))   # he was told not to enter: no "exit" messages, except "if you entered" for a plan for learning
             tgt = st.get("tgt") or next((t for t in T if t > P), None)
             # the stop is checked first: if both were touched since the last check, it counts as a loss
             if S and lo <= S:
                 X = min([S] + [b["open"] for b in since if b["low"] <= S][:1])   # a stock can open under the stop
                 st["status"] = "stopped"; score(J, X)
                 if not quiet: send(f"⛔ {key}: לצאת עכשיו\nסטופ {fmt(S)} נגע" + (f" ({usd(pnl(kind, q, P, X, was_free(J)))})" if q else "") + f"\n{link}", sid, "stop")
+                elif study: send(f"⛔ {key}: התוכנית ללימוד הגיעה לסטופ {fmt(S)}\nאם נכנסת ועוד לא יצאת, צא עכשיו\n{link}", sid, "stop")
                 continue
             for t in T:
                 if t > P and hi >= t and t not in st["hit"]: st["hit"].append(t)   # the Worker stops starting runs for it
             if not tgt or hi >= tgt:
                 st["status"] = "done"; score(J, tgt or P)
                 if not quiet: send(f"🎯 {key}: לצאת ברווח\nיעד {fmt(tgt)} הושג" + (f" ({usd(pnl(kind, q, P, tgt, was_free(J)))})" if q else "") + f"\n{link}", sid, "target")
+                elif study and tgt: send(f"🎯 {key}: התוכנית ללימוד הגיעה ליעד {fmt(tgt)}\nאם נכנסת ועוד לא יצאת, זה הזמן לצאת ברווח\n{link}", sid, "target")
                 continue
             if quiet and sid in live and not is_shabbat():   # a plan whose analysis was replaced or is too old is only scored
                 ok, _, lim = entry_check(st, price, is_open)

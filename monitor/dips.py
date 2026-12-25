@@ -4,8 +4,8 @@ The tested dip rule (tools/strong-dip-finder) inside the alerts. Runs right afte
   1. follows his open limit orders and dip trades: filled, stop, time to sell
   2. once a day for stocks (after the US close) and once for coins (after midnight UTC) looks for a new setup
   3. writes monitor/dip.json for the site ("עסקת היום")
-  4. a day before a company report: an open swing trade is sold, and for a long-term or a dip trade he gets a reminder. Also for the approved
-     plans of monitor.py, because the calendar is here
+  4. a day before a company report: an open swing trade is sold, and for a long-term or a dip trade he gets a reminder. Also for the plans of
+     monitor.py that he was told to enter, or may have entered ("study"), because the calendar is here
 Telegram gets a message only when there is something to do. No setup, no message.
 
 The rule itself is not touched here; its numbers are in tools/strong-dip-finder/references/evidence.md. What was added is what he can
@@ -133,10 +133,11 @@ def before_report(sid, st, e, journal, now, cache):
     if swing:
         J = M.jget(journal, sid); M.score(J, price); st["status"] = "sold"   # the alerts stop here, and the results page shows this price
         if J: J["before_report"] = True
-        lines = [f"🔔 {key}: למכור עכשיו, לפני הדוח הכספי", f"הדוח ב-{events.report_text(e)}. בסווינג לא נשארים בעסקה בזמן דוח", f"המחיר עכשיו {M.fmt(price)}, התוצאה: {money}",
+        study = st.get("study")   # his own price is unknown
+        lines = [f"🔔 {key}: " + ("אם נכנסת לתוכנית ללימוד, למכור לפני הדוח הכספי" if study else "למכור עכשיו, לפני הדוח הכספי"), f"הדוח ב-{events.report_text(e)}. בסווינג לא נשארים בעסקה בזמן דוח", f"המחיר עכשיו {M.fmt(price)}" + ("" if study else f", התוצאה: {money}"),
                  f"לא עכשיו? אפשר {until}. אחרי המכירה בטל את הסטופ ואת היעד", *test, "יצא לך מחיר אחר? רשום אותו בדף התוצאות"]
     else:
-        lines = [f"📅 {key}: דוח כספי ב-{events.report_text(e)}", f"אם אתה בעסקה, אפשר למכור לפניו {until}", f"מכירה לפי המחיר האחרון ({M.fmt(price)}): {money}",
+        lines = [f"📅 {key}: דוח כספי ב-{events.report_text(e)}", f"אם אתה בעסקה, אפשר למכור לפניו {until}", f"המחיר האחרון: {M.fmt(price)}" if st.get("study") else f"מכירה לפי המחיר האחרון ({M.fmt(price)}): {money}",
                  f"הסטופ ({M.fmt(c['stop'])}) לא תמיד מגן: אחרי דוח המניה יכולה להיפתח מתחתיו", *(test if dip else ["בטווח ארוך תמיד יש דוחות בדרך, אז זו רק תזכורת"]),
                  "מכרת? רשום את המחיר בדף התוצאות"]
     M.send("\n".join([*lines, f"{M.SITE}#{key}"]), sid)
@@ -197,7 +198,7 @@ def main():
         try: follow(sid, state[sid], state, journal, now, cache)
         except Exception as e: print(f"{sid}: {type(e).__name__}: {e}"); blind.append(sid)
     for sid, st in state.items():
-        if sid[0] == "_" or st.get("status") != "triggered" or not (sid.startswith("DIP|") or st.get("in_price")): continue   # open trades: bought by the dip rule, or approved
+        if sid[0] == "_" or st.get("status") != "triggered" or not (sid.startswith("DIP|") or st.get("in_price") or st.get("study")): continue   # open trades: bought by the dip rule, approved, or for learning
         try: before_report(sid, st, EV.get(st["sc"]["key"]), journal, now, cache)
         except Exception as e: print(f"{sid}: {type(e).__name__}: {e}")
     for kind in ("stock", "crypto"):

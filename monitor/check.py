@@ -154,12 +154,14 @@ for r, first, last in (("2026-11-12T08:30", "2026-11-11", "2026-11-11"), ("2026-
         ("2026-11-16T16:00", "2026-11-12", "2026-11-16"), ("2026-11-27T08:30", "2026-11-25", "2026-11-25")):
     assert list(map(str, D.report_days({"next": dt.datetime.fromisoformat(r).replace(tzinfo=NY).timestamp()}))) == [first, last], r
 kept, rows = json.load(open(M.STATE)), json.load(open(M.JOURNAL)); sid = next(k for k in kept if k != "_sealed" and kept[k].get("in_price"))
-for change, icon, line in (({}, "📅", "רק תזכורת"), ({"style": "swing"}, "🔔", "4,191 עסקאות"), (None, "", "")):   # a long-term plan, a swing plan (sold), and one he was told not to enter
-    st = json.loads(json.dumps(kept)); st[sid]["sc"].update(change or {})
-    if change is None: del st[sid]["in_price"]
+# a long-term plan, a swing plan (sold), one he was told not to enter now, and a plan for learning that he may have entered anyway
+for change, icon, line, study in (({}, "📅", "רק תזכורת", 0), ({"style": "swing"}, "🔔", "4,191 עסקאות", 0), ({}, "", "", 0), ({"style": "swing"}, "🔔", "אם נכנסת לתוכנית ללימוד, למכור לפני הדוח", 1)):
+    st = json.loads(json.dumps(kept)); st[sid]["sc"].update(change)
+    if study: st[sid]["study"] = True
+    if study or not icon: del st[sid]["in_price"]
     json.dump(st, open(M.STATE, "w")); json.dump(rows, open(M.JOURNAL, "w")); reports(TSLA="2026-11-12"); b = json.load(open(E.OUT)); b["TSLA"]["next"] = at("2026-11-12", 8); json.dump(b, open(E.OUT, "w"))
     walk("2026-11-10T15:15", "2026-11-11T10:00", D.main); m = [x for x in SENT if "TSLA" in x]; assert [x[0] for x in m] == list(icon), m   # the dip rule buys MU on these days, which is another matter
-    if line: assert "12.11 (משוער), מחר" in m[0] and "היום עד 23:00" in m[0] and line in m[0], m[0]
+    if line: assert "12.11 (משוער), מחר" in m[0] and "היום עד 23:00" in m[0] and line in m[0] and (icon == "📅" or ("התוצאה" in m[0]) != bool(study)), m[0]
     t = next(j for j in J() if j["id"] == sid); sold = icon == "🔔"
     assert (t["outcome"] != "open", bool(t.get("before_report")), json.load(open(M.STATE))[sid]["status"] == "sold") == (sold,) * 3 and (not sold or t["exit"] == FEED["TSLA"][dt.date(2026, 11, 11)][0]), t
     if sold: assert not [x for x in walk("2026-11-11T10:15", "2026-11-13T15:00", M.main) if "TSLA" in x], SENT   # the target is reached later that day, but he is out
@@ -179,16 +181,28 @@ def start(*plans):
     for x in plans: plan(*x)
 FEED["TSLA"] = T; daily = ("TSLA", "stock", "1d", 102, 97, [106, 122])
 M.RULES["random"] = RIVALS; start((*daily, "2026-11-09T09:00:00+00:00")); m = walk("2026-11-09T09:30", "2026-11-11T16:00", M.main)
-assert [x[0] for x in m] == ["🟡"] and "ללימוד בלבד: בבדיקה 39% מהן הצליחו, ומניה בהגרלה באותו יום 40%" in SENT[0] and J()[-1]["ok"] is False, SENT
-assert "אחוז ההצלחה" not in SENT[0] and "נכנס בכל זאת? שים סטופ ויעד מיד" in SENT[0], SENT
+assert [x[0] for x in m] == ["🟡", "🎯"] and "ללימוד בלבד: בבדיקה 39% מהן הצליחו, ומניה בהגרלה באותו יום 40%" in SENT[0] and J()[-1]["ok"] is False, SENT
+assert "אחוז ההצלחה" not in SENT[0] and "נכנס בכל זאת? שים מיד סטופ 97.00 ויעד 122.00. אודיע לך" in SENT[0] and "ליעד 122.00\nאם נכנסת ועוד לא יצאת" in SENT[1], SENT
 # he may enter anyway, so the message has the success of this very plan, also when it is written into an analysis that is already followed
 def measured(past): f = f"{tmp}/analysis/TSLA.json"; x = json.load(open(f)); x["scenarios"][0]["past"] = past; json.dump(x, open(f, "w"))
 OWN_PAST = {"stop": 97, "target": 122, "n": 32, "win": 25, "win_paid": 22, "all": 35}
-for past, change, yes, no in ((OWN_PAST, {}, ["לא הצליחו יותר ממניה שנבחרה בהגרלה", "(סטופ 97.00, יעד 122.00)", "• ב-TSLA: 25%, מתוך 32 פעמים", "S&P 500: 35%", "נכנס בכל זאת"], ["39%"]), (OWN_PAST, {"free_orders": False}, ["• ב-TSLA: 22%"], ["25%"]),
+for past, change, yes, no in ((OWN_PAST, {}, ["לא הצליחו יותר ממניה שנבחרה בהגרלה", "סטופ 97.00 ויעד 122.00", "• ב-TSLA: 25%, מתוך 32 פעמים", "S&P 500: 35%", "נכנס בכל זאת"], ["39%"]), (OWN_PAST, {"free_orders": False}, ["• ב-TSLA: 22%"], ["25%"]),
         ({"stop": 97, "target": 122, "n": 0, "all": 35}, {}, ["עוד לא היה מקרה דומה", "35%"], ["None"]), ({"stop": 97, "target": 122, "n": 12, "win": 58, "win_paid": 50}, {}, ["• ב-TSLA: 58%, מתוך 12", "39% מהן הצליחו"], ["S&P"])):
     start((*daily, "2026-11-09T09:00:00+00:00")); M.RULES.update(change); walk("2026-11-09T09:30", "2026-11-09T09:45", M.main); measured(past); m = walk("2026-11-09T10:00", "2026-11-11T16:00", M.main)
-    assert [x[0] for x in m] == ["🟡"] and all(w in SENT[0] for w in yes) and not any(w in SENT[0] for w in no), (past, SENT); M.RULES.update(OWN)
+    assert [x[0] for x in m] == ["🟡", "🎯"] and all(w in SENT[0] for w in yes) and not any(w in SENT[0] for w in no), (past, SENT); M.RULES.update(OWN)
 assert "• ב-BTC: 45%" in M.plan_success({"key": "BTC", "kind": "crypto", "past": {"stop": 1, "target": 2, "n": 29, "win": 45, "all": 32}}) and "14 מטבעות: 32%" in M.plan_success({"key": "BTC", "kind": "crypto", "past": {"stop": 1, "target": 2, "n": 29, "win": 45, "all": 32}})
+# he may be in it, so its end is told too, once: the stop, also when the analysis was replaced meanwhile. The target is the one the success rate is about, and a close report is in the message
+FEED["TSLA"] = {**T, days[k + 1]: (103.2, 104, 98, 99), days[k + 2]: (99, 100, 96, 96.5)}
+for replaced in (False, True):
+    start((*daily, "2026-11-09T09:00:00+00:00")); measured({**OWN_PAST, "target": 106}); reports(TSLA="2026-11-20"); m = walk("2026-11-09T09:30", "2026-11-09T17:00", M.main); assert [x[0] for x in m] == ["🟡"] and "ויעד 106.00" in SENT[0] and "⚠️ דוח כספי ב-20.11" in SENT[0] and "לא נכנסים כל כך קרוב לדוח" in SENT[0], SENT
+    if replaced: plan("TSLA", "stock", "1d", 130, 120, [150], "2026-11-10T09:00:00+00:00")
+    m = walk("2026-11-10T09:30", "2026-11-12T16:00", M.main); assert [x[0] for x in m] == ["⛔"] and "לסטופ 97.00\nאם נכנסת" in SENT[0] and "$" not in SENT[0], (replaced, SENT)
+# a trigger on Shabbat is told after it, unless the plan is over by then
+FEED["TSLA"] = {d: flat(100) for d in days}; FEED["TSLA"][dt.date(2026, 11, 13)] = (100, 103.2, 99.5, 103); FEED["TSLA"].update({d: flat(103) for d in days if d > dt.date(2026, 11, 13)}); start((*daily, "2026-11-12T09:00:00+00:00"))
+m = walk("2026-11-13T09:30", "2026-11-14T16:00", M.main); assert [x[0] for x in m] == ["🟡", "📬", "🕯"] and "🟡 TSLA" in SENT[2] and "נכנס בכל זאת" in SENT[2], SENT   # the first one is only kept
+C = FEED["BTC"]; FEED["BTC"] = {**C, dt.date(2026, 11, 13): (40000, 41000, 39900, 40800), dt.date(2026, 11, 14): (40800, 40900, 38000, 38500)}
+start(("BTC", "crypto", "1d", 40500, 39500, [43000], "2026-11-12T09:00:00+00:00")); m = walk("2026-11-13T08:00", "2026-11-14T16:00", M.main); assert [x[0] for x in m] == ["🟡", "⛔"], SENT   # both were only kept, and nothing is sent after Shabbat
+FEED["BTC"] = C; FEED["TSLA"] = T
 assert M.losing({"kind": "crypto", "entry_tf": "1d"}); M.RULES["random"] = {}
 
 # 2b. a plan is over when its analysis is too old, the same as on the site, or when a newer one replaced it. It is only scored from then on

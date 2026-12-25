@@ -1488,7 +1488,9 @@ function decide() {
   if (st && st.status === 'stopped') return { c: 'no', t: 'לא להיכנס', why: `התוכנית נגמרה: המחיר ירד לסטופ (${fmt(sc.stop)}).`, next: again };
   if (st && st.status === 'sold') return { c: 'no', t: 'לא להיכנס', why: 'התוכנית נגמרה: העסקה נמכרה לפני הדוח הכספי.', next: 'חכה ליום שאחרי הדוח, ואז הרץ ניתוח חדש.' };
   if (st && st.status === 'hit') return { c: 'no', t: 'לא להיכנס', why: 'איחרת: המחיר כבר הגיע ליעד הראשון.', next: again };
-  const study = 'השתמש בניתוח כדי ללמוד. אור ירוק לקנייה ניתן רק ב"עסקת היום". נכנס בכל זאת? שים סטופ ויעד מיד, כי לא תגיע הודעה כשהמחיר מגיע אליהם.', one = state.sym.kind === 'crypto' ? 'מטבע שנבחר' : 'מניה שנבחרה';
+  // he may decide to enter anyway: Telegram follows such a plan only from its trigger on
+  const study = 'השתמש בניתוח כדי ללמוד. אור ירוק לקנייה ניתן רק ב"עסקת היום". ' + (st && st.status === 'triggered' ? 'נכנס בכל זאת? שים מיד סטופ ויעד. תקבל הודעה כשהמחיר יגיע לאחד מהם.'
+    : `התוכנית מתחילה רק אם ${bar} ייסגר מעל ${sh(sc.entry)}, ואז תקבל הודעה.`), one = state.sym.kind === 'crypto' ? 'מטבע שנבחר' : 'מניה שנבחרה';
   if (past && past.no && past.study) return { c: 'no', t: 'לא להיכנס, ללימוד בלבד', short: 'אור ירוק ניתן רק ל"עסקת היום"', next: study, ...ownPast(sc),
     why: sc.past && sc.past.all ? `פריצות ב${bar} לא הצליחו בבדיקה יותר מ${one} בהגרלה באותו יום.` : `פריצות ב${bar} לא היו טובות יותר מהגרלה: ${past.win}% מהן הצליחו בבדיקה, ו${one} בהגרלה באותו יום ${past.luck}%.` };
   if (past && past.no) return { c: 'no', t: 'לא להיכנס', why: `פריצות ב${bar} הפסידו בבדיקה${past.paid ? ' כשמשלמים עמלה' : ''}: ${past.win}% הצליחו, ${usd(past.avg)} לעסקה (${past.n.toLocaleString('en-US')} עסקאות).`, next: study, ...ownPast(sc) };
