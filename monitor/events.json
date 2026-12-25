@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798137039,
   "news": [
+   {
+    "t": 1798189139,
+    "title": "Asian markets mixed as US-China trade truce offsets chip tensions",
+    "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-mixed-us-china-030233380.html",
+    "src": "AFP",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798179505,
     "title": "Nvidia Stock Down 25% as Revenue Nearly Doubles: Shay Boloor Says Investors Pay '60% Less' Per Revenue Dollar Than at Start of 2026",
@@ -262,17 +270,9 @@
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798167753,
-    "title": "Asian markets mixed as US-China trade truce offsets chip tensions",
-    "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-markets-mixed-us-china-030233380.html",
-    "src": "AFP",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798188338
+  "news_at": 1798192839
  }
 }
