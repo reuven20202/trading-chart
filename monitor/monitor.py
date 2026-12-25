@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Watches the scenarios in analysis/*.json and sends Telegram alerts:
+Watches the scenarios in analysis/*.json and sends alerts, to Telegram and as notifications on his phone (push.py):
   👀 price is getting close to an entry trigger
   🟢 entry trigger fired (a candle CLOSED beyond the level on the scenario's timeframe)
      ...unless breakouts on that candle size lost money in the test or did no better than a random stock (rules.json: tested, random; since
@@ -295,10 +295,13 @@ def send(text, sid=None, typ="info"):
 
 
 def _send(text, since=None):
-    """Send now. Telegram doesn't answer sometimes: three tries, and then the message waits in the state for the next run (since = when it was first tried)."""
+    """Send now, to his phone and to Telegram. Telegram doesn't answer sometimes: three tries, and then the message waits in the state for the next run (since = when it was first tried)."""
     tok, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
     if not tok or not chat or "--dry" in sys.argv: return print("ALERT:\n" + text + "\n")
     print("ALERT:", text.split("\n")[0])
+    if not since:   # a message that waited for Telegram was on the phone the first time
+        try: import push; push.send(text)
+        except Exception as e: print("push failed:", type(e).__name__)   # Telegram gets it anyway
     late = f"📨 נשלח באיחור, מ-{dt.datetime.fromtimestamp(since, IL).strftime('%d/%m %H:%M')}:\n" if since else ""
     data = urllib.parse.urlencode({"chat_id": chat, "text": late + text, "disable_web_page_preview": "true"}).encode()
     for wait in () if UNSENT else (2, 5, 0):   # once one message failed, the rest of this run waits too

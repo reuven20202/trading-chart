@@ -6,7 +6,7 @@ Walks through time in quarter hours and checks what would be sent and how it is 
 import contextlib, datetime as dt, io, json, os, sys, tempfile, types, urllib.parse
 sys.dont_write_bytecode = True
 os.environ["TELEGRAM_BOT_TOKEN"] = "made-up"   # what the amounts are sealed with
-import monitor as M, dips as D, set_rules, watchdog
+import monitor as M, dips as D, push as P, set_rules, watchdog
 K, NY, UTC = D.K, M.NY, dt.timezone.utc
 # his settings change on the site at any time, so the check has its own numbers
 OWN = {"account": 1000, "risk_usd": 20, "crypto_account": 1000, "crypto_risk_usd": 20, "max_weekly_loss_usd": 60, "stock_commission_per_share": .01, "stock_commission_min": 1.5, "free_orders": True, "crypto_fee_pct_per_side": .1, "min_reward_risk": 2}
@@ -259,4 +259,36 @@ box = M.seal({k: new[k] for k in set_rules.OWN}); assert "2500" not in box and M
 try: M.unseal(box); raise AssertionError("opened with another token")
 except ValueError: pass
 M.RULES.update({k: v for k, v in new.items() if k != "id"}); assert M.money("stock") == (2500, 37.5) and M.money("crypto") == (700, 7) and M.size("stock", 100, 97) == 11 and abs(M.size("crypto", 100, 90) - 7 / 10.19) < 1e-6 and M.size("crypto", 100, 99.9) < 7
+
+# 9. the same messages on his phone. The encryption gives exactly the example of RFC 8291 (section 5)
+assert P.b64(P.encrypt("When I grow up, I want to be a watermelon", "BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXvTBHm4bjyPjs7Vd8pZGH6SRpkNtoIAiw4", "BTBZMqHH6r4Tts7J_aSIgg", P.private("yfWPiYE-n46HLnH0KqZOF1fJJU3MYrct3AELtAQ-oRw"),
+    P.un64("DGv6ra1nlYgDCS1FRnbzlw"))) == "DGv6ra1nlYgDCS1FRnbzlwAAEABBBP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A_yl95bQpu6cVPTpK4Mqgkf1CXztLVBSt2Ks3oZwbuwXPXLWyouBWLVWGNWQexSgSxsj_Qulcy4a-fN"
+phone, tele, answer, down = [], [], [201], [False]; P.FILE, P.encrypt = tmp + "/monitor/push.json", lambda text, *keys: text.encode()
+def urlopen(r, timeout=0):
+    if "telegram" in r.full_url:
+        if down[0]: raise OSError("502")
+        tele.append(urllib.parse.parse_qs(r.data.decode())["text"][0]); return io.BytesIO(b"{}")
+    phone.append({**json.loads(r.data)["notification"], **r.headers})
+    if answer[0] != 201: raise P.urllib.error.HTTPError(r.full_url, answer[0], "", {}, io.BytesIO(b"no"))
+    return types.SimpleNamespace(status=201)
+P.urllib.request.urlopen = urlopen; P.time = types.SimpleNamespace(time=lambda: NOW[0].timestamp(), sleep=lambda x: None); M.time = P.time; M._send = send_; M.UNSENT.clear()
+os.environ.update(TELEGRAM_CHAT_ID="1", GITHUB_EVENT_PATH=tmp + "/event.json"); shown = lambda: json.load(open(P.FILE))
+def connect(device=None):
+    json.dump({"inputs": device and {"device": json.dumps(device)}}, open(tmp + "/event.json", "w"))
+    try: P.main()
+    except SystemExit as e: return str(e)
+his = {"id": "0123456789abcdef", "endpoint": "https://web.push.apple.com/secret", "p256dh": "x", "auth": "y"}
+connect(); first = open(P.FILE).read(); connect(); assert open(P.FILE).read() == first and shown()["devices"] == [] and len(P.un64(shown()["key"])) == 65   # the keys are made once
+answer[0] = 403; assert "not saved" in connect(his) and shown()["devices"] == [] and "not a device" in connect({**his, "endpoint": "http://a"}) and "not a device" in connect({"id": his["id"]})
+answer[0] = 201; phone.clear(); assert connect(his) is None and shown()["devices"] == [his["id"]] and "secret" not in open(P.FILE).read() and [x["navigate"] for x in phone] == [M.SITE]
+# our signature: by the key that the site connected the device with, for Apple only, and for less than a day
+t_, k_ = phone[0]["Authorization"][len("vapid t="):].split(", k="); head_, body_, sig = t_.split("."); sig = P.un64(sig); claims = json.loads(P.un64(body_)); assert k_ == shown()["key"] == P.b64(P.public(P.private(P.load()["private"])))
+P.private(P.load()["private"]).public_key().verify(P.utils.encode_dss_signature(int.from_bytes(sig[:32], "big"), int.from_bytes(sig[32:], "big")), f"{head_}.{body_}".encode(), P.ec.ECDSA(P.hashes.SHA256()))
+assert claims["aud"] == "https://web.push.apple.com" and claims["sub"] == M.SITE and 0 < claims["exp"] - NOW[0].timestamp() < 86400
+# Telegram doesn't answer: the phone gets the message right away, and only once
+phone.clear(); down[0] = True; send_(f"🟢 TSLA: להיכנס עכשיו\nסטופ 97\n{M.SITE}#TSLA"); assert tele == [] and len(M.UNSENT) == 1
+late = M.UNSENT[:]; M.UNSENT.clear(); down[0] = False; M.NOW = late[0]["t"] + 60; M.send_again(late); assert len(tele) == 1 and [(x["title"], x["body"], x["navigate"], x["Ttl"]) for x in phone] == [("\u200f🟢 TSLA: להיכנס עכשיו", "\u200fסטופ 97", M.SITE + "#TSLA", "1800")], (tele, phone)
+# a push server that is down changes nothing; a phone that is gone leaves the list; and whatever breaks there, Telegram gets the message
+for answer[0], left in ((503, 1), (410, 0)): send_("⛔ TSLA: לצאת עכשיו"); assert len(shown()["devices"]) == left
+P.load = lambda: 1 / 0; send_("⛔ TSLA: לצאת עכשיו"); assert len(tele) == 4
 print("all checks passed")

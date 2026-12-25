@@ -4,7 +4,7 @@
 const LW = window.LightweightCharts;
 const $ = id => document.getElementById(id);
 // the browser may still hold the page of the version before this one: get the new page, once
-if (!$('sWeek')) {
+if (!$('pushBtn')) {
   let again = true; try { again = sessionStorage.fresh; sessionStorage.fresh = 1; } catch {}
   if (!again) fetch(location.pathname, { cache: 'reload' }).catch(() => {}).then(() => location.reload());
   return;
@@ -1000,7 +1000,7 @@ $('searchForm').addEventListener('submit', e => {
   pick(exact || chosen || { s: q });
 });
 $('settingsBtn').onclick = () => {
-  fillSettings(); syncUi(); rulesUi(); repoJson('monitor/settings.json').then(x => { TRACK.set = x || TRACK.set; rulesUi(); });
+  fillSettings(); syncUi(); pushUi(); rulesUi(); repoJson('monitor/settings.json').then(x => { TRACK.set = x || TRACK.set; rulesUi(); });
   $('themeSel').value = themePref();
   $('settings').returnValue = ''; $('settings').showModal(); $('settings').scrollTop = 0;
 };
@@ -1049,6 +1049,7 @@ function myRules() {
     max_weekly_loss_usd: r.week, stock_commission_per_share: r.cps, stock_commission_min: r.cmin, free_orders: $('pFree').checked, crypto_fee_pct_per_side: r.fee, min_reward_risk: r.minRR };
 }
 const rulesText = () => JSON.stringify(myRules());
+const newId = () => [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
 const sameRules = () => { const s = store.get('rulesSent', null); return !!s && !!TRACK.set && TRACK.set.id === s.id && s.text === rulesText(); };
 const onTheWay = () => Date.now() - store.get('rulesAt', 0) < 360000;   // sent, and GitHub may still show the file of before (it keeps a copy for 5 minutes)
 function rulesUi() {
@@ -1064,7 +1065,7 @@ async function sendRules(byHim) {
   }
   if (rulesBusy) return;   // the request that is running sends the newest numbers when it ends
   rulesBusy = true;
-  const text = rulesText(), id = [...crypto.getRandomValues(new Uint8Array(8))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const text = rulesText(), id = newId();
   const why = await runWorkflow('sync-rules.yml', { rules: JSON.stringify({ ...JSON.parse(text), id }) });
   rulesBusy = false;
   if (!why) {
@@ -1076,6 +1077,42 @@ async function sendRules(byHim) {
 }
 const retryRules = () => { if (store.get('rulesPending', false)) sendRules(); };
 window.addEventListener('online', retryRules);
+// ---------- the Telegram messages, also as notifications on this device ----------
+// push-device.yml sends a test and keeps the device's address, sealed; from then on monitor/push.py sends it every message, and sw.js shows it.
+const canPush = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;   // on an iPhone: only from the Home Screen icon
+function pushUi(note) {
+  const on = canPush && Notification.permission === 'granted' && !!store.get('push', null);
+  $('pushBtn').hidden = !canPush; $('pushOff').hidden = !on; $('pushBtn').textContent = on ? 'שלח בדיקה' : 'הפעל התראות';
+  $('pushMsg').textContent = note || (on ? 'פעיל במכשיר הזה. כל הודעה שנשלחת לטלגרם מגיעה גם לכאן, גם כשהאפליקציה סגורה. בשבת ובחג שקט.'
+    : canPush ? 'כל הודעה שנשלחת לטלגרם תגיע גם כהתראה בטלפון, גם כשהאפליקציה סגורה.'
+    : navigator.standalone === false ? 'באייפון זה עובד רק כשפותחים את האפליקציה מהאייקון שבמסך הבית. אין אייקון? בספארי: שיתוף, ואז "הוסף למסך הבית".' : 'הדפדפן הזה לא תומך בהתראות.');
+}
+// always a new address, so pressing again also repairs a connection that broke. The test that arrives is the proof that it works
+async function connectPush() {   // null = sent, or what went wrong
+  try {
+    if (await Notification.requestPermission() !== 'granted') return 'ההתראות לא אושרו. בהגדרות הטלפון: עדכונים, רגע, אפשר עדכונים. אחר כך לחץ כאן שוב.';
+    const book = await repoJson('monitor/push.json'); if (!book) return 'אין חיבור לאינטרנט?';
+    await navigator.serviceWorker.register('sw.js');
+    const pm = (await navigator.serviceWorker.ready).pushManager, old = await pm.getSubscription(); if (old) await old.unsubscribe();
+    const { endpoint, keys } = (await pm.subscribe({ userVisibleOnly: true, applicationServerKey: book.key })).toJSON(), { id } = store.get('push', null) || { id: newId() };
+    const why = await runWorkflow('push-device.yml', { device: JSON.stringify({ id, endpoint, p256dh: keys.p256dh, auth: keys.auth }) });
+    if (!why) store.set('push', { id, endpoint, at: Date.now() });
+    return why;
+  } catch (e) { return 'החיבור נכשל: ' + e.message; }
+}
+const pushSub = async () => { const reg = await navigator.serviceWorker.getRegistration(); return reg && reg.pushManager.getSubscription(); };
+$('pushBtn').onclick = async () => {
+  $('pushBtn').disabled = true; pushUi('מחבר…');
+  const why = await connectPush();
+  $('pushBtn').disabled = false; pushUi(why || 'נשלח. עכשיו אפשר לסגור את האפליקציה: תוך דקה או שתיים תגיע הודעת בדיקה.');
+};
+$('pushOff').onclick = async () => { localStorage.removeItem('push'); const s = await pushSub(); if (s) await s.unsubscribe(); pushUi('כבוי במכשיר הזה. לטלגרם ההודעות ממשיכות להגיע.'); };
+// a phone can drop the connection by itself, and a device that stopped answering leaves push.json: connect it again
+async function healPush() {
+  const p = store.get('push', null); if (!p || !canPush || Notification.permission !== 'granted' || Date.now() - p.at < 600000) return;   // GitHub may still show the list of before
+  const s = await pushSub(), book = await repoJson('monitor/push.json');
+  if (book && !(s && s.endpoint === p.endpoint && book.devices.includes(p.id))) connectPush();
+}
 // something changed on the other device: show it here right away
 window.addEventListener('sync-applied', ev => {
   const ch = ev.detail, has = k => ch.has(k);
@@ -1758,7 +1795,7 @@ setTab(['chart', 'ana', 'plan', 'today'].includes(store.get('tab', 'chart')) ? s
 
 try { $('askDepth').value = store.get('askDepth', 'quick'); } catch {}
 renderToggles();
-renderToday(); refreshDip(true); retryRules();
+renderToday(); refreshDip(true); retryRules(); healPush();
 loadIndex();
 load(decodeURIComponent(location.hash.slice(1)) || store.get('last', 'BTC'));
 setInterval(() => { if (state.sym && !document.hidden) { loadIndex(); loadAnalysis(state.sym.key, state.gen); } }, 5 * 60 * 1000);

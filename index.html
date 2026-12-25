@@ -174,6 +174,9 @@
 <dialog id="settings">
   <form method="dialog" id="settingsForm">
     <div class="dlgHead"><h2>הגדרות</h2><button type="button" data-close class="ib" aria-label="סגור בלי לשמור"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <h3>התראות לטלפון</h3>
+    <p id="pushMsg" class="hint" role="status"></p>
+    <div class="row"><button type="button" id="pushBtn" class="soft">הפעל התראות</button><button type="button" id="pushOff" class="ghost" hidden>כבה</button></div>
     <h3>סנכרון בין הטלפון למחשב</h3>
     <div id="syncOff">
       <p class="hint">מכשיר ראשון (זה שיש בו את הנתונים): לחץ "הפעל סנכרון" ותקבל קוד. מכשיר שני: הדבק את הקוד ולחץ "חבר".</p>
@@ -242,6 +245,6 @@
 
 <script src="vendor/lightweight-charts-5.0.8.js"></script>
 <script src="sync.js?v=20261225-8"></script>
-<script src="app.js?v=20261225-4"></script>
+<script src="app.js?v=20261225-5"></script>
 </body>
 </html>

@@ -1,0 +1,44 @@
+name: Connect a phone for notifications
+# The site starts this when he turns the notifications on (connectPush in app.js): monitor/push.py sends the device a test and saves it for the alerts.
+# This repository and its logs are public, so the device is never put in "env" or printed: the script reads it from the event file.
+# A change of push.py starts it too, without a device. The first time that makes the keys.
+on:
+  workflow_dispatch:
+    inputs:
+      device:
+        description: "The push address of the device and its keys, as JSON"
+        required: true
+  push:
+    branches: [main]
+    paths: ["monitor/push.py"]
+permissions:
+  contents: write
+concurrency:
+  group: push-device
+  cancel-in-progress: false
+jobs:
+  connect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Encryption library
+        run: python3 -c "import cryptography" || pip install -q --break-system-packages cryptography
+      - name: Send a test and keep the device
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: python3 monitor/push.py
+      - name: Save
+        if: always()   # new keys are saved also when the device did not take the test
+        run: |
+          git add monitor/push.json
+          git diff --cached --quiet && exit 0
+          git config user.name "trade-alerts"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -qm "Phone notifications: device list"
+          # the alerts commit to main too, so the push may need another try
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; sleep 3; done
+          exit 1

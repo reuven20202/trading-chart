@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Watches the alerts themselves: the last step of every alerts run (.github/workflows/monitor.yml). One Telegram message when
+Watches the alerts themselves: the last step of every alerts run (.github/workflows/monitor.yml). One message, to Telegram and to his phone, when
   * two runs in a row failed, so messages about a stop or a sale may be missing, and one when they work again
   * the Cloudflare Worker stopped starting runs (its GitHub token ran out, for example), and only GitHub's own schedule is left,
     which is supposed to come twice an hour and really comes once in a few hours
@@ -51,6 +51,7 @@ def main():
             print("ALERT:", text.split("\n")[0])
             data = urllib.parse.urlencode({"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": text}).encode()
             urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage", data=data, timeout=20)
+            import push; push.send(text)
     except Exception as e: print("the watchdog could not look or tell:", type(e).__name__)   # by itself this doesn't mean that the alerts don't work
     if result != "success": sys.exit("a step of this run failed")
 

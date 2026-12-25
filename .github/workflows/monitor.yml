@@ -24,7 +24,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main   # always the newest state.json, so a queued run never re-sends an alert
-      - name: Check scenarios and send Telegram alerts
+      # monitor/push.py needs it. GitHub's machines already have it; if one day they don't and this fails too, Telegram still works
+      - name: Encryption library for the phone notifications
+        continue-on-error: true
+        run: python3 -c "import cryptography" || pip install -q --break-system-packages cryptography
+      - name: Check scenarios and send the alerts
         id: alerts
         env:
           PYTHONDONTWRITEBYTECODE: "1"
