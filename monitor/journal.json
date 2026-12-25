@@ -519,5 +519,17 @@
   "stop": 0.0497,
   "t1": 0.0525,
   "outcome": "expired"
+ },
+ {
+  "id": "TSLA|2026-12-19T17:27:25+00:00|1",
+  "key": "TSLA",
+  "kind": "stock",
+  "side": "bear",
+  "tf": "4h",
+  "published": "2026-12-19T17:27:25+00:00",
+  "entry": 386.0,
+  "stop": 415.0,
+  "t1": 377.5,
+  "outcome": "expired"
  }
 ]
