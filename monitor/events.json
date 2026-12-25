@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "BNB": {
   "news": [
@@ -78,10 +78,26 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798158653,
+    "title": "Bitcoin’s Worst Nightmare: Satoshi’s Return and a $52 Billion Paradox",
+    "url": "https://beincrypto.com/satoshi-bitcoin-52-billion-paradox/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798157700,
+    "title": "How Two Bitcoin Address Types Could Revive the Fight Over Satoshi’s Coins",
+    "url": "https://unchainedcrypto.com/how-two-bitcoin-address-types-could-revive-the-fight-over-satoshis-coins/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798153200,
     "title": "Analyst spots bullish Bitcoin signal after 2 months",
@@ -89,25 +105,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798144200,
-    "title": "CZ: AI, quantum will kill a Bitcoin that never changes",
-    "url": "https://www.thestreet.com/crypto/markets/cz-ai-quantum-will-kill-a-bitcoin-that-never-changes?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798142400,
-    "title": "The future is becoming bitcoin's biggest challenge",
-    "url": "https://finance.yahoo.com/video/future-becoming-bitcoins-biggest-challenge-200000781.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "NVDA": {
   "next": 1803502800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  },
  "XRP": {
   "news": [
@@ -450,22 +450,22 @@
     "look": false
    },
    {
+    "t": 1798139415,
+    "title": "XRP Price Prediction: “Santa Rally” Could Help XRP Get Past $0.80",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-price-prediction-santa-rally-191015669.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798123800,
     "title": "XRP Ledger targets 2027 vote on quantum protection",
     "url": "https://www.thestreet.com/crypto/policy/xrp-ledger-targets-2027-vote-on-quantum-protection?.tsrc=rss",
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798117337,
-    "title": "XRP Faces 8-Year December Losing Streak — Can History Fuel a Rally to $0.94 in January?",
-    "url": "https://www.ccn.com/news/crypto/xrp-december-losing-streak-january-2027-price-prediction/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798155949
+  "news_at": 1798160439
  }
 }
