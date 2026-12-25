@@ -599,7 +599,7 @@ def main():
                 elif bull and not ok:
                     st["stale"] = True
                     head = "🔔 {}: הקנייה אושרה, מחכים לפתיחת המסחר" if why == CLOSED else "🟡 {}: הטריגר הופעל, אבל לא להיכנס" + ("" if mute else " עכשיו")
-                    send(f"{head.format(key)}\nנר {tfl} נסגר ב-{fmt(P)}\n{why}{later(why, lim, S)}{plan_success(c)}{if_he_enters(c, st) if mute else ''}\n{link}", sid, "study" if mute else "info")
+                    send(f"{head.format(key)}\nנר {tfl} נסגר ב-{fmt(P)}{plan_success(c)}\n{why}{later(why, lim, S)}{if_he_enters(c, st) if mute else ''}\n{link}", sid, "study" if mute else "info")
                     st["study"] = mute
                 elif bull:
                     fresh_news(c)
