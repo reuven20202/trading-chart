@@ -7,6 +7,14 @@
   "dates_at": 1798137039,
   "news": [
    {
+    "t": 1798209241,
+    "title": "Elon Musk Tops The List Of CEOs Companies Can Least Afford To Lose. Here Are The Others.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-tops-list-ceos-143401615.html",
+    "src": "International Business Times",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798197061,
     "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
     "url": "https://finance.yahoo.com/markets/stocks/articles/10-000-savings-account-earned-111101145.html",
@@ -21,17 +29,9 @@
     "src": "TipRanks",
     "tag": "תחזית",
     "look": false
-   },
-   {
-    "t": 1798200425,
-    "title": "Tech Tops 40% of the Market, Craig Johnson Says. That’s “Only Happened One Other Time.” Nvidia and Apple Should Worry",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tech-tops-40-market-craig-120705214.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "BTC": {
   "news": [
@@ -91,23 +91,23 @@
     "look": false
    },
    {
+    "t": 1798207635,
+    "title": "Bitcoin’s Biggest Crashes Ranked — How Long Did BTC Take to Recover?",
+    "url": "https://www.ccn.com/news/crypto/bitcoins-biggest-crashes-ranked-how-long-did-btc-take-recover/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798205873,
     "title": "If you invested $1,000 in Bitcoin, gold last Christmas, here’s what it’s worth today",
     "url": "https://www.thestreet.com/crypto/investing/if-you-invested-1000-in-bitcoin-gold-last-christmas-heres-what-its-worth-today?.tsrc=rss",
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798200436,
-    "title": "We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas",
-    "url": "https://www.ccn.com/news/crypto/1000-bitcoin-ethereum-xrp-worth-next-christmas/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "NVDA": {
   "next": 1803502800,
@@ -264,15 +264,15 @@
     "look": false
    },
    {
-    "t": 1798200781,
-    "title": "Elon Musk And Jeff Bezos Got $372 Billion Richer In 2026. That's About $727,000 Every Minute.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-jeff-bezos-got-121301698.html",
-    "src": "International Business Times",
+    "t": 1798210999,
+    "title": "Supermicro Is Shipping More AI Systems Than Ever. Could Its Stock Follow?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/supermicro-shipping-more-ai-systems-150319263.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "TSLA": {
   "next": 1801083600,
@@ -437,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798209037
+  "news_at": 1798212638
  }
 }
