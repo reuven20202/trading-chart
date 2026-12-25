@@ -10,6 +10,7 @@ Watches the scenarios in analysis/*.json and sends alerts, to Telegram and as no
   🎯 the plan's target was reached  /  ⛔ the stop was hit  (trades he was told to enter; "if you entered" for plans that are not approved)
   🔴 bearish scenario fired (exit warning for something he holds; an approved trade keeps its own stop and target)
   ⚪ scenario cancelled before it triggered
+  ⏰ a price that he asked for himself, in the price alerts of the site (set_alerts.py)
 A plan is followed only while its analysis is the newest one and not too old (MAX_AGE_H, the same as on the site).
 
 Runs from .github/workflows/monitor.yml, started by a Cloudflare Worker (cloudflare/alerts-cron.js) every 15 minutes, and within
@@ -48,7 +49,7 @@ def get(url):
 
 
 def fmt(p):
-    return f"{p:,.0f}" if p >= 1000 else f"{p:,.2f}" if p >= 1 else f"{p:.6g}"
+    return f"{p:,.0f}" if p >= 1000 else f"{p:,.2f}" if p >= 1 else f"{p:.6g}" if p >= 1e-4 else f"{p:.10f}".rstrip("0")   # PEPE: 0.00000398, not 3.98e-06
 
 
 # ---------- data ----------
@@ -494,7 +495,7 @@ def read():
 def write(state, journal):
     if not os.environ.get("TELEGRAM_BOT_TOKEN"): return print("dry run: nothing saved")
     box = {k: state[k] for k in ("_queue", "_unsent") if state.get(k)} | {"qty": {k: st["qty"] for k, st in state.items() if k[0] != "_" and st.get("qty")}}
-    out = {k: {a: b for a, b in st.items() if a != "qty"} for k, st in state.items() if k[0] != "_"}
+    out = {k: {a: b for a, b in st.items() if a != "qty"} for k, st in state.items() if k[0] != "_" or k == "_rang"}
     if any(box.values()): out["_sealed"] = seal(box)
     json.dump(out, open(STATE, "w", encoding="utf-8"), indent=1, sort_keys=True)
     json.dump([{a: b for a, b in j.items() if a not in ("qty", "pnl")} for j in journal], open(JOURNAL, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
@@ -512,11 +513,43 @@ def score(J, X):
              pnl=round(v, 2) if q else None)
 
 
+# ---------- the price alerts he sets on the site ----------
+ALERTS = os.path.join(ROOT, "monitor", "alerts.json")   # written by set_alerts.py
+
+def my_alerts(): return unseal(json.load(open(ALERTS, encoding="utf-8"))["sealed"]) if os.path.exists(ALERTS) else {"on": [], "gone": []}
+
+def minutes(kind, key):
+    """The last hours in candles of one minute, [(start, high, low)], and the price now. Stocks: only the regular session."""
+    if kind == "crypto":
+        k = get(f"https://data-api.binance.vision/api/v3/klines?symbol={key}USDT&interval=1m&limit=1000")
+        return [(x[0] / 1000, float(x[2]), float(x[3])) for x in k], float(k[-1][4])
+    r = get(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(key.replace('.', '-'))}?interval=1m&range=5d")["chart"]["result"][0]; q = r["indicators"]["quote"][0]
+    return [(t, h, l) for t, h, l in zip(r["timestamp"], q["high"], q["low"]) if None not in (h, l)], r["meta"]["regularMarketPrice"]
+
+def price_alerts(rang):
+    """One message for each price that was reached after he asked for it. rang = {id: when he was told}: the site reads it too, and marks the alert there."""
+    L, start, seen = my_alerts()["on"], time.time(), {}
+    for i in set(rang) - {a["id"] for a in L}: del rang[i]   # the site has already marked it
+    for a in L:
+        if a["id"] in rang: continue
+        if time.time() - start > 120: print("no time left for the other price alerts"); break   # the next run finds what they reached meanwhile
+        k, up = a["key"], a["dir"] == "up"
+        if k not in seen:
+            try: seen[k] = minutes(a["kind"], k)
+            except Exception as e: seen[k] = [], 0; print("no price for a price alert:", type(e).__name__)
+        bars, now = seen[k]
+        t = next((t for t, h, l in bars if t >= a["at"] and (h >= a["price"] if up else l <= a["price"])), None)
+        if t is None: continue
+        rang[a["id"]] = iso(NOW)
+        # the price is not in the first line, because the public log shows that one
+        send(f"⏰ {k}: הגיע למחיר שקבעת\n{'עלה מעל ' if up else 'ירד מתחת ל-'}{fmt(a['price'])} ב-{dt.datetime.fromtimestamp(t, IL):%H:%M}. בזמן ההודעה: {fmt(now)}\n{SITE}#{k}")
+
+
 # ---------- main ----------
 def main():
     state, journal = read()
     before = json.dumps([state, journal], sort_keys=True)
-    queued, unsent = state.pop("_queue", []), state.pop("_unsent", [])
+    queued, unsent, rang = state.pop("_queue", []), state.pop("_unsent", []), state.pop("_rang", {})
     if not is_shabbat(): send_again(unsent); unsent = []
     dips = {k: state.pop(k) for k in list(state) if k.startswith("DIP|")}   # monitor/dips.py follows these
     cache = {}
@@ -675,9 +708,13 @@ def main():
                 J.update(outcome="loss", R=-1.0, exit=S, closed=iso(NOW))
             if (T and len(st["hit"]) == len(T)) or (S and hi >= S): st["status"] = "done"
 
+    try: price_alerts(rang)
+    except Exception as e: print("the price alerts failed:", type(e).__name__)   # the trades above are saved anyway
+
     # finished scenarios of old analyses can go
     for sid in list(state):
         if sid not in live and state[sid].get("status") != "triggered": del state[sid]
+    if rang: state["_rang"] = rang
     if queued or QUEUE:
         state["_queue"] = queued + QUEUE
     if unsent or UNSENT:

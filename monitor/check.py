@@ -6,7 +6,7 @@ Walks through time in quarter hours and checks what would be sent and how it is 
 import contextlib, datetime as dt, io, json, os, sys, tempfile, types, urllib.parse
 sys.dont_write_bytecode = True
 os.environ["TELEGRAM_BOT_TOKEN"] = "made-up"   # what the amounts are sealed with
-import monitor as M, dips as D, push as P, set_rules, watchdog
+import monitor as M, dips as D, push as P, set_alerts as A, set_rules, watchdog
 K, NY, UTC = D.K, M.NY, dt.timezone.utc
 # his settings change on the site at any time, so the check has its own numbers
 OWN = {"account": 1000, "risk_usd": 20, "crypto_account": 1000, "crypto_risk_usd": 20, "max_weekly_loss_usd": 60, "stock_commission_per_share": .01, "stock_commission_min": 1.5, "free_orders": True, "crypto_fee_pct_per_side": .1, "min_reward_risk": 2}
@@ -22,7 +22,7 @@ def candles(sym, step):
     coin, out, now = sym in ("BTC",), [], NOW[0].timestamp()
     for d, (o, h, l, c) in sorted(FEED[sym].items()):
         t0, n = session(coin, d)
-        if t0 > now or t0 < now - 40 * 86400: continue
+        if t0 > now or t0 < now - (5 if step == 60 else 40) * 86400: continue
         path = lambda x: o + (l - o) * x * 4 if x < .25 else l + (h - l) * (x - .25) * 2 if x < .75 else h + (c - h) * (x - .75) * 4
         for t in range(int(t0), int(t0 + n), step):
             e = min(t + step, t0 + n, now)
@@ -35,7 +35,7 @@ def get(url, tries=0):
     u = urllib.parse.urlparse(url); q = dict(urllib.parse.parse_qsl(u.query)); now = NOW[0].timestamp()
     if "hebcal" in url: raise OSError("offline")
     if "binance" in url:
-        s = {"15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}[q["interval"]]
+        s = {"1m": 60, "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}[q["interval"]]
         return [[t * 1000, o, h, l, c, 0, (t + s) * 1000 - 1] for t, o, h, l, c in candles(q["symbol"][:-4], s)][-int(q["limit"]):]
     sym = u.path.rsplit("/", 1)[1]; key = sym.replace("-USD", ""); coin = sym.endswith("-USD")
     if q["interval"] == "1d":
@@ -43,7 +43,7 @@ def get(url, tries=0):
         for d, (o, h, l, c) in sorted(FEED[key].items()):
             t0, n = session(coin, d)
             if t0 <= now: rows.append((int(t0), None, None, None, None) if d in LATE else (int(t0), o, h, l, c))
-    else: rows = candles(key, {"15m": 900, "60m": 3600}[q["interval"]])
+    else: rows = candles(key, {"1m": 60, "15m": 900, "60m": 3600}[q["interval"]])
     day = NOW[0].astimezone(NY).date()
     while day not in FEED["SPY"]: day += D.DAY
     a, n = session(coin, day)
@@ -59,7 +59,7 @@ def walk(a, b, what):
 
 
 REPO, send_ = M.ROOT, M._send; tmp = tempfile.mkdtemp(); os.makedirs(tmp + "/analysis"); os.makedirs(tmp + "/monitor")
-M.ROOT, M.STATE, M.JOURNAL, D.OUT = tmp, tmp + "/monitor/state.json", tmp + "/monitor/journal.json", tmp + "/monitor/dip.json"; M.DIPS = D.OUT
+M.ROOT, M.STATE, M.JOURNAL, D.OUT = tmp, tmp + "/monitor/state.json", tmp + "/monitor/journal.json", tmp + "/monitor/dip.json"; M.DIPS = D.OUT; M.ALERTS = tmp + "/monitor/alerts.json"
 E = M.events; update = E.update; E.OUT = tmp + "/monitor/events.json"; E.update = lambda book, symbols, **k: book; E.today = lambda: NOW[0].astimezone(NY).date()
 at = lambda day, hour=16: dt.datetime.fromisoformat(day).replace(hour=hour, tzinfo=NY).timestamp()
 def reports(**days): json.dump({k: {"next": v and at(v), "sure": False, "last": None, "news": [{"t": 0, "title": "FDA flags a product", "src": "Wire", "tag": "אזהרה", "look": True}]} for k, v in days.items()}, open(E.OUT, "w"))
@@ -305,4 +305,36 @@ late = M.UNSENT[:]; M.UNSENT.clear(); down[0] = False; M.NOW = late[0]["t"] + 60
 # a push server that is down changes nothing; a phone that is gone leaves the list; and whatever breaks there, Telegram gets the message
 for answer[0], left in ((503, 1), (410, 0)): send_("⛔ TSLA: לצאת עכשיו"); assert len(shown()["devices"]) == left
 P.load = lambda: 1 / 0; send_("⛔ TSLA: לצאת עכשיו"); assert len(tele) == 4
+
+# 10. his own price alerts. The day goes 100 -> 98 -> 106 -> 105 for the stock (down for a quarter of the day, then up), and 40000 -> 39000 -> 41000 -> 40500 for the coin
+start(); M._send = SENT.append; os.environ["TELEGRAM_BOT_TOKEN"] = "made-up"; M.RULES.update(OWN); day = dt.date(2026, 11, 11); FEED["TSLA"] = {**{d: flat(100) for d in days}, day: (100, 106, 98, 105)}
+for d in (day, dt.date(2026, 11, 14)): FEED["BTC"][d] = (40000, 41000, 39000, 40500)
+theirs = P.ec.generate_private_key(P.P256); A.WORKER = P.b64(P.public(theirs)); told = lambda: [x for x in SENT if x[0] == "⏰"]; name = lambda n: f"{n:016x}"
+def alert(n, key, dir, price, at, **k): return {"id": name(n), "key": key, "kind": "crypto" if key == "BTC" else "stock", "dir": dir, "price": price, "at": dt.datetime.fromisoformat(at).replace(tzinfo=NY).timestamp(), **k}
+def tell(on=(), gone=()):
+    json.dump({"inputs": {"alerts": json.dumps({"on": list(on), "gone": [name(n) for n in gone]})}}, open(os.environ["GITHUB_EVENT_PATH"], "w"))
+    try: A.main()
+    except SystemExit as e: return str(e)
+ids = lambda: [int(i, 16) for i in json.load(open(M.ALERTS))["ids"]]
+def opened():   # what the Worker does with it
+    you, nonce, box = map(P.un64, json.load(open(M.ALERTS))["worker"].split(".")); key = theirs.exchange(P.ec.ECDH(), P.ec.EllipticCurvePublicKey.from_encoded_point(P.P256, you))
+    return json.loads(P.AESGCM(key).decrypt(nonce, box, None))
+up, low, before_, both = alert(1, "TSLA", "up", 104, "2026-11-11T09:00"), alert(2, "TSLA", "down", 98.5, "2026-11-11T09:00"), alert(3, "TSLA", "down", 98.5, "2026-11-11T13:00"), alert(4, "BTC", "up", 40800, "2026-11-10T19:00")
+assert tell([up, low]) is None and ids() == [1, 2] and [a["price"] for a in opened()] == [104, 98.5] and not any(w in open(M.ALERTS).read() for w in ("TSLA", "104", "98.5"))
+walk("2026-11-11T09:30", "2026-11-11T13:45", M.main); assert len(told()) == 2, SENT
+assert told()[0].startswith("⏰ TSLA: הגיע למחיר שקבעת\nירד מתחת ל-98.50 ב-") and "עלה מעל 104.00 ב-" in told()[1] and told()[1].endswith("#TSLA") and "104" not in told()[1].split("\n")[0], told()
+assert set(json.load(open(M.STATE))["_rang"]) == {name(1), name(2)}; walk("2026-11-11T14:00", "2026-11-11T16:30", D.main); assert set(json.load(open(M.STATE))["_rang"]) == {name(1), name(2)}   # dips.py keeps it
+# another device adds its own and knows nothing of these: nothing is lost and nothing rings again. What was reached before he asked doesn't count
+assert tell([before_, both]) is None and ids() == [1, 2, 3, 4]; walk("2026-11-11T14:00", "2026-11-11T19:00", M.main); assert len(told()) == 1 and "BTC" in told()[0] and "40,800" in told()[0], told()
+# he deleted one, and the site has seen that the others rang: they leave, also if a device that doesn't know it yet sends them again
+assert tell(gone=[1, 2, 3, 4]) is None and ids() == [] and tell([up, both]) is None and ids() == []; walk("2026-11-11T19:15", "2026-11-11T19:30", M.main); assert told() == [] and "_rang" not in json.load(open(M.STATE))
+# on Shabbat it waits, and he hears after it
+assert tell([alert(5, "BTC", "down", 39500, "2026-11-13T12:00")]) is None; walk("2026-11-13T19:00", "2026-11-14T08:00", M.main); assert told() and S()["_queue"][0]["text"][0] == "⏰" and "39,500" not in open(M.STATE).read()
+walk("2026-11-14T11:00", "2026-11-14T13:00", M.main); assert [x.split("\n")[1][0] for x in SENT if "39,500" in x] == ["⏰"], SENT
+# a message that is not from the site changes nothing. Without prices the rest of the run goes on, and nothing is lost
+ok_ = open(M.ALERTS).read()
+for bad in ({**up, "price": "5"}, {**up, "price": float("nan")}, {**up, "key": "A B"}, {**up, "more": 1}, {**up, "id": "x"}, {**up, "dir": "left"}, 5): assert "not changed" in tell([bad])
+assert open(M.ALERTS).read() == ok_ and tell() is None and ids() == [5]   # and an empty one keeps what is there
+assert tell([alert(6, "TSLA", "up", 100.4, "2026-11-16T09:00")]) is None; real_get, M.get = M.get, lambda url: 1 / 0; walk("2026-11-16T12:00", "2026-11-16T12:15", M.main); assert told() == []; M.get = real_get
+walk("2026-11-16T14:00", "2026-11-16T14:15", M.main); assert len(told()) == 1 and "100.40" in told()[0], SENT
 print("all checks passed")

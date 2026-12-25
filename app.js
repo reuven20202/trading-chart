@@ -600,7 +600,7 @@ async function load(raw, tfId, keep) {   // keep = same symbol, just reconnectin
   showName(sym.key);
   if (!keep) { const pr = $('lastPrice'); pr.textContent = '…'; pr.dataset.t = ''; pr.style.setProperty('--n', 6); $('chgPill').hidden = true; $('chgRef').textContent = ''; }
   $('askCmd').textContent = 'נתח ' + sym.key;
-  renderTf(); renderWatch(); if (!keep) { msg(''); renderDecision(); renderEvents(); } setLive('wait'); try { watchPending(); } catch {}
+  renderTf(); renderWatch(); renderAlerts(); if (!keep) { msg(''); renderDecision(); renderEvents(); } setLive('wait'); try { watchPending(); } catch {}
   try {
     let bars;
     if (sym.kind === 'crypto') bars = (await bnHistory(sym.binance, tf)).bars;
@@ -755,9 +755,45 @@ function renderAlerts() {
     const li = document.createElement('li'); const s = document.createElement('span');
     s.append(a.dir === 'up' ? 'עולה מעל ' : 'יורד מתחת ל-'); add(s, 'b', '', fmt(a.price)); if (a.hit) s.append(' · הופעלה');
     const x = document.createElement('button'); x.type = 'button'; x.className = 'ib'; x.setAttribute('aria-label', `מחק את ההתראה ב-${fmt(a.price)}`); x.append(icon('trash'));
-    x.onclick = () => { const l = store.get(alertKey(), []); l.splice(i, 1); store.set(alertKey(), l); renderAlerts(); };
+    x.onclick = () => {
+      const l = store.get(alertKey(), []); l.splice(i, 1); store.set(alertKey(), l); renderAlerts();
+      if (a.id) store.set('alertsGone', [...store.get('alertsGone', []), a.id].slice(-100));
+      if (!a.hit) sendAlerts();
+    };
     li.append(s, x); ul.append(li);
   });
+}
+// When the app is closed the server rings: after every change it gets the alerts that are waiting and the names of the ones that are over
+// (monitor/set_alerts.py adds and removes, so two devices never delete each other's), the Worker looks at the prices every minute, and monitor.py sends the
+// message to Telegram and to the phone. What rings here rings there too: the app may be open on the computer while he is away with the phone.
+const alertLists = () => Object.keys(localStorage).filter(k => k.startsWith('alerts_')).map(k => [k, store.get(k, [])]);
+const nowSec = () => Math.floor(realNow() / 1000);
+let alertsTurn = Promise.resolve();   // one at a time
+const sendAlerts = () => alertsTurn = alertsTurn.catch(() => {}).then(async () => {   // null = sent, or what went wrong
+  store.set('alertsPending', true); store.set('alertsAt', nowSec());
+  const on = [], gone = store.get('alertsGone', []);
+  for (const [k, l] of alertLists()) {
+    const key = k.slice(7), { kind } = resolve(key);
+    if (l.some(a => !a.id)) { l.forEach(a => { a.id = a.id || newId(); a.at = a.at || nowSec(); }); store.set(k, l); }   // he set these before the server kept them
+    l.forEach(a => { if (a.hit) gone.push(a.id); else on.push({ id: a.id, key, kind, price: a.price, dir: a.dir, at: a.at }); });
+  }
+  const why = await runWorkflow('sync-alerts.yml', { alerts: JSON.stringify({ on, gone }) });
+  if (!why) localStorage.removeItem('alertsPending');
+  return why;
+});
+// what the server did meanwhile: an alert that rang is marked here too. If one never arrived there, or a deleted one is still there, they are sent again
+function checkServerAlerts(file, mon) {
+  let again = store.get('alertsPending', false) || !!file && store.get('alertsGone', []).some(i => file.ids.includes(i));
+  for (const [k, l] of alertLists()) {
+    let rang = false;
+    l.forEach(a => {
+      if (a.hit) return;
+      if (mon && mon._rang && mon._rang[a.id]) a.hit = rang = true;
+      else if (!a.id || file && nowSec() - a.at > 600 && !file.ids.includes(a.id)) again = true;   // GitHub may show the list of before for 5 minutes
+    });
+    if (rang) { store.set(k, l); if (state.sym && k === alertKey()) renderAlerts(); }
+  }
+  if (again && nowSec() - store.get('alertsAt', 0) > 600) sendAlerts();
 }
 let audio;
 function beep() { try { audio = audio || new AudioContext(); const o = audio.createOscillator(), g = audio.createGain(); o.connect(g); g.connect(audio.destination); o.frequency.value = 880; g.gain.value = 0.15; o.start(); o.stop(audio.currentTime + 0.4); } catch {} }
@@ -779,8 +815,9 @@ $('alertForm').addEventListener('submit', e => {
   e.preventDefault();
   const p = parseFloat($('alertPrice').value); if (!p || !state.bars.length) return;
   const last = state.bars[state.bars.length - 1].close;
-  const l = store.get(alertKey(), []); l.push({ price: p, dir: p > last ? 'up' : 'down' }); store.set(alertKey(), l);
+  const l = store.get(alertKey(), []); l.push({ id: newId(), at: nowSec(), price: p, dir: p > last ? 'up' : 'down' }); store.set(alertKey(), l);
   $('alertPrice').value = ''; renderAlerts();
+  sendAlerts().then(why => toast(why ? `ההתראה תצלצל רק כשהאפליקציה פתוחה. ${why}` : 'ההתראה נשמרה. היא תגיע גם כשהאפליקציה סגורה.', why ? 9000 : 3500));
   try { if (window.Notification && Notification.permission === 'default') Notification.requestPermission(); } catch {}
 });
 
@@ -1623,7 +1660,8 @@ const DIP = { at: 0, d: null };
 async function refreshDip(force) {
   if (!force && (document.hidden || Date.now() - DIP.at < 120000)) return;
   DIP.at = Date.now();
-  const [d, rules, journal, ev] = await Promise.all([repoJson('monitor/dip.json'), TRACK.rules || repoJson('rules.json'), TRACK.journal || repoJson('monitor/journal.json'), repoJson('monitor/events.json')]);
+  const [d, rules, journal, ev, mine, mon] = await Promise.all([repoJson('monitor/dip.json'), TRACK.rules || repoJson('rules.json'), TRACK.journal || repoJson('monitor/journal.json'), repoJson('monitor/events.json'), repoJson('monitor/alerts.json'), repoJson('monitor/state.json')]);
+  checkServerAlerts(mine, mon);
   EV.d = ev || EV.d || {};
   const lines = JSON.stringify(DIP.d && DIP.d.trades) !== JSON.stringify(d && d.trades);
   if (d) DIP.d = d;

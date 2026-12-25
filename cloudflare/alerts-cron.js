@@ -1,12 +1,16 @@
 // Cloudflare Worker "trading-chart-alerts": decides when to start the "Trade alerts" GitHub workflow.
 //   * every quarter hour: always (entries depend on a candle that closed)
-//   * every other minute: only if an open buy plan has just reached its stop, its next target, or a price that is good to enter again
-// So exit messages come within a minute or two, without running the workflow all day for nothing.
+//   * every other minute: only if an open buy plan has just reached its stop, its next target, or a price that is good to enter again,
+//     or if one of the price alerts he set on the site was reached
+// So these messages come within a minute or two, without running the workflow all day for nothing.
 // The Worker only looks at prices. monitor/monitor.py makes every decision, sends the messages and handles Shabbat.
 // Runs never overlap and read the newest state, so an extra start cannot send the same alert twice.
 //
-// Needs one secret on the Worker: GH_TOKEN, a GitHub fine-grained token for reuven20202/trading-chart
-// with "Actions: Read and write" (the same kind of token the site's "נתח עכשיו" button uses).
+// Needs two secrets on the Worker:
+//   GH_TOKEN    a GitHub fine-grained token for reuven20202/trading-chart with "Actions: Read and write" (the same kind of token the site's
+//               "נתח עכשיו" button uses)
+//   ALERTS_KEY  a private P-256 key (JWK) that opens his price alerts. Its public half is WORKER in monitor/set_alerts.py, so a new key goes to
+//               both places. Without it the price alerts are only checked every quarter of an hour
 // Cron trigger: * * * * *
 
 const REPO = "reuven20202/trading-chart";
@@ -63,27 +67,41 @@ export function reason(st, m) {
   return "";
 }
 
-async function checkOpenPlans(env) {
-  const state = await getJson(`https://raw.githubusercontent.com/${REPO}/main/monitor/state.json?v=${Date.now()}`, { "User-Agent": UA });
-  const open = Object.values(state).filter(s => s && s.status === "triggered" && s.sc && s.sc.side === "bull");
-  const prices = {}, notes = [];
-  for (const st of open) {
-    const k = st.sc.key;
+const repoJson = p => getJson(`https://raw.githubusercontent.com/${REPO}/main/${p}?v=${Date.now()}`, { "User-Agent": UA });
+
+// his price alerts. The repository is public, so monitor/set_alerts.py closed the list for this Worker (lock): ECDH with a one-time key, then AES-GCM
+export async function priceAlerts(file, secret) {
+  const EC = { name: "ECDH", namedCurve: "P-256" }, bytes = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+  const [from, iv, box] = file.worker.split(".").map(bytes);
+  const mine = await crypto.subtle.importKey("jwk", JSON.parse(secret), EC, false, ["deriveKey"]), theirs = await crypto.subtle.importKey("raw", from, EC, false, []);
+  const key = await crypto.subtle.deriveKey({ name: "ECDH", public: theirs }, mine, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv }, key, box)));
+}
+
+async function checkPrices(env) {
+  const state = await repoJson("monitor/state.json"), prices = {}, notes = [];
+  const watch = Object.values(state).filter(s => s && s.status === "triggered" && s.sc && s.sc.side === "bull").map(st => ({ c: st.sc, reached: m => reason(st, m) }));
+  try {
+    for (const a of await priceAlerts(await repoJson("monitor/alerts.json"), env.ALERTS_KEY)) if (!(state._rang || {})[a.id])
+      watch.push({ c: { ...a, symbol: a.key.replace(".", "-") }, reached: m => (a.dir === "up" ? m.hi >= a.price : m.lo <= a.price) ? "price alert" : "" });
+  } catch (e) { notes.push(`no price alerts: ${e.message}`); }   // the plans are checked anyway
+  for (const { c, reached } of watch) {
+    const k = c.key;
     try {
-      if (!(k in prices)) prices[k] = await lastMinutes(st.sc);
+      if (!(k in prices)) prices[k] = await lastMinutes(c);
       if (!prices[k]) { notes.push(`${k} market closed`); continue; }
-      const why = reason(st, prices[k]);
+      const why = reached(prices[k]);
       if (why) return startAlerts(env, `${k} ${prices[k].price}: ${why}`);
       notes.push(`${k} ${prices[k].price} nothing new`);
     } catch (e) { prices[k] = null; notes.push(`${k} no price: ${e.message}`); }   // the quarter-hour run still covers it
   }
-  console.log(open.length ? notes.join("; ") : "no open plans");
+  console.log(`${watch.length} to watch.`, notes.join("; "));
 }
 
 export default {
   async scheduled(event, env, ctx) {
     const quarter = new Date(event.scheduledTime).getUTCMinutes() % 15 === 0;
-    ctx.waitUntil(quarter ? startAlerts(env, "quarter hour") : checkOpenPlans(env));
+    ctx.waitUntil(quarter ? startAlerts(env, "quarter hour") : checkPrices(env));
   },
   // The Worker's web address does nothing, so nobody can start runs from outside.
   async fetch() {
