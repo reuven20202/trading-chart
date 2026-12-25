@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "NOK": {
   "next": 1801143000,
@@ -212,8 +212,33 @@
   "last": null,
   "fund": false,
   "dates_at": 1798224337,
-  "news": [],
-  "news_at": 1798238737
+  "news": [
+   {
+    "t": 1797951420,
+    "title": "OpenSync Customer Premises Equipment (CPE) Firmware Market Forecast to Grow from $1.95 Billion (2026) to $3.55 Billion by 2030, Profiling Plume, Nokia, Sagemcom & 19 Other Key Players",
+    "url": "https://finance.yahoo.com/technology/articles/opensync-customer-premises-equipment-cpe-145700784.html",
+    "src": "GlobeNewswire",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
+    "t": 1797931093,
+    "title": "Nokia Defense Signs Procurement Deal With Finnish Border Guard for Connectivity, 5G Services",
+    "url": "https://finance.yahoo.com/technology/articles/nokia-defense-signs-procurement-deal-091813733.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797924325,
+    "title": "ASTS Stock Gets Another Boost After Big Three Carrier Win As Nokia Pushes FCC To Approve 96-Satellite Broadband Plan",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/asts-stock-gets-another-boost-072525097.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798242337
  },
  "NVDA": {
   "next": 1803502800,
@@ -223,11 +248,11 @@
   "dates_at": 1798224337,
   "news": [
    {
-    "t": 1798222620,
-    "title": "Nvidia’s biggest bull resets his stock price target for 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-biggest-bull-resets-stock-181700858.html",
-    "src": "TheStreet",
-    "tag": "אנליסטים",
+    "t": 1798239001,
+    "title": "Here's What $10,000 in NextEra Energy Would Pay You in Dividends in 2027",
+    "url": "https://finance.yahoo.com/energy/articles/heres-10-000-nextera-energy-225001407.html",
+    "src": "Motley Fool",
+    "tag": null,
     "look": false
    },
    {
@@ -247,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "OKTA": {
   "next": 1804107600,
@@ -281,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "RVTY": {
   "next": 1801488600,
@@ -315,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "SN": {
   "next": 1802266200,
@@ -349,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "SOL": {
   "news": [
@@ -378,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "TSLA": {
   "next": 1801083600,
@@ -412,7 +437,7 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  },
  "XRP": {
   "news": [
@@ -441,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798238737
+  "news_at": 1798242337
  }
 }
