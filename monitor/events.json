@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
+    "t": 1798222003,
+    "title": "Arista Networks (ANET) Just Gave Investors Something To Think About",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-anet-just-gave-180643989.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798204716,
     "title": "An Nvidia Director Sold $1.39 Billion of Stock in 2026, and His Timing Was Nearly Perfect",
     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-director-sold-1-39-131836321.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798201802,
-    "title": "If You Invested $1000 in Arista Networks a Decade Ago, This is How Much It'd Be Worth Now",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/invested-1000-arista-networks-decade-123002043.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "IREN": {
   "next": 1801774800,
@@ -162,15 +162,15 @@
     "look": false
    },
    {
-    "t": 1798201075,
-    "title": "CoreWeave’s Capacity Is “3x More Than Every Neocloud Combined,” Cantor Says. Scale Should Help It Win the Financing Squeeze",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-capacity-3x-more-every-121755985.html",
+    "t": 1798218382,
+    "title": "Nebius Is Down 68% From Its June High. What Will It Take to Get Back to $290?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-down-68-june-high-170622951.html",
     "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,6 +248,14 @@
   "dates_at": 1798137039,
   "news": [
    {
+    "t": 1798222620,
+    "title": "Nvidia’s biggest bull resets his stock price target for 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-biggest-bull-resets-stock-181700858.html",
+    "src": "TheStreet",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
     "t": 1798207200,
     "title": "My Christmas message to investors: Jensen Huang isn't your investment strategy",
     "url": "https://finance.yahoo.com/markets/stocks/article/my-christmas-message-to-investors-jensen-huang-isnt-your-investment-strategy-140000647.html",
@@ -256,23 +264,15 @@
     "look": false
    },
    {
-    "t": 1798214712,
-    "title": "‘We’re Essentially Going to Be Renting the Product,’ Says Jensen Huang. NVIDIA Is Up 15% in a Week. Here’s What It Means for a 65-Year-Old With $150,000 in NVDA",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/essentially-going-renting-product-says-160512366.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798214258,
-    "title": "$10,000 in AMD Became $22,460 in 2026. The Same in Nvidia Is $7,600",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/10-000-amd-became-22-155738930.html",
-    "src": "24/7 Wall St.",
+    "t": 1798221781,
+    "title": "The Best 4 Stocks to Own for 2027 That Aren't Nvidia",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/best-4-stocks-own-2027-180301832.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "RVTY": {
   "next": 1801488600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "SN": {
   "next": 1802266200,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "SOL": {
   "news": [
@@ -403,7 +403,7 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "TSLA": {
   "next": 1801083600,
@@ -412,14 +412,6 @@
   "fund": false,
   "dates_at": 1798137039,
   "news": [
-   {
-    "t": 1798129908,
-    "title": "Tesla’s First Cybercab Delivery Highlights Lead Over Autonomous Vehicle Rivals, Says Gary Black — Sees SpaceX Merger Talks Resuming After New Year",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-first-cybercab-delivery-highlights-163148024.html",
-    "src": "Stocktwits",
-    "tag": "רכישה או מיזוג",
-    "look": true
-   },
    {
     "t": 1798166220,
     "title": "Uber founder sends Elon Musk a rare message",
@@ -435,9 +427,17 @@
     "src": "Benzinga",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798130400,
+    "title": "The Grinch's Portfolio: 3 Stocks to Consider Shorting in the New Year",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/grinchs-portfolio-3-stocks-consider-164000755.html",
+    "src": "MarketBeat",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  },
  "XRP": {
   "news": [
@@ -466,6 +466,6 @@
     "look": false
    }
   ],
-  "news_at": 1798219838
+  "news_at": 1798223438
  }
 }
