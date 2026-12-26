@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "NVDA": {
   "next": 1803502800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "OKTA": {
   "next": 1804107600,
@@ -280,33 +280,8 @@
   "last": 1796158800,
   "fund": false,
   "dates_at": 1798310739,
-  "news": [
-   {
-    "t": 1798063891,
-    "title": "Okta Insider Sold Shares Worth $2,300,274, According to a Recent SEC Filing",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/okta-insider-sold-shares-worth-221131130.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1797957600,
-    "title": "2026’s 5 Most Upgraded Stocks: Which Can Keep Their Momentum in 2027?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/2026-5-most-upgraded-stocks-164000115.html",
-    "src": "MarketBeat",
-    "tag": "אנליסטים",
-    "look": false
-   },
-   {
-    "t": 1798311002,
-    "title": "Monday.com vs. Okta: Which Tech Platform Is Seeing the Better Revenue Trend?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/monday-com-vs-okta-tech-185002414.html",
-    "src": "Motley Fool",
-    "tag": "תוצאות",
-    "look": false
-   }
-  ],
-  "news_at": 1798324238
+  "news": [],
+  "news_at": 1798327838
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +307,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +341,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "SOL": {
   "news": [
@@ -395,7 +370,7 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "TSLA": {
   "next": 1801083600,
@@ -413,23 +388,23 @@
     "look": true
    },
    {
+    "t": 1798320605,
+    "title": "Warren Buffett Said Elon Musk Was Dedicated to ‘Solving the Impossible’ but Never Bought Tesla Stock and Wound Up with a Sliver of SpaceX Anyway",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-said-elon-musk-213005706.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798319045,
     "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
     "url": "https://finance.yahoo.com/energy/articles/truckers-waiting-electric-semis-now-124318878.html",
     "src": "Washington Post",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798288204,
-    "title": "Sam Altman Would Rather Give Everyone '1 Trillion Tokens' of Al Capacity to Use or Sell Than Send Out Monthly Government Checks",
-    "url": "https://finance.yahoo.com/technology/ai/articles/sam-altman-rather-everyone-1-123004021.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  },
  "XRP": {
   "news": [
@@ -458,6 +433,6 @@
     "look": false
    }
   ],
-  "news_at": 1798324238
+  "news_at": 1798327838
  }
 }
