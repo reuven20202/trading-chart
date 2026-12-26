@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "NVDA": {
   "next": 1803502800,
@@ -256,23 +256,23 @@
     "look": false
    },
    {
-    "t": 1798298029,
-    "title": "Nvidia Takes On Its Own Customers as Stock Plunges 41% From Peak",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-takes-own-customers-stock-151349692.html",
-    "src": "BeInCrypto",
+    "t": 1798313882,
+    "title": "Nvidia Stock Could Be Worth $151 or $350 by the End of 2027, According to 2 Wall Street Analysts. Here’s Who I Think Is Right.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-could-worth-151-193802983.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798309203,
-    "title": "The Stock Market Just Flashed a Signal Seen Only 4 Times Since 1929. Here's What Investors Should Know.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-just-flashed-signal-182003018.html",
+    "t": 1798312802,
+    "title": "Growth Stocks vs. Value Stocks: Which Should You Buy in 2027?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/growth-stocks-vs-value-stocks-192002290.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798311638
+  "news_at": 1798315238
  }
 }
