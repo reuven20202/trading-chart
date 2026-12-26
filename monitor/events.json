@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798276981,
+    "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash",
+    "url": "https://beincrypto.com/arthur-hayes-ai-bubble-bitcoin-crash-prediction/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798227120,
     "title": "China Moves to Expand Bitcoin Mining Ban to Hardware Makers, Repair Firms",
@@ -97,17 +105,9 @@
     "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798207635,
-    "title": "Bitcoin’s Biggest Crashes Ranked — How Long Did BTC Take to Recover?",
-    "url": "https://www.ccn.com/news/crypto/bitcoins-biggest-crashes-ranked-how-long-did-btc-take-recover/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798224337,
   "news": [
    {
-    "t": 1798262642,
-    "title": "Walmart Stock Costs About 3 Times as Much as Nvidia's for Every Dollar of Profit. Here's What I Think It's Worth.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/walmart-stock-costs-3-times-052402639.html",
+    "t": 1798277941,
+    "title": "Prediction: This Is Where SpaceX Shares Will Trade 2 Years From Now",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-where-spacex-shares-trade-093901286.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798258322,
-    "title": "Corning Hasn't Raised Its Dividend Since 2023. Here's What I Expect in 2027.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/corning-hasnt-raised-dividend-since-041202289.html",
+    "t": 1798277941,
+    "title": "Where Will Anthropic Stock Be in 5 Years?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/where-anthropic-stock-5-years-093901354.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798248002,
-    "title": "If Wall Street’s Most Bullish Analyst Is Right, Nvidia Will Be an $8.4 Trillion Company by the End of 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-most-bullish-analyst-012002818.html",
+    "t": 1798277161,
+    "title": "A Bursting Bubble (No, Not AI) Threatens to Crush President Donald Trump's Economy and the Bull Market That's Thrived Under Him in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bursting-bubble-no-not-ai-092601533.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,10 +429,18 @@
     "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798272704,
+    "title": "XRP Ledger proposal would burn $25 billion of Ripple’s own escrowed XRP",
+    "url": "https://cryptonews.com/news/xrp-ledger-escrowburn-proposal/?.tsrc=rss",
+    "src": "cryptonews.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798200436,
     "title": "We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas",
@@ -448,16 +456,8 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798139415,
-    "title": "XRP Price Prediction: “Santa Rally” Could Help XRP Get Past $0.80",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-price-prediction-santa-rally-191015669.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798274754
+  "news_at": 1798279240
  }
 }
