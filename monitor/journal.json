@@ -531,5 +531,17 @@
   "stop": 415.0,
   "t1": 377.5,
   "outcome": "expired"
+ },
+ {
+  "id": "BTC|2026-12-25T13:31:21+00:00|1",
+  "key": "BTC",
+  "kind": "crypto",
+  "side": "bear",
+  "tf": "1d",
+  "published": "2026-12-25T13:31:21+00:00",
+  "entry": 44400.0,
+  "stop": 48000.0,
+  "t1": 40800.0,
+  "outcome": "cancelled"
  }
 ]
