@@ -1,5 +1,5 @@
 {
- "BTC|2026-12-25T13:31:21+00:00|0": {
+ "BTC|2026-12-26T15:44:17+00:00|0": {
   "hit": [],
   "near": false,
   "sc": {
@@ -9,26 +9,26 @@
    "key": "BTC",
    "kind": "crypto",
    "past": {
-    "all": 41,
-    "n": 39,
-    "stop": 44400.0,
-    "target": 65800.0,
-    "win": 46
+    "all": 37,
+    "n": 45,
+    "stop": 46000.0,
+    "target": 62400.0,
+    "win": 38
    },
-   "published": "2026-12-25T13:31:21+00:00",
+   "published": "2026-12-26T15:44:17+00:00",
    "side": "bull",
-   "stop": 44400.0,
+   "stop": 46000.0,
    "style": "long",
    "symbol": "BTC-USD",
    "targets": [
     58300.0,
-    65800.0
+    62400.0
    ],
    "title": "\u05d7\u05d6\u05e8\u05d4 \u05de\u05e2\u05dc 51,200 (\u05dc\u05dc\u05d9\u05de\u05d5\u05d3 \u05d1\u05dc\u05d1\u05d3)"
   },
   "status": "waiting"
  },
- "BTC|2026-12-25T13:31:21+00:00|1": {
+ "BTC|2026-12-26T15:44:17+00:00|1": {
   "hit": [],
   "near": false,
   "sc": {
@@ -38,18 +38,18 @@
    "key": "BTC",
    "kind": "crypto",
    "past": null,
-   "published": "2026-12-25T13:31:21+00:00",
+   "published": "2026-12-26T15:44:17+00:00",
    "side": "bear",
    "stop": 48000.0,
    "style": "long",
    "symbol": "BTC-USD",
    "targets": [
-    40800.0,
-    36000.0
+    42480.0,
+    40860.0
    ],
    "title": "\u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05de\u05ea\u05d7\u05ea \u05dc-44,400"
   },
-  "status": "cancelled"
+  "status": "waiting"
  },
  "DOGE|2026-12-24T11:03:50+00:00|0": {
   "hit": [],
@@ -241,6 +241,5 @@
  },
  "_rang": {
   "f5b20067996fca55": "2026-12-25T09:30+00:00"
- },
- "_sealed": "U2FsdGVkX1/v+at/zTE75gIHjOkDh0B+MPciu4L0QNQhJE4hPd3a3zBg+8olHobPpkdfIY8+ROM6XOjVAfs/UyzGgx3YD+NK8nBU7SglklGmgn1bJlYWj30OH4xMmKmFs4hV7kIxKMY2BXL877BhmRn+R04B482PyxwOLdk3yl0MRDtGXw9ZKeaym7dp6224fh4OjjvC9WHUm0OHgFRv7RyL0EHsXeZ3aGXRn3ptabEzDcVvF+sCV0yrSwJMkcaB3/spkan1bzJv0P7SB87r2pZhYwjogamoAGIaoQfD/93HZgyTDcG7/ncAaMWP7DKS+PshCArCe0uNNzx3cV1C+JTWG5Cs1Bg/lu6hyE4yBZBfql6JuK0Kos48Vv6aya4VnV4HeU4OyYq6GEYY8X04xR8E8a8rlNzkPfy7QCnjr04w1X14t4HpA8iISgO0ixKj2BzVp+CMh2U7N7XXFLDM9p+IqTrFwpgkzJFxB1/DA+E="
+ }
 }
