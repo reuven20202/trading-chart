@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,6 +248,14 @@
   "dates_at": 1798310739,
   "news": [
    {
+    "t": 1798311605,
+    "title": "'Pushing for This Is a Mistake': Hugging Face CEO Clément Delangue Counters Elizabeth Warren's Call for DOJ Scrutiny of Nvidia Deal",
+    "url": "https://finance.yahoo.com/technology/ai/articles/pushing-mistake-hugging-face-ceo-190005863.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798302540,
     "title": "5 things you probably didn't know about Nvidia CEO Jensen Huang",
     "url": "https://finance.yahoo.com/technology/articles/5-things-probably-didnt-know-162900290.html",
@@ -256,23 +264,15 @@
     "look": false
    },
    {
-    "t": 1798313882,
-    "title": "Nvidia Stock Could Be Worth $151 or $350 by the End of 2027, According to 2 Wall Street Analysts. Here’s Who I Think Is Right.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-could-worth-151-193802983.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798312802,
-    "title": "Growth Stocks vs. Value Stocks: Which Should You Buy in 2027?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/growth-stocks-vs-value-stocks-192002290.html",
+    "t": 1798319102,
+    "title": "If I Were in My 50s, These 3 Dividend Kings Would Be the Core of My Portfolio",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/were-50s-3-dividend-kings-210502886.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "TSLA": {
   "next": 1801083600,
@@ -413,7 +413,7 @@
     "look": true
    },
    {
-    "t": 1798288998,
+    "t": 1798319045,
     "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
     "url": "https://finance.yahoo.com/energy/articles/truckers-waiting-electric-semis-now-124318878.html",
     "src": "Washington Post",
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798315238
+  "news_at": 1798319740
  }
 }
