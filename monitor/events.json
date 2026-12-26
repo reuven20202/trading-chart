@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798224337,
   "news": [
+   {
+    "t": 1798248002,
+    "title": "If Wall Street’s Most Bullish Analyst Is Right, Nvidia Will Be an $8.4 Trillion Company by the End of 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-most-bullish-analyst-012002818.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798244402,
     "title": "Could Investing $300 a Month in SpaceX Help You Retire a Millionaire?",
@@ -262,17 +270,9 @@
     "src": "Motley Fool",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798237501,
-    "title": "Prediction: This Will Be the Top-Performing \"Magnificent Seven\" Stock in 2027 (Hint: It's Not Nvidia)",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-top-performing-magnificent-seven-222501989.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798245939
+  "news_at": 1798250438
  }
 }
