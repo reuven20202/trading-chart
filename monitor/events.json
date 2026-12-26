@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798224337,
   "news": [
    {
+    "t": 1798281905,
+    "title": "Donald Trump Says ‘I Don’t Want to Preside over a Depression’ When Asked if He Bet on the Wrong Horse by Backing Nvidia CEO Jensen Huang’s Return",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/donald-trump-says-don-t-104505339.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798285622,
+    "title": "Should You Sell Apple Stock Like Warren Buffett Did?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/sell-apple-stock-warren-buffett-114702818.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798282081,
     "title": "Bought Anthropic at Its $83 IPO Price? Here's What Wall Street Thinks the AI Stock Will Be Worth by the End of 2027.",
     "url": "https://finance.yahoo.com/technology/ai/articles/bought-anthropic-83-ipo-price-104801830.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798281121,
-    "title": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-wall-street-analysts-103201245.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798280521,
-    "title": "Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/forget-nvidia-buy-other-ai-102201150.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798283738
+  "news_at": 1798287344
  }
 }
