@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798302590,
+    "title": "US spot bitcoin ETFs head for first year of net outflows after $7.45 billion exit",
+    "url": "https://cryptonews.com/news/us-spot-bitcoin-etfs-first-annual-net-outflow-2026/?.tsrc=rss",
+    "src": "cryptonews.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798279976,
     "title": "Peter Schiff Nearly Nailed Bitcoin’s 2026 Crash — Who Else Saw It Coming?",
@@ -97,17 +105,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798227120,
-    "title": "China Moves to Expand Bitcoin Mining Ban to Hardware Makers, Repair Firms",
-    "url": "https://www.cryptoprowl.com/releases/china-moves-to-expand-bitcoin-mining-ban-to-hardware-makers-repair-firms-8540?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,6 +248,14 @@
   "dates_at": 1798224337,
   "news": [
    {
+    "t": 1798302540,
+    "title": "5 things you probably didn't know about Nvidia CEO Jensen Huang",
+    "url": "https://finance.yahoo.com/technology/articles/5-things-probably-didnt-know-162900290.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798298029,
     "title": "Nvidia Takes On Its Own Customers as Stock Plunges 41% From Peak",
     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-takes-own-customers-stock-151349692.html",
@@ -256,23 +264,15 @@
     "look": false
    },
    {
-    "t": 1798302362,
-    "title": "Meet President Donald Trump's 3 Largest Stock Holdings",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/meet-president-donald-trumps-3-162602911.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798302242,
-    "title": "Could $10,000 in Joby Aviation Stock Become $1 Million or More?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/could-10-000-joby-aviation-162402154.html",
+    "t": 1798305661,
+    "title": "Prediction: A $3,000 Investment in Nvidia Made Today Will Be Worth This Much 12 Months From Now",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-3-000-investment-nvidia-172101632.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,10 +429,18 @@
     "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798304463,
+    "title": "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1",
+    "url": "https://decrypt.co/385553/year-xrp-2026-ripple-becomes-bank-xrp-breaks-below?.tsrc=rss",
+    "src": "decrypt.co",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798291181,
     "title": "XRP Open Interest Surges $80 Million. Is a Price Rally Coming?",
@@ -448,16 +456,8 @@
     "src": "coinspeaker.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798272704,
-    "title": "XRP Ledger proposal would burn $25 billion of Ripple’s own escrowed XRP",
-    "url": "https://cryptonews.com/news/xrp-ledger-escrowburn-proposal/?.tsrc=rss",
-    "src": "cryptonews.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798302651
+  "news_at": 1798307140
  }
 }
