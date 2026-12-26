@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798279976,
+    "title": "Peter Schiff Nearly Nailed Bitcoin’s 2026 Crash — Who Else Saw It Coming?",
+    "url": "https://www.ccn.com/news/crypto/bitcoins-crash-peter-schiff-within-december-low/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798276981,
     "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash",
@@ -97,17 +105,9 @@
     "src": "cryptoprowl.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798208100,
-    "title": "Why Bitcoin’s Strongest Protection May Not Suit Someone With Only $50 of BTC",
-    "url": "https://unchainedcrypto.com/why-bitcoins-strongest-protection-may-not-suit-someone-with-only-50-of-btc/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798224337,
   "news": [
    {
-    "t": 1798277941,
-    "title": "Prediction: This Is Where SpaceX Shares Will Trade 2 Years From Now",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-where-spacex-shares-trade-093901286.html",
+    "t": 1798282081,
+    "title": "Bought Anthropic at Its $83 IPO Price? Here's What Wall Street Thinks the AI Stock Will Be Worth by the End of 2027.",
+    "url": "https://finance.yahoo.com/technology/ai/articles/bought-anthropic-83-ipo-price-104801830.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798277941,
-    "title": "Where Will Anthropic Stock Be in 5 Years?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/where-anthropic-stock-5-years-093901354.html",
+    "t": 1798281121,
+    "title": "Nvidia Stock: Wall Street Analysts Are Cutting Price Targets. Time to Sell?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-wall-street-analysts-103201245.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798277161,
-    "title": "A Bursting Bubble (No, Not AI) Threatens to Crush President Donald Trump's Economy and the Bull Market That's Thrived Under Him in 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/bursting-bubble-no-not-ai-092601533.html",
+    "t": 1798280521,
+    "title": "Should You Forget Nvidia and Buy This Other AI Semiconductor Stock Instead?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/forget-nvidia-buy-other-ai-102201150.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,10 +429,18 @@
     "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798272856,
+    "title": "Ireland puts Ripple, Kraken and Consensys beside BlackRock on new digital assets group",
+    "url": "https://www.coinspeaker.com/ireland-digital-assets-industry-group-ripple-kraken/?.tsrc=rss",
+    "src": "coinspeaker.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798272704,
     "title": "XRP Ledger proposal would burn $25 billion of Ripple’s own escrowed XRP",
@@ -448,16 +456,8 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798146600,
-    "title": "Ripple veteran calls XRP-linked firm’s collapse ‘a punch in the gut’",
-    "url": "https://www.thestreet.com/crypto/markets/ripple-veteran-calls-xrp-linked-firms-collapse-a-punch-in-the-gut?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798279240
+  "news_at": 1798283738
  }
 }
