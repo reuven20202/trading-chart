@@ -7,6 +7,14 @@
   "dates_at": 1798224337,
   "news": [
    {
+    "t": 1798293600,
+    "title": "Apple and Warren Buffett's Berkshire Hathaway were the AI trade's best hedges in 2026: Chart of the Day",
+    "url": "https://finance.yahoo.com/markets/article/apple-and-warren-buffetts-berkshire-hathaway-were-the-ai-trades-best-hedges-in-2026-chart-of-the-day-140000019.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798252620,
     "title": "Apple shoppers face a surprising deadline after Christmas",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-shoppers-face-surprising-deadline-023700220.html",
@@ -21,17 +29,9 @@
     "src": "International Business Times",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798197061,
-    "title": "$10,000 In A Savings Account Earned Just $37 In 2026. It Still Beat Bitcoin, Gold And Several Big Tech Stocks.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/10-000-savings-account-earned-111101145.html",
-    "src": "International Business Times",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "NVDA": {
   "next": 1803502800,
@@ -264,15 +264,15 @@
     "look": false
    },
    {
-    "t": 1798291202,
-    "title": "Waiting for a Recession in 2027 to Buy Stocks? That’s Riskier Than It Sounds.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/waiting-recession-2027-buy-stocks-132002874.html",
+    "t": 1798295161,
+    "title": "Marvell Technology Stock Has Soared 80% in 2026. This Is Where the Stock Will Be at the End of 2027.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/marvell-technology-stock-soared-80-142601814.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "TSLA": {
   "next": 1801083600,
@@ -413,26 +413,34 @@
     "look": true
    },
    {
+    "t": 1798288204,
+    "title": "Sam Altman Would Rather Give Everyone '1 Trillion Tokens' of Al Capacity to Use or Sell Than Send Out Monthly Government Checks",
+    "url": "https://finance.yahoo.com/technology/ai/articles/sam-altman-rather-everyone-1-123004021.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798286400,
     "title": "Tesla gears up for UK household energy launch",
     "url": "https://finance.yahoo.com/energy/articles/tesla-gears-uk-household-energy-120000517.html",
     "src": "The Telegraph",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798254180,
-    "title": "Lucid sends Elon Musk a 35,000-car message",
-    "url": "https://finance.yahoo.com/technology/articles/lucid-sends-elon-musk-35-030300170.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798291181,
+    "title": "XRP Open Interest Surges $80 Million. Is a Price Rally Coming?",
+    "url": "https://beincrypto.com/xrp-open-interest-80-million-rebound/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798272856,
     "title": "Ireland puts Ripple, Kraken and Consensys beside BlackRock on new digital assets group",
@@ -448,16 +456,8 @@
     "src": "cryptonews.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798200436,
-    "title": "We Asked AI What $1,000 in Bitcoin, Ethereum and XRP Could Be Worth Next Christmas",
-    "url": "https://www.ccn.com/news/crypto/1000-bitcoin-ethereum-xrp-worth-next-christmas/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798291839
+  "news_at": 1798295439
  }
 }
