@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798224337,
   "news": [
+   {
+    "t": 1798262642,
+    "title": "Walmart Stock Costs About 3 Times as Much as Nvidia's for Every Dollar of Profit. Here's What I Think It's Worth.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/walmart-stock-costs-3-times-052402639.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798258322,
     "title": "Corning Hasn't Raised Its Dividend Since 2023. Here's What I Expect in 2027.",
@@ -262,17 +270,9 @@
     "src": "Motley Fool",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798244402,
-    "title": "Could Investing $300 a Month in SpaceX Help You Retire a Millionaire?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/could-investing-300-month-spacex-002002295.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798263038
+  "news_at": 1798267540
  }
 }
