@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "NVDA": {
   "next": 1803502800,
@@ -256,23 +256,23 @@
     "look": false
    },
    {
-    "t": 1798285506,
-    "title": "Elon Musk Says AI Running on the Sun’s Power Could Be ‘Quadrillions More Than Human’ and He’s Already Building for It in Space",
-    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-says-ai-running-114506072.html",
-    "src": "Benzinga",
+    "t": 1798302362,
+    "title": "Meet President Donald Trump's 3 Largest Stock Holdings",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/meet-president-donald-trumps-3-162602911.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798281905,
-    "title": "Donald Trump Says ‘I Don’t Want to Preside over a Depression’ When Asked if He Bet on the Wrong Horse by Backing Nvidia CEO Jensen Huang’s Return",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/donald-trump-says-don-t-104505339.html",
-    "src": "Benzinga",
+    "t": 1798302242,
+    "title": "Could $10,000 in Joby Aviation Stock Become $1 Million or More?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/could-10-000-joby-aviation-162402154.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798299040
+  "news_at": 1798302651
  }
 }
