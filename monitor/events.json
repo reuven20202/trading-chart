@@ -7,6 +7,14 @@
   "dates_at": 1798224337,
   "news": [
    {
+    "t": 1798252620,
+    "title": "Apple shoppers face a surprising deadline after Christmas",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-shoppers-face-surprising-deadline-023700220.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798209241,
     "title": "Elon Musk Tops The List Of CEOs Companies Can Least Afford To Lose. Here Are The Others.",
     "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-tops-list-ceos-143401615.html",
@@ -21,17 +29,9 @@
     "src": "International Business Times",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798142686,
-    "title": "Apple Stock Forecast: Top Analyst Calls AAPL the ‘Toll Collector on the AI Highway,’ Sees 17% Upside Ahead",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-forecast-top-analyst-200446047.html",
-    "src": "TipRanks",
-    "tag": "תחזית",
-    "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "NVDA": {
   "next": 1803502800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798250438
+  "news_at": 1798254045
  }
 }
