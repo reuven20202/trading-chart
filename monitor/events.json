@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
+    "t": 1798267622,
+    "title": "Opinion: The Street Is “Massively Mispricing” Microsoft’s 2027 Growth, per Dan Niles. Time to Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/opinion-street-massively-mispricing-microsoft-064702062.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798222003,
     "title": "Arista Networks (ANET) Just Gave Investors Something To Think About",
     "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-anet-just-gave-180643989.html",
     "src": "Simply Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798204716,
-    "title": "An Nvidia Director Sold $1.39 Billion of Stock in 2026, and His Timing Was Nearly Perfect",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-director-sold-1-39-131836321.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798224337,
   "news": [
+   {
+    "t": 1798298029,
+    "title": "Nvidia Takes On Its Own Customers as Stock Plunges 41% From Peak",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-takes-own-customers-stock-151349692.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798285506,
     "title": "Elon Musk Says AI Running on the Sun’s Power Could Be ‘Quadrillions More Than Human’ and He’s Already Building for It in Space",
@@ -262,17 +270,9 @@
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798295161,
-    "title": "Marvell Technology Stock Has Soared 80% in 2026. This Is Where the Stock Will Be at the End of 2027.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/marvell-technology-stock-soared-80-142601814.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "TSLA": {
   "next": 1801083600,
@@ -413,23 +413,23 @@
     "look": true
    },
    {
+    "t": 1798288998,
+    "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
+    "url": "https://finance.yahoo.com/energy/articles/truckers-waiting-electric-semis-now-124318878.html",
+    "src": "Washington Post",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798288204,
     "title": "Sam Altman Would Rather Give Everyone '1 Trillion Tokens' of Al Capacity to Use or Sell Than Send Out Monthly Government Checks",
     "url": "https://finance.yahoo.com/technology/ai/articles/sam-altman-rather-everyone-1-123004021.html",
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798286400,
-    "title": "Tesla gears up for UK household energy launch",
-    "url": "https://finance.yahoo.com/energy/articles/tesla-gears-uk-household-energy-120000517.html",
-    "src": "The Telegraph",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798295439
+  "news_at": 1798299040
  }
 }
