@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798308900,
+    "title": "China plans another drastic Bitcoin move after 5 years",
+    "url": "https://www.thestreet.com/crypto/markets/china-plans-another-drastic-bitcoin-move-after-5-years?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798302590,
     "title": "US spot bitcoin ETFs head for first year of net outflows after $7.45 billion exit",
@@ -97,17 +105,9 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798276981,
-    "title": "Arthur Hayes Predicts Bitcoin Rally Before a 2008-Style Crash",
-    "url": "https://beincrypto.com/arthur-hayes-ai-bubble-bitcoin-crash-prediction/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "NVDA": {
   "next": 1803502800,
@@ -264,15 +264,15 @@
     "look": false
    },
    {
-    "t": 1798305661,
-    "title": "Prediction: A $3,000 Investment in Nvidia Made Today Will Be Worth This Much 12 Months From Now",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-3-000-investment-nvidia-172101632.html",
+    "t": 1798309203,
+    "title": "The Stock Market Just Flashed a Signal Seen Only 4 Times Since 1929. Here's What Investors Should Know.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-just-flashed-signal-182003018.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "OKTA": {
   "next": 1804107600,
@@ -298,15 +298,15 @@
     "look": false
    },
    {
-    "t": 1797942900,
-    "title": "Fresh Growth Catalysts Could Drive These 3 Names Higher in the New Year",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/fresh-growth-catalysts-could-drive-123500396.html",
-    "src": "MarketBeat",
-    "tag": null,
+    "t": 1798311002,
+    "title": "Monday.com vs. Okta: Which Tech Platform Is Seeing the Better Revenue Trend?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/monday-com-vs-okta-tech-185002414.html",
+    "src": "Motley Fool",
+    "tag": "תוצאות",
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798307140
+  "news_at": 1798311638
  }
 }
