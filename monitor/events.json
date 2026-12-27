@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798362410,
+    "title": "Privacy Coins Had Their Moment In 2026 As Bitcoin Sank — But Did The Whole Sector Win?",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/privacy-coins-had-their-moment-in-2026-as-bitcoin-sank-but-did-the-whole-sector-win/cNdAJksRaBV?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798350957,
     "title": "Bittensor’s TAO Ignites On Supply Cuts And Musk’s AI Shoutout — Is A 200% Rally Against Bitcoin Next?",
@@ -97,17 +105,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798342132,
-    "title": "Bitcoin’s Slide Could Drag Stocks Lower As Treasury Yields Near Highest Year-End Level Since 2001, McGlone Warns",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoins-slide-stocks-lower-treasury-yields-highest-mcglone-warns/cNdAGSlRaBK?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "DOGE": {
   "news": [
@@ -126,17 +126,9 @@
     "src": "247wallst.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1797758402,
-    "title": "Don't Buy Dogecoin Without Understanding Its 5-Billion-Coins-a-Year Problem",
-    "url": "https://www.fool.com/investing/2026/12/20/don-t-buy-dogecoin-without-understanding-its-5-billion-coins-a-year-problem/?.tsrc=rss",
-    "src": "fool.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +162,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "NVDA": {
   "next": 1803502800,
@@ -264,15 +256,15 @@
     "look": false
    },
    {
-    "t": 1798324205,
-    "title": "Jensen Huang Says AI Models Need to Be ‘Practically Free’ to Keep Us Safe as Cybersecurity Threats Mount",
-    "url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html",
-    "src": "Benzinga",
+    "t": 1798363802,
+    "title": "If You Buy Nvidia Today, Here's What It Needs to Do to Double Your Money in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-nvidia-today-heres-needs-093002368.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +298,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +358,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "SOL": {
   "news": [
@@ -395,7 +387,7 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "TSLA": {
   "next": 1801083600,
@@ -413,23 +405,23 @@
     "look": true
    },
    {
+    "t": 1798363028,
+    "title": "Tesla, Uber And Lyft’s Robotaxis Could Leave You Stuck In More Traffic — Why ARK Invest Sees Elon Musk’s Tunnels Winning",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-uber-lyft-robotaxis-could-091708205.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798320605,
     "title": "Warren Buffett Said Elon Musk Was Dedicated to ‘Solving the Impossible’ but Never Bought Tesla Stock and Wound Up with a Sliver of SpaceX Anyway",
     "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-said-elon-musk-213005706.html",
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798319045,
-    "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
-    "url": "https://finance.yahoo.com/energy/articles/truckers-waiting-electric-semis-now-124318878.html",
-    "src": "Washington Post",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  },
  "XRP": {
   "news": [
@@ -458,6 +450,6 @@
     "look": false
    }
   ],
-  "news_at": 1798360249
+  "news_at": 1798364740
  }
 }
