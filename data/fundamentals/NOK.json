@@ -1,0 +1,25 @@
+{
+ "symbol": "NOK",
+ "cik": 924613,
+ "company": "Nokia Corporation",
+ "source": "SEC EDGAR XBRL company facts",
+ "fetched": "2026-12-27T17:25+00:00",
+ "quarters": [],
+ "ttm": {
+  "revenue": null,
+  "net_income": null,
+  "eps_diluted": null
+ },
+ "insiders": {
+  "days": 90,
+  "form4_checked": 0,
+  "open_market_buys": 0,
+  "buyers": 0,
+  "buy_value_usd": 0,
+  "open_market_sells": 0,
+  "sellers": 0,
+  "sell_value_usd": 0,
+  "largest_buys": [],
+  "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."
+ }
+}
