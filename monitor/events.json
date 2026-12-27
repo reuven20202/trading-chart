@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798310739,
   "news": [
+   {
+    "t": 1798324205,
+    "title": "Jensen Huang Says AI Models Need to Be ‘Practically Free’ to Keep Us Safe as Cybersecurity Threats Mount",
+    "url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-says-ai-models-223005415.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798311605,
     "title": "'Pushing for This Is a Mistake': Hugging Face CEO Clément Delangue Counters Elizabeth Warren's Call for DOJ Scrutiny of Nvidia Deal",
@@ -262,17 +270,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798321621,
-    "title": "Micron Stock Is Up More Than 160% in 2026. Should You Wait Until January to Sell?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-more-160-2026-214701833.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "OKTA": {
   "next": 1804107600,
@@ -280,8 +280,33 @@
   "last": 1796158800,
   "fund": false,
   "dates_at": 1798310739,
-  "news": [],
-  "news_at": 1798327838
+  "news": [
+   {
+    "t": 1798063891,
+    "title": "Okta Insider Sold Shares Worth $2,300,274, According to a Recent SEC Filing",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/okta-insider-sold-shares-worth-221131130.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797957600,
+    "title": "2026’s 5 Most Upgraded Stocks: Which Can Keep Their Momentum in 2027?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/2026-5-most-upgraded-stocks-164000115.html",
+    "src": "MarketBeat",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1798311002,
+    "title": "Monday.com vs. Okta: Which Tech Platform Is Seeing the Better Revenue Trend?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/monday-com-vs-okta-tech-185002414.html",
+    "src": "Motley Fool",
+    "tag": "תוצאות",
+    "look": false
+   }
+  ],
+  "news_at": 1798331439
  },
  "RVTY": {
   "next": 1801488600,
@@ -307,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "SN": {
   "next": 1802266200,
@@ -341,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "SOL": {
   "news": [
@@ -370,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "TSLA": {
   "next": 1801083600,
@@ -404,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  },
  "XRP": {
   "news": [
@@ -433,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798327838
+  "news_at": 1798331439
  }
 }
