@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
+    "t": 1798371602,
+    "title": "100% of Wall Street Analysts Agree: This AI Stock Is a Buy Heading Into 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/100-wall-street-analysts-agree-114002170.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798267622,
     "title": "Opinion: The Street Is “Massively Mispricing” Microsoft’s 2027 Growth, per Dan Niles. Time to Buy?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/opinion-street-massively-mispricing-microsoft-064702062.html",
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798222003,
-    "title": "Arista Networks (ANET) Just Gave Investors Something To Think About",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-anet-just-gave-180643989.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "BNB": {
   "news": [
@@ -78,10 +78,26 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798369757,
+    "title": "US M2 Money Supply Hits Record $23.6 Trillion. Will It Move Bitcoin?",
+    "url": "https://beincrypto.com/us-m2-record-bitcoin-price-impact/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798368999,
+    "title": "Eric Balchunas Says Bitcoin Survived Seven 50% Crashes In 17 Years — And ETFs Fixed Its Biggest Weakness",
+    "url": "https://stocktwits.com/news-articles/markets/equity/eric-balchunas-says-bitcoin-survived-seven-50-crashes-in-17-years-and-et-fs-fixed-its-biggest-weakness/cNdAOikRaBA?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798362410,
     "title": "Privacy Coins Had Their Moment In 2026 As Bitcoin Sank — But Did The Whole Sector Win?",
@@ -89,25 +105,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798350957,
-    "title": "Bittensor’s TAO Ignites On Supply Cuts And Musk’s AI Shoutout — Is A 200% Rally Against Bitcoin Next?",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bittensor-s-tao-rallies-on-token-burns-elon-musk-s-ai-nod-analyst-sees-200-upside/cNdAPhrRaBS?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798344735,
-    "title": "Bitcoin holds near $49,000 as rate outlook, liquidity concerns weigh",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-holds-near-49-000-041215645.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "DOGE": {
   "news": [
@@ -128,7 +128,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "IREN": {
   "next": 1801774800,
@@ -162,7 +162,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "MRNA": {
   "next": 1802439000,
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "NOK": {
   "next": 1801143000,
@@ -230,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,23 +248,23 @@
     "look": false
    },
    {
-    "t": 1798324835,
-    "title": "Nvidia Lost a Notch on Its Credit Rating and Faces New China Limits. Why NVDA Stock Investors Shouldn’t Ignore Either",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-lost-notch-credit-rating-224035136.html",
-    "src": "Barchart",
+    "t": 1798371602,
+    "title": "Worried About a Recession? 2 Dividend Stocks Investors Can Count on No Matter What 2027 Brings",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/worried-recession-2-dividend-stocks-114002260.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798363802,
-    "title": "If You Buy Nvidia Today, Here's What It Needs to Do to Double Your Money in 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-nvidia-today-heres-needs-093002368.html",
+    "t": 1798371602,
+    "title": "Should You Buy Nvidia Stock Right Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-nvidia-stock-now-114002508.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "OKTA": {
   "next": 1804107600,
@@ -272,33 +272,8 @@
   "last": 1796158800,
   "fund": false,
   "dates_at": 1798310739,
-  "news": [
-   {
-    "t": 1798063891,
-    "title": "Okta Insider Sold Shares Worth $2,300,274, According to a Recent SEC Filing",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/okta-insider-sold-shares-worth-221131130.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1797957600,
-    "title": "2026’s 5 Most Upgraded Stocks: Which Can Keep Their Momentum in 2027?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/2026-5-most-upgraded-stocks-164000115.html",
-    "src": "MarketBeat",
-    "tag": "אנליסטים",
-    "look": false
-   },
-   {
-    "t": 1798311002,
-    "title": "Monday.com vs. Okta: Which Tech Platform Is Seeing the Better Revenue Trend?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/monday-com-vs-okta-tech-185002414.html",
-    "src": "Motley Fool",
-    "tag": "תוצאות",
-    "look": false
-   }
-  ],
-  "news_at": 1798369239
+  "news": [],
+  "news_at": 1798373741
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +299,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "SN": {
   "next": 1802266200,
@@ -358,7 +333,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "SOL": {
   "news": [
@@ -387,7 +362,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "TSLA": {
   "next": 1801083600,
@@ -421,7 +396,7 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  },
  "XRP": {
   "news": [
@@ -450,6 +425,6 @@
     "look": false
    }
   ],
-  "news_at": 1798369239
+  "news_at": 1798373741
  }
 }
