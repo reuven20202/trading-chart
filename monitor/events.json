@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798392003,
-    "title": "The Best \"Magnificent Seven\" Stocks to Buy With $1,000 Right Now",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/best-magnificent-seven-stocks-buy-172003135.html",
+    "t": 1798404182,
+    "title": "3 Stocks I'd Be Comfortable Holding Forever, Starting With Berkshire Hathaway",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-id-comfortable-holding-204302597.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798405200,
+    "title": "5 Events That Could Move Bitcoin, Gold and Stocks in the Final Week of 2026",
+    "url": "https://beincrypto.com/bitcoin-gold-stocks-events-final-week/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798373171,
     "title": "Bitcoin Was A Smoother Ride Than Chip Stocks For Nearly Half Of 2026 — But Chips Made The Money",
@@ -97,17 +105,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798368999,
-    "title": "Eric Balchunas Says Bitcoin Survived Seven 50% Crashes In 17 Years — And ETFs Fixed Its Biggest Weakness",
-    "url": "https://stocktwits.com/news-articles/markets/equity/eric-balchunas-says-bitcoin-survived-seven-50-crashes-in-17-years-and-et-fs-fixed-its-biggest-weakness/cNdAOikRaBA?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "NVDA": {
   "next": 1803502800,
@@ -246,33 +246,8 @@
   "last": 1794949200,
   "fund": false,
   "dates_at": 1798397145,
-  "news": [
-   {
-    "t": 1798398004,
-    "title": "Congress Unanimously Passes Sweeping China Chip Crackdown, Drawing Europe’s Ire: ‘Unnecessary And Ill-Advised’",
-    "url": "https://finance.yahoo.com/economy/policy/articles/congress-unanimously-passes-sweeping-china-190004193.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798398000,
-    "title": "SK hynix Just Strengthened Its Lead in AI Memory. Is the Stock a Buy?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-just-strengthened-lead-190000297.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798390980,
-    "title": "Walmart has a price problem, and it's not in the aisles",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/walmart-price-problem-not-aisles-170300309.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798403279
+  "news": [],
+  "news_at": 1798407040
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +281,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +307,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +341,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "SOL": {
   "news": [
@@ -395,7 +370,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +404,7 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  },
  "XRP": {
   "news": [
@@ -458,6 +433,6 @@
     "look": false
    }
   ],
-  "news_at": 1798403279
+  "news_at": 1798407040
  }
 }
