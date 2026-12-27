@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798350957,
+    "title": "Bittensor’s TAO Ignites On Supply Cuts And Musk’s AI Shoutout — Is A 200% Rally Against Bitcoin Next?",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bittensor-s-tao-rallies-on-token-burns-elon-musk-s-ai-nod-analyst-sees-200-upside/cNdAPhrRaBS?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798344735,
     "title": "Bitcoin holds near $49,000 as rate outlook, liquidity concerns weigh",
@@ -97,17 +105,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798308900,
-    "title": "China plans another drastic Bitcoin move after 5 years",
-    "url": "https://www.thestreet.com/crypto/markets/china-plans-another-drastic-bitcoin-move-after-5-years?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "NVDA": {
   "next": 1803502800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "RVTY": {
   "next": 1801488600,
@@ -314,8 +314,25 @@
   "last": 1793712600,
   "fund": false,
   "dates_at": 1798310739,
-  "news": [],
-  "news_at": 1798347640
+  "news": [
+   {
+    "t": 1797933741,
+    "title": "Revvity Stock: Is RVTY Outperforming the Healthcare Sector?",
+    "url": "https://finance.yahoo.com/healthcare/articles/revvity-stock-rvty-outperforming-healthcare-100221884.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798128003,
+    "title": "What Makes Revvity (RVTY) a Strong Momentum Stock: Buy Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/makes-revvity-rvty-strong-momentum-160003010.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798352140
  },
  "SN": {
   "next": 1802266200,
@@ -349,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "SOL": {
   "news": [
@@ -378,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "TSLA": {
   "next": 1801083600,
@@ -412,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  },
  "XRP": {
   "news": [
@@ -441,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798347640
+  "news_at": 1798352140
  }
 }
