@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798342132,
+    "title": "Bitcoin’s Slide Could Drag Stocks Lower As Treasury Yields Near Highest Year-End Level Since 2001, McGlone Warns",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoins-slide-stocks-lower-treasury-yields-highest-mcglone-warns/cNdAGSlRaBK?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798308900,
     "title": "China plans another drastic Bitcoin move after 5 years",
@@ -97,17 +105,9 @@
     "src": "cryptonews.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798279976,
-    "title": "Peter Schiff Nearly Nailed Bitcoin’s 2026 Crash — Who Else Saw It Coming?",
-    "url": "https://www.ccn.com/news/crypto/bitcoins-crash-peter-schiff-within-december-low/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "NVDA": {
   "next": 1803502800,
@@ -256,23 +256,23 @@
     "look": false
    },
    {
+    "t": 1798319776,
+    "title": "S&P Global Just Lowered Nvidia’s Credit Rating. What That Actually Means for NVDA Stock",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-global-just-lowered-nvidia-211616662.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798311605,
     "title": "'Pushing for This Is a Mistake': Hugging Face CEO Clément Delangue Counters Elizabeth Warren's Call for DOJ Scrutiny of Nvidia Deal",
     "url": "https://finance.yahoo.com/technology/ai/articles/pushing-mistake-hugging-face-ceo-190005863.html",
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798336441,
-    "title": "Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-vanguards-p-500-etf-015401157.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798339538
+  "news_at": 1798344039
  }
 }
