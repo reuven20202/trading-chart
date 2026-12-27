@@ -5,33 +5,8 @@
   "last": 1793653200,
   "fund": false,
   "dates_at": 1798310739,
-  "news": [
-   {
-    "t": 1798381877,
-    "title": "Trump's index-style stocks won as his namesake brand lost $3 billion: Chart of the Day",
-    "url": "https://finance.yahoo.com/markets/article/trumps-index-style-stocks-won-as-his-namesake-brand-lost-3-billion-chart-of-the-day-140000459.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798293600,
-    "title": "Apple and Warren Buffett's Berkshire Hathaway were the AI trade's best hedges in 2026: Chart of the Day",
-    "url": "https://finance.yahoo.com/markets/article/apple-and-warren-buffetts-berkshire-hathaway-were-the-ai-trades-best-hedges-in-2026-chart-of-the-day-140000019.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798252620,
-    "title": "Apple shoppers face a surprising deadline after Christmas",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-shoppers-face-surprising-deadline-023700220.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798382751
+  "news": [],
+  "news_at": 1798387243
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +40,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "BNB": {
   "news": [
@@ -78,7 +53,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "BTC": {
   "news": [
@@ -107,7 +82,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "DOGE": {
   "news": [
@@ -136,7 +111,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +145,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +179,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +213,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +223,31 @@
   "dates_at": 1798310739,
   "news": [
    {
-    "t": 1798381861,
-    "title": "Wall Street Says Nvidia Will Be Worth $5.1 Trillion by the End of 2027. Here’s Why That Prediction Could Be Too Low.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-says-nvidia-worth-143101455.html",
+    "t": 1798385702,
+    "title": "Hormel Just Raised Its Dividend for the 61st Straight Year. Is the Stock a Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/hormel-just-raised-dividend-61st-153502237.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798377721,
-    "title": "1 Artificial Intelligence (AI) Stock That Could Be Worth More Than Nvidia 5 Years From Now",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/1-artificial-intelligence-ai-stock-132201474.html",
+    "t": 1798384802,
+    "title": "2 Monster AI Chip Stocks to Buy for 2027",
+    "url": "https://finance.yahoo.com/technology/ai/articles/2-monster-ai-chip-stocks-152002560.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798376102,
-    "title": "Prediction: This Overlooked Growth Stock Will Double by the End of 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-overlooked-growth-stock-double-125502615.html",
-    "src": "Motley Fool",
+    "t": 1798384008,
+    "title": "Burry Just Bought Broadcom, Calling It a “Natural Winner.” Its $43 Billion Backstop Is the Catch",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/burry-just-bought-broadcom-calling-150648972.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +281,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +307,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +341,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "SOL": {
   "news": [
@@ -395,7 +370,7 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,10 +404,18 @@
     "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798384777,
+    "title": "XRP could post worst-ever Q4 loss",
+    "url": "https://www.thestreet.com/crypto/markets/xrp-could-post-worst-ever-q4-loss?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798304463,
     "title": "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1",
@@ -448,16 +431,8 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798272856,
-    "title": "Ireland puts Ripple, Kraken and Consensys beside BlackRock on new digital assets group",
-    "url": "https://www.coinspeaker.com/ireland-digital-assets-industry-group-ripple-kraken/?.tsrc=rss",
-    "src": "coinspeaker.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798382751
+  "news_at": 1798387243
  }
 }
