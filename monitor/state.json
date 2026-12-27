@@ -1,4 +1,57 @@
 {
+ "ANET|2026-12-27T20:27:27+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 236.4,
+   "entry_op": "above",
+   "entry_tf": "1h",
+   "key": "ANET",
+   "kind": "stock",
+   "past": {
+    "n": 11,
+    "stop": 232.8,
+    "target": 243.6,
+    "win": 46,
+    "win_paid": 46
+   },
+   "published": "2026-12-27T20:27:27+00:00",
+   "side": "bull",
+   "stop": 232.8,
+   "style": "day",
+   "symbol": "ANET",
+   "targets": [
+    240.0,
+    243.6
+   ],
+   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05dc\u05e9\u05d9\u05d0 \u05d7\u05d3\u05e9 (\u05dc\u05dc\u05d9\u05de\u05d5\u05d3 \u05d1\u05dc\u05d1\u05d3)"
+  },
+  "status": "waiting"
+ },
+ "ANET|2026-12-27T20:27:27+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 231.4,
+   "entry_op": "below",
+   "entry_tf": "1h",
+   "key": "ANET",
+   "kind": "stock",
+   "past": null,
+   "published": "2026-12-27T20:27:27+00:00",
+   "side": "bear",
+   "stop": 233.9,
+   "style": "day",
+   "symbol": "ANET",
+   "targets": [
+    228.8,
+    226.2,
+    221.1
+   ],
+   "title": "\u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05dc\u05d5\u05e0\u05d2\u05d9\u05dd"
+  },
+  "status": "waiting"
+ },
  "BTC|2026-12-26T15:44:17+00:00|0": {
   "hit": [],
   "near": false,

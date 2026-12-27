@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798397145,
   "news": [
    {
+    "t": 1798398004,
+    "title": "Congress Unanimously Passes Sweeping China Chip Crackdown, Drawing Europe’s Ire: ‘Unnecessary And Ill-Advised’",
+    "url": "https://finance.yahoo.com/economy/policy/articles/congress-unanimously-passes-sweeping-china-190004193.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798398000,
+    "title": "SK hynix Just Strengthened Its Lead in AI Memory. Is the Stock a Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-just-strengthened-lead-190000297.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798390980,
     "title": "Walmart has a price problem, and it's not in the aisles",
     "url": "https://finance.yahoo.com/markets/stocks/articles/walmart-price-problem-not-aisles-170300309.html",
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798390800,
-    "title": "AI debt insurance surges to record level",
-    "url": "https://finance.yahoo.com/markets/options/articles/ai-debt-insurance-surges-record-170000759.html",
-    "src": "Financial Times",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798397405,
-    "title": "Nvidia Or Anthropic? Own Both, But Not Equally",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-anthropic-own-both-not-185005630.html",
-    "src": "Trefis",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798398941
+  "news_at": 1798403279
  }
 }
