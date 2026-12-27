@@ -7,6 +7,14 @@
   "dates_at": 1798310739,
   "news": [
    {
+    "t": 1798381877,
+    "title": "Trump's index-style stocks won as his namesake brand lost $3 billion: Chart of the Day",
+    "url": "https://finance.yahoo.com/markets/article/trumps-index-style-stocks-won-as-his-namesake-brand-lost-3-billion-chart-of-the-day-140000459.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798293600,
     "title": "Apple and Warren Buffett's Berkshire Hathaway were the AI trade's best hedges in 2026: Chart of the Day",
     "url": "https://finance.yahoo.com/markets/article/apple-and-warren-buffetts-berkshire-hathaway-were-the-ai-trades-best-hedges-in-2026-chart-of-the-day-140000019.html",
@@ -21,17 +29,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798209241,
-    "title": "Elon Musk Tops The List Of CEOs Companies Can Least Afford To Lose. Here Are The Others.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-tops-list-ceos-143401615.html",
-    "src": "International Business Times",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "BTC": {
   "news": [
@@ -107,10 +107,18 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "DOGE": {
   "news": [
+   {
+    "t": 1798376465,
+    "title": "Bitcoin Is Down Nearly 19% in a Month. Why Are Ethereum and Dogecoin Holding Up Better Than BTC?",
+    "url": "https://247wallst.com/investing/cryptocurrency/2026/12/27/bitcoin-is-down-nearly-19-in-a-month-why-are-ethereum-and-dogecoin-holding-up-better-than-btc/?.tsrc=rss",
+    "src": "247wallst.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798148959,
     "title": "Can XRP and Dogecoin Rally While Bitcoin’s Dominance Remains High?",
@@ -128,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "IREN": {
   "next": 1801774800,
@@ -162,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "MRNA": {
   "next": 1802439000,
@@ -196,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "NOK": {
   "next": 1801143000,
@@ -230,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "NVDA": {
   "next": 1803502800,
@@ -239,6 +247,14 @@
   "fund": false,
   "dates_at": 1798310739,
   "news": [
+   {
+    "t": 1798381861,
+    "title": "Wall Street Says Nvidia Will Be Worth $5.1 Trillion by the End of 2027. Here’s Why That Prediction Could Be Too Low.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-says-nvidia-worth-143101455.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798377721,
     "title": "1 Artificial Intelligence (AI) Stock That Could Be Worth More Than Nvidia 5 Years From Now",
@@ -254,17 +270,9 @@
     "src": "Motley Fool",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798375262,
-    "title": "3 Top Stocks to Buy in 2027 and Hold for Decades",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/3-top-stocks-buy-2027-124102864.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "OKTA": {
   "next": 1804107600,
@@ -298,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "RVTY": {
   "next": 1801488600,
@@ -324,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "SN": {
   "next": 1802266200,
@@ -358,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "SOL": {
   "news": [
@@ -387,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "TSLA": {
   "next": 1801083600,
@@ -405,23 +413,23 @@
     "look": true
    },
    {
+    "t": 1798379212,
+    "title": "Wall Street Billionaire Sees 25x Upside for SpaceX Stock",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-billionaire-sees-25x-134652856.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798363028,
     "title": "Tesla, Uber And Lyft’s Robotaxis Could Leave You Stuck In More Traffic — Why ARK Invest Sees Elon Musk’s Tunnels Winning",
     "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-uber-lyft-robotaxis-could-091708205.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798320605,
-    "title": "Warren Buffett Said Elon Musk Was Dedicated to ‘Solving the Impossible’ but Never Bought Tesla Stock and Wound Up with a Sliver of SpaceX Anyway",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-said-elon-musk-213005706.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  },
  "XRP": {
   "news": [
@@ -450,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798378240
+  "news_at": 1798382751
  }
 }
