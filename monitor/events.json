@@ -5,8 +5,33 @@
   "last": 1793653200,
   "fund": false,
   "dates_at": 1798310739,
-  "news": [],
-  "news_at": 1798387243
+  "news": [
+   {
+    "t": 1798381877,
+    "title": "Trump's index-style stocks won as his namesake brand lost $3 billion: Chart of the Day",
+    "url": "https://finance.yahoo.com/markets/article/trumps-index-style-stocks-won-as-his-namesake-brand-lost-3-billion-chart-of-the-day-140000459.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798293600,
+    "title": "Apple and Warren Buffett's Berkshire Hathaway were the AI trade's best hedges in 2026: Chart of the Day",
+    "url": "https://finance.yahoo.com/markets/article/apple-and-warren-buffetts-berkshire-hathaway-were-the-ai-trades-best-hedges-in-2026-chart-of-the-day-140000019.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798252620,
+    "title": "Apple shoppers face a surprising deadline after Christmas",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-shoppers-face-surprising-deadline-023700220.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798390843
  },
  "ANET": {
   "next": 1802206800,
@@ -40,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "BNB": {
   "news": [
@@ -53,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "BTC": {
   "news": [
@@ -82,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "DOGE": {
   "news": [
@@ -111,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "IREN": {
   "next": 1801774800,
@@ -129,10 +154,10 @@
     "look": false
    },
    {
-    "t": 1797957937,
-    "title": "How to Play IREN Stock on Its Managed-Services Win",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/play-iren-stock-managed-services-164537327.html",
-    "src": "Barchart",
+    "t": 1798386682,
+    "title": "Nvidia Will “Retain Ownership” of Chips Wherever There Are Questions. Bad News for IREN, Which Sells It GPU Time",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-retain-ownership-chips-wherever-155122785.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    },
@@ -145,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "MRNA": {
   "next": 1802439000,
@@ -179,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "NOK": {
   "next": 1801143000,
@@ -213,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "NVDA": {
   "next": 1803502800,
@@ -223,31 +248,31 @@
   "dates_at": 1798310739,
   "news": [
    {
-    "t": 1798385702,
-    "title": "Hormel Just Raised Its Dividend for the 61st Straight Year. Is the Stock a Buy?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/hormel-just-raised-dividend-61st-153502237.html",
+    "t": 1798390081,
+    "title": "Here's How Much Nvidia Stock You Need Today to Have $100,000 by Year-End 2027, According to Wall Street",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/heres-much-nvidia-stock-today-164801198.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798384802,
-    "title": "2 Monster AI Chip Stocks to Buy for 2027",
-    "url": "https://finance.yahoo.com/technology/ai/articles/2-monster-ai-chip-stocks-152002560.html",
+    "t": 1798389481,
+    "title": "Beyond Nvidia and Amazon: 3 AI Stocks I'd Love to Buy in 2027.",
+    "url": "https://finance.yahoo.com/technology/ai/articles/beyond-nvidia-amazon-3-ai-163801619.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798384008,
-    "title": "Burry Just Bought Broadcom, Calling It a “Natural Winner.” Its $43 Billion Backstop Is the Catch",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/burry-just-bought-broadcom-calling-150648972.html",
-    "src": "TIKR",
+    "t": 1798389192,
+    "title": "Not Apple. Not Nvidia. This Could Be 2027’s Biggest Stock Winner",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/not-apple-not-nvidia-could-163312562.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "OKTA": {
   "next": 1804107600,
@@ -281,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "RVTY": {
   "next": 1801488600,
@@ -307,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "SN": {
   "next": 1802266200,
@@ -341,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "SOL": {
   "news": [
@@ -370,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "TSLA": {
   "next": 1801083600,
@@ -404,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  },
  "XRP": {
   "news": [
@@ -433,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798387243
+  "news_at": 1798390843
  }
 }
