@@ -7,6 +7,14 @@
   "dates_at": 1798397145,
   "news": [
    {
+    "t": 1798407900,
+    "title": "How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/chinese-attack-taiwan-could-hit-214500826.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798381877,
     "title": "Trump's index-style stocks won as his namesake brand lost $3 billion: Chart of the Day",
     "url": "https://finance.yahoo.com/markets/article/trumps-index-style-stocks-won-as-his-namesake-brand-lost-3-billion-chart-of-the-day-140000459.html",
@@ -21,17 +29,9 @@
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798404182,
-    "title": "3 Stocks I'd Be Comfortable Holding Forever, Starting With Berkshire Hathaway",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/3-stocks-id-comfortable-holding-204302597.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "NVDA": {
   "next": 1803502800,
@@ -246,8 +246,33 @@
   "last": 1794949200,
   "fund": false,
   "dates_at": 1798397145,
-  "news": [],
-  "news_at": 1798407040
+  "news": [
+   {
+    "t": 1798407900,
+    "title": "How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/chinese-attack-taiwan-could-hit-214500826.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798407004,
+    "title": "Anthony Scaramucci Says US Government Could ‘Keep Pounding’ Nvidia’s Jensen Huang Until He Quits If China Chip Allegations Prove True",
+    "url": "https://finance.yahoo.com/technology/articles/anthony-scaramucci-says-us-government-213004653.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798399805,
+    "title": "Jensen Huang Maps Nvidia's 2027 Vision With Space Computing Amid 'Personal Failings' in Holiday Memo, Backs 'Open' and Safe AI",
+    "url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-maps-nvidias-2027-193005271.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798411538
  },
  "OKTA": {
   "next": 1804107600,
@@ -281,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "RVTY": {
   "next": 1801488600,
@@ -307,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "SN": {
   "next": 1802266200,
@@ -341,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "SOL": {
   "news": [
@@ -370,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "TSLA": {
   "next": 1801083600,
@@ -379,14 +404,6 @@
   "fund": false,
   "dates_at": 1798397145,
   "news": [
-   {
-    "t": 1798252207,
-    "title": "Elon Musk's Net Worth Nears $1 Trillion Again as Investors Move Past the Tesla and SpaceX Merger",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musks-net-worth-nears-023007112.html",
-    "src": "Benzinga",
-    "tag": "רכישה או מיזוג",
-    "look": true
-   },
    {
     "t": 1798379212,
     "title": "Wall Street Billionaire Sees 25x Upside for SpaceX Stock",
@@ -402,9 +419,17 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798320605,
+    "title": "Warren Buffett Said Elon Musk Was Dedicated to ‘Solving the Impossible’ but Never Bought Tesla Stock and Wound Up with a Sliver of SpaceX Anyway",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-said-elon-musk-213005706.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  },
  "XRP": {
   "news": [
@@ -433,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798407040
+  "news_at": 1798411538
  }
 }
