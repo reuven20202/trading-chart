@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "NOK": {
   "next": 1801143000,
@@ -212,8 +212,33 @@
   "last": null,
   "fund": false,
   "dates_at": 1798310739,
-  "news": [],
-  "news_at": 1798335936
+  "news": [
+   {
+    "t": 1797951420,
+    "title": "OpenSync Customer Premises Equipment (CPE) Firmware Market Forecast to Grow from $1.95 Billion (2026) to $3.55 Billion by 2030, Profiling Plume, Nokia, Sagemcom & 19 Other Key Players",
+    "url": "https://finance.yahoo.com/technology/articles/opensync-customer-premises-equipment-cpe-145700784.html",
+    "src": "GlobeNewswire",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
+    "t": 1797931093,
+    "title": "Nokia Defense Signs Procurement Deal With Finnish Border Guard for Connectivity, 5G Services",
+    "url": "https://finance.yahoo.com/technology/articles/nokia-defense-signs-procurement-deal-091813733.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797924325,
+    "title": "ASTS Stock Gets Another Boost After Big Three Carrier Win As Nokia Pushes FCC To Approve 96-Satellite Broadband Plan",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/asts-stock-gets-another-boost-072525097.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798339538
  },
  "NVDA": {
   "next": 1803502800,
@@ -239,15 +264,15 @@
     "look": false
    },
    {
-    "t": 1798302540,
-    "title": "5 things you probably didn't know about Nvidia CEO Jensen Huang",
-    "url": "https://finance.yahoo.com/technology/articles/5-things-probably-didnt-know-162900290.html",
-    "src": "TheStreet",
+    "t": 1798336441,
+    "title": "Should You Buy Vanguard's S&P 500 ETF Now or Wait for Another Drop?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-vanguards-p-500-etf-015401157.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "OKTA": {
   "next": 1804107600,
@@ -281,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "RVTY": {
   "next": 1801488600,
@@ -307,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "SN": {
   "next": 1802266200,
@@ -341,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "SOL": {
   "news": [
@@ -370,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "TSLA": {
   "next": 1801083600,
@@ -404,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  },
  "XRP": {
   "news": [
@@ -433,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798335936
+  "news_at": 1798339538
  }
 }
