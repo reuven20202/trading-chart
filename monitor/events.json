@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798373171,
+    "title": "Bitcoin Was A Smoother Ride Than Chip Stocks For Nearly Half Of 2026 — But Chips Made The Money",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-was-a-smoother-ride-than-chip-stocks-for-nearly-half-of-2026-but-chips-made-the-money/cNdAgQbRaBs?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798369757,
     "title": "US M2 Money Supply Hits Record $23.6 Trillion. Will It Move Bitcoin?",
@@ -97,17 +105,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798362410,
-    "title": "Privacy Coins Had Their Moment In 2026 As Bitcoin Sank — But Did The Whole Sector Win?",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/privacy-coins-had-their-moment-in-2026-as-bitcoin-sank-but-did-the-whole-sector-win/cNdAJksRaBV?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "DOGE": {
   "news": [
@@ -128,7 +128,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "IREN": {
   "next": 1801774800,
@@ -162,7 +162,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "MRNA": {
   "next": 1802439000,
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "NOK": {
   "next": 1801143000,
@@ -230,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "NVDA": {
   "next": 1803502800,
@@ -240,31 +240,31 @@
   "dates_at": 1798310739,
   "news": [
    {
-    "t": 1798346180,
-    "title": "Taiwan's Taiex forecast to reach 50,000 points in 2027",
-    "url": "https://finance.yahoo.com/markets/world-indices/articles/taiwans-taiex-forecast-reach-50-043620660.html",
-    "src": "IntelliNews",
-    "tag": "תחזית",
-    "look": false
-   },
-   {
-    "t": 1798371602,
-    "title": "Worried About a Recession? 2 Dividend Stocks Investors Can Count on No Matter What 2027 Brings",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/worried-recession-2-dividend-stocks-114002260.html",
+    "t": 1798377721,
+    "title": "1 Artificial Intelligence (AI) Stock That Could Be Worth More Than Nvidia 5 Years From Now",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/1-artificial-intelligence-ai-stock-132201474.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798371602,
-    "title": "Should You Buy Nvidia Stock Right Now?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-nvidia-stock-now-114002508.html",
+    "t": 1798376102,
+    "title": "Prediction: This Overlooked Growth Stock Will Double by the End of 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-overlooked-growth-stock-double-125502615.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798375262,
+    "title": "3 Top Stocks to Buy in 2027 and Hold for Decades",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/3-top-stocks-buy-2027-124102864.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "OKTA": {
   "next": 1804107600,
@@ -272,8 +272,33 @@
   "last": 1796158800,
   "fund": false,
   "dates_at": 1798310739,
-  "news": [],
-  "news_at": 1798373741
+  "news": [
+   {
+    "t": 1798063891,
+    "title": "Okta Insider Sold Shares Worth $2,300,274, According to a Recent SEC Filing",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/okta-insider-sold-shares-worth-221131130.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1797957600,
+    "title": "2026’s 5 Most Upgraded Stocks: Which Can Keep Their Momentum in 2027?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/2026-5-most-upgraded-stocks-164000115.html",
+    "src": "MarketBeat",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1798311002,
+    "title": "Monday.com vs. Okta: Which Tech Platform Is Seeing the Better Revenue Trend?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/monday-com-vs-okta-tech-185002414.html",
+    "src": "Motley Fool",
+    "tag": "תוצאות",
+    "look": false
+   }
+  ],
+  "news_at": 1798378240
  },
  "RVTY": {
   "next": 1801488600,
@@ -299,7 +324,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "SN": {
   "next": 1802266200,
@@ -333,7 +358,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "SOL": {
   "news": [
@@ -362,7 +387,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "TSLA": {
   "next": 1801083600,
@@ -396,7 +421,7 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  },
  "XRP": {
   "news": [
@@ -425,6 +450,6 @@
     "look": false
    }
   ],
-  "news_at": 1798373741
+  "news_at": 1798378240
  }
 }
