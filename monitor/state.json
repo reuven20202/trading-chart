@@ -135,7 +135,7 @@
  },
  "DOGE|2026-12-24T11:03:50+00:00|1": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
    "entry": 0.0469,
    "entry_op": "below",
