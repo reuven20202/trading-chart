@@ -567,5 +567,17 @@
   "stop": 48000.0,
   "t1": 42480.0,
   "outcome": "cancelled"
+ },
+ {
+  "id": "ANET|2026-12-27T20:27:27+00:00|1",
+  "key": "ANET",
+  "kind": "stock",
+  "side": "bear",
+  "tf": "1h",
+  "published": "2026-12-27T20:27:27+00:00",
+  "entry": 231.4,
+  "stop": 233.9,
+  "t1": 228.8,
+  "outcome": "cancelled"
  }
 ]

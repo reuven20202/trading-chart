@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798399260,
-    "title": "Nike Doesn’t Expect Sales to Grow Again Until 2029. What It Means If You’re Holding NKE Stock for a Comeback.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nike-doesn-t-expect-sales-192100105.html",
-    "src": "Barchart",
+    "t": 1798470808,
+    "title": "Stock Of The Year: Apple",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-apple-151328988.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "ANET": {
   "next": 1802206800,
@@ -40,14 +40,6 @@
   "fund": false,
   "dates_at": 1798397145,
   "news": [
-   {
-    "t": 1798027380,
-    "title": "Jim Cramer says 2 must-own tech stocks offer investors a double win",
-    "url": "https://finance.yahoo.com/technology/articles/jim-cramer-says-2-must-120300946.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   },
    {
     "t": 1798472405,
     "title": "After Its CEO Reversal, Could NVIDIA Stock Swing Big?",
@@ -63,9 +55,17 @@
     "src": "Zacks",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798462810,
+    "title": "Arista Networks, Inc. (ANET) Is a Trending Stock: Facts to Know Before Betting on It",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-inc-anet-trending-130010418.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "BNB": {
   "news": [
@@ -78,36 +78,36 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "BTC": {
   "news": [
    {
-    "t": 1798473208,
-    "title": "Strategy pauses Bitcoin buying, repurchases $243M of preferred shares",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/strategy-pauses-bitcoin-buying-repurchases-155328397.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798477698,
+    "title": "U.S. strikes Cuba, bitcoin and gold still slide",
+    "url": "http://videos.coindesk.com/previews/RCPnDKLw?.tsrc=rss",
+    "src": "videos.coindesk.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798467653,
-    "title": "Strategy Ends Eight-Week Bitcoin Buying Streak, Puts $242.6 Million Into STRC Buybacks",
-    "url": "https://unchainedcrypto.com/strategy-ends-eight-week-bitcoin-buying-streak-puts-242-6-million-into-strc-buybacks/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
+    "t": 1798477081,
+    "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+    "url": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash?.tsrc=rss",
+    "src": "decrypt.co",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798466795,
-    "title": "Why Strategy Stock Tracks Bitcoin Weakness More Than Its Latest Capital Moves",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/why-strategy-stock-tracks-bitcoin-140635765.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798474935,
+    "title": "Michael Saylor’s Strategy Raises $300 Million, Buys Zero Bitcoin",
+    "url": "https://decrypt.co/385676/michael-saylor-strategy-raises-300-million-buys-zero-bitcoin?.tsrc=rss",
+    "src": "decrypt.co",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798397145,
   "news": [
    {
-    "t": 1798472795,
-    "title": "Trump Refused To Sign AI Chip Export Bill. But Nvidia's Blackwell Chip Sales To China Still Face a Ban From Jan. 1.",
-    "url": "https://finance.yahoo.com/technology/ai/articles/trump-refused-sign-ai-chip-154635711.html",
-    "src": "International Business Times",
+    "t": 1798477833,
+    "title": "Imperial Brands Finally Warms to Big Tobacco’s Takeover Bid",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/imperial-brands-finally-warms-big-171033470.html",
+    "src": "Moby",
+    "tag": "רכישה או מיזוג",
+    "look": true
+   },
+   {
+    "t": 1798476804,
+    "title": "SpaceX Chip Buildout to Drive Nvidia's 2027 Upside, Wedbush Says",
+    "url": "https://finance.yahoo.com/technology/articles/spacex-chip-buildout-drive-nvidia-165324525.html",
+    "src": "MT Newswires",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798471981,
-    "title": "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-dip-china-120107192.html",
+    "t": 1798476332,
+    "title": "Explainer-Here's what's in the China chip curbs bill Trump will let become law",
+    "url": "https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html",
     "src": "Reuters",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798471261,
-    "title": "Chip stocks fall as Trump lets AI chip export limits on China become law",
-    "url": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html",
-    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "TSLA": {
   "next": 1801083600,
@@ -413,23 +413,23 @@
     "look": false
    },
    {
-    "t": 1798432206,
-    "title": "‘You’re So Wrong’: Gary Black Pushes Back on Tesla Bull’s Claim That Car Sales Will Become a ‘Rounding Error’ as Elon Musk Bets Big on Optimus, Robotaxis",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wrong-gary-black-pushes-back-043006829.html",
-    "src": "Benzinga",
+    "t": 1798478402,
+    "title": "Are Magnificent Seven Stocks Cheap Right Now? (Hint: There's Only One)",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/magnificent-seven-stocks-cheap-now-172002552.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798428971,
-    "title": "Tesla Bear Whitney Tilson Turns Bullish After Cybercab Ride, Calls It ‘This Decade’s iPhone’ – Musk Says ‘Believe The Exponential’",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-bear-whitney-tilson-turns-033611081.html",
-    "src": "Stocktwits",
+    "t": 1798476087,
+    "title": "Musk: Tesla’s FSD Is “Too Paranoid About Railway Crossings.” Robotaxi Bulls Should Want That Fix Fast",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/musk-tesla-fsd-too-paranoid-164127250.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798474538
+  "news_at": 1798479038
  }
 }
