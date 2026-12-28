@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
-    "t": 1798462810,
-    "title": "Arista Networks, Inc. (ANET) Is a Trending Stock: Facts to Know Before Betting on It",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-inc-anet-trending-130010418.html",
-    "src": "Zacks",
+    "t": 1798472405,
+    "title": "After Its CEO Reversal, Could NVIDIA Stock Swing Big?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/ceo-reversal-could-nvidia-stock-154005431.html",
+    "src": "Trefis",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798371602,
-    "title": "100% of Wall Street Analysts Agree: This AI Stock Is a Buy Heading Into 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/100-wall-street-analysts-agree-114002170.html",
-    "src": "Motley Fool",
+    "t": 1798466400,
+    "title": "Buy 3 Women-Led Companies With Stocks Poised to Soar in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-3-women-led-companies-140000501.html",
+    "src": "Zacks",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "BNB": {
   "news": [
@@ -78,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798473208,
+    "title": "Strategy pauses Bitcoin buying, repurchases $243M of preferred shares",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/strategy-pauses-bitcoin-buying-repurchases-155328397.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798467653,
     "title": "Strategy Ends Eight-Week Bitcoin Buying Streak, Puts $242.6 Million Into STRC Buybacks",
@@ -97,17 +105,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798466458,
-    "title": "Strive Lifts Bitcoin Treasury to 44,444 BTC as Stock Sales Raise $26.7 Million",
-    "url": "https://unchainedcrypto.com/strive-lifts-bitcoin-treasury-to-44444-btc-as-stock-sales-raise-26-7-million/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798397145,
   "news": [
    {
-    "t": 1798467423,
-    "title": "Nvidia stock price in 2030: What a $1,000 investment could be worth",
-    "url": "https://finance.yahoo.com/personal-finance/investing/article/nvidia-stock-price-in-2030-what-a-1000-investment-could-be-worth-141703755.html",
-    "src": "Yahoo Personal Finance",
+    "t": 1798472795,
+    "title": "Trump Refused To Sign AI Chip Export Bill. But Nvidia's Blackwell Chip Sales To China Still Face a Ban From Jan. 1.",
+    "url": "https://finance.yahoo.com/technology/ai/articles/trump-refused-sign-ai-chip-154635711.html",
+    "src": "International Business Times",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798467123,
-    "title": "Update: Shares of US Chipmakers Fall, Rare Earth Stocks Rise Premarket as Trump to Allow Export Controls Modernization Act to Become Law",
-    "url": "https://finance.yahoo.com/technology/articles/shares-us-chipmakers-fall-rare-141203027.html",
-    "src": "MT Newswires",
+    "t": 1798471981,
+    "title": "Wall St drops on China bill jitters, Cuba strikes; chipmakers fall",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-dip-china-120107192.html",
+    "src": "Reuters",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798466400,
-    "title": "Zettabyte Launches Self-Service AI Cloud for LLM Training and Inference",
-    "url": "https://finance.yahoo.com/technology/ai/articles/zettabyte-launches-self-ai-cloud-140000872.html",
-    "src": "PR Newswire",
+    "t": 1798471261,
+    "title": "Chip stocks fall as Trump lets AI chip export limits on China become law",
+    "url": "https://finance.yahoo.com/markets/stocks/article/chip-stocks-fall-as-trump-lets-ai-chip-export-limits-on-china-become-law-152101656.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798470041
+  "news_at": 1798474538
  }
 }
