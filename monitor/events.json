@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "BTC": {
   "news": [
@@ -91,23 +91,23 @@
     "look": true
    },
    {
-    "t": 1798430761,
-    "title": "Is Satoshi's Name Hidden in the Bitcoin Whitepaper? A Coinbase Director Checked",
-    "url": "https://beincrypto.com/coinbase-satoshi-whitepaper-pdf-discovery/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
+    "t": 1798439459,
+    "title": "Bitcoin slips below $48,500 as China chip curbs weigh on risk appetite",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-slips-below-48-500-063059664.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798426315,
-    "title": "Bitcoin Nears Holders’ Average Buy Price As Whales Scoop Up 80,000 BTC — Is A Year-End Rally Coming?",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-nears-holders-average-buy-price-as-whales-scoop-up-80-000-btc-is-a-year-end-rally-coming/cNdMEFiRaBw?.tsrc=rss",
+    "t": 1798438173,
+    "title": "Bitcoin Could Be Near Its Bear-Market Bottom, But History Warns Of Another Possible Dip, Says Analyst Ben Cowen",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/ghost-of-christmas-past-bitcoins-bear-market-ben-cowen/cNdMOzSRa92?.tsrc=rss",
     "src": "stocktwits.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798397145,
   "news": [
    {
+    "t": 1798442602,
+    "title": "Asian stocks sink as Trump to allow US chip bill to become law",
+    "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html",
+    "src": "AFP",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798441902,
+    "title": "World’s Top-Performing Stock Markets In 2026 — Did Wall Street Keep Up?",
+    "url": "https://finance.yahoo.com/markets/world-indices/articles/world-top-performing-stock-markets-071142084.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798434636,
     "title": "NVDA, INTC, MU Re-rating Coming? World Trade Securities Sees Chip Recovery In 2027 As Earnings, Backlog Signal Expansion Despite Stock Correction",
     "url": "https://finance.yahoo.com/technology/articles/nvda-intc-mu-rating-coming-051036185.html",
     "src": "Stocktwits",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798434147,
-    "title": "USAR, MP, UUUU Stocks Jump Overnight After Trump’s China Chip Move: Retail Traders Speculate Nvidia, Micron, Sandisk, Broadcom Could Back US Suppliers",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/usar-mp-uuuu-stocks-jump-050227086.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798432081,
-    "title": "Singapore charges Megaspeed with financial crimes",
-    "url": "https://finance.yahoo.com/technology/ai/articles/singapore-charges-megaspeed-financial-crimes-042801553.html",
-    "src": "AFP",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,10 +429,18 @@
     "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798439309,
+    "title": "Can the XRP Community Burn Ripple's Escrow Without Ripple? The Rules, Explained",
+    "url": "https://beincrypto.com/xrp-escrow-burn-25-billion-token-proposal/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798384777,
     "title": "XRP could post worst-ever Q4 loss",
@@ -448,16 +456,8 @@
     "src": "decrypt.co",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798291181,
-    "title": "XRP Open Interest Surges $80 Million. Is a Price Rally Coming?",
-    "url": "https://beincrypto.com/xrp-open-interest-80-million-rebound/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798438539
+  "news_at": 1798443036
  }
 }
