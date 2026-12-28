@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "BNB": {
   "news": [
@@ -78,36 +78,36 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "BTC": {
   "news": [
    {
-    "t": 1798458736,
-    "title": "Bitcoin Falls Below $48K After Trump Announces US Strike on Cuba — How Low Can It Go?",
-    "url": "https://www.ccn.com/news/crypto/bitcoin-falls-below-trump-announces-us-strike-cuba-low-go/?.tsrc=rss",
+    "t": 1798464119,
+    "title": "Strategy's 855,000 Bitcoin Sit About $23 Billion Below Cost as Shares Fall",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/strategys-855-000-bitcoin-sit-132159421.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798463520,
+    "title": "Crypto stocks slide premarket as Bitcoin drops on chip-curb jitters",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/crypto-stocks-slide-premarket-bitcoin-131200744.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798462036,
+    "title": "Bitcoin Mining Difficulty Heads for First-Ever Annual Drop — Why Are Miners Switching Off?",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-mining-difficulty-first-annual-decline/?.tsrc=rss",
     "src": "ccn.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798458639,
-    "title": "$1.66 Billion Bitcoin Transfer Tied to Mt. Gox Shows No Sign of a Sale So Far",
-    "url": "https://unchainedcrypto.com/1-66-billion-bitcoin-transfer-tied-to-mt-gox-shows-no-sign-of-a-sale-so-far/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798456868,
-    "title": "Bitcoin Fell Nearly 4% Last Time America Rescued the Yen, and That Level Is Close",
-    "url": "https://beincrypto.com/bitcoin-fell-america-rescued-yen/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "IREN": {
   "next": 1801774800,
@@ -145,14 +145,6 @@
   "fund": false,
   "dates_at": 1798397145,
   "news": [
-   {
-    "t": 1798042596,
-    "title": "An IREN Stock Plunge Is Taking Shares Near 52-Week Lows: How to Play IREN Here",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-stock-plunge-taking-shares-161636473.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
-   },
    {
     "t": 1798459552,
     "title": "Wondering Why IREN Fell 68%? Here's What Investors Missed",
@@ -168,9 +160,17 @@
     "src": "TIKR",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798386682,
+    "title": "Nvidia Will “Retain Ownership” of Chips Wherever There Are Questions. Bad News for IREN, Which Sells It GPU Time",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-retain-ownership-chips-wherever-155122785.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798397145,
   "news": [
    {
+    "t": 1798464720,
+    "title": "Quantum X Labs Announces a U.S. Patent Allowance for Its Exclusively Licensed Core AI-Powered Quantum Error Correction Decoder, Following Benchmark Results on Data from Multiple Quantum Hardware Platforms",
+    "url": "https://finance.yahoo.com/technology/ai/articles/quantum-x-labs-announces-u-133200184.html",
+    "src": "GlobeNewswire",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
+    "t": 1798462649,
+    "title": "Premarket movers:  Nvidia, Micron fall; USA Rare Earth jumps",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/premarket-movers-nvidia-micron-fall-125729311.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798460482,
     "title": "Stocks hit after strikes on Cuba, US chip export ban",
     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html",
     "src": "AFP",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798457741,
-    "title": "Social Buzz: Wallstreetbets Stocks Down Pre-Bell Monday; Nvidia, Micron to Decline",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-down-113541480.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798460402,
-    "title": "Is Sandisk Too Late to Buy After Its 195% Run in 2026?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-too-buy-195-run-122002491.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798461939
+  "news_at": 1798465540
  }
 }
