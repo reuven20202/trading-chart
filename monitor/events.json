@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "BNB": {
   "news": [
@@ -78,10 +78,26 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798484190,
+    "title": "Donald Trump bombed Cuba, Bitcoin and gold both fell",
+    "url": "https://www.thestreet.com/crypto/markets/donald-trump-bombed-cuba-bitcoin-and-gold-both-fell?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798483160,
+    "title": "Is this bitcoin's Santa Claus rally?",
+    "url": "http://videos.coindesk.com/previews/k3O4qzbG?.tsrc=rss",
+    "src": "videos.coindesk.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798481792,
     "title": "Bitcoin support and resistance zones as BTC trades near $48,600",
@@ -89,25 +105,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798480247,
-    "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
-    "url": "https://decrypt.co/385682/trump-drops-bombs-cuba-bitcoin-drops-below?.tsrc=rss",
-    "src": "decrypt.co",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798479120,
-    "title": "Bitcoin Drives Crypto Market’s Rebound as ETF Outflows Hit $7.4B in 2026",
-    "url": "https://www.cryptoprowl.com/releases/bitcoin-drives-crypto-markets-rebound-as-etf-outflows-hit-74b-in-2026-8546?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "DOGE": {
   "news": [
@@ -126,17 +126,9 @@
     "src": "247wallst.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1797879398,
-    "title": "Could 100,000 Dogecoin or 20,000 XRP Still Turn Into Life-Changing Money?",
-    "url": "https://247wallst.com/investing/cryptocurrency/2026/12/21/could-100000-dogecoin-or-20000-xrp-still-turn-into-life-changing-money/?.tsrc=rss",
-    "src": "247wallst.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "HOOD": {
   "next": 1802293200,
@@ -204,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "MRNA": {
   "next": 1802439000,
@@ -238,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "NOK": {
   "next": 1801143000,
@@ -272,7 +264,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "NVDA": {
   "next": 1803502800,
@@ -282,31 +274,31 @@
   "dates_at": 1798483200,
   "news": [
    {
-    "t": 1798477833,
-    "title": "Imperial Brands Finally Warms to Big Tobacco’s Takeover Bid",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/imperial-brands-finally-warms-big-171033470.html",
-    "src": "Moby",
-    "tag": "רכישה או מיזוג",
-    "look": true
-   },
-   {
-    "t": 1798476804,
-    "title": "SpaceX Chip Buildout to Drive Nvidia's 2027 Upside, Wedbush Says",
-    "url": "https://finance.yahoo.com/technology/articles/spacex-chip-buildout-drive-nvidia-165324525.html",
-    "src": "MT Newswires",
+    "t": 1798484412,
+    "title": "Singapore Charges Megaspeed Over 576 Servers After Jensen Huang Said Nvidia ‘Counted Every One’ of Its GPUs",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/singapore-charges-megaspeed-over-576-190012219.html",
+    "src": "Benzinga Prediction Markets",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798480417,
-    "title": "AMD CEO Lisa Su Sold $16 Million of Stock Earlier This Month. Shares Are Still Up 120% This Year Despite a 7% Weekly Slide",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/amd-ceo-lisa-su-sold-175337882.html",
+    "t": 1798485722,
+    "title": "Micron Stock Looks Incredibly Cheap Heading Into 2027. Here's What Investors Might Be Missing.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-looks-incredibly-cheap-192202575.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798482742,
+    "title": "“Money Is the New Bottleneck”: SemiAnalysis Sees an AI Cloud Shakeout in 2027",
+    "url": "https://finance.yahoo.com/technology/ai/articles/money-bottleneck-semianalysis-sees-ai-183222911.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "OKTA": {
   "next": 1804107600,
@@ -340,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "RVTY": {
   "next": 1801488600,
@@ -366,7 +358,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "SN": {
   "next": 1802266200,
@@ -400,7 +392,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "SOL": {
   "news": [
@@ -429,7 +421,7 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "TSLA": {
   "next": 1801083600,
@@ -438,14 +430,6 @@
   "fund": false,
   "dates_at": 1798483200,
   "news": [
-   {
-    "t": 1798459380,
-    "title": "Elon Musk’s Optimus has a 50,000-robot problem",
-    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-optimus-50-000-120300762.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   },
    {
     "t": 1798480983,
     "title": "Wall Street Is Divided on Tesla Stock. Here’s What Could Settle the Debate.",
@@ -461,9 +445,17 @@
     "src": "Trefis",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798479582,
+    "title": "Longtime Tesla Bear Whitney Tilson Recommends the Stock After a Cybercab Ride",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/longtime-tesla-bear-whitney-tilson-173942361.html",
+    "src": "GuruFocus.com",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  },
  "XRP": {
   "news": [
@@ -492,6 +484,6 @@
     "look": false
    }
   ],
-  "news_at": 1798482638
+  "news_at": 1798486238
  }
 }
