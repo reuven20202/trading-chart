@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "BTC": {
   "news": [
@@ -107,7 +107,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798397145,
   "news": [
+   {
+    "t": 1798414200,
+    "title": "One Nvidia Supplier Just Made a Move That Could Boost NVDA Stock in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/one-nvidia-supplier-just-made-233000197.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798407900,
     "title": "How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm",
@@ -262,17 +270,9 @@
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798399805,
-    "title": "Jensen Huang Maps Nvidia's 2027 Vision With Space Computing Amid 'Personal Failings' in Holiday Memo, Backs 'Open' and Safe AI",
-    "url": "https://finance.yahoo.com/technology/ai/articles/jensen-huang-maps-nvidias-2027-193005271.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798415138
+  "news_at": 1798418738
  }
 }
