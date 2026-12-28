@@ -15,23 +15,23 @@
     "look": false
    },
    {
-    "t": 1798407900,
-    "title": "How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/chinese-attack-taiwan-could-hit-214500826.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
-   },
-   {
     "t": 1798470808,
     "title": "Stock Of The Year: Apple",
     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-apple-151328988.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798470224,
+    "title": "Apple Led the Magnificent Seven in 2026, but It Has 6 Sell Ratings Heading Into 2027. Here’s Why",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-led-magnificent-seven-2026-150344313.html",
+    "src": "24/7 Wall St.",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "BNB": {
   "news": [
@@ -78,36 +78,36 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "BTC": {
   "news": [
    {
-    "t": 1798477698,
-    "title": "U.S. strikes Cuba, bitcoin and gold still slide",
-    "url": "http://videos.coindesk.com/previews/RCPnDKLw?.tsrc=rss",
-    "src": "videos.coindesk.com",
+    "t": 1798481792,
+    "title": "Bitcoin support and resistance zones as BTC trades near $48,600",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-support-resistance-zones-btc-181632063.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798477081,
-    "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
-    "url": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash?.tsrc=rss",
+    "t": 1798480247,
+    "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
+    "url": "https://decrypt.co/385682/trump-drops-bombs-cuba-bitcoin-drops-below?.tsrc=rss",
     "src": "decrypt.co",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798474935,
-    "title": "Michael Saylor’s Strategy Raises $300 Million, Buys Zero Bitcoin",
-    "url": "https://decrypt.co/385676/michael-saylor-strategy-raises-300-million-buys-zero-bitcoin?.tsrc=rss",
-    "src": "decrypt.co",
+    "t": 1798479120,
+    "title": "Bitcoin Drives Crypto Market’s Rebound as ETF Outflows Hit $7.4B in 2026",
+    "url": "https://www.cryptoprowl.com/releases/bitcoin-drives-crypto-markets-rebound-as-etf-outflows-hit-74b-in-2026-8546?.tsrc=rss",
+    "src": "cryptoprowl.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "NVDA": {
   "next": 1803502800,
@@ -264,15 +264,15 @@
     "look": false
    },
    {
-    "t": 1798476332,
-    "title": "Explainer-Here's what's in the China chip curbs bill Trump will let become law",
-    "url": "https://finance.yahoo.com/news/explainer-tougher-curbs-ai-chip-185447554.html",
-    "src": "Reuters",
+    "t": 1798480417,
+    "title": "AMD CEO Lisa Su Sold $16 Million of Stock Earlier This Month. Shares Are Still Up 120% This Year Despite a 7% Weekly Slide",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/amd-ceo-lisa-su-sold-175337882.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "TSLA": {
   "next": 1801083600,
@@ -413,23 +413,23 @@
     "look": false
    },
    {
-    "t": 1798478402,
-    "title": "Are Magnificent Seven Stocks Cheap Right Now? (Hint: There's Only One)",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/magnificent-seven-stocks-cheap-now-172002552.html",
-    "src": "Motley Fool",
+    "t": 1798480983,
+    "title": "Wall Street Is Divided on Tesla Stock. Here’s What Could Settle the Debate.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-divided-tesla-stock-180303736.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798476087,
-    "title": "Musk: Tesla’s FSD Is “Too Paranoid About Railway Crossings.” Robotaxi Bulls Should Want That Fix Fast",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/musk-tesla-fsd-too-paranoid-164127250.html",
-    "src": "TIKR",
+    "t": 1798480205,
+    "title": "The US Struck Cuba. Stocks Rose In The Week After 11 Of 16 Past Strikes",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/us-struck-cuba-stocks-rose-175005751.html",
+    "src": "Trefis",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798479038
+  "news_at": 1798482638
  }
 }
