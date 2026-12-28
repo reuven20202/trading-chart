@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "BTC": {
   "news": [
@@ -91,23 +91,23 @@
     "look": true
    },
    {
+    "t": 1798448686,
+    "title": "Is Mt. Gox About to Dump Its Bitcoin? Where the 34,358 BTC Went",
+    "url": "https://beincrypto.com/mt-gox-bitcoin-transfer-new-wallets/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798445913,
     "title": "US Money Supply Is Growing, But Bitcoin Isn’t Biting Yet — Analysts See A Potential 2027–2029 Breakout",
     "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/us-money-supply-is-growing-but-bitcoin-isn-t-biting-yet-analysts-see-a-potential-2027-2029-breakout/cNdMhWNRa9W?.tsrc=rss",
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798439459,
-    "title": "Bitcoin slips below $48,500 as China chip curbs weigh on risk appetite",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-slips-below-48-500-063059664.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "NVDA": {
   "next": 1803502800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "RVTY": {
   "next": 1801488600,
@@ -314,8 +314,25 @@
   "last": 1793712600,
   "fund": false,
   "dates_at": 1798397145,
-  "news": [],
-  "news_at": 1798446651
+  "news": [
+   {
+    "t": 1797933741,
+    "title": "Revvity Stock: Is RVTY Outperforming the Healthcare Sector?",
+    "url": "https://finance.yahoo.com/healthcare/articles/revvity-stock-rvty-outperforming-healthcare-100221884.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798128003,
+    "title": "What Makes Revvity (RVTY) a Strong Momentum Stock: Buy Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/makes-revvity-rvty-strong-momentum-160003010.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798450566
  },
  "SN": {
   "next": 1802266200,
@@ -349,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "SOL": {
   "news": [
@@ -378,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "TSLA": {
   "next": 1801083600,
@@ -412,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  },
  "XRP": {
   "news": [
@@ -441,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798446651
+  "news_at": 1798450566
  }
 }
