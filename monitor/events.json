@@ -7,6 +7,14 @@
   "dates_at": 1798397145,
   "news": [
    {
+    "t": 1798445502,
+    "title": "Apple Beats Nvidia In AI’s Biggest Year — Dan Niles Says AI Stocks Could Hit A ‘Rough’ Patch In Q1 2027 Before The Rebound",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-beats-nvidia-ai-biggest-081142439.html",
+    "src": "Stocktwits",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
     "t": 1798407900,
     "title": "How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm",
     "url": "https://finance.yahoo.com/markets/stocks/articles/chinese-attack-taiwan-could-hit-214500826.html",
@@ -21,17 +29,9 @@
     "src": "Barchart",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798381877,
-    "title": "Trump's index-style stocks won as his namesake brand lost $3 billion: Chart of the Day",
-    "url": "https://finance.yahoo.com/markets/article/trumps-index-style-stocks-won-as-his-namesake-brand-lost-3-billion-chart-of-the-day-140000459.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "BTC": {
   "news": [
@@ -91,23 +91,23 @@
     "look": true
    },
    {
+    "t": 1798445913,
+    "title": "US Money Supply Is Growing, But Bitcoin Isn’t Biting Yet — Analysts See A Potential 2027–2029 Breakout",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/us-money-supply-is-growing-but-bitcoin-isn-t-biting-yet-analysts-see-a-potential-2027-2029-breakout/cNdMhWNRa9W?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798439459,
     "title": "Bitcoin slips below $48,500 as China chip curbs weigh on risk appetite",
     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-slips-below-48-500-063059664.html?.tsrc=rss",
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798438173,
-    "title": "Bitcoin Could Be Near Its Bear-Market Bottom, But History Warns Of Another Possible Dip, Says Analyst Ben Cowen",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/ghost-of-christmas-past-bitcoins-bear-market-ben-cowen/cNdMOzSRa92?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,11 +248,19 @@
   "dates_at": 1798397145,
   "news": [
    {
-    "t": 1798442602,
-    "title": "Asian stocks sink as Trump to allow US chip bill to become law",
+    "t": 1798446341,
+    "title": "Stocks hit as US chip bill to become law, Trump announces Cuba strikes",
     "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html",
     "src": "AFP",
     "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798445502,
+    "title": "Apple Beats Nvidia In AI’s Biggest Year — Dan Niles Says AI Stocks Could Hit A ‘Rough’ Patch In Q1 2027 Before The Rebound",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-beats-nvidia-ai-biggest-081142439.html",
+    "src": "Stocktwits",
+    "tag": "תוצאות",
     "look": false
    },
    {
@@ -262,17 +270,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798434636,
-    "title": "NVDA, INTC, MU Re-rating Coming? World Trade Securities Sees Chip Recovery In 2027 As Earnings, Backlog Signal Expansion Despite Stock Correction",
-    "url": "https://finance.yahoo.com/technology/articles/nvda-intc-mu-rating-coming-051036185.html",
-    "src": "Stocktwits",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "RVTY": {
   "next": 1801488600,
@@ -314,25 +314,8 @@
   "last": 1793712600,
   "fund": false,
   "dates_at": 1798397145,
-  "news": [
-   {
-    "t": 1797933741,
-    "title": "Revvity Stock: Is RVTY Outperforming the Healthcare Sector?",
-    "url": "https://finance.yahoo.com/healthcare/articles/revvity-stock-rvty-outperforming-healthcare-100221884.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798128003,
-    "title": "What Makes Revvity (RVTY) a Strong Momentum Stock: Buy Now?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/makes-revvity-rvty-strong-momentum-160003010.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798443036
+  "news": [],
+  "news_at": 1798446651
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +349,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "SOL": {
   "news": [
@@ -395,7 +378,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +412,7 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  },
  "XRP": {
   "news": [
@@ -458,6 +441,6 @@
     "look": false
    }
   ],
-  "news_at": 1798443036
+  "news_at": 1798446651
  }
 }
