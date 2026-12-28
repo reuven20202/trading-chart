@@ -15,23 +15,23 @@
     "look": false
    },
    {
+    "t": 1798486406,
+    "title": "Warren Buffett Wanted a Moat. This $12 Billion ETF Owns Only Companies Morningstar Says Have One, and Has Averaged About 13.8% a Year Since 2012",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-wanted-moat-12-193326151.html",
+    "src": "24/7 Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798470808,
     "title": "Stock Of The Year: Apple",
     "url": "https://finance.yahoo.com/markets/stocks/articles/stock-apple-151328988.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798470224,
-    "title": "Apple Led the Magnificent Seven in 2026, but It Has 6 Sell Ratings Heading Into 2027. Here’s Why",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-led-magnificent-seven-2026-150344313.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "BNB": {
   "news": [
@@ -78,10 +78,26 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798488960,
+    "title": "Bitcoin Mining Difficulty Drops 5.9%, Set for First Annual Decline Since 2009",
+    "url": "https://www.cryptoprowl.com/releases/bitcoin-mining-difficulty-drops-59-set-for-first-annual-decline-since-2009-8548?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798485540,
+    "title": "Strategy Pauses Bitcoin Buying to Fund $243 Million STRC Buyback, Strive Adds 94 BTC",
+    "url": "https://www.cryptoprowl.com/releases/strategy-pauses-bitcoin-buying-to-fund-243-million-strc-buyback-strive-adds-94-btc-8547?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798484190,
     "title": "Donald Trump bombed Cuba, Bitcoin and gold both fell",
@@ -89,25 +105,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798483160,
-    "title": "Is this bitcoin's Santa Claus rally?",
-    "url": "http://videos.coindesk.com/previews/k3O4qzbG?.tsrc=rss",
-    "src": "videos.coindesk.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798481792,
-    "title": "Bitcoin support and resistance zones as BTC trades near $48,600",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-support-resistance-zones-btc-181632063.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "DOGE": {
   "news": [
@@ -128,7 +128,7 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "HOOD": {
   "next": 1802293200,
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "MRNA": {
   "next": 1802439000,
@@ -222,15 +222,15 @@
     "look": false
    },
    {
-    "t": 1798398180,
-    "title": "S&P 500’s 751% shock winner backs Warren Buffett’s will rule",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-751-shock-winner-190300008.html",
-    "src": "TheStreet",
+    "t": 1798466403,
+    "title": "The Next Moderna? This Clinical-Stage Biotech Has Breakout Potential in 2027.",
+    "url": "https://finance.yahoo.com/healthcare/articles/next-moderna-clinical-stage-biotech-140003605.html",
+    "src": "Barchart",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "NOK": {
   "next": 1801143000,
@@ -264,7 +264,7 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "NVDA": {
   "next": 1803502800,
@@ -274,31 +274,31 @@
   "dates_at": 1798483200,
   "news": [
    {
-    "t": 1798484412,
-    "title": "Singapore Charges Megaspeed Over 576 Servers After Jensen Huang Said Nvidia ‘Counted Every One’ of Its GPUs",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/singapore-charges-megaspeed-over-576-190012219.html",
+    "t": 1798488780,
+    "title": "Nvidia’s Jensen Huang backup plan has a $273 million problem",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-jensen-huang-backup-plan-201300322.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798488006,
+    "title": "Nvidia's CUDA Moat Ended for AI Inference in 2026, SemiAnalysis Says",
+    "url": "https://finance.yahoo.com/technology/ai/articles/nvidias-cuda-moat-ended-ai-200006255.html",
     "src": "Benzinga Prediction Markets",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798485722,
-    "title": "Micron Stock Looks Incredibly Cheap Heading Into 2027. Here's What Investors Might Be Missing.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-looks-incredibly-cheap-192202575.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798482742,
-    "title": "“Money Is the New Bottleneck”: SemiAnalysis Sees an AI Cloud Shakeout in 2027",
-    "url": "https://finance.yahoo.com/technology/ai/articles/money-bottleneck-semianalysis-sees-ai-183222911.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
+    "t": 1798487200,
+    "title": "Barclays Sees Anthropic’s Revenue Growth Slowing to 14%",
+    "url": "https://finance.yahoo.com/technology/ai/articles/barclays-sees-anthropic-revenue-growth-194640404.html",
+    "src": "Moby",
+    "tag": "תוצאות",
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "OKTA": {
   "next": 1804107600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "RVTY": {
   "next": 1801488600,
@@ -358,7 +358,7 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "SN": {
   "next": 1802266200,
@@ -392,7 +392,7 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "SOL": {
   "news": [
@@ -421,7 +421,7 @@
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "TSLA": {
   "next": 1801083600,
@@ -431,34 +431,42 @@
   "dates_at": 1798483200,
   "news": [
    {
-    "t": 1798480983,
-    "title": "Wall Street Is Divided on Tesla Stock. Here’s What Could Settle the Debate.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-divided-tesla-stock-180303736.html",
-    "src": "24/7 Wall St.",
+    "t": 1798486380,
+    "title": "Tesla faces unexpected twist as 20 EVs disappear",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-faces-unexpected-twist-20-193300315.html",
+    "src": "TheStreet",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798480205,
-    "title": "The US Struck Cuba. Stocks Rose In The Week After 11 Of 16 Past Strikes",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/us-struck-cuba-stocks-rose-175005751.html",
-    "src": "Trefis",
+    "t": 1798486203,
+    "title": "Tesla (TSLA) Sentiment Weakens on Pricing Pressure and Chinese EV Rivalry",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-sentiment-weakens-pricing-193003989.html",
+    "src": "Insider Monkey",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798479582,
-    "title": "Longtime Tesla Bear Whitney Tilson Recommends the Stock After a Cybercab Ride",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/longtime-tesla-bear-whitney-tilson-173942361.html",
-    "src": "GuruFocus.com",
+    "t": 1798484843,
+    "title": "Tesla Says Tap-Anywhere FSD Is “Rolling Out Shortly” With v15.2, Past Musk’s Window. Owners Should Expect More Slippage",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-says-tap-anywhere-fsd-190723580.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798471405,
+    "title": "XRP Price Prediction: Confirmed Liquidity Sweep Sets Stage for a Drop to $0.70",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-price-prediction-confirmed-liquidity-152325723.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798465036,
     "title": "XRP Lands Wall Street Journal Ad as Analyst Backs $26.30 Despite Looming Q4 Record Loss",
@@ -474,16 +482,8 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798384777,
-    "title": "XRP could post worst-ever Q4 loss",
-    "url": "https://www.thestreet.com/crypto/markets/xrp-could-post-worst-ever-q4-loss?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798486238
+  "news_at": 1798489842
  }
 }

@@ -603,5 +603,17 @@
   "stop": 146.0,
   "t1": 124.5,
   "outcome": "expired"
+ },
+ {
+  "id": "ANET|2026-12-27T20:27:27+00:00|0",
+  "key": "ANET",
+  "kind": "stock",
+  "side": "bull",
+  "tf": "1h",
+  "published": "2026-12-27T20:27:27+00:00",
+  "entry": 236.4,
+  "stop": 232.8,
+  "t1": 240.0,
+  "outcome": "expired"
  }
 ]
