@@ -156,6 +156,59 @@
   },
   "status": "waiting"
  },
+ "HOOD|2026-12-28T18:39:45+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 76.0,
+   "entry_op": "above",
+   "entry_tf": "1d",
+   "key": "HOOD",
+   "kind": "stock",
+   "past": {
+    "all": 37,
+    "n": 39,
+    "stop": 71.0,
+    "target": 86.27,
+    "win": 49,
+    "win_paid": 49
+   },
+   "published": "2026-12-28T18:39:45+00:00",
+   "side": "bull",
+   "stop": 71.0,
+   "style": "swing",
+   "symbol": "HOOD",
+   "targets": [
+    81.97,
+    86.27
+   ],
+   "title": "\u05e9\u05d5\u05e8\u05d9: \u05e1\u05d2\u05d9\u05e8\u05d4 \u05d9\u05d5\u05de\u05d9\u05ea \u05de\u05e2\u05dc 76"
+  },
+  "status": "waiting"
+ },
+ "HOOD|2026-12-28T18:39:45+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 69.86,
+   "entry_op": "below",
+   "entry_tf": "1d",
+   "key": "HOOD",
+   "kind": "stock",
+   "past": null,
+   "published": "2026-12-28T18:39:45+00:00",
+   "side": "bear",
+   "stop": 74.0,
+   "style": "swing",
+   "symbol": "HOOD",
+   "targets": [
+    66.93,
+    62.56
+   ],
+   "title": "\u05d3\u05d5\u05d1\u05d9: \u05e1\u05d2\u05d9\u05e8\u05d4 \u05d9\u05d5\u05de\u05d9\u05ea \u05de\u05ea\u05d7\u05ea \u05dc-69.86"
+  },
+  "status": "waiting"
+ },
  "NOK|2026-12-24T15:25:43+00:00|0": {
   "hit": [],
   "near": false,

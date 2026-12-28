@@ -4,7 +4,7 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1798445502,
@@ -38,7 +38,7 @@
   "sure": false,
   "last": 1793739600,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1798472405,
@@ -138,12 +138,46 @@
   ],
   "news_at": 1798482638
  },
+ "HOOD": {
+  "next": 1802293200,
+  "sure": false,
+  "last": 1793131200,
+  "fund": false,
+  "dates_at": 1798483200,
+  "news": [
+   {
+    "t": 1798447620,
+    "title": "Few people trust AI with their money. Finance apps are pushing it anyway",
+    "url": "https://finance.yahoo.com/technology/ai/articles/few-people-trust-ai-money-084700934.html",
+    "src": "Fortune",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798433145,
+    "title": "Robinhood Customer Assets Could Hit $1 Trillion By 2030 As HOOD Evolves Beyond Trading, Predicts Northwise Projects",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-customer-assets-could-hit-044545095.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798216205,
+    "title": "Robinhood CEO Says a $1 Trillion IPO Would Need to Hit $1 Quadrillion to Match The Home Depot's 1,000x Return",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-ceo-says-1-trillion-163005255.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798483200
+ },
  "IREN": {
   "next": 1801774800,
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1798462800,
@@ -177,7 +211,7 @@
   "sure": false,
   "last": 1793971800,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1798468035,
@@ -211,7 +245,7 @@
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1797951420,
@@ -245,7 +279,7 @@
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1798477833,
@@ -279,7 +313,7 @@
   "sure": false,
   "last": 1796158800,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1798063891,
@@ -313,7 +347,7 @@
   "sure": false,
   "last": 1793712600,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1797933741,
@@ -339,7 +373,7 @@
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1797971649,
@@ -402,7 +436,7 @@
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798397145,
+  "dates_at": 1798483200,
   "news": [
    {
     "t": 1798459380,
