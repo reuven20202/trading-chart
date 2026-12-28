@@ -579,5 +579,29 @@
   "stop": 233.9,
   "t1": 228.8,
   "outcome": "cancelled"
+ },
+ {
+  "id": "NVDA|2026-12-24T15:21:52+00:00|0",
+  "key": "NVDA",
+  "kind": "stock",
+  "side": "bull",
+  "tf": "1d",
+  "published": "2026-12-24T15:21:52+00:00",
+  "entry": 150.0,
+  "stop": 133.0,
+  "t1": 168.34,
+  "outcome": "expired"
+ },
+ {
+  "id": "NVDA|2026-12-24T15:21:52+00:00|1",
+  "key": "NVDA",
+  "kind": "stock",
+  "side": "bear",
+  "tf": "1d",
+  "published": "2026-12-24T15:21:52+00:00",
+  "entry": 133.0,
+  "stop": 146.0,
+  "t1": 124.5,
+  "outcome": "expired"
  }
 ]
