@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "BTC": {
   "news": [
@@ -91,23 +91,23 @@
     "look": true
    },
    {
+    "t": 1798456868,
+    "title": "Bitcoin Fell Nearly 4% Last Time America Rescued the Yen, and That Level Is Close",
+    "url": "https://beincrypto.com/bitcoin-fell-america-rescued-yen/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798450913,
     "title": "Coinbase, Robinhood And Circle Stocks Give Back Christmas Gains As Bitcoin Slides Below $50K Amid US Strikes On Cuba",
     "url": "https://stocktwits.com/news-articles/markets/equity/bitcoin-stocks-erase-christmas-gains-50k-us-strikes-cuba/cNdM0NORa9m?.tsrc=rss",
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798448686,
-    "title": "Is Mt. Gox About to Dump Its Bitcoin? Where the 34,358 BTC Went",
-    "url": "https://beincrypto.com/mt-gox-bitcoin-transfer-new-wallets/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,31 +248,31 @@
   "dates_at": 1798397145,
   "news": [
    {
-    "t": 1798450601,
-    "title": "Megaspeed Charged in Singapore Over Illegal Transfer of Nearly $162 Million in Nvidia AI Chips",
-    "url": "https://finance.yahoo.com/technology/ai/articles/megaspeed-charged-singapore-over-illegal-093641765.html",
+    "t": 1798457741,
+    "title": "Social Buzz: Wallstreetbets Stocks Down Pre-Bell Monday; Nvidia, Micron to Decline",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-down-113541480.html",
     "src": "MT Newswires",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798446341,
-    "title": "Stocks hit as US chip bill to become law, Trump announces Cuba strikes",
-    "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html",
-    "src": "AFP",
+    "t": 1798456769,
+    "title": "US Strike On Cuba Weighs On Stocks — NVDA, SMCI, MSFT, SKHY In Focus",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/us-strike-cuba-weighs-stocks-111929441.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798445502,
-    "title": "Apple Beats Nvidia In AI’s Biggest Year — Dan Niles Says AI Stocks Could Hit A ‘Rough’ Patch In Q1 2027 Before The Rebound",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-beats-nvidia-ai-biggest-081142439.html",
-    "src": "Stocktwits",
-    "tag": "תוצאות",
+    "t": 1798455278,
+    "title": "Market Chatter: Nvidia Reorganizes Engineering Group Responsible for Testing AI Chips",
+    "url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-reorganizes-engineering-105438486.html",
+    "src": "MT Newswires",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798454738
+  "news_at": 1798458339
  }
 }
