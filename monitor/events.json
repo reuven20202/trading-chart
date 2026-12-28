@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "BNB": {
   "news": [
@@ -78,17 +78,25 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "BTC": {
   "news": [
    {
-    "t": 1798432878,
-    "title": "Short Sellers Target ASST, MSTR, IBIT – But Bitcoin’s Rebound In December Has Complicated The Trade",
-    "url": "https://stocktwits.com/news-articles/markets/equity/asst-mstr-ibit-short-interest-december-jumps-bitcoin-rally/cNdMJZaRaBz?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
+    "t": 1798458736,
+    "title": "Bitcoin Falls Below $48K After Trump Announces US Strike on Cuba — How Low Can It Go?",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-falls-below-trump-announces-us-strike-cuba-low-go/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798458639,
+    "title": "$1.66 Billion Bitcoin Transfer Tied to Mt. Gox Shows No Sign of a Sale So Far",
+    "url": "https://unchainedcrypto.com/1-66-billion-bitcoin-transfer-tied-to-mt-gox-shows-no-sign-of-a-sale-so-far/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
    },
    {
     "t": 1798456868,
@@ -97,17 +105,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798450913,
-    "title": "Coinbase, Robinhood And Circle Stocks Give Back Christmas Gains As Bitcoin Slides Below $50K Amid US Strikes On Cuba",
-    "url": "https://stocktwits.com/news-articles/markets/equity/bitcoin-stocks-erase-christmas-gains-50k-us-strikes-cuba/cNdM0NORa9m?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "IREN": {
   "next": 1801774800,
@@ -154,23 +154,23 @@
     "look": false
    },
    {
+    "t": 1798459552,
+    "title": "Wondering Why IREN Fell 68%? Here's What Investors Missed",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wondering-why-iren-fell-68-120552063.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798394787,
     "title": "“At Least Four Neocloud Acquisitions” Are Coming in 2027, per SemiAnalysis. So Where Does That Leave Nebius and IREN?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/least-four-neocloud-acquisitions-coming-180627842.html",
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798386682,
-    "title": "Nvidia Will “Retain Ownership” of Chips Wherever There Are Questions. Bad News for IREN, Which Sells It GPU Time",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-retain-ownership-chips-wherever-155122785.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "NVDA": {
   "next": 1803502800,
@@ -248,6 +248,14 @@
   "dates_at": 1798397145,
   "news": [
    {
+    "t": 1798460482,
+    "title": "Stocks hit after strikes on Cuba, US chip export ban",
+    "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html",
+    "src": "AFP",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798457741,
     "title": "Social Buzz: Wallstreetbets Stocks Down Pre-Bell Monday; Nvidia, Micron to Decline",
     "url": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-down-113541480.html",
@@ -256,23 +264,15 @@
     "look": false
    },
    {
-    "t": 1798456769,
-    "title": "US Strike On Cuba Weighs On Stocks — NVDA, SMCI, MSFT, SKHY In Focus",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/us-strike-cuba-weighs-stocks-111929441.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798455278,
-    "title": "Market Chatter: Nvidia Reorganizes Engineering Group Responsible for Testing AI Chips",
-    "url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-reorganizes-engineering-105438486.html",
-    "src": "MT Newswires",
+    "t": 1798460402,
+    "title": "Is Sandisk Too Late to Buy After Its 195% Run in 2026?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/sandisk-too-buy-195-run-122002491.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "TSLA": {
   "next": 1801083600,
@@ -404,6 +404,14 @@
   "fund": false,
   "dates_at": 1798397145,
   "news": [
+   {
+    "t": 1798459380,
+    "title": "Elon Musk’s Optimus has a 50,000-robot problem",
+    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-optimus-50-000-120300762.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798432206,
     "title": "‘You’re So Wrong’: Gary Black Pushes Back on Tesla Bull’s Claim That Car Sales Will Become a ‘Rounding Error’ as Elon Musk Bets Big on Optimus, Robotaxis",
@@ -419,17 +427,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798419780,
-    "title": "Cathie Wood trims top bet after $1.1 billion Musk surge",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-trims-top-bet-010300373.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798458339
+  "news_at": 1798461939
  }
 }
