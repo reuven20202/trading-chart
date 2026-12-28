@@ -1,0 +1,130 @@
+{
+ "symbol": "HOOD",
+ "cik": 1783879,
+ "company": "Robinhood Markets, Inc.",
+ "source": "SEC EDGAR XBRL company facts",
+ "fetched": "2026-12-28T18:37+00:00",
+ "quarters": [
+  {
+   "end": "2024-12-31",
+   "revenue": 1014000000,
+   "net_income": 916000000,
+   "eps_diluted": 1.0,
+   "gross_margin_pct": null,
+   "operating_margin_pct": null
+  },
+  {
+   "end": "2025-03-31",
+   "revenue": 927000000,
+   "net_income": 336000000,
+   "eps_diluted": 0.37,
+   "gross_margin_pct": null,
+   "operating_margin_pct": null
+  },
+  {
+   "end": "2025-06-30",
+   "revenue": 989000000,
+   "net_income": 386000000,
+   "eps_diluted": 0.42,
+   "gross_margin_pct": null,
+   "operating_margin_pct": null
+  },
+  {
+   "end": "2025-09-30",
+   "revenue": 1274000000,
+   "net_income": 556000000,
+   "eps_diluted": 0.61,
+   "gross_margin_pct": null,
+   "operating_margin_pct": null,
+   "revenue_yoy_pct": 100.0,
+   "eps_diluted_yoy_pct": 258.8,
+   "net_income_yoy_pct": 270.7
+  },
+  {
+   "end": "2025-12-31",
+   "revenue": 1283000000,
+   "net_income": 605000000,
+   "eps_diluted": 0.6499999999999999,
+   "gross_margin_pct": null,
+   "operating_margin_pct": null,
+   "revenue_yoy_pct": 26.5,
+   "eps_diluted_yoy_pct": -35.0,
+   "net_income_yoy_pct": -34.0
+  },
+  {
+   "end": "2026-03-31",
+   "revenue": 1067000000,
+   "net_income": 350000000,
+   "eps_diluted": 0.38,
+   "gross_margin_pct": null,
+   "operating_margin_pct": null,
+   "revenue_yoy_pct": 15.1,
+   "eps_diluted_yoy_pct": 2.7,
+   "net_income_yoy_pct": 4.2
+  },
+  {
+   "end": "2026-06-30",
+   "revenue": 1308000000,
+   "net_income": 561000000,
+   "eps_diluted": 0.62,
+   "gross_margin_pct": null,
+   "operating_margin_pct": null,
+   "revenue_yoy_pct": 32.3,
+   "eps_diluted_yoy_pct": 47.6,
+   "net_income_yoy_pct": 45.3
+  },
+  {
+   "end": "2026-09-30",
+   "revenue": 1424000000,
+   "net_income": 468000000,
+   "eps_diluted": 0.51,
+   "gross_margin_pct": null,
+   "operating_margin_pct": null,
+   "revenue_yoy_pct": 11.8,
+   "eps_diluted_yoy_pct": -16.4,
+   "net_income_yoy_pct": -15.8
+  }
+ ],
+ "ttm": {
+  "revenue": 5082000000,
+  "net_income": 1984000000,
+  "eps_diluted": 2.16
+ },
+ "insiders": {
+  "days": 90,
+  "form4_checked": 35,
+  "open_market_buys": 3,
+  "buyers": 1,
+  "buy_value_usd": 29938747,
+  "open_market_sells": 44,
+  "sellers": 6,
+  "sell_value_usd": 64983984,
+  "largest_buys": [
+   {
+    "date": "2026-12-15",
+    "name": "Malka Meyer",
+    "title": "Director",
+    "shares": 222000.0,
+    "price": 67.3053,
+    "value_usd": 14941777
+   },
+   {
+    "date": "2026-11-30",
+    "name": "Malka Meyer",
+    "title": "Director",
+    "shares": 235119.0,
+    "price": 62.3452,
+    "value_usd": 14658541
+   },
+   {
+    "date": "2026-11-30",
+    "name": "Malka Meyer",
+    "title": "Director",
+    "shares": 5381.0,
+    "price": 62.8934,
+    "value_usd": 338429
+   }
+  ],
+  "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."
+ }
+}
