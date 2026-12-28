@@ -4,7 +4,7 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
     "t": 1798445502,
@@ -38,7 +38,7 @@
   "sure": false,
   "last": 1793739600,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
     "t": 1798472405,
@@ -66,6 +66,40 @@
    }
   ],
   "news_at": 1798489842
+ },
+ "BIIB": {
+  "next": 1801747800,
+  "sure": true,
+  "last": null,
+  "fund": false,
+  "dates_at": 1798493437,
+  "news": [
+   {
+    "t": 1798037143,
+    "title": "Update: Biogen, Novartis Violated EU Competition Rules, Italian Regulator Says",
+    "url": "https://finance.yahoo.com/healthcare/articles/biogen-novartis-violated-eu-competition-144543754.html",
+    "src": "MT Newswires",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1798450205,
+    "title": "Biogen, Eisai Launch At-Home LEQEMBI Treatment in China",
+    "url": "https://finance.yahoo.com/healthcare/articles/biogen-eisai-launch-home-leqembi-093005642.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798414200,
+    "title": "LEQEMBI® (lecanemab) Subcutaneous Formulation Launched in China as an Initiation Treatment for Early Alzheimer’s Disease",
+    "url": "https://finance.yahoo.com/healthcare/articles/leqembi-lecanemab-subcutaneous-formulation-launched-233000828.html",
+    "src": "GlobeNewswire",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798493437
  },
  "BNB": {
   "news": [
@@ -109,6 +143,40 @@
   ],
   "news_at": 1798489842
  },
+ "CRWD": {
+  "next": 1803994200,
+  "sure": false,
+  "last": 1795440600,
+  "fund": false,
+  "dates_at": 1798493437,
+  "news": [
+   {
+    "t": 1798489980,
+    "title": "Why CrowdStrike Stock (CRWD) Could Stall Despite Strong Demand",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-crowdstrike-stock-crwd-could-203300446.html",
+    "src": "TipRanks",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798484567,
+    "title": "CrowdStrike CEO Says Anthropic Lost ‘One Big Bucket’ Of Trust After Undisclosed PC Inspection Tool",
+    "url": "https://finance.yahoo.com/technology/ai/articles/crowdstrike-ceo-says-anthropic-lost-190247710.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798465566,
+    "title": "Is CrowdStrike Holdings Stock Outperforming the Nasdaq?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-holdings-stock-outperforming-nasdaq-134606106.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798493437
+ },
  "DOGE": {
   "news": [
    {
@@ -135,7 +203,7 @@
   "sure": false,
   "last": 1793131200,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
     "t": 1798447620,
@@ -169,7 +237,7 @@
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
     "t": 1798462800,
@@ -198,46 +266,12 @@
   ],
   "news_at": 1798489842
  },
- "MRNA": {
-  "next": 1802439000,
-  "sure": false,
-  "last": 1793971800,
-  "fund": false,
-  "dates_at": 1798483200,
-  "news": [
-   {
-    "t": 1798468035,
-    "title": "How Moderna stock soared 750% to become the S&P 500's top performer",
-    "url": "https://finance.yahoo.com/markets/stocks/article/how-moderna-stock-soared-750-to-become-the-sp-500s-top-performer-142715824.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798467143,
-    "title": "Moderna-Merck Cancer Vaccine Shows Potential Beyond Melanoma, Bladder Cancer, Piper Sandler Says",
-    "url": "https://finance.yahoo.com/healthcare/articles/moderna-merck-cancer-vaccine-shows-141223036.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798466403,
-    "title": "The Next Moderna? This Clinical-Stage Biotech Has Breakout Potential in 2027.",
-    "url": "https://finance.yahoo.com/healthcare/articles/next-moderna-clinical-stage-biotech-140003605.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798489842
- },
  "NOK": {
   "next": 1801143000,
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
     "t": 1797951420,
@@ -271,7 +305,7 @@
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
     "t": 1798488780,
@@ -300,72 +334,80 @@
   ],
   "news_at": 1798489842
  },
- "OKTA": {
-  "next": 1804107600,
+ "P": {
+  "next": 1803502800,
   "sure": false,
-  "last": 1796158800,
+  "last": 1795035600,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798063891,
-    "title": "Okta Insider Sold Shares Worth $2,300,274, According to a Recent SEC Filing",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/okta-insider-sold-shares-worth-221131130.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1797957600,
-    "title": "2026’s 5 Most Upgraded Stocks: Which Can Keep Their Momentum in 2027?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/2026-5-most-upgraded-stocks-164000115.html",
-    "src": "MarketBeat",
-    "tag": "אנליסטים",
-    "look": false
-   },
-   {
-    "t": 1798311002,
-    "title": "Monday.com vs. Okta: Which Tech Platform Is Seeing the Better Revenue Trend?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/monday-com-vs-okta-tech-185002414.html",
-    "src": "Motley Fool",
-    "tag": "תוצאות",
-    "look": false
-   }
-  ],
-  "news_at": 1798489842
- },
- "RVTY": {
-  "next": 1801488600,
-  "sure": false,
-  "last": 1793712600,
-  "fund": false,
-  "dates_at": 1798483200,
-  "news": [
-   {
-    "t": 1797933741,
-    "title": "Revvity Stock: Is RVTY Outperforming the Healthcare Sector?",
-    "url": "https://finance.yahoo.com/healthcare/articles/revvity-stock-rvty-outperforming-healthcare-100221884.html",
+    "t": 1798028252,
+    "title": "How Is Everpure’s Performance Compared to Other Technology Stocks",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/everpure-performance-compared-other-technology-121732913.html",
     "src": "Barchart",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798128003,
-    "title": "What Makes Revvity (RVTY) a Strong Momentum Stock: Buy Now?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/makes-revvity-rvty-strong-momentum-160003010.html",
+    "t": 1798164421,
+    "title": "Is Everpure (P) Still Undervalued After A 3.3x Return?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/everpure-p-still-undervalued-3-020701546.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798126802,
+    "title": "TTEC or P: Which Is the Better Value Stock Right Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/ttec-p-better-value-stock-154002629.html",
     "src": "Zacks",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798493437
+ },
+ "REGN": {
+  "next": 1801229400,
+  "sure": true,
+  "last": null,
+  "fund": false,
+  "dates_at": 1798493437,
+  "news": [
+   {
+    "t": 1798022743,
+    "title": "Canaccord Genuity Adjusts Price Target on Regeneron Pharmaceuticals to $1,290 From $1,175",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/canaccord-genuity-adjusts-price-target-104543398.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1797955355,
+    "title": "Raymond James Adjusts Price Target on Regeneron Pharmaceuticals to $1,210 From $1,020",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/raymond-james-adjusts-price-target-160235839.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1797942801,
+    "title": "Regeneron's Cemdisiran, Pozelimab Combination Therapy Meets Co-Primary Endpoints in Phase 3 Trial",
+    "url": "https://finance.yahoo.com/healthcare/articles/regeneron-apos-cemdisiran-pozelimab-combination-123321377.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798493437
  },
  "SN": {
   "next": 1802266200,
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
     "t": 1797971649,
@@ -428,7 +470,7 @@
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798483200,
+  "dates_at": 1798493437,
   "news": [
    {
     "t": 1798486380,
