@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "ANET": {
   "next": 1802206800,
@@ -39,8 +39,33 @@
   "last": 1793739600,
   "fund": false,
   "dates_at": 1798397145,
-  "news": [],
-  "news_at": 1798425940
+  "news": [
+   {
+    "t": 1798027380,
+    "title": "Jim Cramer says 2 must-own tech stocks offer investors a double win",
+    "url": "https://finance.yahoo.com/technology/articles/jim-cramer-says-2-must-120300946.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798371602,
+    "title": "100% of Wall Street Analysts Agree: This AI Stock Is a Buy Heading Into 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/100-wall-street-analysts-agree-114002170.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798267622,
+    "title": "Opinion: The Street Is “Massively Mispricing” Microsoft’s 2027 Growth, per Dan Niles. Time to Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/opinion-street-massively-mispricing-microsoft-064702062.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798430439
  },
  "BNB": {
   "news": [
@@ -53,10 +78,18 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798426315,
+    "title": "Bitcoin Nears Holders’ Average Buy Price As Whales Scoop Up 80,000 BTC — Is A Year-End Rally Coming?",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-nears-holders-average-buy-price-as-whales-scoop-up-80-000-btc-is-a-year-end-rally-coming/cNdMEFiRaBw?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798405200,
     "title": "5 Events That Could Move Bitcoin, Gold and Stocks in the Final Week of 2026",
@@ -72,17 +105,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798369757,
-    "title": "US M2 Money Supply Hits Record $23.6 Trillion. Will It Move Bitcoin?",
-    "url": "https://beincrypto.com/us-m2-record-bitcoin-price-impact/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "DOGE": {
   "news": [
@@ -111,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "IREN": {
   "next": 1801774800,
@@ -145,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "MRNA": {
   "next": 1802439000,
@@ -179,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "NOK": {
   "next": 1801143000,
@@ -213,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "NVDA": {
   "next": 1803502800,
@@ -223,31 +248,31 @@
   "dates_at": 1798397145,
   "news": [
    {
+    "t": 1798429322,
+    "title": "Singapore charges Megaspeed over alleged handling of criminal proceeds",
+    "url": "https://finance.yahoo.com/technology/ai/articles/singapore-charges-megaspeed-over-alleged-034202009.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798425953,
+    "title": "Asian stocks sink as Trump to allow US chip bill to become law",
+    "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html",
+    "src": "AFP",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798414200,
     "title": "One Nvidia Supplier Just Made a Move That Could Boost NVDA Stock in 2027",
     "url": "https://finance.yahoo.com/markets/stocks/articles/one-nvidia-supplier-just-made-233000197.html",
     "src": "BeInCrypto",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798407900,
-    "title": "How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/chinese-attack-taiwan-could-hit-214500826.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798407004,
-    "title": "Anthony Scaramucci Says US Government Could ‘Keep Pounding’ Nvidia’s Jensen Huang Until He Quits If China Chip Allegations Prove True",
-    "url": "https://finance.yahoo.com/technology/articles/anthony-scaramucci-says-us-government-213004653.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "OKTA": {
   "next": 1804107600,
@@ -281,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "RVTY": {
   "next": 1801488600,
@@ -307,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "SN": {
   "next": 1802266200,
@@ -341,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "SOL": {
   "news": [
@@ -370,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "TSLA": {
   "next": 1801083600,
@@ -379,6 +404,14 @@
   "fund": false,
   "dates_at": 1798397145,
   "news": [
+   {
+    "t": 1798428971,
+    "title": "Tesla Bear Whitney Tilson Turns Bullish After Cybercab Ride, Calls It ‘This Decade’s iPhone’ – Musk Says ‘Believe The Exponential’",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-bear-whitney-tilson-turns-033611081.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798419780,
     "title": "Cathie Wood trims top bet after $1.1 billion Musk surge",
@@ -394,17 +427,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798379212,
-    "title": "Wall Street Billionaire Sees 25x Upside for SpaceX Stock",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-street-billionaire-sees-25x-134652856.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  },
  "XRP": {
   "news": [
@@ -433,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798425940
+  "news_at": 1798430439
  }
 }
