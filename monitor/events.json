@@ -7,11 +7,19 @@
   "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798445502,
-    "title": "Apple Beats Nvidia In AI’s Biggest Year — Dan Niles Says AI Stocks Could Hit A ‘Rough’ Patch In Q1 2027 Before The Rebound",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-beats-nvidia-ai-biggest-081142439.html",
-    "src": "Stocktwits",
-    "tag": "תוצאות",
+    "t": 1798490940,
+    "title": "Apple Stock (AAPL): A Premium Business Worth a Premium Price",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-aapl-premium-business-204900254.html",
+    "src": "TipRanks",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798489500,
+    "title": "Top Analyst Reports for Apple, Visa & Cisco",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/top-analyst-reports-apple-visa-202500132.html",
+    "src": "Zacks",
+    "tag": null,
     "look": false
    },
    {
@@ -21,17 +29,9 @@
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798470808,
-    "title": "Stock Of The Year: Apple",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-apple-151328988.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "BIIB": {
   "next": 1801747800,
@@ -112,10 +112,18 @@
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798492200,
+    "title": "Economist who called 2008 crash says 'ride Bitcoin down to zero'",
+    "url": "https://www.thestreet.com/crypto/markets/economist-who-called-2008-crash-says-ride-bitcoin-down-to-zero?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798488960,
     "title": "Bitcoin Mining Difficulty Drops 5.9%, Set for First Annual Decline Since 2009",
@@ -125,23 +133,15 @@
     "look": false
    },
    {
-    "t": 1798485540,
-    "title": "Strategy Pauses Bitcoin Buying to Fund $243 Million STRC Buyback, Strive Adds 94 BTC",
-    "url": "https://www.cryptoprowl.com/releases/strategy-pauses-bitcoin-buying-to-fund-243-million-strc-buyback-strive-adds-94-btc-8547?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798484190,
-    "title": "Donald Trump bombed Cuba, Bitcoin and gold both fell",
-    "url": "https://www.thestreet.com/crypto/markets/donald-trump-bombed-cuba-bitcoin-and-gold-both-fell?.tsrc=rss",
-    "src": "thestreet.com",
+    "t": 1798487513,
+    "title": "Peter Schiff Sees a Disaster Brewing at MicroStrategy After Latest Bitcoin Move",
+    "url": "https://beincrypto.com/peter-schiff-microstrategy-strc-bitcoin-warning/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "CRWD": {
   "next": 1803994200,
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "HOOD": {
   "next": 1802293200,
@@ -230,7 +230,7 @@
     "look": false
    }
   ],
-  "news_at": 1798490740
+  "news_at": 1798494340
  },
  "IREN": {
   "next": 1801774800,
@@ -264,7 +264,7 @@
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "NOK": {
   "next": 1801143000,
@@ -298,7 +298,7 @@
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "NVDA": {
   "next": 1803502800,
@@ -307,6 +307,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798490755,
+    "title": "Semiconductor stocks just had their wildest year since the dot-com bust",
+    "url": "https://finance.yahoo.com/markets/stocks/article/semiconductor-stocks-just-had-their-wildest-year-since-the-dot-com-bust-204555033.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798488780,
     "title": "Nvidia’s Jensen Huang backup plan has a $273 million problem",
@@ -322,17 +330,9 @@
     "src": "Benzinga Prediction Markets",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798487200,
-    "title": "Barclays Sees Anthropic’s Revenue Growth Slowing to 14%",
-    "url": "https://finance.yahoo.com/technology/ai/articles/barclays-sees-anthropic-revenue-growth-194640404.html",
-    "src": "Moby",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "P": {
   "next": 1803502800,
@@ -434,7 +434,7 @@
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "SOL": {
   "news": [
@@ -463,7 +463,7 @@
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "TSLA": {
   "next": 1801083600,
@@ -473,6 +473,14 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798492369,
+    "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
+    "url": "https://finance.yahoo.com/energy/articles/truckers-waiting-electric-semis-now-124318878.html",
+    "src": "Washington Post",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798486380,
     "title": "Tesla faces unexpected twist as 20 EVs disappear",
     "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-faces-unexpected-twist-20-193300315.html",
@@ -481,23 +489,15 @@
     "look": false
    },
    {
-    "t": 1798486203,
-    "title": "Tesla (TSLA) Sentiment Weakens on Pricing Pressure and Chinese EV Rivalry",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-tsla-sentiment-weakens-pricing-193003989.html",
-    "src": "Insider Monkey",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798484843,
-    "title": "Tesla Says Tap-Anywhere FSD Is “Rolling Out Shortly” With v15.2, Past Musk’s Window. Owners Should Expect More Slippage",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-says-tap-anywhere-fsd-190723580.html",
-    "src": "TIKR",
+    "t": 1798486205,
+    "title": "Tesla’s New 96-Stall Robotaxi Charging Hub Has Investors Betting on a Massive Fleet Expansion: ‘The Tsunami Is Building’",
+    "url": "https://finance.yahoo.com/technology/articles/tesla-96-stall-robotaxi-charging-193005783.html",
+    "src": "Benzinga",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  },
  "XRP": {
   "news": [
@@ -526,6 +526,6 @@
     "look": false
    }
   ],
-  "news_at": 1798489842
+  "news_at": 1798494340
  }
 }
