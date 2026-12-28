@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "BNB": {
   "news": [
@@ -78,7 +78,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "BTC": {
   "news": [
@@ -91,23 +91,23 @@
     "look": true
    },
    {
+    "t": 1798450913,
+    "title": "Coinbase, Robinhood And Circle Stocks Give Back Christmas Gains As Bitcoin Slides Below $50K Amid US Strikes On Cuba",
+    "url": "https://stocktwits.com/news-articles/markets/equity/bitcoin-stocks-erase-christmas-gains-50k-us-strikes-cuba/cNdM0NORa9m?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798448686,
     "title": "Is Mt. Gox About to Dump Its Bitcoin? Where the 34,358 BTC Went",
     "url": "https://beincrypto.com/mt-gox-bitcoin-transfer-new-wallets/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798445913,
-    "title": "US Money Supply Is Growing, But Bitcoin Isn’t Biting Yet — Analysts See A Potential 2027–2029 Breakout",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/us-money-supply-is-growing-but-bitcoin-isn-t-biting-yet-analysts-see-a-potential-2027-2029-breakout/cNdMhWNRa9W?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "IREN": {
   "next": 1801774800,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "MRNA": {
   "next": 1802439000,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "NOK": {
   "next": 1801143000,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "NVDA": {
   "next": 1803502800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798397145,
   "news": [
+   {
+    "t": 1798450601,
+    "title": "Megaspeed Charged in Singapore Over Illegal Transfer of Nearly $162 Million in Nvidia AI Chips",
+    "url": "https://finance.yahoo.com/technology/ai/articles/megaspeed-charged-singapore-over-illegal-093641765.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798446341,
     "title": "Stocks hit as US chip bill to become law, Trump announces Cuba strikes",
@@ -262,17 +270,9 @@
     "src": "Stocktwits",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798441902,
-    "title": "World’s Top-Performing Stock Markets In 2026 — Did Wall Street Keep Up?",
-    "url": "https://finance.yahoo.com/markets/world-indices/articles/world-top-performing-stock-markets-071142084.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "OKTA": {
   "next": 1804107600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "RVTY": {
   "next": 1801488600,
@@ -332,7 +332,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "SN": {
   "next": 1802266200,
@@ -366,7 +366,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "SOL": {
   "news": [
@@ -395,7 +395,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "TSLA": {
   "next": 1801083600,
@@ -429,7 +429,7 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  },
  "XRP": {
   "news": [
@@ -458,6 +458,6 @@
     "look": false
    }
   ],
-  "news_at": 1798450566
+  "news_at": 1798454738
  }
 }
