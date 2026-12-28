@@ -1,42 +1,48 @@
 {
  "stock": {
-  "day": "2026-12-24",
-  "order_day": "2026-12-28",
+  "day": "2026-12-28",
+  "order_day": "2026-12-29",
   "checked": 500,
-  "strong": 14,
-  "skipped": [],
-  "watch": [
-   {
-    "symbol": "SN",
-    "above": 50,
-    "rsi2": 58.0
-   },
+  "failed": false,
+  "strong": 12,
+  "skipped": [
    {
     "symbol": "MRNA",
-    "above": 105,
-    "rsi2": 71.3
+    "why": "אפילו מניה אחת גדולה מדי לחשבון או לסיכון שהגדרת"
+   }
+  ],
+  "watch": [
+   {
+    "symbol": "P",
+    "above": 47,
+    "rsi2": 39.7
    },
    {
-    "symbol": "RVTY",
-    "above": 30,
-    "rsi2": 73.8
+    "symbol": "REGN",
+    "above": 34,
+    "rsi2": 40.2
    },
    {
-    "symbol": "ANET",
-    "above": 33,
-    "rsi2": 86.4
+    "symbol": "SN",
+    "above": 51,
+    "rsi2": 72.1
    },
    {
-    "symbol": "OKTA",
-    "above": 57,
-    "rsi2": 86.4
+    "symbol": "BIIB",
+    "above": 39,
+    "rsi2": 73.9
+   },
+   {
+    "symbol": "CRWD",
+    "above": 34,
+    "rsi2": 79.8
    }
   ]
  },
  "sp500": {
   "ok": true,
-  "close": 740.23,
-  "average": 732.85,
+  "close": 738.58,
+  "average": 733.25,
   "rising": true
  },
  "crypto": {
