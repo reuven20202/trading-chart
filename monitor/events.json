@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798546503,
-    "title": "Qualcomm Stock Underperformed. Here’s What Analysts Predict for 2027.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-stock-underperformed-analysts-predict-121503329.html",
-    "src": "Barchart",
+    "t": 1798566602,
+    "title": "Alphabet vs. Apple: Which AI Stock Is the Better Buy for 2027 and Beyond?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-vs-apple-ai-stock-175002404.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "BNB": {
   "news": [
@@ -120,10 +120,26 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798574712,
+    "title": "Analyst sees Bitcoin hitting $80K in 2027 but there's a catch",
+    "url": "https://www.thestreet.com/crypto/investing/analyst-sees-bitcoin-hitting-80k-in-2027-but-theres-a-catch?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798571763,
+    "title": "One of the World's Top Bitcoin Mining Nations Is Now Mining for the State",
+    "url": "https://decrypt.co/385760/kazakhstan-bitcoin-mining-state-crypto-reserve?.tsrc=rss",
+    "src": "decrypt.co",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798569300,
     "title": "Kazakhstan Starts Adding Locally Mined Bitcoin to State Crypto Reserve",
@@ -131,25 +147,9 @@
     "src": "cryptoprowl.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798567433,
-    "title": "Bitcoin's 45% crash may be masking an even bigger threat to crypto",
-    "url": "https://finance.yahoo.com/markets/crypto/article/bitcoins-45-crash-may-be-masking-an-even-bigger-threat-to-crypto-180353214.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798565400,
-    "title": "Bitcoin miners made AI their biggest bet in 2026",
-    "url": "https://www.thestreet.com/crypto/markets/bitcoin-miners-made-ai-their-biggest-bet-in-2026?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "CRWD": {
   "next": 1803994200,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "HOOD": {
   "next": 1802293200,
@@ -213,6 +213,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798575181,
+    "title": "Judge temporarily halts stock perpetuals, finding Trump's CFTC likely overstepped",
+    "url": "https://finance.yahoo.com/markets/stocks/article/judge-temporarily-halts-stock-perpetuals-finding-trumps-cftc-likely-overstepped-201301713.html",
+    "src": "Yahoo Finance",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
    {
     "t": 1798497004,
     "title": "'Nice looking guy' Robinhood's Vlad Tenev Gets Trump's Praise as CEO Calls Trump Accounts 'Most Powerful' Charitable Giving Vehicle",
@@ -228,17 +236,9 @@
     "src": "Fortune",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798433145,
-    "title": "Robinhood Customer Assets Could Hit $1 Trillion By 2030 As HOOD Evolves Beyond Trading, Predicts Northwise Projects",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-customer-assets-could-hit-044545095.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,31 +316,31 @@
   "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798568294,
-    "title": "Market Chatter: Nvidia Customers Eye Rival AI Chips",
-    "url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-customers-eye-181814986.html",
-    "src": "MT Newswires",
+    "t": 1798573137,
+    "title": "Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/google-amd-reportedly-gain-ground-193857481.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798567135,
-    "title": "Cracker Barrel stock survived a logo fight, then ran circles around Nvidia in 2026",
-    "url": "https://finance.yahoo.com/markets/article/cracker-barrel-stock-survived-a-logo-fight-then-ran-circles-around-nvidia-in-2026-175855992.html",
-    "src": "Yahoo Finance",
+    "t": 1798574342,
+    "title": "Should Nvidia Investors Be Worried About Anthropic's Custom Chip Deals?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-investors-worried-anthropics-custom-195902544.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798566674,
-    "title": "Moderna Is Having the Best Year of Any S&P 500 Stock This Century",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-having-best-p-500-175114211.html",
-    "src": "Moby",
+    "t": 1798574211,
+    "title": "Prince Alwaleed's Firm Sold $2 Billion in Stocks, Including Meta and Citi. Should You Follow?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/prince-alwaleeds-firm-sold-2-195651404.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "P": {
   "next": 1803502800,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "REGN": {
   "next": 1801229400,
@@ -392,23 +392,23 @@
     "look": false
    },
    {
+    "t": 1798569936,
+    "title": "Buying Regeneron Near Its High Is Not Paying Up",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/buying-regeneron-near-high-not-184536343.html",
+    "src": "Trefis",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798164895,
     "title": "Airbnb (ABNB) Could Become More Than a Booking Platform. Here’s Why Wall Street Sees Upside",
     "url": "https://finance.yahoo.com/markets/stocks/articles/airbnb-abnb-could-become-more-021455724.html",
     "src": "Insider Monkey",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798164828,
-    "title": "Why Regeneron (REGN)’s Drug Pipeline Could Deliver Massive Returns Over the Next 5 Years",
-    "url": "https://finance.yahoo.com/healthcare/articles/why-regeneron-regn-drug-pipeline-021348846.html",
-    "src": "Insider Monkey",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "SN": {
   "next": 1802266200,
@@ -426,23 +426,23 @@
     "look": true
    },
    {
-    "t": 1797969079,
-    "title": "SharkNinja shares drop after FDA flags LED mask safety concerns",
-    "url": "https://finance.yahoo.com/healthcare/articles/sharkninja-shares-drop-fda-flags-195119529.html",
-    "src": "Investing.com",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
-   {
     "t": 1798475025,
     "title": "Dear SharkNinja Stock Fans, Keep an Eye on This FDA Review",
     "url": "https://finance.yahoo.com/healthcare/articles/dear-sharkninja-stock-fans-keep-162345667.html",
     "src": "Barchart",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798129800,
+    "title": "SharkNinja sell-off over FDA mask inquiry presents buying opportunity, says Jefferies",
+    "url": "https://finance.yahoo.com/healthcare/articles/sharkninja-sell-off-over-fda-163000393.html",
+    "src": "Proactive",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "TSLA": {
   "next": 1801083600,
@@ -497,15 +497,15 @@
     "look": false
    },
    {
-    "t": 1798558200,
-    "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/musks-tesla-spacex-see-1-153000086.html",
-    "src": "TheStreet",
+    "t": 1798560887,
+    "title": "Jeff Bezos-backed Slate Auto starts building its $24,950 electric truck as Tesla’s Cybertruck winds down",
+    "url": "https://finance.yahoo.com/technology/articles/jeff-bezos-backed-slate-auto-161447575.html",
+    "src": "Fortune",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798570893
+  "news_at": 1798575340
  }
 }
