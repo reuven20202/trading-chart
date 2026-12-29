@@ -75,12 +75,12 @@
   "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798037143,
-    "title": "Update: Biogen, Novartis Violated EU Competition Rules, Italian Regulator Says",
-    "url": "https://finance.yahoo.com/healthcare/articles/biogen-novartis-violated-eu-competition-144543754.html",
-    "src": "MT Newswires",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
+    "t": 1798530301,
+    "title": "Eisai and Biogen roll out Leqembi in China",
+    "url": "https://finance.yahoo.com/news/eisai-biogen-roll-leqembi-china-074501694.html",
+    "src": "Pharmaceutical Technology",
+    "tag": null,
+    "look": false
    },
    {
     "t": 1798450205,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798528539
+  "news_at": 1798532140
  },
  "BNB": {
   "news": [
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798528539
+  "news_at": 1798532140
  },
  "DOGE": {
   "news": [
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798528539
+  "news_at": 1798532140
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798528539
+  "news_at": 1798532140
  },
  "SN": {
   "next": 1802266200,
