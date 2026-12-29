@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,31 +316,31 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798522156,
+    "title": "Beth Kindig Sees Google Rivaling Nvidia In 2027 AI Chip Race — But Sees A Bigger Threat Putting Micron In Focus",
+    "url": "https://finance.yahoo.com/technology/ai/articles/beth-kindig-sees-google-rivaling-052916323.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798521407,
+    "title": "Nvidia’s Jensen Huang And Wife Give Away $132M In Shares For Charity",
+    "url": "https://finance.yahoo.com/news/nvidia-jensen-huang-wife-away-051647825.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798518860,
     "title": "The Trump Effect: 5 Things The President Said In 2026 That Moved Markets",
     "url": "https://finance.yahoo.com/markets/stocks/articles/trump-effect-5-things-president-043420862.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798513380,
-    "title": "Why Nvidia and Micron stocks hold the S&P 500’s 2027 fate",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/why-nvidia-micron-stocks-hold-030300911.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798512339,
-    "title": "Singapore charges Megaspeed over alleged Nvidia chip smuggling",
-    "url": "https://finance.yahoo.com/technology/ai/articles/singapore-charges-megaspeed-over-alleged-024539638.html",
-    "src": "Investing.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "TSLA": {
   "next": 1801083600,
@@ -480,6 +480,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798520886,
+    "title": "U.S. judge closes $40 million fund from Musk, Tesla SEC settlement",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/u-judge-closes-40-million-050806149.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798503801,
     "title": "Alphabet’s Waymo Robotaxis Get Green Light In Pennsylvania Ahead Of Tesla Or Zoox",
@@ -495,17 +503,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798492369,
-    "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
-    "url": "https://finance.yahoo.com/energy/articles/truckers-waiting-electric-semis-now-124318878.html",
-    "src": "Washington Post",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798519538
+  "news_at": 1798523153
  }
 }
