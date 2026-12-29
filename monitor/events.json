@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "ANET": {
   "next": 1802206800,
@@ -40,6 +40,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798559707,
+    "title": "What Would Make Super Micro Stock A Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-stock-buy-155507825.html",
+    "src": "Trefis",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798547844,
     "title": "Cloud AI Today - Oman Boosts AI Adoption With Omantel-Dyna Partnership",
@@ -55,17 +63,9 @@
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798472405,
-    "title": "After Its CEO Reversal, Could NVIDIA Stock Swing Big?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/ceo-reversal-could-nvidia-stock-154005431.html",
-    "src": "Trefis",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798560039
+  "news_at": 1798563639
  },
  "BNB": {
   "news": [
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798561660,
+    "title": "Before the bell: Cuba strike fails to derail Bitcoin ETF inflows",
+    "url": "https://www.thestreet.com/crypto/markets/before-the-bell-cuba-strike-fails-to-derail-bitcoin-etf-inflows?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798558200,
     "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
@@ -139,17 +147,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798555636,
-    "title": "Bitcoin Rebounds After Rapid Crash, but Past Recoveries Signal Risk of Retesting Lows",
-    "url": "https://www.ccn.com/news/crypto/bitcoin-crash-rebound-historical-retest-risk/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "CRWD": {
   "next": 1803994200,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798560039
+  "news_at": 1798563639
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "NOK": {
   "next": 1801143000,
@@ -290,23 +290,23 @@
     "look": false
    },
    {
+    "t": 1798555320,
+    "title": "Can Viasat Capitalize on Rising Demand for Defense Connectivity?",
+    "url": "https://finance.yahoo.com/technology/articles/viasat-capitalize-rising-demand-defense-144200715.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798116954,
     "title": "Qualcomm Pays More and Earns More. Nokia Has the Momentum. Which Stock Is Better for Retirees?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-pays-more-earns-more-125554400.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798036320,
-    "title": "Can Nokia's Latest Networking Innovations Boost Its Competitive Edge?",
-    "url": "https://finance.yahoo.com/technology/articles/nokias-latest-networking-innovations-boost-143200751.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,31 +316,31 @@
   "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798554540,
-    "title": "Musk pushes back on report of special treatment from Nvidia",
-    "url": "https://finance.yahoo.com/technology/ai/articles/musk-pushes-back-report-special-142900333.html",
-    "src": "Proactive",
+    "t": 1798560938,
+    "title": "S&P Global casts fresh doubt on Nvidia's financial outlook",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-global-casts-fresh-doubt-161538165.html",
+    "src": "TheStreet",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
+    "t": 1798562575,
+    "title": "Here’s What Solidifies NVIDIA’s (NVDA) Position in AI Workloads",
+    "url": "https://finance.yahoo.com/technology/ai/articles/solidifies-nvidia-nvda-position-ai-164255552.html",
+    "src": "Insider Monkey",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798558383,
-    "title": "Is NVIDIA the Biggest Bargain in the Stock Market Right Now?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-biggest-bargain-stock-market-153303750.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798557889,
-    "title": "Alibaba Is Down 54% From Its January High. What Will It Take to Get Back to $180?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/alibaba-down-54-january-high-152449447.html",
+    "t": 1798562123,
+    "title": "Without Open Source, AI Labs Would Have Almost “Infinite Pricing Power,” Says Hugging Face’s CEO. Regulators Will Read That Closely",
+    "url": "https://finance.yahoo.com/technology/ai/articles/without-open-source-ai-labs-163523619.html",
     "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "P": {
   "next": 1803502800,
@@ -358,23 +358,23 @@
     "look": false
    },
    {
+    "t": 1798555980,
+    "title": "Everpure vs. NetApp: Which Data Storage Stock is the Better Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/everpure-vs-netapp-data-storage-145300981.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798164421,
     "title": "Is Everpure (P) Still Undervalued After A 3.3x Return?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/everpure-p-still-undervalued-3-020701546.html",
     "src": "Simply Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798126802,
-    "title": "TTEC or P: Which Is the Better Value Stock Right Now?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/ttec-p-better-value-stock-154002629.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798560039
+  "news_at": 1798563639
  },
  "REGN": {
   "next": 1801229400,
@@ -392,23 +392,23 @@
     "look": false
    },
    {
-    "t": 1797955355,
-    "title": "Raymond James Adjusts Price Target on Regeneron Pharmaceuticals to $1,210 From $1,020",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/raymond-james-adjusts-price-target-160235839.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
-    "look": false
-   },
-   {
     "t": 1798164895,
     "title": "Airbnb (ABNB) Could Become More Than a Booking Platform. Here’s Why Wall Street Sees Upside",
     "url": "https://finance.yahoo.com/markets/stocks/articles/airbnb-abnb-could-become-more-021455724.html",
     "src": "Insider Monkey",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798164828,
+    "title": "Why Regeneron (REGN)’s Drug Pipeline Could Deliver Massive Returns Over the Next 5 Years",
+    "url": "https://finance.yahoo.com/healthcare/articles/why-regeneron-regn-drug-pipeline-021348846.html",
+    "src": "Insider Monkey",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798560039
+  "news_at": 1798563639
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "TSLA": {
   "next": 1801083600,
@@ -489,23 +489,23 @@
     "look": true
    },
    {
-    "t": 1798547429,
-    "title": "US dramatically expands Tesla door handle investigation to include all 5 models",
-    "url": "https://finance.yahoo.com/markets/stocks/article/us-dramatically-expands-tesla-door-handle-investigation-to-include-all-5-models-125118836.html",
-    "src": "Yahoo Finance",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
+    "t": 1798561016,
+    "title": "Amazon Is the ‘Best Robotics Play in the Market’ — ‘Even Better Than Tesla,’ Says Joseph Carlson",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-best-robotics-play-market-161656380.html",
+    "src": "Benzinga Prediction Markets",
+    "tag": null,
+    "look": false
    },
    {
-    "t": 1798546143,
-    "title": "Update: Tesla Faces NHTSA Engineering Probe Over Door Handle Failures Affecting 3.7 Million Vehicles",
-    "url": "https://finance.yahoo.com/news/tesla-faces-nhtsa-engineering-probe-120903814.html",
-    "src": "MT Newswires",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
+    "t": 1798558200,
+    "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/musks-tesla-spacex-see-1-153000086.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798559154
+  "news_at": 1798563639
  }
 }
