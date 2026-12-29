@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798529734,
+    "title": "Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck’s Matthew Sigel",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-catalyst-2023-banking-crisis-vaneck-matthew-sigel/cNdwmgsRaO4?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798526496,
     "title": "Bitcoin Lost Nearly Half Its Value This Year —  Why Are Most ETF Investors Still Holding On?",
@@ -139,17 +147,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798513085,
-    "title": "Bitcoin Futures Open Interest Hits 14-Month High As Traders Brace For A Big Price Move, Glassnode Says",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-futures-open-interest-hits-14-month-high-as-traders-brace-for-a-big-price-move-glassnode-says/cNdwXzzRaaq?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "NOK": {
   "next": 1801143000,
@@ -298,15 +298,15 @@
     "look": false
    },
    {
-    "t": 1797924325,
-    "title": "ASTS Stock Gets Another Boost After Big Three Carrier Win As Nokia Pushes FCC To Approve 96-Satellite Broadband Plan",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/asts-stock-gets-another-boost-072525097.html",
-    "src": "Stocktwits",
+    "t": 1798116954,
+    "title": "Qualcomm Pays More and Earns More. Nokia Has the Momentum. Which Stock Is Better for Retirees?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-pays-more-earns-more-125554400.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "NVDA": {
   "next": 1803502800,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798527641
+  "news_at": 1798531241
  }
 }
