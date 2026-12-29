@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798534315,
+    "title": "Veteran Options Trader Tom Sosnoff Calls Bitcoin Rally A 'Contrarian Play' For 2027, Sets ‘Made Up’ Year-End Target",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/veteran-options-trader-tom-sosnoff-calls-bitcoin-rally-a-contrarian-play-for-2027-sets-made-up-year-end-target/cNdwVheRaOB?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798529734,
     "title": "Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck’s Matthew Sigel",
@@ -139,17 +147,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798525430,
-    "title": "Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-climbs-above-49-000-062350613.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "NVDA": {
   "next": 1803502800,
@@ -315,6 +315,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798533354,
+    "title": "BUZZ HPC president says data center deposits for AI tenants have tripled in three months",
+    "url": "https://finance.yahoo.com/technology/ai/articles/buzz-hpc-president-says-data-083554039.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798522156,
     "title": "Beth Kindig Sees Google Rivaling Nvidia In 2027 AI Chip Race — But Sees A Bigger Threat Putting Micron In Focus",
@@ -330,17 +338,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798518860,
-    "title": "The Trump Effect: 5 Things The President Said In 2026 That Moved Markets",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/trump-effect-5-things-president-043420862.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798531241
+  "news_at": 1798535738
  }
 }
