@@ -4,7 +4,7 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
    {
     "t": 1798556124,
@@ -31,14 +31,14 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "ANET": {
   "next": 1802206800,
   "sure": false,
   "last": 1793739600,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
    {
     "t": 1798559707,
@@ -65,41 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
- },
- "BIIB": {
-  "next": 1801747800,
-  "sure": true,
-  "last": null,
-  "fund": false,
-  "dates_at": 1798493437,
-  "news": [
-   {
-    "t": 1798530301,
-    "title": "Eisai and Biogen roll out Leqembi in China",
-    "url": "https://finance.yahoo.com/news/eisai-biogen-roll-leqembi-china-074501694.html",
-    "src": "Pharmaceutical Technology",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798450205,
-    "title": "Biogen, Eisai Launch At-Home LEQEMBI Treatment in China",
-    "url": "https://finance.yahoo.com/healthcare/articles/biogen-eisai-launch-home-leqembi-093005642.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798414200,
-    "title": "LEQEMBI® (lecanemab) Subcutaneous Formulation Launched in China as an Initiation Treatment for Early Alzheimer’s Disease",
-    "url": "https://finance.yahoo.com/healthcare/articles/leqembi-lecanemab-subcutaneous-formulation-launched-233000828.html",
-    "src": "GlobeNewswire",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "BNB": {
   "news": [
@@ -120,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "BTC": {
   "news": [
@@ -149,41 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
- },
- "CRWD": {
-  "next": 1803994200,
-  "sure": false,
-  "last": 1795440600,
-  "fund": false,
-  "dates_at": 1798493437,
-  "news": [
-   {
-    "t": 1798567167,
-    "title": "Anthropic axes Claude desktop 'fraud prevention test' amid privacy criticism",
-    "url": "https://finance.yahoo.com/technology/article/anthropic-axes-claude-desktop-fraud-prevention-test-amid-privacy-criticism-175927406.html",
-    "src": "Yahoo Finance",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
-   {
-    "t": 1798564033,
-    "title": "Claude Users Are Canceling in Anger, but Anthropic Investors Are Not Selling",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/claude-users-canceling-anger-anthropic-170713023.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798489980,
-    "title": "Why CrowdStrike Stock (CRWD) Could Stall Despite Strong Demand",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/why-crowdstrike-stock-crwd-could-203300446.html",
-    "src": "TipRanks",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "DOGE": {
   "news": [
@@ -204,14 +136,14 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "HOOD": {
   "next": 1802293200,
   "sure": false,
   "last": 1793131200,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
    {
     "t": 1798575181,
@@ -238,14 +170,14 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "IREN": {
   "next": 1801774800,
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
    {
     "t": 1798495706,
@@ -272,14 +204,48 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
+ },
+ "MRNA": {
+  "next": 1802439000,
+  "sure": false,
+  "last": 1793971800,
+  "fund": false,
+  "dates_at": 1798579855,
+  "news": [
+   {
+    "t": 1798578900,
+    "title": "Arbutus Biopharma and Genevant Sciences Provide Update on Federal Circuit Decision in Moderna Litigation",
+    "url": "https://finance.yahoo.com/healthcare/articles/arbutus-biopharma-genevant-sciences-federal-211500821.html",
+    "src": "GlobeNewswire",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798574254,
+    "title": "Update: Moderna Shares Rise After Appeals Court Ruling in Covid Vaccine Patent Case",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-shares-rise-appeals-court-195734588.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798572213,
+    "title": "Top Midday Gainers",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-192333701.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798579855
  },
  "NOK": {
   "next": 1801143000,
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
    {
     "t": 1798538471,
@@ -306,48 +272,48 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "NVDA": {
   "next": 1803502800,
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
    {
-    "t": 1798573137,
-    "title": "Google, AMD Reportedly Gain Ground On Nvidia As Huang Faces Washington Fallout",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/google-amd-reportedly-gain-ground-193857481.html",
-    "src": "Stocktwits",
+    "t": 1798578044,
+    "title": "S&P 500, Nasdaq end lower as AI worries, rising yields stir caution",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-set-muted-open-133414180.html",
+    "src": "Reuters",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798574342,
-    "title": "Should Nvidia Investors Be Worried About Anthropic's Custom Chip Deals?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-investors-worried-anthropics-custom-195902544.html",
-    "src": "Motley Fool",
+    "t": 1798577082,
+    "title": "Casino’s Reinvention Is Taking It Off the Stock Market",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/casino-reinvention-taking-off-stock-204442057.html",
+    "src": "Moby",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798574211,
-    "title": "Prince Alwaleed's Firm Sold $2 Billion in Stocks, Including Meta and Citi. Should You Follow?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/prince-alwaleeds-firm-sold-2-195651404.html",
-    "src": "Motley Fool",
+    "t": 1798575748,
+    "title": "ACG Metals Finds a Buyer Before Its Zinc Starts Flowing",
+    "url": "https://finance.yahoo.com/markets/commodities/articles/acg-metals-finds-buyer-zinc-202228648.html",
+    "src": "Moby",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "P": {
   "next": 1803502800,
   "sure": false,
   "last": 1795035600,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
    {
     "t": 1798028252,
@@ -374,14 +340,14 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "REGN": {
   "next": 1801229400,
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
    {
     "t": 1798022743,
@@ -408,23 +374,15 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "SN": {
   "next": 1802266200,
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
-   {
-    "t": 1797971649,
-    "title": "SN Stock Eyes Worst Day In Over Three Months As FDA Probes Safety Of CryoGlow LED Face Masks",
-    "url": "https://finance.yahoo.com/healthcare/articles/sn-stock-eyes-worst-day-203409451.html",
-    "src": "Stocktwits",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
    {
     "t": 1798475025,
     "title": "Dear SharkNinja Stock Fans, Keep an Eye on This FDA Review",
@@ -440,9 +398,17 @@
     "src": "Proactive",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798024184,
+    "title": "Stifel Adjusts Price Target on SharkNinja to $265 From $290",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stifel-adjusts-price-target-sharkninja-110944574.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "SOL": {
   "news": [
@@ -471,15 +437,23 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "TSLA": {
   "next": 1801083600,
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798493437,
+  "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798578900,
+    "title": "Arrive AI Launches Global \"Elon, Give Dan 37 Seconds\" Campaign",
+    "url": "https://finance.yahoo.com/technology/ai/articles/arrive-ai-launches-global-elon-211500486.html",
+    "src": "ACCESS Newswire",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798564471,
     "title": "Cathie Wood's Futurist Expects Tesla-SpaceX Talks to Restart as Valuation Gap Hits $573B",
@@ -495,17 +469,9 @@
     "src": "Benzinga Prediction Markets",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798560887,
-    "title": "Jeff Bezos-backed Slate Auto starts building its $24,950 electric truck as Tesla’s Cybertruck winds down",
-    "url": "https://finance.yahoo.com/technology/articles/jeff-bezos-backed-slate-auto-161447575.html",
-    "src": "Fortune",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  },
  "XRP": {
   "news": [
@@ -534,6 +500,6 @@
     "look": false
    }
   ],
-  "news_at": 1798575340
+  "news_at": 1798579855
  }
 }
