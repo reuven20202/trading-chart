@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798535949,
+    "title": "Kazakhstan Starts Sending Mined Bitcoin to Its State Crypto Reserve",
+    "url": "https://beincrypto.com/kazakhstan-starts-sending-mined-bitcoin-crypto-reserve/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798534315,
     "title": "Veteran Options Trader Tom Sosnoff Calls Bitcoin Rally A 'Contrarian Play' For 2027, Sets ‘Made Up’ Year-End Target",
@@ -139,17 +147,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798526496,
-    "title": "Bitcoin Lost Nearly Half Its Value This Year —  Why Are Most ETF Investors Still Holding On?",
-    "url": "https://stocktwits.com/news-articles/markets/equity/bitcoin-lost-nearly-half-its-value-this-year-why-are-most-etf-investors-still-holding-on/cNdwjyIRaOd?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "NOK": {
   "next": 1801143000,
@@ -282,19 +282,19 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798538471,
+    "title": "BlackBerry, Nokia, Rumble– How Three Forgotten Stocks Won Back Retail In 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/blackberry-nokia-rumble-three-forgotten-100111212.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1797951420,
     "title": "OpenSync Customer Premises Equipment (CPE) Firmware Market Forecast to Grow from $1.95 Billion (2026) to $3.55 Billion by 2030, Profiling Plume, Nokia, Sagemcom & 19 Other Key Players",
     "url": "https://finance.yahoo.com/technology/articles/opensync-customer-premises-equipment-cpe-145700784.html",
     "src": "GlobeNewswire",
     "tag": "תחזית",
-    "look": false
-   },
-   {
-    "t": 1797931093,
-    "title": "Nokia Defense Signs Procurement Deal With Finnish Border Guard for Connectivity, 5G Services",
-    "url": "https://finance.yahoo.com/technology/articles/nokia-defense-signs-procurement-deal-091813733.html",
-    "src": "MT Newswires",
-    "tag": null,
     "look": false
    },
    {
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "NVDA": {
   "next": 1803502800,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798535738
+  "news_at": 1798539338
  }
 }
