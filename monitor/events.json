@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798566602,
-    "title": "Alphabet vs. Apple: Which AI Stock Is the Better Buy for 2027 and Beyond?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-vs-apple-ai-stock-175002404.html",
-    "src": "Motley Fool",
+    "t": 1798546503,
+    "title": "Qualcomm Stock Underperformed. Here’s What Analysts Predict for 2027.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-stock-underperformed-analysts-predict-121503329.html",
+    "src": "Barchart",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "BNB": {
   "news": [
@@ -120,10 +120,26 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798569300,
+    "title": "Kazakhstan Starts Adding Locally Mined Bitcoin to State Crypto Reserve",
+    "url": "https://www.cryptoprowl.com/releases/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve-8556?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798567433,
+    "title": "Bitcoin's 45% crash may be masking an even bigger threat to crypto",
+    "url": "https://finance.yahoo.com/markets/crypto/article/bitcoins-45-crash-may-be-masking-an-even-bigger-threat-to-crypto-180353214.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798565400,
     "title": "Bitcoin miners made AI their biggest bet in 2026",
@@ -131,25 +147,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798561660,
-    "title": "Before the bell: Cuba strike fails to derail Bitcoin ETF inflows",
-    "url": "https://www.thestreet.com/crypto/markets/before-the-bell-cuba-strike-fails-to-derail-bitcoin-etf-inflows?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798558200,
-    "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
-    "url": "https://www.thestreet.com/crypto/markets/musks-billion-dollar-bitcoin-hit-how-much-spacex-and-tesla-lost-in-2026?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "CRWD": {
   "next": 1803994200,
@@ -158,6 +158,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798567167,
+    "title": "Anthropic axes Claude desktop 'fraud prevention test' amid privacy criticism",
+    "url": "https://finance.yahoo.com/technology/article/anthropic-axes-claude-desktop-fraud-prevention-test-amid-privacy-criticism-175927406.html",
+    "src": "Yahoo Finance",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
    {
     "t": 1798564033,
     "title": "Claude Users Are Canceling in Anger, but Anthropic Investors Are Not Selling",
@@ -173,17 +181,9 @@
     "src": "TipRanks",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798484567,
-    "title": "CrowdStrike CEO Says Anthropic Lost ‘One Big Bucket’ Of Trust After Undisclosed PC Inspection Tool",
-    "url": "https://finance.yahoo.com/technology/ai/articles/crowdstrike-ceo-says-anthropic-lost-190247710.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,6 +316,14 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798568294,
+    "title": "Market Chatter: Nvidia Customers Eye Rival AI Chips",
+    "url": "https://finance.yahoo.com/technology/ai/articles/market-chatter-nvidia-customers-eye-181814986.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798567135,
     "title": "Cracker Barrel stock survived a logo fight, then ran circles around Nvidia in 2026",
     "url": "https://finance.yahoo.com/markets/article/cracker-barrel-stock-survived-a-logo-fight-then-ran-circles-around-nvidia-in-2026-175855992.html",
@@ -324,23 +332,15 @@
     "look": false
    },
    {
-    "t": 1798565521,
-    "title": "Michael Burry Says the AI Bubble Is Busted, Warns on Nvidia and Shorts Palantir (PLTR) Again",
-    "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-says-ai-bubble-173201946.html",
-    "src": "TipRanks",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798564092,
-    "title": "Nvidia's grip on AI market loosens as Huang's troubles persist",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nvidias-grip-ai-market-loosens-170325560.html",
-    "src": "Reuters",
+    "t": 1798566674,
+    "title": "Moderna Is Having the Best Year of Any S&P 500 Stock This Century",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-having-best-p-500-175114211.html",
+    "src": "Moby",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "P": {
   "next": 1803502800,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "TSLA": {
   "next": 1801083600,
@@ -480,14 +480,6 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
-   {
-    "t": 1798550820,
-    "title": "Tesla faces possible US recall as door probe reaches five models",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-faces-possible-us-recall-132700464.html",
-    "src": "Proactive",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
    {
     "t": 1798564471,
     "title": "Cathie Wood's Futurist Expects Tesla-SpaceX Talks to Restart as Valuation Gap Hits $573B",
@@ -503,9 +495,17 @@
     "src": "Benzinga Prediction Markets",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798558200,
+    "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/musks-tesla-spacex-see-1-153000086.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  },
  "XRP": {
   "news": [
@@ -518,22 +518,22 @@
     "look": false
    },
    {
+    "t": 1798550828,
+    "title": "XRP Weekly Forecast: XRP Keeps Targeting $0.70 Ahead of New Year’s Eve",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-weekly-forecast-xrp-keeps-132708875.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798471405,
     "title": "XRP Price Prediction: Confirmed Liquidity Sweep Sets Stage for a Drop to $0.70",
     "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-price-prediction-confirmed-liquidity-152325723.html?.tsrc=rss",
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798465036,
-    "title": "XRP Lands Wall Street Journal Ad as Analyst Backs $26.30 Despite Looming Q4 Record Loss",
-    "url": "https://www.ccn.com/news/crypto/xrp-wall-street-journal-ad-lands-xrp-faces-worst-q4-record/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798567244
+  "news_at": 1798570893
  }
 }
