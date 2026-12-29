@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798539410,
+    "title": "Bitcoin’s 2026 Price Prediction Misses — Here’s How Its Biggest Bulls Got It Wrong",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-s-2026-price-prediction-misses-here-s-how-its-biggest-bulls-got-it-wrong/cNdwoYBRaOX?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798535949,
     "title": "Kazakhstan Starts Sending Mined Bitcoin to Its State Crypto Reserve",
@@ -139,17 +147,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798529734,
-    "title": "Bitcoin Could Be Near The End Of Crypto Winter, But A Quantum Upgrade May Be Its Next Catalyst, Says VanEck’s Matthew Sigel",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-catalyst-2023-banking-crisis-vaneck-matthew-sigel/cNdwmgsRaO4?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "NVDA": {
   "next": 1803502800,
@@ -332,15 +332,15 @@
     "look": false
    },
    {
-    "t": 1798521407,
-    "title": "Nvidia’s Jensen Huang And Wife Give Away $132M In Shares For Charity",
-    "url": "https://finance.yahoo.com/news/nvidia-jensen-huang-wife-away-051647825.html",
-    "src": "Stocktwits",
+    "t": 1798541701,
+    "title": "If I Were in My 30s, I'd Anchor My Portfolio With These 3 Dividend Stocks",
+    "url": "https://finance.yahoo.com/news/were-30s-id-anchor-portfolio-105501163.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "TSLA": {
   "next": 1801083600,
@@ -481,31 +481,31 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798539337,
+    "title": "Tesla Faces NHTSA Engineering Probe Over Electronic Door Handle Malfunctions",
+    "url": "https://finance.yahoo.com/technology/articles/tesla-faces-nhtsa-engineering-probe-101537280.html",
+    "src": "MT Newswires",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1798539044,
+    "title": "Market Chatter: Tesla, Musk SEC Settlement Fund Closed by Judge After $41.5 Million Investor Payout",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-tesla-musk-sec-101044650.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798520886,
     "title": "U.S. judge closes $40 million fund from Musk, Tesla SEC settlement",
     "url": "https://finance.yahoo.com/markets/stocks/articles/u-judge-closes-40-million-050806149.html",
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798503801,
-    "title": "Alphabet’s Waymo Robotaxis Get Green Light In Pennsylvania Ahead Of Tesla Or Zoox",
-    "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-waymo-robotaxis-green-light-002321125.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798498800,
-    "title": "Shopify jumps 22 places higher on the Roundtable 100",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/shopify-jumps-22-places-higher-230000491.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798539338
+  "news_at": 1798542944
  }
 }
