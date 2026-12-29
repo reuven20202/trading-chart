@@ -15,23 +15,23 @@
     "look": false
    },
    {
+    "t": 1798540200,
+    "title": "Firefox, the little browser that could, now drives an $800 million business: ‘When you are given the option to remove the Big Tech monopoly, suddenly things shift’",
+    "url": "https://finance.yahoo.com/technology/articles/firefox-little-browser-could-now-103000967.html",
+    "src": "Fortune",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798516800,
     "title": "Former Goldman Sachs VP Names 3 Stock Trades for 2027",
     "url": "https://finance.yahoo.com/markets/stocks/articles/former-goldman-sachs-vp-names-040000588.html",
     "src": "BeInCrypto",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798516470,
-    "title": "Chinese AI app Tipsy doubles valuation to over $1 billion, Bloomberg reports",
-    "url": "https://finance.yahoo.com/technology/ai/articles/chinese-ai-app-tipsy-doubles-035430748.html",
-    "src": "Investing.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
+    "t": 1798539408,
+    "title": "AI Agents Generate “Up to 450% More Traffic” Than Humans, per Cisco Research. That’s Great News for Cisco and Arista",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ai-agents-generate-450-more-101648743.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798472405,
     "title": "After Its CEO Reversal, Could NVIDIA Stock Swing Big?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/ceo-reversal-could-nvidia-stock-154005431.html",
     "src": "Trefis",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798466400,
-    "title": "Buy 3 Women-Led Companies With Stocks Poised to Soar in 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-3-women-led-companies-140000501.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,36 +120,36 @@
     "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "BTC": {
   "news": [
    {
-    "t": 1798545136,
-    "title": "Bitcoin’s ‘Lost Decade’ May Already Be Half Over — Why Benjamin Cowen Is Buying Despite $35K Risk",
-    "url": "https://www.ccn.com/news/crypto/bitcoin-benjamin-cowen-lost-decade-already-half-over/?.tsrc=rss",
+    "t": 1798552800,
+    "title": "Is Buying the Bitcoin Dip a Myth? VanEck Ran the Numbers on Five Crashes",
+    "url": "https://beincrypto.com/is-buying-bitcoin-dip-a-myth/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798552036,
+    "title": "Bitcoin to $190K, Ethereum to $8,200 and XRP to $15.61? Analyst Who Warned of Crash Maps Next Bull Run",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-ethereum-xrp-analyst-maps-next-crypto-bull-run/?.tsrc=rss",
     "src": "ccn.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798539410,
-    "title": "Bitcoin’s 2026 Price Prediction Misses — Here’s How Its Biggest Bulls Got It Wrong",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-s-2026-price-prediction-misses-here-s-how-its-biggest-bulls-got-it-wrong/cNdwoYBRaOX?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798535949,
-    "title": "Kazakhstan Starts Sending Mined Bitcoin to Its State Crypto Reserve",
-    "url": "https://beincrypto.com/kazakhstan-starts-sending-mined-bitcoin-crypto-reserve/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "t": 1798550838,
+    "title": "Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
+    "url": "https://beincrypto.com/bitcoin-rebound-history-rally-months-away/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
     "src": "beincrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "IREN": {
   "next": 1801774800,
@@ -256,23 +256,23 @@
     "look": false
    },
    {
-    "t": 1798512602,
-    "title": "Will Iren Ever Return to Its All-Time High?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-ever-return-time-high-025002940.html",
-    "src": "Motley Fool",
+    "t": 1798553558,
+    "title": "‘At Least Four Neocloud Acquisitions Next Year,’ Says SemiAnalysis’ Abhilash Jain. IREN Has Plunged 63% This Year. Is It a Target or a Buyer?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/least-four-neocloud-acquisitions-next-141238603.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798462800,
-    "title": "IREN Builds on Managed AI Services: Can It Scale Further?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/iren-builds-managed-ai-services-130000569.html",
-    "src": "Zacks",
+    "t": 1798552278,
+    "title": "Jefferies: SpaceX Adding 37% of New US Data Center Capacity. “Where the AI Trade Goes Next Year Hinges on SpaceX”",
+    "url": "https://finance.yahoo.com/technology/ai/articles/jefferies-spacex-adding-37-us-135118234.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,31 +316,31 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798554540,
+    "title": "Musk pushes back on report of special treatment from Nvidia",
+    "url": "https://finance.yahoo.com/technology/ai/articles/musk-pushes-back-report-special-142900333.html",
+    "src": "Proactive",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798552680,
+    "title": "TUM and SimForge to Open-Source Munich Digital Twin and 10,000 Autonomous Driving Scenarios Built on NVIDIA Open Models and Libraries",
+    "url": "https://finance.yahoo.com/technology/ai/articles/tum-simforge-open-source-munich-135800976.html",
+    "src": "PR Newswire",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798549746,
     "title": "Digi Power X Secures $21.4 Million Customer Deposit for Nvidia GPU Deployment",
     "url": "https://finance.yahoo.com/technology/ai/articles/digi-power-x-secures-21-130906753.html",
     "src": "MT Newswires",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798549403,
-    "title": "EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says",
-    "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-ai-customers-starting-130323753.html",
-    "src": "Benzinga Prediction Markets",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798547818,
-    "title": "Elon Musk says SpaceX pays 'same price as everyone else' for Nvidia chips",
-    "url": "https://finance.yahoo.com/markets/stocks/article/elon-musk-says-spacex-pays-same-price-as-everyone-else-for-nvidia-chips-123658320.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "TSLA": {
   "next": 1801083600,
@@ -480,6 +480,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798550820,
+    "title": "Tesla faces possible US recall as door probe reaches five models",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-faces-possible-us-recall-132700464.html",
+    "src": "Proactive",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
    {
     "t": 1798547429,
     "title": "US dramatically expands Tesla door handle investigation to include all 5 models",
@@ -495,20 +503,20 @@
     "src": "MT Newswires",
     "tag": "חקירה, תביעה או אזהרה",
     "look": true
-   },
-   {
-    "t": 1798549200,
-    "title": "Some of the wildest stuff tech CEOs said in 2026",
-    "url": "https://finance.yahoo.com/technology/article/some-of-the-wildest-stuff-tech-ceos-said-in-2026-130000229.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798552036,
+    "title": "Bitcoin to $190K, Ethereum to $8,200 and XRP to $15.61? Analyst Who Warned of Crash Maps Next Bull Run",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-ethereum-xrp-analyst-maps-next-crypto-bull-run/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798471405,
     "title": "XRP Price Prediction: Confirmed Liquidity Sweep Sets Stage for a Drop to $0.70",
@@ -524,16 +532,8 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798439309,
-    "title": "Can the XRP Community Burn Ripple's Escrow Without Ripple? The Rules, Explained",
-    "url": "https://beincrypto.com/xrp-escrow-burn-25-billion-token-proposal/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798551040
+  "news_at": 1798555539
  }
 }
