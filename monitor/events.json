@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,26 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798526496,
+    "title": "Bitcoin Lost Nearly Half Its Value This Year —  Why Are Most ETF Investors Still Holding On?",
+    "url": "https://stocktwits.com/news-articles/markets/equity/bitcoin-lost-nearly-half-its-value-this-year-why-are-most-etf-investors-still-holding-on/cNdwjyIRaOd?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798525430,
+    "title": "Bitcoin climbs above $49,000 as Asia stocks rebound, but spot demand lags",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-climbs-above-49-000-062350613.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798513085,
     "title": "Bitcoin Futures Open Interest Hits 14-Month High As Traders Brace For A Big Price Move, Glassnode Says",
@@ -131,25 +147,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798502400,
-    "title": "Hive chairman says strong results get lost when Bitcoin and Nvidia fall",
-    "url": "https://www.thestreet.com/crypto/markets/hive-chairman-says-strong-results-get-lost-when-bitcoin-and-nvidia-fall?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798496970,
-    "title": "Underdog coin outperforms Bitcoin in 2026",
-    "url": "https://www.thestreet.com/crypto/markets/underdog-coin-outperforms-bitcoin-in-2026?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "NVDA": {
   "next": 1803502800,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798523153
+  "news_at": 1798527641
  }
 }
