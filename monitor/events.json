@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798566602,
-    "title": "Alphabet vs. Apple: Which AI Stock Is the Better Buy for 2027 and Beyond?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-vs-apple-ai-stock-175002404.html",
-    "src": "Motley Fool",
+    "t": 1798582980,
+    "title": "Tim Cook Was Told He’d Be ‘a Fool’ to Leave Compaq for Apple in 1998. Apple Promised to Buy Back His Stock Options for $3 Million if He Wanted Out. He Cashed Them In Early, and They Would Be Worth $27 Billion Today",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tim-cook-told-d-fool-222300110.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "DOGE": {
   "news": [
@@ -136,7 +136,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "HOOD": {
   "next": 1802293200,
@@ -170,7 +170,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "IREN": {
   "next": 1801774800,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "MRNA": {
   "next": 1802439000,
@@ -212,33 +212,8 @@
   "last": 1793971800,
   "fund": false,
   "dates_at": 1798579855,
-  "news": [
-   {
-    "t": 1798578900,
-    "title": "Arbutus Biopharma and Genevant Sciences Provide Update on Federal Circuit Decision in Moderna Litigation",
-    "url": "https://finance.yahoo.com/healthcare/articles/arbutus-biopharma-genevant-sciences-federal-211500821.html",
-    "src": "GlobeNewswire",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798574254,
-    "title": "Update: Moderna Shares Rise After Appeals Court Ruling in Covid Vaccine Patent Case",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-shares-rise-appeals-court-195734588.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798572213,
-    "title": "Top Midday Gainers",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/top-midday-gainers-192333701.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798579855
+  "news": [],
+  "news_at": 1798584351
  },
  "NOK": {
   "next": 1801143000,
@@ -272,7 +247,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "NVDA": {
   "next": 1803502800,
@@ -282,31 +257,31 @@
   "dates_at": 1798579855,
   "news": [
    {
-    "t": 1798578044,
-    "title": "S&P 500, Nasdaq end lower as AI worries, rising yields stir caution",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/wall-st-set-muted-open-133414180.html",
-    "src": "Reuters",
+    "t": 1798580877,
+    "title": "Baidu (BIDU) Stock Slides Nearly 4% as Trump’s Chip Decision Puts AI Growth at Risk",
+    "url": "https://finance.yahoo.com/technology/ai/articles/baidu-bidu-stock-slides-nearly-214757290.html",
+    "src": "TipRanks",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798577082,
-    "title": "Casino’s Reinvention Is Taking It Off the Stock Market",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/casino-reinvention-taking-off-stock-204442057.html",
-    "src": "Moby",
+    "t": 1798579806,
+    "title": "Jensen Huang Takes His Own Phone to China. Chevron's CEO Won't: His Devices Come Back Loaded With Unknown Software",
+    "url": "https://finance.yahoo.com/technology/articles/jensen-huang-takes-own-phone-213006685.html",
+    "src": "Benzinga",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798575748,
-    "title": "ACG Metals Finds a Buyer Before Its Zinc Starts Flowing",
-    "url": "https://finance.yahoo.com/markets/commodities/articles/acg-metals-finds-buyer-zinc-202228648.html",
-    "src": "Moby",
+    "t": 1798579803,
+    "title": "Nvidia faces rising chip competition as customers weigh Google and AMD - Reuters",
+    "url": "https://finance.yahoo.com/technology/articles/nvidia-faces-rising-chip-competition-213003484.html",
+    "src": "Investing.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "P": {
   "next": 1803502800,
@@ -340,7 +315,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "REGN": {
   "next": 1801229400,
@@ -374,7 +349,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "SN": {
   "next": 1802266200,
@@ -408,7 +383,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "SOL": {
   "news": [
@@ -437,7 +412,7 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "TSLA": {
   "next": 1801083600,
@@ -446,6 +421,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798579809,
+    "title": "Tesla Delivers Two Cybercabs, but Did Elon Musk Keep His $30,000 Promise?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-delivers-two-cybercabs-did-213009200.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798578900,
     "title": "Arrive AI Launches Global \"Elon, Give Dan 37 Seconds\" Campaign",
@@ -461,17 +444,9 @@
     "src": "Benzinga Prediction Markets",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798561016,
-    "title": "Amazon Is the ‘Best Robotics Play in the Market’ — ‘Even Better Than Tesla,’ Says Joseph Carlson",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-best-robotics-play-market-161656380.html",
-    "src": "Benzinga Prediction Markets",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  },
  "XRP": {
   "news": [
@@ -500,6 +475,6 @@
     "look": false
    }
   ],
-  "news_at": 1798579855
+  "news_at": 1798584351
  }
 }
