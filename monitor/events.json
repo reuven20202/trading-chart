@@ -7,6 +7,14 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798556124,
+    "title": "World's most valuable companies: How does Europe compare with the US?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/worlds-most-valuable-companies-does-145524523.html",
+    "src": "Euronews",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798549310,
     "title": "Apple near-term technical outlook: neutral momentum at a key decision point",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-near-term-technical-outlook-130150263.html",
@@ -21,17 +29,9 @@
     "src": "Fortune",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798516800,
-    "title": "Former Goldman Sachs VP Names 3 Stock Trades for 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/former-goldman-sachs-vp-names-040000588.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,36 +120,36 @@
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "BTC": {
   "news": [
    {
-    "t": 1798552800,
-    "title": "Is Buying the Bitcoin Dip a Myth? VanEck Ran the Numbers on Five Crashes",
-    "url": "https://beincrypto.com/is-buying-bitcoin-dip-a-myth/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
+    "t": 1798558200,
+    "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
+    "url": "https://www.thestreet.com/crypto/markets/musks-billion-dollar-bitcoin-hit-how-much-spacex-and-tesla-lost-in-2026?.tsrc=rss",
+    "src": "thestreet.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798552036,
-    "title": "Bitcoin to $190K, Ethereum to $8,200 and XRP to $15.61? Analyst Who Warned of Crash Maps Next Bull Run",
-    "url": "https://www.ccn.com/news/crypto/bitcoin-ethereum-xrp-analyst-maps-next-crypto-bull-run/?.tsrc=rss",
+    "t": 1798556638,
+    "title": "Bitcoin's Christmas Rally Unravels as Risks Mount",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoins-christmas-rally-unravels-risks-150358883.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798555636,
+    "title": "Bitcoin Rebounds After Rapid Crash, but Past Recoveries Signal Risk of Retesting Lows",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-crash-rebound-historical-retest-risk/?.tsrc=rss",
     "src": "ccn.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798550838,
-    "title": "Bitcoin Price Rebound Looks Strong, but History Puts the Real Rally Months Away",
-    "url": "https://beincrypto.com/bitcoin-rebound-history-rally-months-away/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "NOK": {
   "next": 1801143000,
@@ -290,23 +290,23 @@
     "look": false
    },
    {
-    "t": 1797951420,
-    "title": "OpenSync Customer Premises Equipment (CPE) Firmware Market Forecast to Grow from $1.95 Billion (2026) to $3.55 Billion by 2030, Profiling Plume, Nokia, Sagemcom & 19 Other Key Players",
-    "url": "https://finance.yahoo.com/technology/articles/opensync-customer-premises-equipment-cpe-145700784.html",
-    "src": "GlobeNewswire",
-    "tag": "תחזית",
-    "look": false
-   },
-   {
     "t": 1798116954,
     "title": "Qualcomm Pays More and Earns More. Nokia Has the Momentum. Which Stock Is Better for Retirees?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-pays-more-earns-more-125554400.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798036320,
+    "title": "Can Nokia's Latest Networking Innovations Boost Its Competitive Edge?",
+    "url": "https://finance.yahoo.com/technology/articles/nokias-latest-networking-innovations-boost-143200751.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "NVDA": {
   "next": 1803502800,
@@ -324,23 +324,23 @@
     "look": false
    },
    {
-    "t": 1798552680,
-    "title": "TUM and SimForge to Open-Source Munich Digital Twin and 10,000 Autonomous Driving Scenarios Built on NVIDIA Open Models and Libraries",
-    "url": "https://finance.yahoo.com/technology/ai/articles/tum-simforge-open-source-munich-135800976.html",
-    "src": "PR Newswire",
+    "t": 1798558383,
+    "title": "Is NVIDIA the Biggest Bargain in the Stock Market Right Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-biggest-bargain-stock-market-153303750.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798549746,
-    "title": "Digi Power X Secures $21.4 Million Customer Deposit for Nvidia GPU Deployment",
-    "url": "https://finance.yahoo.com/technology/ai/articles/digi-power-x-secures-21-130906753.html",
-    "src": "MT Newswires",
+    "t": 1798557889,
+    "title": "Alibaba Is Down 54% From Its January High. What Will It Take to Get Back to $180?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/alibaba-down-54-january-high-152449447.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": true
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798555539
+  "news_at": 1798559154
  }
 }
