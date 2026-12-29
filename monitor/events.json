@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798545136,
+    "title": "Bitcoin’s ‘Lost Decade’ May Already Be Half Over — Why Benjamin Cowen Is Buying Despite $35K Risk",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-benjamin-cowen-lost-decade-already-half-over/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798539410,
     "title": "Bitcoin’s 2026 Price Prediction Misses — Here’s How Its Biggest Bulls Got It Wrong",
@@ -139,17 +147,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798534315,
-    "title": "Veteran Options Trader Tom Sosnoff Calls Bitcoin Rally A 'Contrarian Play' For 2027, Sets ‘Made Up’ Year-End Target",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/veteran-options-trader-tom-sosnoff-calls-bitcoin-rally-a-contrarian-play-for-2027-sets-made-up-year-end-target/cNdwVheRaOB?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,31 +316,31 @@
   "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798533354,
-    "title": "BUZZ HPC president says data center deposits for AI tenants have tripled in three months",
-    "url": "https://finance.yahoo.com/technology/ai/articles/buzz-hpc-president-says-data-083554039.html",
-    "src": "TheStreet",
+    "t": 1798544389,
+    "title": "Social Buzz: Wallstreetbets Stocks Mostly Down Pre-Bell; Nvidia to Fall, Xerox to Rise",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-mostly-113949623.html",
+    "src": "MT Newswires",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798522156,
-    "title": "Beth Kindig Sees Google Rivaling Nvidia In 2027 AI Chip Race — But Sees A Bigger Threat Putting Micron In Focus",
-    "url": "https://finance.yahoo.com/technology/ai/articles/beth-kindig-sees-google-rivaling-052916323.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798541701,
-    "title": "If I Were in My 30s, I'd Anchor My Portfolio With These 3 Dividend Stocks",
-    "url": "https://finance.yahoo.com/news/were-30s-id-anchor-portfolio-105501163.html",
+    "t": 1798545722,
+    "title": "The “Magnificent Seven” Could See Slower Earnings Growth Than the Rest of the Market in 2027. Here's the ETF to Buy.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/magnificent-seven-could-see-slower-120202611.html",
     "src": "Motley Fool",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
+    "t": 1798544720,
+    "title": "Deere Stock At $639: A New Trade Fight With China Could Hit It Hard",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/deere-stock-639-trade-fight-114520483.html",
+    "src": "Trefis",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798542944
+  "news_at": 1798546553
  }
 }
