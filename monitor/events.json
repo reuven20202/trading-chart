@@ -7,6 +7,14 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798549310,
+    "title": "Apple near-term technical outlook: neutral momentum at a key decision point",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-near-term-technical-outlook-130150263.html",
+    "src": "Investing.com",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
     "t": 1798516800,
     "title": "Former Goldman Sachs VP Names 3 Stock Trades for 2027",
     "url": "https://finance.yahoo.com/markets/stocks/articles/former-goldman-sachs-vp-names-040000588.html",
@@ -21,17 +29,9 @@
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798507583,
-    "title": "Chinese AI Companion App Barred by Apple Scores $1 Billion Value",
-    "url": "https://finance.yahoo.com/technology/ai/articles/chinese-ai-companion-app-barred-012623439.html",
-    "src": "Bloomberg",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "ANET": {
   "next": 1802206800,
@@ -40,6 +40,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798547844,
+    "title": "Cloud AI Today - Oman Boosts AI Adoption With Omantel-Dyna Partnership",
+    "url": "https://finance.yahoo.com/technology/ai/articles/cloud-ai-today-oman-boosts-123724458.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798472405,
     "title": "After Its CEO Reversal, Could NVIDIA Stock Swing Big?",
@@ -55,17 +63,9 @@
     "src": "Zacks",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798462810,
-    "title": "Arista Networks, Inc. (ANET) Is a Trending Stock: Facts to Know Before Betting on It",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-inc-anet-trending-130010418.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,31 +316,31 @@
   "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798544389,
-    "title": "Social Buzz: Wallstreetbets Stocks Mostly Down Pre-Bell; Nvidia to Fall, Xerox to Rise",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/social-buzz-wallstreetbets-stocks-mostly-113949623.html",
+    "t": 1798549746,
+    "title": "Digi Power X Secures $21.4 Million Customer Deposit for Nvidia GPU Deployment",
+    "url": "https://finance.yahoo.com/technology/ai/articles/digi-power-x-secures-21-130906753.html",
     "src": "MT Newswires",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798545722,
-    "title": "The “Magnificent Seven” Could See Slower Earnings Growth Than the Rest of the Market in 2027. Here's the ETF to Buy.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/magnificent-seven-could-see-slower-120202611.html",
-    "src": "Motley Fool",
-    "tag": "תוצאות",
+    "t": 1798549403,
+    "title": "EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says",
+    "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-ai-customers-starting-130323753.html",
+    "src": "Benzinga Prediction Markets",
+    "tag": null,
     "look": false
    },
    {
-    "t": 1798544720,
-    "title": "Deere Stock At $639: A New Trade Fight With China Could Hit It Hard",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/deere-stock-639-trade-fight-114520483.html",
-    "src": "Trefis",
+    "t": 1798547818,
+    "title": "Elon Musk says SpaceX pays 'same price as everyone else' for Nvidia chips",
+    "url": "https://finance.yahoo.com/markets/stocks/article/elon-musk-says-spacex-pays-same-price-as-everyone-else-for-nvidia-chips-123658320.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "P": {
   "next": 1803502800,
@@ -442,10 +442,18 @@
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798548436,
+    "title": "Crypto Apps Dominate Revenue as Ethereum and Solana Base Chains Capture Less",
+    "url": "https://www.ccn.com/news/crypto/crypto-apps-revenue-ethereum-solana-blockchains/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798132080,
     "title": "SOL Strategies Sells 35% of its Solana Holdings to Repay Debt",
@@ -461,17 +469,9 @@
     "src": "decrypt.co",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798117969,
-    "title": "Solana Price Prediction: Clear Post-Quantum Roadmap Could Push SOL Above $60",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/solana-price-prediction-clear-post-131249633.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "TSLA": {
   "next": 1801083600,
@@ -481,31 +481,31 @@
   "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798539337,
-    "title": "Tesla Faces NHTSA Engineering Probe Over Electronic Door Handle Malfunctions",
-    "url": "https://finance.yahoo.com/technology/articles/tesla-faces-nhtsa-engineering-probe-101537280.html",
+    "t": 1798547429,
+    "title": "US dramatically expands Tesla door handle investigation to include all 5 models",
+    "url": "https://finance.yahoo.com/markets/stocks/article/us-dramatically-expands-tesla-door-handle-investigation-to-include-all-5-models-125118836.html",
+    "src": "Yahoo Finance",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1798546143,
+    "title": "Update: Tesla Faces NHTSA Engineering Probe Over Door Handle Failures Affecting 3.7 Million Vehicles",
+    "url": "https://finance.yahoo.com/news/tesla-faces-nhtsa-engineering-probe-120903814.html",
     "src": "MT Newswires",
     "tag": "חקירה, תביעה או אזהרה",
     "look": true
    },
    {
-    "t": 1798539044,
-    "title": "Market Chatter: Tesla, Musk SEC Settlement Fund Closed by Judge After $41.5 Million Investor Payout",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/market-chatter-tesla-musk-sec-101044650.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798520886,
-    "title": "U.S. judge closes $40 million fund from Musk, Tesla SEC settlement",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/u-judge-closes-40-million-050806149.html",
-    "src": "Investing.com",
+    "t": 1798549200,
+    "title": "Some of the wildest stuff tech CEOs said in 2026",
+    "url": "https://finance.yahoo.com/technology/article/some-of-the-wildest-stuff-tech-ceos-said-in-2026-130000229.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798546553
+  "news_at": 1798551040
  }
 }
