@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798513085,
+    "title": "Bitcoin Futures Open Interest Hits 14-Month High As Traders Brace For A Big Price Move, Glassnode Says",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-futures-open-interest-hits-14-month-high-as-traders-brace-for-a-big-price-move-glassnode-says/cNdwXzzRaaq?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798502400,
     "title": "Hive chairman says strong results get lost when Bitcoin and Nvidia fall",
@@ -139,17 +147,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798492200,
-    "title": "Economist who called 2008 crash says 'ride Bitcoin down to zero'",
-    "url": "https://www.thestreet.com/crypto/markets/economist-who-called-2008-crash-says-ride-bitcoin-down-to-zero?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "CRWD": {
   "next": 1803994200,
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "IREN": {
   "next": 1801774800,
@@ -247,6 +247,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798512602,
+    "title": "Will Iren Ever Return to Its All-Time High?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-ever-return-time-high-025002940.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798462800,
     "title": "IREN Builds on Managed AI Services: Can It Scale Further?",
@@ -262,17 +270,9 @@
     "src": "Simply Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798394787,
-    "title": "“At Least Four Neocloud Acquisitions” Are Coming in 2027, per SemiAnalysis. So Where Does That Leave Nebius and IREN?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/least-four-neocloud-acquisitions-coming-180627842.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,31 +316,31 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798513380,
+    "title": "Why Nvidia and Micron stocks hold the S&P 500’s 2027 fate",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-nvidia-micron-stocks-hold-030300911.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798512339,
+    "title": "Singapore charges Megaspeed over alleged Nvidia chip smuggling",
+    "url": "https://finance.yahoo.com/technology/ai/articles/singapore-charges-megaspeed-over-alleged-024539638.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798497752,
     "title": "Risky business: Amazon’s purported $80B chip loan deal with Nvidia set to open",
     "url": "https://finance.yahoo.com/technology/ai/articles/risky-business-amazon-purported-80b-224232958.html",
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798507203,
-    "title": "Did Anthropic Just Say \"Checkmate\" to Nvidia?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/did-anthropic-just-checkmate-nvidia-012003429.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798505415,
-    "title": "Musk: Superintelligence “Will Exceed Almost All (Maybe All) Humans” in 2027. SpaceX’s Chip Bill Depends on It",
-    "url": "https://finance.yahoo.com/technology/ai/articles/musk-superintelligence-exceed-almost-maybe-005015604.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "P": {
   "next": 1803502800,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798511438
+  "news_at": 1798515038
  }
 }
