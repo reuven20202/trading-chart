@@ -7,6 +7,14 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798499766,
+    "title": "AAPL Stock On Track To Be Top Gainer Among Mag7 In 2026; This Analyst Thinks Siri AI Could Decide Its 2027 Performance",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/aapl-stock-track-top-gainer-231606532.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798490940,
     "title": "Apple Stock (AAPL): A Premium Business Worth a Premium Price",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-stock-aapl-premium-business-204900254.html",
@@ -15,23 +23,15 @@
     "look": false
    },
    {
-    "t": 1798489500,
-    "title": "Top Analyst Reports for Apple, Visa & Cisco",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/top-analyst-reports-apple-visa-202500132.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798486406,
-    "title": "Warren Buffett Wanted a Moat. This $12 Billion ETF Owns Only Companies Morningstar Says Have One, and Has Averaged About 13.8% a Year Since 2012",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-wanted-moat-12-193326151.html",
-    "src": "24/7 Wall St.",
+    "t": 1798499524,
+    "title": "Apple (AAPL) In Focus After Lawmakers Warn China Chip Curbs Could Threaten Taiwan",
+    "url": "https://finance.yahoo.com/technology/articles/apple-aapl-focus-lawmakers-warn-231204121.html",
+    "src": "Simply Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "BIIB": {
   "next": 1801747800,
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "BTC": {
   "news": [
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "CRWD": {
   "next": 1803994200,
@@ -196,7 +196,7 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "HOOD": {
   "next": 1802293200,
@@ -205,6 +205,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798497004,
+    "title": "'Nice looking guy' Robinhood's Vlad Tenev Gets Trump's Praise as CEO Calls Trump Accounts 'Most Powerful' Charitable Giving Vehicle",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nice-looking-guy-robinhoods-vlad-223004258.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798447620,
     "title": "Few people trust AI with their money. Finance apps are pushing it anyway",
@@ -220,17 +228,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798216205,
-    "title": "Robinhood CEO Says a $1 Trillion IPO Would Need to Hit $1 Quadrillion to Match The Home Depot's 1,000x Return",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/robinhood-ceo-says-1-trillion-163005255.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "IREN": {
   "next": 1801774800,
@@ -264,7 +264,7 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "NOK": {
   "next": 1801143000,
@@ -298,7 +298,7 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "NVDA": {
   "next": 1803502800,
@@ -308,6 +308,14 @@
   "dates_at": 1798493437,
   "news": [
    {
+    "t": 1798497752,
+    "title": "Risky business: Amazon’s purported $80B chip loan deal with Nvidia set to open",
+    "url": "https://finance.yahoo.com/technology/ai/articles/risky-business-amazon-purported-80b-224232958.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798493077,
     "title": "Megaspeed now faces criminal charges in Singapore",
     "url": "https://finance.yahoo.com/technology/articles/megaspeed-now-faces-criminal-charges-212437676.html",
@@ -316,23 +324,15 @@
     "look": false
    },
    {
-    "t": 1798490755,
-    "title": "Semiconductor stocks just had their wildest year since the dot-com bust",
-    "url": "https://finance.yahoo.com/markets/stocks/article/semiconductor-stocks-just-had-their-wildest-year-since-the-dot-com-bust-204555033.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798488780,
-    "title": "Nvidia’s Jensen Huang backup plan has a $273 million problem",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-jensen-huang-backup-plan-201300322.html",
-    "src": "TheStreet",
+    "t": 1798500002,
+    "title": "Would Warren Buffett Buy Nvidia Right Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-buy-nvidia-now-232002448.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "P": {
   "next": 1803502800,
@@ -434,7 +434,7 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "SOL": {
   "news": [
@@ -463,7 +463,7 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "TSLA": {
   "next": 1801083600,
@@ -472,6 +472,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798498800,
+    "title": "Shopify jumps 22 places higher on the Roundtable 100",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/shopify-jumps-22-places-higher-230000491.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798492369,
     "title": "Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.",
@@ -487,17 +495,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798486205,
-    "title": "Tesla’s New 96-Stall Robotaxi Charging Hub Has Investors Betting on a Massive Fleet Expansion: ‘The Tsunami Is Building’",
-    "url": "https://finance.yahoo.com/technology/articles/tesla-96-stall-robotaxi-charging-193005783.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  },
  "XRP": {
   "news": [
@@ -526,6 +526,6 @@
     "look": false
    }
   ],
-  "news_at": 1798497941
+  "news_at": 1798502440
  }
 }

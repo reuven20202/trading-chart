@@ -615,5 +615,17 @@
   "stop": 232.8,
   "t1": 240.0,
   "outcome": "expired"
+ },
+ {
+  "id": "DOGE|2026-12-24T11:03:50+00:00|0",
+  "key": "DOGE",
+  "kind": "crypto",
+  "side": "bull",
+  "tf": "1d",
+  "published": "2026-12-24T11:03:50+00:00",
+  "entry": 0.0526,
+  "stop": 0.0477,
+  "t1": 0.0604,
+  "outcome": "cancelled"
  }
 ]
