@@ -627,5 +627,17 @@
   "stop": 0.0477,
   "t1": 0.0604,
   "outcome": "cancelled"
+ },
+ {
+  "id": "TSLA|2026-12-19T17:27:25+00:00|0",
+  "key": "TSLA",
+  "kind": "stock",
+  "side": "bull",
+  "tf": "1d",
+  "published": "2026-12-19T17:27:25+00:00",
+  "entry": 396.0,
+  "stop": 384.5,
+  "t1": 412.0,
+  "outcome": "cancelled"
  }
 ]
