@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798540200,
-    "title": "Firefox, the little browser that could, now drives an $800 million business: ‘When you are given the option to remove the Big Tech monopoly, suddenly things shift’",
-    "url": "https://finance.yahoo.com/technology/articles/firefox-little-browser-could-now-103000967.html",
-    "src": "Fortune",
+    "t": 1798566602,
+    "title": "Alphabet vs. Apple: Which AI Stock Is the Better Buy for 2027 and Beyond?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-vs-apple-ai-stock-175002404.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "BNB": {
   "news": [
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798565400,
+    "title": "Bitcoin miners made AI their biggest bet in 2026",
+    "url": "https://www.thestreet.com/crypto/markets/bitcoin-miners-made-ai-their-biggest-bet-in-2026?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798561660,
     "title": "Before the bell: Cuba strike fails to derail Bitcoin ETF inflows",
@@ -139,17 +147,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798556638,
-    "title": "Bitcoin's Christmas Rally Unravels as Risks Mount",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoins-christmas-rally-unravels-risks-150358883.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "CRWD": {
   "next": 1803994200,
@@ -158,6 +158,14 @@
   "fund": false,
   "dates_at": 1798493437,
   "news": [
+   {
+    "t": 1798564033,
+    "title": "Claude Users Are Canceling in Anger, but Anthropic Investors Are Not Selling",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/claude-users-canceling-anger-anthropic-170713023.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798489980,
     "title": "Why CrowdStrike Stock (CRWD) Could Stall Despite Strong Demand",
@@ -173,17 +181,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798465566,
-    "title": "Is CrowdStrike Holdings Stock Outperforming the Nasdaq?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/crowdstrike-holdings-stock-outperforming-nasdaq-134606106.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "IREN": {
   "next": 1801774800,
@@ -256,23 +256,23 @@
     "look": false
    },
    {
+    "t": 1798564071,
+    "title": "Why Is IREN (IREN) Building A 1.2 GW AI Campus In Texas?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/why-iren-iren-building-1-170751234.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798553558,
     "title": "‘At Least Four Neocloud Acquisitions Next Year,’ Says SemiAnalysis’ Abhilash Jain. IREN Has Plunged 63% This Year. Is It a Target or a Buyer?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/least-four-neocloud-acquisitions-next-141238603.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798552278,
-    "title": "Jefferies: SpaceX Adding 37% of New US Data Center Capacity. “Where the AI Trade Goes Next Year Hinges on SpaceX”",
-    "url": "https://finance.yahoo.com/technology/ai/articles/jefferies-spacex-adding-37-us-135118234.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "NOK": {
   "next": 1801143000,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "NVDA": {
   "next": 1803502800,
@@ -316,31 +316,31 @@
   "dates_at": 1798493437,
   "news": [
    {
-    "t": 1798560938,
-    "title": "S&P Global casts fresh doubt on Nvidia's financial outlook",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/p-global-casts-fresh-doubt-161538165.html",
-    "src": "TheStreet",
-    "tag": "תחזית",
-    "look": false
-   },
-   {
-    "t": 1798562575,
-    "title": "Here’s What Solidifies NVIDIA’s (NVDA) Position in AI Workloads",
-    "url": "https://finance.yahoo.com/technology/ai/articles/solidifies-nvidia-nvda-position-ai-164255552.html",
-    "src": "Insider Monkey",
+    "t": 1798567135,
+    "title": "Cracker Barrel stock survived a logo fight, then ran circles around Nvidia in 2026",
+    "url": "https://finance.yahoo.com/markets/article/cracker-barrel-stock-survived-a-logo-fight-then-ran-circles-around-nvidia-in-2026-175855992.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798562123,
-    "title": "Without Open Source, AI Labs Would Have Almost “Infinite Pricing Power,” Says Hugging Face’s CEO. Regulators Will Read That Closely",
-    "url": "https://finance.yahoo.com/technology/ai/articles/without-open-source-ai-labs-163523619.html",
-    "src": "TIKR",
+    "t": 1798565521,
+    "title": "Michael Burry Says the AI Bubble Is Busted, Warns on Nvidia and Shorts Palantir (PLTR) Again",
+    "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-says-ai-bubble-173201946.html",
+    "src": "TipRanks",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798564092,
+    "title": "Nvidia's grip on AI market loosens as Huang's troubles persist",
+    "url": "https://finance.yahoo.com/technology/ai/articles/nvidias-grip-ai-market-loosens-170325560.html",
+    "src": "Reuters",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "P": {
   "next": 1803502800,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "TSLA": {
   "next": 1801083600,
@@ -489,23 +489,23 @@
     "look": true
    },
    {
+    "t": 1798564471,
+    "title": "Cathie Wood's Futurist Expects Tesla-SpaceX Talks to Restart as Valuation Gap Hits $573B",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-woods-futurist-expects-tesla-171431147.html",
+    "src": "Benzinga Prediction Markets",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798561016,
     "title": "Amazon Is the ‘Best Robotics Play in the Market’ — ‘Even Better Than Tesla,’ Says Joseph Carlson",
     "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-best-robotics-play-market-161656380.html",
     "src": "Benzinga Prediction Markets",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798558200,
-    "title": "Musk's Tesla and SpaceX see $1.2B paper loss on Bitcoin in 2026",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/musks-tesla-spacex-see-1-153000086.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798563639
+  "news_at": 1798567244
  }
 }
