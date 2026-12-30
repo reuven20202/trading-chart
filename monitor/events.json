@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "NVDA": {
   "next": 1803502800,
@@ -306,15 +306,15 @@
     "look": false
    },
    {
-    "t": 1798587077,
-    "title": "Why NGL Energy Partners Stock Soared 12% Higher Today",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/why-ngl-energy-partners-stock-233117733.html",
-    "src": "Motley Fool",
+    "t": 1798588127,
+    "title": "Scott Bessent: America’s “Investment Supercycle Is in Full Swing.” Dell and Nvidia Are Cashing the Checks",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/scott-bessent-america-investment-supercycle-234847300.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "SOL": {
   "news": [
@@ -445,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "TSLA": {
   "next": 1801083600,
@@ -454,6 +454,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798589877,
+    "title": "Tesla Q4 Deliveries Forecast To Rise 15% YoY Despite Slight Sequential Dip",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-q4-deliveries-forecast-rise-001757969.html",
+    "src": "Stocktwits",
+    "tag": "תוצאות",
+    "look": false
+   },
    {
     "t": 1798583405,
     "title": "Elon Musk Says Manually Driving a Gas Car Will Be ‘Like Riding a Horse While Using a Flip Phone’ as Autonomous EVs Take Over Nearly 100% of Miles",
@@ -469,17 +477,9 @@
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798578900,
-    "title": "Arrive AI Launches Global \"Elon, Give Dan 37 Seconds\" Campaign",
-    "url": "https://finance.yahoo.com/technology/ai/articles/arrive-ai-launches-global-elon-211500486.html",
-    "src": "ACCESS Newswire",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798588855
+  "news_at": 1798593339
  }
 }
