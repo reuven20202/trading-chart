@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "MRNA": {
   "next": 1802439000,
@@ -221,6 +221,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798629281,
+    "title": "Update: Moderna Receives Favorable Federal Circuit Decision in Covid Vaccine Patent Case With Arbutus, Genevant Sciences",
+    "url": "https://finance.yahoo.com/healthcare/articles/moderna-receives-favorable-federal-circuit-111441141.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798579756,
     "title": "US Equity Indexes End Lower as Mega-Cap Chipmakers Decline Amid Thin Trading, Bond Yields Rise",
@@ -236,17 +244,9 @@
     "src": "GlobeNewswire",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798574254,
-    "title": "Update: Moderna Shares Rise After Appeals Court Ruling in Covid Vaccine Patent Case",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-shares-rise-appeals-court-195734588.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "NOK": {
   "next": 1801143000,
@@ -264,23 +264,23 @@
     "look": false
    },
    {
+    "t": 1798625510,
+    "title": "George Soros, Ken Fisher and 17 Other Big Funds Bought Nokia Last Quarter, While 6 Sold. Who’s Right?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/george-soros-ken-fisher-17-101150944.html",
+    "src": "TIKR",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
     "t": 1798555320,
     "title": "Can Viasat Capitalize on Rising Demand for Defense Connectivity?",
     "url": "https://finance.yahoo.com/technology/articles/viasat-capitalize-rising-demand-defense-144200715.html",
     "src": "Zacks",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798116954,
-    "title": "Qualcomm Pays More and Earns More. Nokia Has the Momentum. Which Stock Is Better for Retirees?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/qualcomm-pays-more-earns-more-125554400.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "NVDA": {
   "next": 1803502800,
@@ -289,6 +289,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798628400,
+    "title": "Power shift on Capitol Hill next year provides insulation around Fed independence",
+    "url": "https://finance.yahoo.com/economy/policy/article/power-shift-on-capitol-hill-next-year-provides-insulation-around-fed-independence-110000954.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798627095,
     "title": "Itau BBA Adjusts Price Target on Nvidia to $168 From $256",
@@ -304,17 +312,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798619619,
-    "title": "Indonesia says it does not re-export Nvidia chips",
-    "url": "https://finance.yahoo.com/technology/articles/indonesia-says-does-not-export-083339861.html",
-    "src": "Reuters",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "SN": {
   "next": 1802266200,
@@ -408,18 +408,26 @@
     "look": false
    },
    {
-    "t": 1798024184,
-    "title": "Stifel Adjusts Price Target on SharkNinja to $265 From $290",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/stifel-adjusts-price-target-sharkninja-110944574.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
+    "t": 1798320630,
+    "title": "5 Stocks Hedge Funds Sold Too Soon in 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-hedge-funds-sold-213030855.html",
+    "src": "Insider Monkey",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798629654,
+    "title": "Coinbase Says Fake Solana Deposits Let Attacker Withdraw $87.5 Million on Christmas Day",
+    "url": "https://unchainedcrypto.com/coinbase-says-fake-solana-deposits-let-attacker-withdraw-87-5-million-on-christmas-day/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798627259,
     "title": "Solana Lender Save Is Closing, Saying a Team Its Size ‘Can’t Keep Up’ on Security",
@@ -435,17 +443,9 @@
     "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798619315,
-    "title": "Solana Had Only 2 Green Months in 2026. Can 2027 Break the Pattern?",
-    "url": "https://beincrypto.com/solana-price-record-losing-months-2026/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "TSLA": {
   "next": 1801083600,
@@ -454,6 +454,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798628792,
+    "title": "Tesla’s Gains Since SpaceX Merger Talks Collapsed Signal Shift In Investor Focus, Says Baird – Flags Two Potential Catalysts For 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-gains-since-spacex-merger-110632780.html",
+    "src": "Stocktwits",
+    "tag": "רכישה או מיזוג",
+    "look": true
+   },
    {
     "t": 1798597587,
     "title": "Amazon Ousts Tesla As Tom Lee’s Top Mag 7 Bet Ahead Of 2027 — Ron Baron Sees $100K Annual Revenue Per Robotaxi",
@@ -469,20 +477,20 @@
     "src": "Stocktwits",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798583405,
-    "title": "Elon Musk Says Manually Driving a Gas Car Will Be ‘Like Riding a Horse While Using a Flip Phone’ as Autonomous EVs Take Over Nearly 100% of Miles",
-    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-says-manually-driving-223005397.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798628836,
+    "title": "Plan to Destroy $23B XRP Revives David Schwartz’s Warning as Analyst Eyes $42",
+    "url": "https://www.ccn.com/news/crypto/xrp-plan-burn-ripples-23-billion-stash-revives-david-schwartz/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798585260,
     "title": "If you invested $1,000 in XRP last year, here's what it's worth now",
@@ -498,16 +506,8 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798550828,
-    "title": "XRP Weekly Forecast: XRP Keeps Targeting $0.70 Ahead of New Year’s Eve",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-weekly-forecast-xrp-keeps-132708875.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798628440
+  "news_at": 1798632040
  }
 }
