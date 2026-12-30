@@ -7,19 +7,19 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798574108,
+    "title": "Nvidia Was the Worst-Performing Mag 7 This Year. How to Play NVDA Stock in 2027.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-worst-performing-mag-7-195508862.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798556124,
     "title": "World's most valuable companies: How does Europe compare with the US?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/worlds-most-valuable-companies-does-145524523.html",
     "src": "Euronews",
     "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798549310,
-    "title": "Apple near-term technical outlook: neutral momentum at a key decision point",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-near-term-technical-outlook-130150263.html",
-    "src": "Investing.com",
-    "tag": "תחזית",
     "look": false
    },
    {
@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "NVDA": {
   "next": 1803502800,
@@ -289,6 +289,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798596334,
+    "title": "AWS Raises Nvidia B200 Rental Rates By 10% — What's Driving The Hikes",
+    "url": "https://finance.yahoo.com/technology/ai/articles/aws-raises-nvidia-b200-rental-020534426.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798585620,
     "title": "$2.6 billion AI stock with Nvidia ties rebounds from 11% plunge",
@@ -304,17 +312,9 @@
     "src": "TipRanks",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798588127,
-    "title": "Scott Bessent: America’s “Investment Supercycle Is in Full Swing.” Dell and Nvidia Are Cashing the Checks",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/scott-bessent-america-investment-supercycle-234847300.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "SOL": {
   "news": [
@@ -445,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "TSLA": {
   "next": 1801083600,
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798593339
+  "news_at": 1798597837
  }
 }
