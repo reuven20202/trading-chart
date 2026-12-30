@@ -15,23 +15,23 @@
     "look": false
    },
    {
-    "t": 1798578848,
-    "title": "Why Yorkville Ives Is Still Bullish on Apple Stock for 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/why-yorkville-ives-still-bullish-211408929.html",
-    "src": "Barchart",
+    "t": 1798641302,
+    "title": "Apple Handed Shareholders $102.1 Billion in Fiscal 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-handed-shareholders-102-1-143502315.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798574108,
-    "title": "Nvidia Was the Worst-Performing Mag 7 This Year. How to Play NVDA Stock in 2027.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-worst-performing-mag-7-195508862.html",
-    "src": "Barchart",
+    "t": 1798639886,
+    "title": "Opinion: AI Will Create Companies “Bigger Than Apple, Bigger Than NVIDIA.” Today’s Giants Aren’t Guaranteed to Stay on Top",
+    "url": "https://finance.yahoo.com/technology/ai/articles/opinion-ai-create-companies-bigger-141126776.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "BNB": {
   "news": [
@@ -86,36 +86,36 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "BTC": {
   "news": [
    {
-    "t": 1798636036,
-    "title": "Satoshi Nakamoto’s Hidden $1 Billion in Bitcoin Uncovered as Adam Back Predicts His Return",
-    "url": "https://www.ccn.com/news/crypto/satoshi-nakamotos-bitcoin-1-billion-single-coin-moving/?.tsrc=rss",
-    "src": "ccn.com",
+    "t": 1798647480,
+    "title": "New Research by Coinbase Exec Adds $1B to Estimated Satoshi Bitcoin Stash",
+    "url": "https://www.cryptoprowl.com/releases/new-research-by-coinbase-exec-adds-1b-to-estimated-satoshi-bitcoin-stash-8573?.tsrc=rss",
+    "src": "cryptoprowl.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798632148,
-    "title": "Kazakhstan Is Trading Long-Term Electricity Contracts for Bitcoin",
-    "url": "https://thewolfden.substack.com/p/kazakhstan-is-using-bitcoin-mining?.tsrc=rss",
-    "src": "thewolfden.substack.com",
+    "t": 1798646888,
+    "title": "US Stock Market Santa Rally Hopes Struggle Ahead Of Fed Minutes – Bitcoin Tracks First Gain In 5 Sessions, Oil Falls On High Inventory Build",
+    "url": "https://stocktwits.com/news-articles/markets/equity/us-stock-market-santa-rally-hopes-struggle-ahead-of-fed-minutes-bitcoin-tracks-first-gain-in-5-sessions-oil-falls-on-high-inventory-build/cNdzd70RaQA?.tsrc=rss",
+    "src": "stocktwits.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798628405,
-    "title": "Bitcoin Enters 2027 Facing Two Major Technological Threats — Cybersecurity Experts Explain Why One Is Already Here",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-enters-2027-facing-two-110005913.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798646460,
+    "title": "Bitcoin Struggles to Hold Recovery as Crypto ETFs Record $1.7B December Outflows",
+    "url": "https://www.cryptoprowl.com/releases/bitcoin-struggles-to-hold-recovery-as-crypto-etfs-record-17b-december-outflows-8572?.tsrc=rss",
+    "src": "cryptoprowl.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "IREN": {
   "next": 1801774800,
@@ -196,23 +196,23 @@
     "look": false
    },
    {
+    "t": 1798646023,
+    "title": "Is Cantor Fitzgerald Wrong to Give Up on Nebius? Wall Street Still Sees $218",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-wrong-nebius-wall-155343502.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798564071,
     "title": "Why Is IREN (IREN) Building A 1.2 GW AI Campus In Texas?",
     "url": "https://finance.yahoo.com/technology/ai/articles/why-iren-iren-building-1-170751234.html",
     "src": "Simply Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798553558,
-    "title": "‘At Least Four Neocloud Acquisitions Next Year,’ Says SemiAnalysis’ Abhilash Jain. IREN Has Plunged 63% This Year. Is It a Target or a Buyer?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/least-four-neocloud-acquisitions-next-141238603.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "MRNA": {
   "next": 1802439000,
@@ -221,6 +221,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798647499,
+    "title": "Moderna secures $1.3bn reprieve in Covid vaccine patent dispute",
+    "url": "https://finance.yahoo.com/news/moderna-secures-1-3bn-reprieve-161819302.html",
+    "src": "Pharmaceutical Technology",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798635288,
     "title": "Update: Moderna Receives Favorable Federal Circuit Decision in Covid Vaccine Patent Case With Arbutus, Genevant Sciences",
@@ -236,17 +244,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798579756,
-    "title": "US Equity Indexes End Lower as Mega-Cap Chipmakers Decline Amid Thin Trading, Bond Yields Rise",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-end-lower-212916008.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "NVDA": {
   "next": 1803502800,
@@ -290,31 +290,31 @@
   "dates_at": 1798579855,
   "news": [
    {
-    "t": 1798643220,
-    "title": "Jensen Huang makes a $126 million move with his Nvidia stock",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/jensen-huang-makes-126-million-150700010.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798642800,
-    "title": "2026’s Wildest AI Market Moments: The Biggest IPO Ever, Jensen Huang’s Comeback, Midterm Rout",
-    "url": "https://finance.yahoo.com/technology/ai/articles/2026-wildest-ai-market-moments-150000605.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798640700,
-    "title": "Cathie Wood's ARK boosts TSMC stake while halving Nvidia holding",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-woods-ark-boosts-tsmc-142500547.html",
+    "t": 1798647000,
+    "title": "Chip stocks face further 10% to 15% downside as BofA warns of slowing AI spending",
+    "url": "https://finance.yahoo.com/technology/articles/chip-stocks-face-further-10-161000673.html",
     "src": "Proactive",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798644888,
+    "title": "Dan Ives Sees ‘Black Cloud’ Over Nvidia Stock Ahead of CES 2027. Here’s Why",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/dan-ives-sees-black-cloud-153448852.html",
+    "src": "TipRanks",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798647602,
+    "title": "Apple and Amazon Went From Worst to First in the \"Magnificent Seven\"",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-amazon-went-worst-first-162002387.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "SN": {
   "next": 1802266200,
@@ -416,10 +416,18 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798642936,
+    "title": "Coinbase Confirms $87.5M Solana Exploit — Hackers Began Testing the Attack 19 Months Ago",
+    "url": "https://www.ccn.com/news/crypto/coinbase-87-million-solana-exploit-christmas-day-hack/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
    {
     "t": 1798629654,
     "title": "Coinbase Says Fake Solana Deposits Let Attacker Withdraw $87.5 Million on Christmas Day",
@@ -435,17 +443,9 @@
     "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798624836,
-    "title": "21shares Adds Ethereum, Solana and Dogecoin ETFs to Its List of U.S. Fund Closures",
-    "url": "https://unchainedcrypto.com/21shares-adds-ethereum-solana-and-dogecoin-etfs-to-its-list-of-u-s-fund-closures/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "TSLA": {
   "next": 1801083600,
@@ -463,23 +463,23 @@
     "look": true
    },
    {
+    "t": 1798644754,
+    "title": "Tesla is headed for its biggest annual stock decline since 2022",
+    "url": "https://finance.yahoo.com/technology/article/tesla-is-headed-for-its-biggest-annual-stock-decline-since-2022-153234891.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798638051,
     "title": "Elon Musk just revealed what makes Tesla and SpaceX different from other companies",
     "url": "https://finance.yahoo.com/markets/article/elon-musk-just-revealed-what-makes-tesla-and-spacex-different-from-other-companies-134051367.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798632000,
-    "title": "Tesla is on the cusp of record annual sales after 2 years of declines",
-    "url": "https://finance.yahoo.com/technology/article/tesla-is-on-the-cusp-of-record-annual-sales-after-2-years-of-declines-120000552.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798643754
+  "news_at": 1798648238
  }
 }
