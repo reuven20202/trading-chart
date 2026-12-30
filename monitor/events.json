@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "NVDA": {
   "next": 1803502800,
@@ -298,23 +298,23 @@
     "look": true
    },
    {
-    "t": 1798601047,
-    "title": "NVDA Vs. AVGO — Strategist Picks Nvidia Over Broadcom Even As The Stocks ‘Work Well As A Pair’",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvda-vs-avgo-strategist-picks-032407216.html",
+    "t": 1798610767,
+    "title": "BlackBerry Eyes Canada’s Stock Market Crown After 2026 Wall Street Rally — Retail Bets On Nvidia-Powered AI At CES",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798598040,
-    "title": "NAVER D2SF Invests in OpenGraph Labs, a Physical AI Data Startup",
-    "url": "https://finance.yahoo.com/technology/ai/articles/naver-d2sf-invests-opengraph-labs-023400375.html",
-    "src": "PR Newswire",
+    "t": 1798610447,
+    "title": "Ed Yardeni Sees NVDA Posing A New Threat To OpenAI And Anthropic — Says Wall Street’s Bearish Mood Is Bullish For 2027",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ed-yardeni-sees-nvda-posing-060047254.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "SOL": {
   "news": [
@@ -445,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "TSLA": {
   "next": 1801083600,
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798609538
+  "news_at": 1798614037
  }
 }
