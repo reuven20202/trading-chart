@@ -5,8 +5,33 @@
   "last": 1793653200,
   "fund": false,
   "dates_at": 1798659861,
-  "news": [],
-  "news_at": 1798659861
+  "news": [
+   {
+    "t": 1798654029,
+    "title": "Intel Reportedly Eyes Acquiring Chip Startup RosaicLabs To Boost CPU Sales",
+    "url": "https://finance.yahoo.com/technology/articles/intel-reportedly-eyes-acquiring-chip-180709761.html",
+    "src": "Stocktwits",
+    "tag": "רכישה או מיזוג",
+    "look": true
+   },
+   {
+    "t": 1798652947,
+    "title": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
+    "url": "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798622672,
+    "title": "Apple to pay Samsung about 30% more for mobile DRAM as supply tightens - report",
+    "url": "https://finance.yahoo.com/technology/articles/apple-pay-samsung-30-more-092432762.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798663538
  },
  "ANET": {
   "next": 1802206800,
@@ -40,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "BNB": {
   "news": [
@@ -61,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "BTC": {
   "news": [
@@ -90,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "DOGE": {
   "news": [
@@ -119,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "HOOD": {
   "next": 1802293200,
@@ -153,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "IREN": {
   "next": 1801774800,
@@ -161,8 +186,33 @@
   "last": 1793912400,
   "fund": false,
   "dates_at": 1798659861,
-  "news": [],
-  "news_at": 1798659861
+  "news": [
+   {
+    "t": 1798495706,
+    "title": "This Beaten-Down NeoCloud Stock Could Triple by 2027. Microsoft and Nvidia Are Pouring Billions Into Its AI Future.",
+    "url": "https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798654146,
+    "title": "CleanSpark Is Down 75% From Its June High. What Will It Take to Get Back to $19?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cleanspark-down-75-june-high-180906441.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798649693,
+    "title": "Cipher Digital Is Down 79% From Its June High. What Will It Take to Get Back to $30?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-down-79-june-165453065.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798663538
  },
  "MRNA": {
   "next": 1802439000,
@@ -171,6 +221,14 @@
   "fund": false,
   "dates_at": 1798659861,
   "news": [
+   {
+    "t": 1798661954,
+    "title": "Moderna Stock (MRNA): Here’s Why BofA and UBS Remain Cautious",
+    "url": "https://finance.yahoo.com/healthcare/articles/moderna-stock-mrna-why-bofa-201914240.html",
+    "src": "TipRanks",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798647499,
     "title": "Moderna secures $1.3bn reprieve in Covid vaccine patent dispute",
@@ -186,17 +244,9 @@
     "src": "MT Newswires",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798632557,
-    "title": "Moderna Stock Heads For Best Year On Record – Analysts Flag RCC Trial, Legal Developments",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-stock-heads-best-record-120917056.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "NBIS": {
   "next": 1802352600,
@@ -230,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "NOK": {
   "next": 1801143000,
@@ -264,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "NVDA": {
   "next": 1803502800,
@@ -274,31 +324,31 @@
   "dates_at": 1798659861,
   "news": [
    {
-    "t": 1798654313,
-    "title": "Stock market factors are converging for a 'sloppier mess' in 2027, strategist warns",
-    "url": "https://finance.yahoo.com/markets/article/stock-market-factors-are-converging-for-a-sloppier-mess-in-2027-strategist-warns-181153852.html",
-    "src": "Yahoo Finance",
+    "t": 1798661602,
+    "title": "Orrön Energy Secures a Slice of Germany’s Power Bottleneck",
+    "url": "https://finance.yahoo.com/energy/articles/orr-n-energy-secures-slice-201322262.html",
+    "src": "Moby",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798654290,
-    "title": "Nvidia’s AI dominance will be tested as Jensen Huang battles mounting political troubles",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-ai-dominance-tested-jensen-181130015.html",
-    "src": "NY Post",
+    "t": 1798657316,
+    "title": "Gucci’s Turnaround Just Became a Customer Relations Nightmare",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/gucci-turnaround-just-became-customer-190156466.html",
+    "src": "Moby",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798657236,
-    "title": "Nvidia (NVDA) Rose $39.52 a Share When Jensen Huang Returned as CEO, Then Gave Back $30.12",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-rose-39-52-190036802.html",
-    "src": "Insider Monkey",
+    "t": 1798662842,
+    "title": "Should You Forget Anthropic and Buy Nvidia Instead?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/forget-anthropic-buy-nvidia-instead-203402944.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "P": {
   "next": 1803502800,
@@ -332,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "REGN": {
   "next": 1801229400,
@@ -366,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "SN": {
   "next": 1802266200,
@@ -400,18 +450,10 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "SOL": {
   "news": [
-   {
-    "t": 1798648618,
-    "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
-    "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug?.tsrc=rss",
-    "src": "decrypt.co",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
    {
     "t": 1798642936,
     "title": "Coinbase Confirms $87.5M Solana Exploit — Hackers Began Testing the Attack 19 Months Ago",
@@ -427,9 +469,17 @@
     "src": "decrypt.co",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798629654,
+    "title": "Coinbase Says Fake Solana Deposits Let Attacker Withdraw $87.5 Million on Christmas Day",
+    "url": "https://unchainedcrypto.com/coinbase-says-fake-solana-deposits-let-attacker-withdraw-87-5-million-on-christmas-day/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "TSLA": {
   "next": 1801083600,
@@ -455,15 +505,15 @@
     "look": false
    },
    {
-    "t": 1798644754,
-    "title": "Tesla is headed for its biggest annual stock decline since 2022",
-    "url": "https://finance.yahoo.com/technology/article/tesla-is-headed-for-its-biggest-annual-stock-decline-since-2022-153234891.html",
-    "src": "Yahoo Finance",
+    "t": 1798660335,
+    "title": "Elon Musk Says ‘Tesla Owners Are the Happiest’ After a Consumer Reports Win. Tesla Stock Has Dropped 15% This Year as Fed Minutes Rattle Markets",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-says-tesla-owners-195215196.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  },
  "XRP": {
   "news": [
@@ -492,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798659861
+  "news_at": 1798663538
  }
 }
