@@ -4,41 +4,16 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798579855,
-  "news": [
-   {
-    "t": 1798654029,
-    "title": "Intel Reportedly Eyes Acquiring Chip Startup RosaicLabs To Boost CPU Sales",
-    "url": "https://finance.yahoo.com/technology/articles/intel-reportedly-eyes-acquiring-chip-180709761.html",
-    "src": "Stocktwits",
-    "tag": "רכישה או מיזוג",
-    "look": true
-   },
-   {
-    "t": 1798652947,
-    "title": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
-    "url": "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798622672,
-    "title": "Apple to pay Samsung about 30% more for mobile DRAM as supply tightens - report",
-    "url": "https://finance.yahoo.com/technology/articles/apple-pay-samsung-30-more-092432762.html",
-    "src": "Investing.com",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798655451
+  "dates_at": 1798659861,
+  "news": [],
+  "news_at": 1798659861
  },
  "ANET": {
   "next": 1802206800,
   "sure": false,
   "last": 1793739600,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798648808,
@@ -65,7 +40,7 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "BNB": {
   "news": [
@@ -86,10 +61,18 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798658649,
+    "title": "Binance Research's 2026 review finds a new kind of Bitcoin cycle",
+    "url": "https://www.thestreet.com/crypto/markets/binance-researchs-2026-review-finds-a-new-kind-of-bitcoin-cycle?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798655025,
     "title": "Bitcoin is headed for its first back-to-back losing years ever: ' The depths of despair'",
@@ -105,17 +88,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798650068,
-    "title": "How Stocks and Bitcoin Reacted to Trump’s Ukraine Peace Signal",
-    "url": "https://beincrypto.com/trump-ukraine-peace-oil-airline-stocks-bitcoin/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "DOGE": {
   "news": [
@@ -144,14 +119,14 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "HOOD": {
   "next": 1802293200,
   "sure": false,
   "last": 1793131200,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798575181,
@@ -178,48 +153,23 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "IREN": {
   "next": 1801774800,
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798579855,
-  "news": [
-   {
-    "t": 1798495706,
-    "title": "This Beaten-Down NeoCloud Stock Could Triple by 2027. Microsoft and Nvidia Are Pouring Billions Into Its AI Future.",
-    "url": "https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798654146,
-    "title": "CleanSpark Is Down 75% From Its June High. What Will It Take to Get Back to $19?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cleanspark-down-75-june-high-180906441.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798649693,
-    "title": "Cipher Digital Is Down 79% From Its June High. What Will It Take to Get Back to $30?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-down-79-june-165453065.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798655451
+  "dates_at": 1798659861,
+  "news": [],
+  "news_at": 1798659861
  },
  "MRNA": {
   "next": 1802439000,
   "sure": false,
   "last": 1793971800,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798647499,
@@ -246,14 +196,48 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
+ },
+ "NBIS": {
+  "next": 1802352600,
+  "sure": false,
+  "last": 1794490200,
+  "fund": false,
+  "dates_at": 1798659861,
+  "news": [
+   {
+    "t": 1798648956,
+    "title": "Nebius Is Worth $27 Billion and Wants to Spend Up to $45 Billion Next Year. Buy or Sell?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-worth-27-billion-wants-164236665.html",
+    "src": "24/7 Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798646023,
+    "title": "Is Cantor Fitzgerald Wrong to Give Up on Nebius? Wall Street Still Sees $218",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-wrong-nebius-wall-155343502.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798639140,
+    "title": "Nebius' Q3 Growth Was Strong, but Can Capacity Keep Pace in 2027?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/nebius-q3-growth-strong-capacity-135900322.html",
+    "src": "Zacks",
+    "tag": "תוצאות",
+    "look": false
+   }
+  ],
+  "news_at": 1798659861
  },
  "NOK": {
   "next": 1801143000,
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798538471,
@@ -280,14 +264,14 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "NVDA": {
   "next": 1803502800,
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798654313,
@@ -306,22 +290,22 @@
     "look": false
    },
    {
-    "t": 1798649471,
-    "title": "Amazon keeps raising the rent on Nvidia’s chips, but not on its own",
-    "url": "https://finance.yahoo.com/technology/ai/articles/amazon-keeps-raising-rent-nvidia-165111087.html",
-    "src": "Investing.com",
+    "t": 1798657236,
+    "title": "Nvidia (NVDA) Rose $39.52 a Share When Jensen Huang Returned as CEO, Then Gave Back $30.12",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-nvda-rose-39-52-190036802.html",
+    "src": "Insider Monkey",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "P": {
   "next": 1803502800,
   "sure": false,
   "last": 1795035600,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798629360,
@@ -348,14 +332,14 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "REGN": {
   "next": 1801229400,
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798648729,
@@ -382,14 +366,14 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "SN": {
   "next": 1802266200,
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798475025,
@@ -416,13 +400,13 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "SOL": {
   "news": [
    {
     "t": 1798648618,
-    "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+    "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software",
     "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug?.tsrc=rss",
     "src": "decrypt.co",
     "tag": "חקירה, תביעה או אזהרה",
@@ -445,14 +429,14 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "TSLA": {
   "next": 1801083600,
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798579855,
+  "dates_at": 1798659861,
   "news": [
    {
     "t": 1798650180,
@@ -479,7 +463,7 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  },
  "XRP": {
   "news": [
@@ -508,6 +492,6 @@
     "look": false
    }
   ],
-  "news_at": 1798655451
+  "news_at": 1798659861
  }
 }

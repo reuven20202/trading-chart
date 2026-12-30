@@ -159,6 +159,59 @@
   },
   "status": "waiting"
  },
+ "NBIS|2026-12-30T19:44:07+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 101.0,
+   "entry_op": "above",
+   "entry_tf": "1d",
+   "key": "NBIS",
+   "kind": "stock",
+   "past": {
+    "all": 35,
+    "n": 18,
+    "stop": 88.5,
+    "target": 133.31,
+    "win": 33,
+    "win_paid": 33
+   },
+   "published": "2026-12-30T19:44:07+00:00",
+   "side": "bull",
+   "stop": 88.5,
+   "style": "swing",
+   "symbol": "NBIS",
+   "targets": [
+    114.24,
+    133.31
+   ],
+   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05e2\u05dc \u05d4\u05e7\u05d5 \u05d4\u05d9\u05d5\u05e8\u05d3"
+  },
+  "status": "waiting"
+ },
+ "NBIS|2026-12-30T19:44:07+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 83.07,
+   "entry_op": "below",
+   "entry_tf": "1d",
+   "key": "NBIS",
+   "kind": "stock",
+   "past": null,
+   "published": "2026-12-30T19:44:07+00:00",
+   "side": "bear",
+   "stop": 89.9,
+   "style": "swing",
+   "symbol": "NBIS",
+   "targets": [
+    75.34,
+    66.0
+   ],
+   "title": "\u05e9\u05d1\u05d9\u05e8\u05ea \u05d4\u05ea\u05de\u05d9\u05db\u05d4: \u05d0\u05d6\u05d4\u05e8\u05ea \u05d9\u05e6\u05d9\u05d0\u05d4 \u05dc\u05de\u05d7\u05d6\u05d9\u05e7\u05d9\u05dd"
+  },
+  "status": "waiting"
+ },
  "NOK|2026-12-24T15:25:43+00:00|0": {
   "hit": [],
   "near": false,
