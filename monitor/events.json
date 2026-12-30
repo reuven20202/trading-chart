@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "ANET": {
   "next": 1802206800,
@@ -39,33 +39,8 @@
   "last": 1793739600,
   "fund": false,
   "dates_at": 1798579855,
-  "news": [
-   {
-    "t": 1798559707,
-    "title": "What Would Make Super Micro Stock A Buy?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-stock-buy-155507825.html",
-    "src": "Trefis",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798547844,
-    "title": "Cloud AI Today - Oman Boosts AI Adoption With Omantel-Dyna Partnership",
-    "url": "https://finance.yahoo.com/technology/ai/articles/cloud-ai-today-oman-boosts-123724458.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798539408,
-    "title": "AI Agents Generate “Up to 450% More Traffic” Than Humans, per Cisco Research. That’s Great News for Cisco and Arista",
-    "url": "https://finance.yahoo.com/technology/ai/articles/ai-agents-generate-450-more-101648743.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798632040
+  "news": [],
+  "news_at": 1798635640
  },
  "BNB": {
   "news": [
@@ -86,10 +61,26 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798632148,
+    "title": "Kazakhstan Is Using Bitcoin Mining to Build Its National Crypto Reserve",
+    "url": "https://thewolfden.substack.com/p/kazakhstan-is-using-bitcoin-mining?.tsrc=rss",
+    "src": "thewolfden.substack.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798628405,
+    "title": "Bitcoin Enters 2027 Facing Two Major Technological Threats — Cybersecurity Experts Explain Why One Is Already Here",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-enters-2027-facing-two-110005913.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798621699,
     "title": "Some Analysts See Bitcoin at $100,000. Bettors Are Not Convinced",
@@ -97,25 +88,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798614819,
-    "title": "Bitcoin recovers toward $49,000 as Treasury yields, ETF outflows weigh",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-slips-treasury-yields-top-071339742.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798608038,
-    "title": "Satoshi Nakamoto’s Bitcoin Fortune May Be $1B Bigger Than Estimated, Coinbase Exec Says",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/satoshi-nakamoto-s-bitcoin-fortune-may-be-1b-bigger-than-estimated-coinbase-exec-says/cNdy8yPRafr?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "DOGE": {
   "news": [
@@ -144,7 +119,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +153,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +187,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "MRNA": {
   "next": 1802439000,
@@ -222,10 +197,18 @@
   "dates_at": 1798579855,
   "news": [
    {
-    "t": 1798629281,
+    "t": 1798635288,
     "title": "Update: Moderna Receives Favorable Federal Circuit Decision in Covid Vaccine Patent Case With Arbutus, Genevant Sciences",
-    "url": "https://finance.yahoo.com/healthcare/articles/moderna-receives-favorable-federal-circuit-111441141.html",
+    "url": "https://finance.yahoo.com/healthcare/articles/moderna-receives-favorable-federal-circuit-125448776.html",
     "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798632557,
+    "title": "Moderna Stock Heads For Best Year On Record – Analysts Flag RCC Trial, Legal Developments",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-stock-heads-best-record-120917056.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    },
@@ -236,17 +219,9 @@
     "src": "MT Newswires",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798578900,
-    "title": "Arbutus Biopharma and Genevant Sciences Provide Update on Federal Circuit Decision in Moderna Litigation",
-    "url": "https://finance.yahoo.com/healthcare/articles/arbutus-biopharma-genevant-sciences-federal-211500821.html",
-    "src": "GlobeNewswire",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +255,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "NVDA": {
   "next": 1803502800,
@@ -289,6 +264,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798632069,
+    "title": "What’s next for markets? Analyst shares his outlook for stocks, forex, gold",
+    "url": "https://finance.yahoo.com/markets/articles/next-markets-analyst-shares-outlook-120109752.html",
+    "src": "Investing.com",
+    "tag": "תחזית",
+    "look": false
+   },
    {
     "t": 1798628400,
     "title": "Power shift on Capitol Hill next year provides insulation around Fed independence",
@@ -304,17 +287,9 @@
     "src": "MT Newswires",
     "tag": "אנליסטים",
     "look": false
-   },
-   {
-    "t": 1798626654,
-    "title": "Nvidia, Anthropic Face New Threats In 2027, Says Jeff Park — But Crypto Is Set For A ‘Great Comeback’",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-anthropic-face-threats-2027-103054310.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "P": {
   "next": 1803502800,
@@ -324,11 +299,11 @@
   "dates_at": 1798579855,
   "news": [
    {
-    "t": 1798028252,
-    "title": "How Is Everpure’s Performance Compared to Other Technology Stocks",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/everpure-performance-compared-other-technology-121732913.html",
-    "src": "Barchart",
-    "tag": null,
+    "t": 1798629360,
+    "title": "How Everpure's Hyperscaler Business Drives Long-Term Revenue Growth",
+    "url": "https://finance.yahoo.com/technology/articles/everpures-hyperscaler-business-drives-long-111600666.html",
+    "src": "Zacks",
+    "tag": "תוצאות",
     "look": false
    },
    {
@@ -348,7 +323,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +357,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +391,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "SOL": {
   "news": [
@@ -445,7 +420,7 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "TSLA": {
   "next": 1801083600,
@@ -463,23 +438,23 @@
     "look": true
    },
    {
+    "t": 1798632000,
+    "title": "Tesla is on the cusp of record annual sales after 2 years of declines",
+    "url": "https://finance.yahoo.com/technology/article/tesla-is-on-the-cusp-of-record-annual-sales-after-2-years-of-declines-120000552.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798597587,
     "title": "Amazon Ousts Tesla As Tom Lee’s Top Mag 7 Bet Ahead Of 2027 — Ron Baron Sees $100K Annual Revenue Per Robotaxi",
     "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-ousts-tesla-tom-lee-022627614.html",
     "src": "Stocktwits",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798589877,
-    "title": "Tesla Q4 Deliveries Forecast To Rise 15% YoY Despite Slight Sequential Dip",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-q4-deliveries-forecast-rise-001757969.html",
-    "src": "Stocktwits",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  },
  "XRP": {
   "news": [
@@ -508,6 +483,6 @@
     "look": false
    }
   ],
-  "news_at": 1798632040
+  "news_at": 1798635640
  }
 }
