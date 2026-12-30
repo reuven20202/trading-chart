@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "BTC": {
   "news": [
@@ -115,10 +115,18 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "DOGE": {
   "news": [
+   {
+    "t": 1798624836,
+    "title": "21shares Adds Ethereum, Solana and Dogecoin ETFs to Its List of U.S. Fund Closures",
+    "url": "https://unchainedcrypto.com/21shares-adds-ethereum-solana-and-dogecoin-etfs-to-its-list-of-u-s-fund-closures/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798588080,
     "title": "21shares to Close Ethereum, Solana and Dogecoin ETFs, Bringing January Closures to Nine",
@@ -134,17 +142,9 @@
     "src": "247wallst.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798148959,
-    "title": "Can XRP and Dogecoin Rally While Bitcoin’s Dominance Remains High?",
-    "url": "https://247wallst.com/investing/cryptocurrency/2026/12/24/can-xrp-and-dogecoin-rally-while-bitcoins-dominance-remains-high/?.tsrc=rss",
-    "src": "247wallst.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "NVDA": {
   "next": 1803502800,
@@ -290,31 +290,31 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798627095,
+    "title": "Itau BBA Adjusts Price Target on Nvidia to $168 From $256",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/itau-bba-adjusts-price-target-103815303.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1798626654,
+    "title": "Nvidia, Anthropic Face New Threats In 2027, Says Jeff Park — But Crypto Is Set For A ‘Great Comeback’",
+    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-anthropic-face-threats-2027-103054310.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798619619,
     "title": "Indonesia says it does not re-export Nvidia chips",
     "url": "https://finance.yahoo.com/technology/articles/indonesia-says-does-not-export-083339861.html",
     "src": "Reuters",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798619197,
-    "title": "NVDA, INTC, MU Face Emboldened China In 2027 — Huawei Touts Record $150B Sales This Year, More Investment",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvda-intc-mu-face-emboldened-082637308.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798616499,
-    "title": "China Says US Chip Curbs Could Hurt Taiwan’s Chip Supply Chain — TSM, NVDA Gain Overnight In Relief Pump",
-    "url": "https://finance.yahoo.com/technology/articles/china-says-us-chip-curbs-074139990.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "REGN": {
   "next": 1801229400,
@@ -357,14 +357,6 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
-   {
-    "t": 1798022743,
-    "title": "Canaccord Genuity Adjusts Price Target on Regeneron Pharmaceuticals to $1,290 From $1,175",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/canaccord-genuity-adjusts-price-target-104543398.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
-    "look": false
-   },
    {
     "t": 1798569936,
     "title": "Buying Regeneron Near Its High Is Not Paying Up",
@@ -380,9 +372,17 @@
     "src": "Insider Monkey",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798164828,
+    "title": "Why Regeneron (REGN)’s Drug Pipeline Could Deliver Massive Returns Over the Next 5 Years",
+    "url": "https://finance.yahoo.com/healthcare/articles/why-regeneron-regn-drug-pipeline-021348846.html",
+    "src": "Insider Monkey",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "SN": {
   "next": 1802266200,
@@ -416,10 +416,26 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798627259,
+    "title": "Solana Lender Save Is Closing, Saying a Team Its Size ‘Can’t Keep Up’ on Security",
+    "url": "https://unchainedcrypto.com/solana-lender-save-is-closing-saying-a-team-its-size-cant-keep-up-on-security/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798624836,
+    "title": "21shares Adds Ethereum, Solana and Dogecoin ETFs to Its List of U.S. Fund Closures",
+    "url": "https://unchainedcrypto.com/21shares-adds-ethereum-solana-and-dogecoin-etfs-to-its-list-of-u-s-fund-closures/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798619315,
     "title": "Solana Had Only 2 Green Months in 2026. Can 2027 Break the Pattern?",
@@ -427,25 +443,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798588080,
-    "title": "21shares to Close Ethereum, Solana and Dogecoin ETFs, Bringing January Closures to Nine",
-    "url": "https://www.cryptoprowl.com/releases/21shares-to-close-ethereum-solana-and-dogecoin-etfs-bringing-january-closures-to-nine-8565?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798548436,
-    "title": "Crypto Apps Dominate Revenue as Ethereum and Solana Base Chains Capture Less",
-    "url": "https://www.ccn.com/news/crypto/crypto-apps-revenue-ethereum-solana-blockchains/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "TSLA": {
   "next": 1801083600,
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798624840
+  "news_at": 1798628440
  }
 }
