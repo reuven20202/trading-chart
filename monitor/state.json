@@ -138,7 +138,7 @@
  },
  "HOOD|2026-12-28T18:39:45+00:00|1": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
    "entry": 69.86,
    "entry_op": "below",
