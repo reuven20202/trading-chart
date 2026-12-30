@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "BNB": {
   "news": [
@@ -86,10 +86,18 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798608038,
+    "title": "Satoshi Nakamoto’s Bitcoin Fortune May Be $1B Bigger Than Estimated, Coinbase Exec Says",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/satoshi-nakamoto-s-bitcoin-fortune-may-be-1b-bigger-than-estimated-coinbase-exec-says/cNdy8yPRafr?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798601523,
     "title": "Bitcoin’s Coinbase Discount Just Hit Its Longest Streak On Record— Are US Buyers Finally Coming Back?",
@@ -105,17 +113,9 @@
     "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798584600,
-    "title": "Kazakhstan Says Some Bitcoin Mined Under a State Program Is Going Into Its Crypto Reserve",
-    "url": "https://unchainedcrypto.com/kazakhstan-says-some-bitcoin-mined-under-a-state-program-is-going-into-its-crypto-reserve/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "NVDA": {
   "next": 1803502800,
@@ -289,6 +289,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798604563,
+    "title": "Dan Ives Flags ‘Black Cloud’ Over NVDA Stock Ahead Of CES 2027 — Sees More Probes Into Blackwell’s Path To China",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/dan-ives-flags-black-cloud-042243068.html",
+    "src": "Stocktwits",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
    {
     "t": 1798601047,
     "title": "NVDA Vs. AVGO — Strategist Picks Nvidia Over Broadcom Even As The Stocks ‘Work Well As A Pair’",
@@ -304,17 +312,9 @@
     "src": "PR Newswire",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798596334,
-    "title": "AWS Raises Nvidia B200 Rental Rates By 10% — What's Driving The Hikes",
-    "url": "https://finance.yahoo.com/technology/ai/articles/aws-raises-nvidia-b200-rental-020534426.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "SOL": {
   "news": [
@@ -445,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "TSLA": {
   "next": 1801083600,
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798605049
+  "news_at": 1798609538
  }
 }
