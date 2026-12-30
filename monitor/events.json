@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798582980,
-    "title": "Tim Cook Was Told He’d Be ‘a Fool’ to Leave Compaq for Apple in 1998. Apple Promised to Buy Back His Stock Options for $3 Million if He Wanted Out. He Cashed Them In Early, and They Would Be Worth $27 Billion Today",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tim-cook-told-d-fool-222300110.html",
-    "src": "24/7 Wall St.",
+    "t": 1798586633,
+    "title": "HPQ Owners Should Watch Profit Per Share, Not P/E",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/hpq-owners-watch-profit-per-232353698.html",
+    "src": "Trefis",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "BNB": {
   "news": [
@@ -86,10 +86,26 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798585800,
+    "title": "Metaplanet Starts a Waitlist for Its Bitcoin-Back Credit Card",
+    "url": "https://unchainedcrypto.com/metaplanet-starts-a-waitlist-for-its-bitcoin-back-credit-card/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798584600,
+    "title": "Kazakhstan Says Some Bitcoin Mined Under a State Program Is Going Into Its Crypto Reserve",
+    "url": "https://unchainedcrypto.com/kazakhstan-says-some-bitcoin-mined-under-a-state-program-is-going-into-its-crypto-reserve/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798574712,
     "title": "Analyst sees Bitcoin hitting $80K in 2027 but there's a catch",
@@ -97,28 +113,20 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798571763,
-    "title": "One of the World's Top Bitcoin Mining Nations Is Now Mining for the State",
-    "url": "https://decrypt.co/385760/kazakhstan-bitcoin-mining-state-crypto-reserve?.tsrc=rss",
-    "src": "decrypt.co",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798569300,
-    "title": "Kazakhstan Starts Adding Locally Mined Bitcoin to State Crypto Reserve",
-    "url": "https://www.cryptoprowl.com/releases/kazakhstan-starts-adding-locally-mined-bitcoin-to-state-crypto-reserve-8556?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "DOGE": {
   "news": [
+   {
+    "t": 1798588080,
+    "title": "21shares to Close Ethereum, Solana and Dogecoin ETFs, Bringing January Closures to Nine",
+    "url": "https://www.cryptoprowl.com/releases/21shares-to-close-ethereum-solana-and-dogecoin-etfs-bringing-january-closures-to-nine-8565?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798376465,
     "title": "Bitcoin Is Down Nearly 19% in a Month. Why Are Ethereum and Dogecoin Holding Up Better Than BTC?",
@@ -136,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "HOOD": {
   "next": 1802293200,
@@ -170,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "IREN": {
   "next": 1801774800,
@@ -204,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "MRNA": {
   "next": 1802439000,
@@ -212,8 +220,33 @@
   "last": 1793971800,
   "fund": false,
   "dates_at": 1798579855,
-  "news": [],
-  "news_at": 1798584351
+  "news": [
+   {
+    "t": 1798579756,
+    "title": "US Equity Indexes End Lower as Mega-Cap Chipmakers Decline Amid Thin Trading, Bond Yields Rise",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/us-equity-indexes-end-lower-212916008.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798578900,
+    "title": "Arbutus Biopharma and Genevant Sciences Provide Update on Federal Circuit Decision in Moderna Litigation",
+    "url": "https://finance.yahoo.com/healthcare/articles/arbutus-biopharma-genevant-sciences-federal-211500821.html",
+    "src": "GlobeNewswire",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798574254,
+    "title": "Update: Moderna Shares Rise After Appeals Court Ruling in Covid Vaccine Patent Case",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/moderna-shares-rise-appeals-court-195734588.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798588855
  },
  "NOK": {
   "next": 1801143000,
@@ -247,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "NVDA": {
   "next": 1803502800,
@@ -257,6 +290,14 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798585620,
+    "title": "$2.6 billion AI stock with Nvidia ties rebounds from 11% plunge",
+    "url": "https://finance.yahoo.com/technology/ai/articles/2-6-billion-ai-stock-230700339.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798580877,
     "title": "Baidu (BIDU) Stock Slides Nearly 4% as Trump’s Chip Decision Puts AI Growth at Risk",
     "url": "https://finance.yahoo.com/technology/ai/articles/baidu-bidu-stock-slides-nearly-214757290.html",
@@ -265,23 +306,15 @@
     "look": false
    },
    {
-    "t": 1798579806,
-    "title": "Jensen Huang Takes His Own Phone to China. Chevron's CEO Won't: His Devices Come Back Loaded With Unknown Software",
-    "url": "https://finance.yahoo.com/technology/articles/jensen-huang-takes-own-phone-213006685.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798579803,
-    "title": "Nvidia faces rising chip competition as customers weigh Google and AMD - Reuters",
-    "url": "https://finance.yahoo.com/technology/articles/nvidia-faces-rising-chip-competition-213003484.html",
-    "src": "Investing.com",
+    "t": 1798587077,
+    "title": "Why NGL Energy Partners Stock Soared 12% Higher Today",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-ngl-energy-partners-stock-233117733.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "P": {
   "next": 1803502800,
@@ -315,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "REGN": {
   "next": 1801229400,
@@ -349,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "SN": {
   "next": 1802266200,
@@ -383,10 +416,18 @@
     "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798588080,
+    "title": "21shares to Close Ethereum, Solana and Dogecoin ETFs, Bringing January Closures to Nine",
+    "url": "https://www.cryptoprowl.com/releases/21shares-to-close-ethereum-solana-and-dogecoin-etfs-bringing-january-closures-to-nine-8565?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798548436,
     "title": "Crypto Apps Dominate Revenue as Ethereum and Solana Base Chains Capture Less",
@@ -402,17 +443,9 @@
     "src": "cryptoprowl.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798120863,
-    "title": "The Year in Solana 2026: Faster Than Ever, Despite a Brutal Market",
-    "url": "https://decrypt.co/385516/year-in-solana-2026-faster-than-ever-brutal-market?.tsrc=rss",
-    "src": "decrypt.co",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "TSLA": {
   "next": 1801083600,
@@ -421,6 +454,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798583405,
+    "title": "Elon Musk Says Manually Driving a Gas Car Will Be ‘Like Riding a Horse While Using a Flip Phone’ as Autonomous EVs Take Over Nearly 100% of Miles",
+    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-says-manually-driving-223005397.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798579809,
     "title": "Tesla Delivers Two Cybercabs, but Did Elon Musk Keep His $30,000 Promise?",
@@ -436,20 +477,20 @@
     "src": "ACCESS Newswire",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798564471,
-    "title": "Cathie Wood's Futurist Expects Tesla-SpaceX Talks to Restart as Valuation Gap Hits $573B",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-woods-futurist-expects-tesla-171431147.html",
-    "src": "Benzinga Prediction Markets",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798585260,
+    "title": "If you invested $1,000 in XRP last year, here's what it's worth now",
+    "url": "https://www.thestreet.com/crypto/investing/if-you-invested-1000-in-xrp-last-year-heres-what-its-worth-now?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798552036,
     "title": "Bitcoin to $190K, Ethereum to $8,200 and XRP to $15.61? Analyst Who Warned of Crash Maps Next Bull Run",
@@ -465,16 +506,8 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798471405,
-    "title": "XRP Price Prediction: Confirmed Liquidity Sweep Sets Stage for a Drop to $0.70",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-price-prediction-confirmed-liquidity-152325723.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798584351
+  "news_at": 1798588855
  }
 }
