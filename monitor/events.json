@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "BNB": {
   "news": [
@@ -86,10 +86,18 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798601523,
+    "title": "Bitcoin’s Coinbase Discount Just Hit Its Longest Streak On Record— Are US Buyers Finally Coming Back?",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-s-coinbase-discount-just-hit-its-longest-streak-ever-are-us-buyers-finally-coming-back/cNdyNRORafF?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798585800,
     "title": "Metaplanet Starts a Waitlist for Its Bitcoin-Back Credit Card",
@@ -105,17 +113,9 @@
     "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798574712,
-    "title": "Analyst sees Bitcoin hitting $80K in 2027 but there's a catch",
-    "url": "https://www.thestreet.com/crypto/investing/analyst-sees-bitcoin-hitting-80k-in-2027-but-theres-a-catch?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "NVDA": {
   "next": 1803502800,
@@ -289,6 +289,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798601047,
+    "title": "NVDA Vs. AVGO — Strategist Picks Nvidia Over Broadcom Even As The Stocks ‘Work Well As A Pair’",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvda-vs-avgo-strategist-picks-032407216.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798598040,
     "title": "NAVER D2SF Invests in OpenGraph Labs, a Physical AI Data Startup",
@@ -304,17 +312,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798585620,
-    "title": "$2.6 billion AI stock with Nvidia ties rebounds from 11% plunge",
-    "url": "https://finance.yahoo.com/technology/ai/articles/2-6-billion-ai-stock-230700339.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "SOL": {
   "news": [
@@ -445,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "TSLA": {
   "next": 1801083600,
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798601437
+  "news_at": 1798605049
  }
 }
