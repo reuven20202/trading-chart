@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "NVDA": {
   "next": 1803502800,
@@ -298,23 +298,23 @@
     "look": true
    },
    {
-    "t": 1798616499,
-    "title": "China Says US Chip Curbs Could Hurt Taiwan’s Chip Supply Chain — TSM, NVDA Gain Overnight In Relief Pump",
-    "url": "https://finance.yahoo.com/technology/articles/china-says-us-chip-curbs-074139990.html",
-    "src": "Stocktwits",
+    "t": 1798619619,
+    "title": "Indonesia says it does not re-export Nvidia chips",
+    "url": "https://finance.yahoo.com/technology/articles/indonesia-says-does-not-export-083339861.html",
+    "src": "Reuters",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798610767,
-    "title": "BlackBerry Eyes Canada’s Stock Market Crown After 2026 Wall Street Rally — Retail Bets On Nvidia-Powered AI At CES",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/blackberry-eyes-canada-stock-market-060607441.html",
+    "t": 1798619197,
+    "title": "NVDA, INTC, MU Face Emboldened China In 2027 — Huawei Touts Record $150B Sales This Year, More Investment",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvda-intc-mu-face-emboldened-082637308.html",
     "src": "Stocktwits",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "SN": {
   "next": 1802266200,
@@ -416,10 +416,18 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798619315,
+    "title": "Solana Had Only 2 Green Months in 2026. Can 2027 Break the Pattern?",
+    "url": "https://beincrypto.com/solana-price-record-losing-months-2026/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798588080,
     "title": "21shares to Close Ethereum, Solana and Dogecoin ETFs, Bringing January Closures to Nine",
@@ -435,17 +443,9 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798132080,
-    "title": "SOL Strategies Sells 35% of its Solana Holdings to Repay Debt",
-    "url": "https://www.cryptoprowl.com/releases/sol-strategies-sells-35-of-its-solana-holdings-to-repay-debt-8537?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "TSLA": {
   "next": 1801083600,
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798617638
+  "news_at": 1798621239
  }
 }
