@@ -15,23 +15,23 @@
     "look": true
    },
    {
+    "t": 1798671071,
+    "title": "Your Apple iPhone upgrade may soon get more expensive",
+    "url": "https://finance.yahoo.com/technology/articles/apple-iphone-upgrade-may-soon-225111282.html",
+    "src": "TheStreet",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
     "t": 1798652947,
     "title": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
     "url": "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798662655,
-    "title": "Borrowing Mistakes Are Rarest Around 53. How Do You Stay Sharp?",
-    "url": "https://finance.yahoo.com/small-business/articles/borrowing-mistakes-rarest-around-53-203055681.html",
-    "src": "Trefis",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "BTC": {
   "news": [
@@ -141,15 +141,15 @@
     "look": false
    },
    {
-    "t": 1798651800,
-    "title": "Before the bell: Bitcoin's year-end rally never came",
-    "url": "https://www.thestreet.com/crypto/markets/before-the-bell-bitcoins-year-end-rally-never-came?.tsrc=rss",
-    "src": "thestreet.com",
+    "t": 1798670222,
+    "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
+    "url": "https://www.fool.com/coverage/stock-market-today/2026/12/30/crypto-market-today-dec-30-bitcoin-holds-above-usd48-000-as-the-fed-signals-more-pain-ahead/?.tsrc=rss",
+    "src": "fool.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "NVDA": {
   "next": 1803502800,
@@ -358,6 +358,14 @@
   "dates_at": 1798665339,
   "news": [
    {
+    "t": 1798669980,
+    "title": "Micron stock has a 2027 pricing problem",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-2027-pricing-problem-223300507.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798666503,
     "title": "Longtime fund manager offers blunt market opinion for 2027",
     "url": "https://finance.yahoo.com/markets/stocks/articles/longtime-fund-manager-offers-blunt-213503139.html",
@@ -366,23 +374,15 @@
     "look": false
    },
    {
-    "t": 1798661602,
-    "title": "Orrön Energy Secures a Slice of Germany’s Power Bottleneck",
-    "url": "https://finance.yahoo.com/energy/articles/orr-n-energy-secures-slice-201322262.html",
-    "src": "Moby",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798664101,
-    "title": "The S&P 500 May Have Cooled Off in Recent Months, but One of Warren Buffett's Favorite Market Indicators Is Still Sending an Ominous Warning to Wall Street",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-may-cooled-off-205501765.html",
+    "t": 1798670641,
+    "title": "This Dividend Stock Is About to Join an Exclusive Club. History Says It's a Buy Before It Does.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/dividend-stock-join-exclusive-club-224401231.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "SN": {
   "next": 1802266200,
@@ -442,15 +442,15 @@
     "look": false
    },
    {
-    "t": 1798320630,
-    "title": "5 Stocks Hedge Funds Sold Too Soon in 2026",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-hedge-funds-sold-213030855.html",
-    "src": "Insider Monkey",
+    "t": 1798667405,
+    "title": "SharkNinja, Inc. (SN) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/sharkninja-inc-sn-sees-more-215005561.html",
+    "src": "Zacks",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798667149
+  "news_at": 1798671656
  }
 }
