@@ -15,23 +15,23 @@
     "look": false
    },
    {
+    "t": 1798647035,
+    "title": "Alphabet Is Down 11% in 2026 While Apple Is Up 26%: Which Is the Better Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-down-11-2026-while-161035179.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798641302,
     "title": "Apple Handed Shareholders $102.1 Billion in Fiscal 2026",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-handed-shareholders-102-1-143502315.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798639886,
-    "title": "Opinion: AI Will Create Companies “Bigger Than Apple, Bigger Than NVIDIA.” Today’s Giants Aren’t Guaranteed to Stay on Top",
-    "url": "https://finance.yahoo.com/technology/ai/articles/opinion-ai-create-companies-bigger-141126776.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "ANET": {
   "next": 1802206800,
@@ -41,31 +41,31 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798648808,
+    "title": "Arista Stock Prices In Growth Management Expects To Slow",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-stock-prices-growth-management-164008061.html",
+    "src": "Trefis",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798647902,
+    "title": "Your Arista Gain Now Depends On Beating Forecasts",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-gain-now-depends-beating-162502404.html",
+    "src": "Trefis",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
     "t": 1798559707,
     "title": "What Would Make Super Micro Stock A Buy?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-stock-buy-155507825.html",
     "src": "Trefis",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798547844,
-    "title": "Cloud AI Today - Oman Boosts AI Adoption With Omantel-Dyna Partnership",
-    "url": "https://finance.yahoo.com/technology/ai/articles/cloud-ai-today-oman-boosts-123724458.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798539408,
-    "title": "AI Agents Generate “Up to 450% More Traffic” Than Humans, per Cisco Research. That’s Great News for Cisco and Arista",
-    "url": "https://finance.yahoo.com/technology/ai/articles/ai-agents-generate-450-more-101648743.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "BTC": {
   "news": [
@@ -115,10 +115,18 @@
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "DOGE": {
   "news": [
+   {
+    "t": 1798650062,
+    "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
+    "url": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs?.tsrc=rss",
+    "src": "decrypt.co",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798624836,
     "title": "21shares Adds Ethereum, Solana and Dogecoin ETFs to Its List of U.S. Fund Closures",
@@ -134,17 +142,9 @@
     "src": "cryptoprowl.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798376465,
-    "title": "Bitcoin Is Down Nearly 19% in a Month. Why Are Ethereum and Dogecoin Holding Up Better Than BTC?",
-    "url": "https://247wallst.com/investing/cryptocurrency/2026/12/27/bitcoin-is-down-nearly-19-in-a-month-why-are-ethereum-and-dogecoin-holding-up-better-than-btc/?.tsrc=rss",
-    "src": "247wallst.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "IREN": {
   "next": 1801774800,
@@ -196,23 +196,23 @@
     "look": false
    },
    {
+    "t": 1798649693,
+    "title": "Cipher Digital Is Down 79% From Its June High. What Will It Take to Get Back to $30?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-down-79-june-165453065.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798646023,
     "title": "Is Cantor Fitzgerald Wrong to Give Up on Nebius? Wall Street Still Sees $218",
     "url": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-wrong-nebius-wall-155343502.html",
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798564071,
-    "title": "Why Is IREN (IREN) Building A 1.2 GW AI Campus In Texas?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/why-iren-iren-building-1-170751234.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "NVDA": {
   "next": 1803502800,
@@ -290,31 +290,31 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798649471,
+    "title": "Amazon keeps raising the rent on Nvidia’s chips, but not on its own",
+    "url": "https://finance.yahoo.com/technology/ai/articles/amazon-keeps-raising-rent-nvidia-165111087.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798647900,
+    "title": "Why this strategist favors Nvidia and Broadcom despite tech fears",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-strategist-favors-nvidia-broadcom-162500448.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798647000,
     "title": "Chip stocks face further 10% to 15% downside as BofA warns of slowing AI spending",
     "url": "https://finance.yahoo.com/technology/articles/chip-stocks-face-further-10-161000673.html",
     "src": "Proactive",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798644888,
-    "title": "Dan Ives Sees ‘Black Cloud’ Over Nvidia Stock Ahead of CES 2027. Here’s Why",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/dan-ives-sees-black-cloud-153448852.html",
-    "src": "TipRanks",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798647602,
-    "title": "Apple and Amazon Went From Worst to First in the \"Magnificent Seven\"",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-amazon-went-worst-first-162002387.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "REGN": {
   "next": 1801229400,
@@ -357,6 +357,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798648729,
+    "title": "Where Could Regeneron Stock Be In A Year?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/where-could-regeneron-stock-163849521.html",
+    "src": "Trefis",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798569936,
     "title": "Buying Regeneron Near Its High Is Not Paying Up",
@@ -372,17 +380,9 @@
     "src": "Insider Monkey",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798164828,
-    "title": "Why Regeneron (REGN)’s Drug Pipeline Could Deliver Massive Returns Over the Next 5 Years",
-    "url": "https://finance.yahoo.com/healthcare/articles/why-regeneron-regn-drug-pipeline-021348846.html",
-    "src": "Insider Monkey",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "SN": {
   "next": 1802266200,
@@ -416,10 +416,18 @@
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "SOL": {
   "news": [
+   {
+    "t": 1798648618,
+    "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+    "url": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug?.tsrc=rss",
+    "src": "decrypt.co",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
    {
     "t": 1798642936,
     "title": "Coinbase Confirms $87.5M Solana Exploit — Hackers Began Testing the Attack 19 Months Ago",
@@ -429,23 +437,15 @@
     "look": true
    },
    {
-    "t": 1798629654,
-    "title": "Coinbase Says Fake Solana Deposits Let Attacker Withdraw $87.5 Million on Christmas Day",
-    "url": "https://unchainedcrypto.com/coinbase-says-fake-solana-deposits-let-attacker-withdraw-87-5-million-on-christmas-day/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798627259,
-    "title": "Solana Lender Save Is Closing, Saying a Team Its Size ‘Can’t Keep Up’ on Security",
-    "url": "https://unchainedcrypto.com/solana-lender-save-is-closing-saying-a-team-its-size-cant-keep-up-on-security/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
+    "t": 1798650062,
+    "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
+    "url": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs?.tsrc=rss",
+    "src": "decrypt.co",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "TSLA": {
   "next": 1801083600,
@@ -455,12 +455,20 @@
   "dates_at": 1798579855,
   "news": [
    {
-    "t": 1798628792,
-    "title": "Tesla’s Gains Since SpaceX Merger Talks Collapsed Signal Shift In Investor Focus, Says Baird – Flags Two Potential Catalysts For 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-gains-since-spacex-merger-110632780.html",
-    "src": "Stocktwits",
-    "tag": "רכישה או מיזוג",
-    "look": true
+    "t": 1798650180,
+    "title": "Elon Musk’s Tesla has a problem customers may not see coming",
+    "url": "https://finance.yahoo.com/technology/articles/elon-musk-tesla-problem-customers-170300857.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798650039,
+    "title": "What Owning a Tesla Actually Costs After 100K Miles",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/owning-tesla-actually-costs-100k-170039642.html",
+    "src": "MoneyLion",
+    "tag": null,
+    "look": false
    },
    {
     "t": 1798644754,
@@ -469,17 +477,9 @@
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798638051,
-    "title": "Elon Musk just revealed what makes Tesla and SpaceX different from other companies",
-    "url": "https://finance.yahoo.com/markets/article/elon-musk-just-revealed-what-makes-tesla-and-spacex-different-from-other-companies-134051367.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798648238
+  "news_at": 1798651840
  }
 }
