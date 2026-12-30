@@ -1,0 +1,50 @@
+{
+ "symbol": "NBIS",
+ "cik": 1513845,
+ "company": "NEBIUS GROUP\u00a0N.V.",
+ "source": "SEC EDGAR XBRL company facts",
+ "fetched": "2026-12-30T19:40+00:00",
+ "quarters": [],
+ "ttm": {
+  "revenue": null,
+  "net_income": null,
+  "eps_diluted": null
+ },
+ "insiders": {
+  "days": 90,
+  "form4_checked": 19,
+  "open_market_buys": 11,
+  "buyers": 1,
+  "buy_value_usd": 330441,
+  "open_market_sells": 48,
+  "sellers": 7,
+  "sell_value_usd": 142094758,
+  "largest_buys": [
+   {
+    "date": "2026-10-26",
+    "name": "Grimme Arne",
+    "title": "Director",
+    "shares": 357.0,
+    "price": 161.97,
+    "value_usd": 57823
+   },
+   {
+    "date": "2026-10-29",
+    "name": "Grimme Arne",
+    "title": "Director",
+    "shares": 205.0,
+    "price": 159.04,
+    "value_usd": 32603
+   },
+   {
+    "date": "2026-10-26",
+    "name": "Grimme Arne",
+    "title": "Director",
+    "shares": 205.0,
+    "price": 158.98,
+    "value_usd": 32591
+   }
+  ],
+  "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."
+ }
+}
