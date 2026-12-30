@@ -7,6 +7,14 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798578848,
+    "title": "Why Yorkville Ives Is Still Bullish on Apple Stock for 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-yorkville-ives-still-bullish-211408929.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798574108,
     "title": "Nvidia Was the Worst-Performing Mag 7 This Year. How to Play NVDA Stock in 2027.",
     "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-worst-performing-mag-7-195508862.html",
@@ -21,17 +29,9 @@
     "src": "Euronews",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798586633,
-    "title": "HPQ Owners Should Watch Profit Per Share, Not P/E",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/hpq-owners-watch-profit-per-232353698.html",
-    "src": "Trefis",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "BNB": {
   "news": [
@@ -86,7 +86,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "BTC": {
   "news": [
@@ -115,7 +115,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "NVDA": {
   "next": 1803502800,
@@ -289,6 +289,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798598040,
+    "title": "NAVER D2SF Invests in OpenGraph Labs, a Physical AI Data Startup",
+    "url": "https://finance.yahoo.com/technology/ai/articles/naver-d2sf-invests-opengraph-labs-023400375.html",
+    "src": "PR Newswire",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798596334,
     "title": "AWS Raises Nvidia B200 Rental Rates By 10% — What's Driving The Hikes",
@@ -304,17 +312,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798580877,
-    "title": "Baidu (BIDU) Stock Slides Nearly 4% as Trump’s Chip Decision Puts AI Growth at Risk",
-    "url": "https://finance.yahoo.com/technology/ai/articles/baidu-bidu-stock-slides-nearly-214757290.html",
-    "src": "TipRanks",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "SOL": {
   "news": [
@@ -445,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "TSLA": {
   "next": 1801083600,
@@ -454,6 +454,14 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
+   {
+    "t": 1798597587,
+    "title": "Amazon Ousts Tesla As Tom Lee’s Top Mag 7 Bet Ahead Of 2027 — Ron Baron Sees $100K Annual Revenue Per Robotaxi",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-ousts-tesla-tom-lee-022627614.html",
+    "src": "Stocktwits",
+    "tag": "תוצאות",
+    "look": false
+   },
    {
     "t": 1798589877,
     "title": "Tesla Q4 Deliveries Forecast To Rise 15% YoY Despite Slight Sequential Dip",
@@ -469,17 +477,9 @@
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798579809,
-    "title": "Tesla Delivers Two Cybercabs, but Did Elon Musk Keep His $30,000 Promise?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-delivers-two-cybercabs-did-213009200.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798597837
+  "news_at": 1798601437
  }
 }
