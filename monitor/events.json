@@ -7,31 +7,31 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798654029,
+    "title": "Intel Reportedly Eyes Acquiring Chip Startup RosaicLabs To Boost CPU Sales",
+    "url": "https://finance.yahoo.com/technology/articles/intel-reportedly-eyes-acquiring-chip-180709761.html",
+    "src": "Stocktwits",
+    "tag": "רכישה או מיזוג",
+    "look": true
+   },
+   {
+    "t": 1798652947,
+    "title": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
+    "url": "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798622672,
     "title": "Apple to pay Samsung about 30% more for mobile DRAM as supply tightens - report",
     "url": "https://finance.yahoo.com/technology/articles/apple-pay-samsung-30-more-092432762.html",
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798647035,
-    "title": "Alphabet Is Down 11% in 2026 While Apple Is Up 26%: Which Is the Better Buy?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/alphabet-down-11-2026-while-161035179.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798641302,
-    "title": "Apple Handed Shareholders $102.1 Billion in Fiscal 2026",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-handed-shareholders-102-1-143502315.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "BNB": {
   "news": [
@@ -86,36 +86,36 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "BTC": {
   "news": [
    {
-    "t": 1798647480,
-    "title": "New Research by Coinbase Exec Adds $1B to Estimated Satoshi Bitcoin Stash",
-    "url": "https://www.cryptoprowl.com/releases/new-research-by-coinbase-exec-adds-1b-to-estimated-satoshi-bitcoin-stash-8573?.tsrc=rss",
-    "src": "cryptoprowl.com",
+    "t": 1798655025,
+    "title": "Bitcoin is headed for its first back-to-back losing years ever: ' The depths of despair'",
+    "url": "https://finance.yahoo.com/markets/article/bitcoin-is-headed-for-its-first-back-to-back-losing-years-ever--the-depths-of-despair-182345963.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798646888,
-    "title": "US Stock Market Santa Rally Hopes Struggle Ahead Of Fed Minutes – Bitcoin Tracks First Gain In 5 Sessions, Oil Falls On High Inventory Build",
-    "url": "https://stocktwits.com/news-articles/markets/equity/us-stock-market-santa-rally-hopes-struggle-ahead-of-fed-minutes-bitcoin-tracks-first-gain-in-5-sessions-oil-falls-on-high-inventory-build/cNdzd70RaQA?.tsrc=rss",
-    "src": "stocktwits.com",
+    "t": 1798651800,
+    "title": "Before the bell: Bitcoin's year-end rally never came",
+    "url": "https://www.thestreet.com/crypto/markets/before-the-bell-bitcoins-year-end-rally-never-came?.tsrc=rss",
+    "src": "thestreet.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798646460,
-    "title": "Bitcoin Struggles to Hold Recovery as Crypto ETFs Record $1.7B December Outflows",
-    "url": "https://www.cryptoprowl.com/releases/bitcoin-struggles-to-hold-recovery-as-crypto-etfs-record-17b-december-outflows-8572?.tsrc=rss",
-    "src": "cryptoprowl.com",
+    "t": 1798650068,
+    "title": "How Stocks and Bitcoin Reacted to Trump’s Ukraine Peace Signal",
+    "url": "https://beincrypto.com/trump-ukraine-peace-oil-airline-stocks-bitcoin/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "IREN": {
   "next": 1801774800,
@@ -196,23 +196,23 @@
     "look": false
    },
    {
+    "t": 1798654146,
+    "title": "CleanSpark Is Down 75% From Its June High. What Will It Take to Get Back to $19?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cleanspark-down-75-june-high-180906441.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798649693,
     "title": "Cipher Digital Is Down 79% From Its June High. What Will It Take to Get Back to $30?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-down-79-june-165453065.html",
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798646023,
-    "title": "Is Cantor Fitzgerald Wrong to Give Up on Nebius? Wall Street Still Sees $218",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-wrong-nebius-wall-155343502.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "NVDA": {
   "next": 1803502800,
@@ -290,31 +290,31 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798654313,
+    "title": "Stock market factors are converging for a 'sloppier mess' in 2027, strategist warns",
+    "url": "https://finance.yahoo.com/markets/article/stock-market-factors-are-converging-for-a-sloppier-mess-in-2027-strategist-warns-181153852.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798654290,
+    "title": "Nvidia’s AI dominance will be tested as Jensen Huang battles mounting political troubles",
+    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-ai-dominance-tested-jensen-181130015.html",
+    "src": "NY Post",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798649471,
     "title": "Amazon keeps raising the rent on Nvidia’s chips, but not on its own",
     "url": "https://finance.yahoo.com/technology/ai/articles/amazon-keeps-raising-rent-nvidia-165111087.html",
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798647900,
-    "title": "Why this strategist favors Nvidia and Broadcom despite tech fears",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/why-strategist-favors-nvidia-broadcom-162500448.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798647000,
-    "title": "Chip stocks face further 10% to 15% downside as BofA warns of slowing AI spending",
-    "url": "https://finance.yahoo.com/technology/articles/chip-stocks-face-further-10-161000673.html",
-    "src": "Proactive",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "SOL": {
   "news": [
@@ -445,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "TSLA": {
   "next": 1801083600,
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798651840
+  "news_at": 1798655451
  }
 }
