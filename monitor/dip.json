@@ -1,43 +1,43 @@
 {
  "stock": {
-  "day": "2026-12-29",
-  "order_day": "2026-12-30",
+  "day": "2026-12-30",
+  "order_day": "2026-12-31",
   "checked": 500,
   "failed": false,
-  "strong": 13,
+  "strong": 14,
   "skipped": [],
   "watch": [
    {
-    "symbol": "P",
-    "above": 44,
-    "rsi2": 22.2
+    "symbol": "SN",
+    "above": 47,
+    "rsi2": 25.4
+   },
+   {
+    "symbol": "REGN",
+    "above": 33,
+    "rsi2": 31.6
+   },
+   {
+    "symbol": "BIIB",
+    "above": 38,
+    "rsi2": 51.1
    },
    {
     "symbol": "ANET",
     "above": 32,
-    "rsi2": 45.4
+    "rsi2": 56.3
    },
    {
-    "symbol": "SN",
-    "above": 49,
-    "rsi2": 52.6
-   },
-   {
-    "symbol": "MRNA",
-    "above": 102,
-    "rsi2": 67.1
-   },
-   {
-    "symbol": "REGN",
-    "above": 34,
-    "rsi2": 70.1
+    "symbol": "CRL",
+    "above": 42,
+    "rsi2": 66.1
    }
   ]
  },
  "sp500": {
-  "ok": true,
-  "close": 736.27,
-  "average": 733.66,
+  "ok": false,
+  "close": 729.74,
+  "average": 734.0,
   "rising": true
  },
  "crypto": {
