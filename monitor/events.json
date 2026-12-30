@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798622672,
-    "title": "Apple to pay Samsung about 30% more for mobile DRAM as supply tightens - report",
-    "url": "https://finance.yahoo.com/technology/articles/apple-pay-samsung-30-more-092432762.html",
-    "src": "Investing.com",
+    "t": 1798662655,
+    "title": "Borrowing Mistakes Are Rarest Around 53. How Do You Stay Sharp?",
+    "url": "https://finance.yahoo.com/small-business/articles/borrowing-mistakes-rarest-around-53-203055681.html",
+    "src": "Trefis",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "NVDA": {
   "next": 1803502800,
@@ -358,6 +358,14 @@
   "dates_at": 1798665339,
   "news": [
    {
+    "t": 1798666503,
+    "title": "Longtime fund manager offers blunt market opinion for 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/longtime-fund-manager-offers-blunt-213503139.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798661602,
     "title": "Orrön Energy Secures a Slice of Germany’s Power Bottleneck",
     "url": "https://finance.yahoo.com/energy/articles/orr-n-energy-secures-slice-201322262.html",
@@ -366,23 +374,15 @@
     "look": false
    },
    {
-    "t": 1798657316,
-    "title": "Gucci’s Turnaround Just Became a Customer Relations Nightmare",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/gucci-turnaround-just-became-customer-190156466.html",
-    "src": "Moby",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798662842,
-    "title": "Should You Forget Anthropic and Buy Nvidia Instead?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/forget-anthropic-buy-nvidia-instead-203402944.html",
+    "t": 1798664101,
+    "title": "The S&P 500 May Have Cooled Off in Recent Months, but One of Warren Buffett's Favorite Market Indicators Is Still Sending an Ominous Warning to Wall Street",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/p-500-may-cooled-off-205501765.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "SOL": {
   "news": [
@@ -463,23 +463,23 @@
     "look": true
    },
    {
+    "t": 1798666680,
+    "title": "SOL Strategies Sells Another 20,408 SOL, Cutting Treasury to 282,000 SOL",
+    "url": "https://www.cryptoprowl.com/releases/sol-strategies-sells-another-20408-sol-cutting-treasury-to-282000-sol-8577?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798650062,
     "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
     "url": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs?.tsrc=rss",
     "src": "decrypt.co",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798629654,
-    "title": "Coinbase Says Fake Solana Deposits Let Attacker Withdraw $87.5 Million on Christmas Day",
-    "url": "https://unchainedcrypto.com/coinbase-says-fake-solana-deposits-let-attacker-withdraw-87-5-million-on-christmas-day/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,15 +505,15 @@
     "look": false
    },
    {
-    "t": 1798660335,
-    "title": "Elon Musk Says ‘Tesla Owners Are the Happiest’ After a Consumer Reports Win. Tesla Stock Has Dropped 15% This Year as Fed Minutes Rattle Markets",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-says-tesla-owners-195215196.html",
-    "src": "24/7 Wall St.",
+    "t": 1798664116,
+    "title": "Musk: Tesla vs Other Cars Is “Like Smartphone vs Flip Phone.” Near-Record Sales Say Tesla’s Car Business Is Back",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/musk-tesla-vs-other-cars-205516921.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798663538
+  "news_at": 1798667149
  }
 }
