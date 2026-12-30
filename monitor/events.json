@@ -7,6 +7,14 @@
   "dates_at": 1798579855,
   "news": [
    {
+    "t": 1798622672,
+    "title": "Apple to pay Samsung about 30% more for mobile DRAM as supply tightens - report",
+    "url": "https://finance.yahoo.com/technology/articles/apple-pay-samsung-30-more-092432762.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798578848,
     "title": "Why Yorkville Ives Is Still Bullish on Apple Stock for 2027",
     "url": "https://finance.yahoo.com/markets/stocks/articles/why-yorkville-ives-still-bullish-211408929.html",
@@ -21,17 +29,9 @@
     "src": "Barchart",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798556124,
-    "title": "World's most valuable companies: How does Europe compare with the US?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/worlds-most-valuable-companies-does-145524523.html",
-    "src": "Euronews",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "BNB": {
   "news": [
@@ -86,13 +86,21 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "BTC": {
   "news": [
    {
+    "t": 1798621699,
+    "title": "Some Analysts See Bitcoin at $100,000. Bettors Are Not Convinced",
+    "url": "https://beincrypto.com/bitcoin-100000-2027-analysts-bettors/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798614819,
-    "title": "Bitcoin slips as Treasury yields top 5%, ETF outflows return",
+    "title": "Bitcoin recovers toward $49,000 as Treasury yields, ETF outflows weigh",
     "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-slips-treasury-yields-top-071339742.html?.tsrc=rss",
     "src": "finance.yahoo.com",
     "tag": null,
@@ -105,17 +113,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798601523,
-    "title": "Bitcoin’s Coinbase Discount Just Hit Its Longest Streak On Record— Are US Buyers Finally Coming Back?",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-s-coinbase-discount-just-hit-its-longest-streak-ever-are-us-buyers-finally-coming-back/cNdyNRORafF?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "DOGE": {
   "news": [
@@ -144,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "HOOD": {
   "next": 1802293200,
@@ -178,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "IREN": {
   "next": 1801774800,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "MRNA": {
   "next": 1802439000,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "NOK": {
   "next": 1801143000,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "NVDA": {
   "next": 1803502800,
@@ -289,14 +289,6 @@
   "fund": false,
   "dates_at": 1798579855,
   "news": [
-   {
-    "t": 1798604563,
-    "title": "Dan Ives Flags ‘Black Cloud’ Over NVDA Stock Ahead Of CES 2027 — Sees More Probes Into Blackwell’s Path To China",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/dan-ives-flags-black-cloud-042243068.html",
-    "src": "Stocktwits",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
    {
     "t": 1798619619,
     "title": "Indonesia says it does not re-export Nvidia chips",
@@ -312,9 +304,17 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798616499,
+    "title": "China Says US Chip Curbs Could Hurt Taiwan’s Chip Supply Chain — TSM, NVDA Gain Overnight In Relief Pump",
+    "url": "https://finance.yahoo.com/technology/articles/china-says-us-chip-curbs-074139990.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "P": {
   "next": 1803502800,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "REGN": {
   "next": 1801229400,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "SN": {
   "next": 1802266200,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "SOL": {
   "news": [
@@ -445,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "TSLA": {
   "next": 1801083600,
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  },
  "XRP": {
   "news": [
@@ -508,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798621239
+  "news_at": 1798624840
  }
 }
