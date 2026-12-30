@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "ANET": {
   "next": 1802206800,
@@ -39,8 +39,33 @@
   "last": 1793739600,
   "fund": false,
   "dates_at": 1798579855,
-  "news": [],
-  "news_at": 1798635640
+  "news": [
+   {
+    "t": 1798559707,
+    "title": "What Would Make Super Micro Stock A Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-stock-buy-155507825.html",
+    "src": "Trefis",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798547844,
+    "title": "Cloud AI Today - Oman Boosts AI Adoption With Omantel-Dyna Partnership",
+    "url": "https://finance.yahoo.com/technology/ai/articles/cloud-ai-today-oman-boosts-123724458.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798539408,
+    "title": "AI Agents Generate “Up to 450% More Traffic” Than Humans, per Cisco Research. That’s Great News for Cisco and Arista",
+    "url": "https://finance.yahoo.com/technology/ai/articles/ai-agents-generate-450-more-101648743.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798639240
  },
  "BNB": {
   "news": [
@@ -61,13 +86,21 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "BTC": {
   "news": [
    {
+    "t": 1798636036,
+    "title": "Satoshi Nakamoto’s Hidden $1 Billion in Bitcoin Uncovered as Adam Back Predicts His Return",
+    "url": "https://www.ccn.com/news/crypto/satoshi-nakamotos-bitcoin-1-billion-single-coin-moving/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798632148,
-    "title": "Kazakhstan Is Using Bitcoin Mining to Build Its National Crypto Reserve",
+    "title": "Kazakhstan Is Trading Long-Term Electricity Contracts for Bitcoin",
     "url": "https://thewolfden.substack.com/p/kazakhstan-is-using-bitcoin-mining?.tsrc=rss",
     "src": "thewolfden.substack.com",
     "tag": null,
@@ -80,17 +113,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798621699,
-    "title": "Some Analysts See Bitcoin at $100,000. Bettors Are Not Convinced",
-    "url": "https://beincrypto.com/bitcoin-100000-2027-analysts-bettors/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "DOGE": {
   "news": [
@@ -119,7 +144,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "HOOD": {
   "next": 1802293200,
@@ -153,7 +178,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "IREN": {
   "next": 1801774800,
@@ -187,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "MRNA": {
   "next": 1802439000,
@@ -221,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "NOK": {
   "next": 1801143000,
@@ -255,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "NVDA": {
   "next": 1803502800,
@@ -265,31 +290,31 @@
   "dates_at": 1798579855,
   "news": [
    {
-    "t": 1798632069,
-    "title": "What’s next for markets? Analyst shares his outlook for stocks, forex, gold",
-    "url": "https://finance.yahoo.com/markets/articles/next-markets-analyst-shares-outlook-120109752.html",
-    "src": "Investing.com",
-    "tag": "תחזית",
-    "look": false
-   },
-   {
-    "t": 1798628400,
-    "title": "Power shift on Capitol Hill next year provides insulation around Fed independence",
-    "url": "https://finance.yahoo.com/economy/policy/article/power-shift-on-capitol-hill-next-year-provides-insulation-around-fed-independence-110000954.html",
+    "t": 1798635598,
+    "title": "Broadcom, not Nvidia, is financing Oracle's $15.7 billion AI chip deal: Report",
+    "url": "https://finance.yahoo.com/technology/article/broadcom-not-nvidia-is-financing-oracles-157-billion-ai-chip-deal-report-125958447.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798627095,
-    "title": "Itau BBA Adjusts Price Target on Nvidia to $168 From $256",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/itau-bba-adjusts-price-target-103815303.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
+    "t": 1798638602,
+    "title": "If You'd Put $10,000 Into Bitcoin and the S&P 500 5 Years Ago, Only 1 Bet Would Have Grown",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/youd-put-10-000-bitcoin-135002285.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798637854,
+    "title": "Nvidia Stock Is Still Down 25% in 2026, and Now Its Distributors Are Seeing Cancellations",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-still-down-25-133734587.html",
+    "src": "24/7 Wall St.",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "P": {
   "next": 1803502800,
@@ -323,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "REGN": {
   "next": 1801229400,
@@ -357,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "SN": {
   "next": 1802266200,
@@ -391,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "SOL": {
   "news": [
@@ -420,7 +445,7 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "TSLA": {
   "next": 1801083600,
@@ -438,23 +463,23 @@
     "look": true
    },
    {
+    "t": 1798638051,
+    "title": "Elon Musk just revealed what makes Tesla and SpaceX different from other companies",
+    "url": "https://finance.yahoo.com/markets/article/elon-musk-just-revealed-what-makes-tesla-and-spacex-different-from-other-companies-134051367.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798632000,
     "title": "Tesla is on the cusp of record annual sales after 2 years of declines",
     "url": "https://finance.yahoo.com/technology/article/tesla-is-on-the-cusp-of-record-annual-sales-after-2-years-of-declines-120000552.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798597587,
-    "title": "Amazon Ousts Tesla As Tom Lee’s Top Mag 7 Bet Ahead Of 2027 — Ron Baron Sees $100K Annual Revenue Per Robotaxi",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-ousts-tesla-tom-lee-022627614.html",
-    "src": "Stocktwits",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  },
  "XRP": {
   "news": [
@@ -483,6 +508,6 @@
     "look": false
    }
   ],
-  "news_at": 1798635640
+  "news_at": 1798639240
  }
 }
