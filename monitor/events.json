@@ -4,7 +4,7 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798654029,
@@ -38,7 +38,7 @@
   "sure": false,
   "last": 1793739600,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798648808,
@@ -66,6 +66,40 @@
    }
   ],
   "news_at": 1798663538
+ },
+ "BIIB": {
+  "next": 1801747800,
+  "sure": true,
+  "last": null,
+  "fund": false,
+  "dates_at": 1798665339,
+  "news": [
+   {
+    "t": 1798530301,
+    "title": "Eisai and Biogen roll out Leqembi in China",
+    "url": "https://finance.yahoo.com/news/eisai-biogen-roll-leqembi-china-074501694.html",
+    "src": "Pharmaceutical Technology",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798450205,
+    "title": "Biogen, Eisai Launch At-Home LEQEMBI Treatment in China",
+    "url": "https://finance.yahoo.com/healthcare/articles/biogen-eisai-launch-home-leqembi-093005642.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798414200,
+    "title": "LEQEMBI® (lecanemab) Subcutaneous Formulation Launched in China as an Initiation Treatment for Early Alzheimer’s Disease",
+    "url": "https://finance.yahoo.com/healthcare/articles/leqembi-lecanemab-subcutaneous-formulation-launched-233000828.html",
+    "src": "GlobeNewswire",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798665339
  },
  "BNB": {
   "news": [
@@ -117,6 +151,40 @@
   ],
   "news_at": 1798663538
  },
+ "CRL": {
+  "next": 1802871000,
+  "sure": false,
+  "last": 1793799000,
+  "fund": false,
+  "dates_at": 1798665339,
+  "news": [
+   {
+    "t": 1798109339,
+    "title": "Is Charles River Laboratories Stock Outperforming the Nasdaq?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-stock-outperforming-104859273.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798654020,
+    "title": "Strong Revenue Growth Could Be A Game Changer For Charles River Laboratories International (CRL)",
+    "url": "https://finance.yahoo.com/healthcare/articles/strong-revenue-growth-could-game-180700610.html",
+    "src": "Simply Wall St.",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
+    "t": 1798650558,
+    "title": "Charles River Laboratories International (CRL), What Is Driving The Attention Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-international-crl-170918917.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798665339
+ },
  "DOGE": {
   "news": [
    {
@@ -151,7 +219,7 @@
   "sure": false,
   "last": 1793131200,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798575181,
@@ -185,7 +253,7 @@
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798495706,
@@ -214,46 +282,12 @@
   ],
   "news_at": 1798663538
  },
- "MRNA": {
-  "next": 1802439000,
-  "sure": false,
-  "last": 1793971800,
-  "fund": false,
-  "dates_at": 1798659861,
-  "news": [
-   {
-    "t": 1798661954,
-    "title": "Moderna Stock (MRNA): Here’s Why BofA and UBS Remain Cautious",
-    "url": "https://finance.yahoo.com/healthcare/articles/moderna-stock-mrna-why-bofa-201914240.html",
-    "src": "TipRanks",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798647499,
-    "title": "Moderna secures $1.3bn reprieve in Covid vaccine patent dispute",
-    "url": "https://finance.yahoo.com/news/moderna-secures-1-3bn-reprieve-161819302.html",
-    "src": "Pharmaceutical Technology",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798635288,
-    "title": "Update: Moderna Receives Favorable Federal Circuit Decision in Covid Vaccine Patent Case With Arbutus, Genevant Sciences",
-    "url": "https://finance.yahoo.com/healthcare/articles/moderna-receives-favorable-federal-circuit-125448776.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798663538
- },
  "NBIS": {
   "next": 1802352600,
   "sure": false,
   "last": 1794490200,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798648956,
@@ -287,7 +321,7 @@
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798538471,
@@ -321,7 +355,7 @@
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798661602,
@@ -350,46 +384,12 @@
   ],
   "news_at": 1798663538
  },
- "P": {
-  "next": 1803502800,
-  "sure": false,
-  "last": 1795035600,
-  "fund": false,
-  "dates_at": 1798659861,
-  "news": [
-   {
-    "t": 1798629360,
-    "title": "How Everpure's Hyperscaler Business Drives Long-Term Revenue Growth",
-    "url": "https://finance.yahoo.com/technology/articles/everpures-hyperscaler-business-drives-long-111600666.html",
-    "src": "Zacks",
-    "tag": "תוצאות",
-    "look": false
-   },
-   {
-    "t": 1798555980,
-    "title": "Everpure vs. NetApp: Which Data Storage Stock is the Better Buy?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/everpure-vs-netapp-data-storage-145300981.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798164421,
-    "title": "Is Everpure (P) Still Undervalued After A 3.3x Return?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/everpure-p-still-undervalued-3-020701546.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798663538
- },
  "REGN": {
   "next": 1801229400,
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798648729,
@@ -423,7 +423,7 @@
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798475025,
@@ -486,7 +486,7 @@
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798659861,
+  "dates_at": 1798665339,
   "news": [
    {
     "t": 1798650180,
