@@ -7,6 +7,14 @@
   "dates_at": 1798665339,
   "news": [
    {
+    "t": 1798729247,
+    "title": "Verizon hiking prices on 11 cellphone plans starting next week — some families could pay $240 more a year",
+    "url": "https://finance.yahoo.com/technology/articles/verizon-hiking-prices-11-cellphone-150047370.html",
+    "src": "NY Post",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798725600,
     "title": "What Apple needs to do — and not just say — about AI in 2027",
     "url": "https://finance.yahoo.com/technology/article/what-apple-needs-to-do--and-not-just-say--about-ai-in-2027-140000496.html",
@@ -21,17 +29,9 @@
     "src": "GlobeNewswire",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798714800,
-    "title": "6 predictions for 2027: Volatility, Fed woes, OpenAI booming, and more",
-    "url": "https://finance.yahoo.com/technology/article/6-predictions-for-2027-volatility-fed-woes-openai-booming-and-more-110000659.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "BNB": {
   "news": [
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "BTC": {
   "news": [
@@ -125,23 +125,23 @@
     "look": true
    },
    {
-    "t": 1798725600,
-    "title": "Eric Trump lost $970M as Bitcoin crashed 45% — and portfolios heavy on crypto faced the same brutal wipeout",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/eric-trump-lost-970m-bitcoin-140000537.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798731000,
+    "title": "How MicroStrategy, BlackRock and Tesla handled Bitcoin crash in 2026",
+    "url": "https://www.thestreet.com/crypto/markets/how-microstrategy-blackrock-and-tesla-handled-bitcoin-crash-in-2026?.tsrc=rss",
+    "src": "thestreet.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798719720,
-    "title": "Strategy vs. Riot Platforms: Which Bitcoin Stock Has the Edge in 2027?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/strategy-vs-riot-platforms-bitcoin-122200947.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798729441,
+    "title": "Two Record Streaks Are Sending a Crucial Signal for Bitcoin in 2027",
+    "url": "https://beincrypto.com/wall-street-record-streaks-bitcoin-outlook-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "CRL": {
   "next": 1802871000,
@@ -149,8 +149,33 @@
   "last": 1793799000,
   "fund": false,
   "dates_at": 1798665339,
-  "news": [],
-  "news_at": 1798727452
+  "news": [
+   {
+    "t": 1798722467,
+    "title": "Argus Adjusts Price Target on Charles River Laboratories International to $380 From $330",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/argus-adjusts-price-target-charles-130747687.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1798686723,
+    "title": "Charles River Laboratories (CRL) Stock Looks Fairly Valued Despite Preclinical CRO Growth Forecast",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-crl-stock-031203815.html",
+    "src": "Simply Wall St.",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
+    "t": 1798654020,
+    "title": "Strong Revenue Growth Could Be A Game Changer For Charles River Laboratories International (CRL)",
+    "url": "https://finance.yahoo.com/healthcare/articles/strong-revenue-growth-could-game-180700610.html",
+    "src": "Simply Wall St.",
+    "tag": "תוצאות",
+    "look": false
+   }
+  ],
+  "news_at": 1798731940
  },
  "DOGE": {
   "news": [
@@ -179,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "HOOD": {
   "next": 1802293200,
@@ -213,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "IREN": {
   "next": 1801774800,
@@ -239,15 +264,15 @@
     "look": false
    },
    {
-    "t": 1798495706,
-    "title": "This Beaten-Down NeoCloud Stock Could Triple by 2027. Microsoft and Nvidia Are Pouring Billions Into Its AI Future.",
-    "url": "https://finance.yahoo.com/technology/ai/articles/beaten-down-neocloud-stock-could-220826764.html",
-    "src": "Barchart",
+    "t": 1798728669,
+    "title": "‘I Have Considerable Skin in the Game,’ Says TeraWulf CEO Paul Prager After Selling 500,000 Shares. The Stock Is Down 18% in a Month",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/considerable-skin-game-says-terawulf-145109022.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "NBIS": {
   "next": 1802352600,
@@ -281,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "NOK": {
   "next": 1801143000,
@@ -315,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "NVDA": {
   "next": 1803502800,
@@ -325,31 +350,31 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798723142,
-    "title": "Growth stocks got punched in the mouth in 2026. Don't count them out.",
-    "url": "https://finance.yahoo.com/markets/article/growth-stocks-got-punched-in-the-mouth-in-2026-dont-count-them-out-131902149.html",
-    "src": "Yahoo Finance",
+    "t": 1798727632,
+    "title": "FTSE 100 beats Wall Street as Nvidia scandal roils tech sector",
+    "url": "https://finance.yahoo.com/markets/world-indices/articles/ftse-100-beats-wall-street-143352897.html",
+    "src": "The Telegraph",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798721131,
-    "title": "EXCLUSIVE: Hedging Nvidia Chip Costs on Kalshi Is ‘Pure Gambling,’ AI Cloud CEO Says",
-    "url": "https://finance.yahoo.com/markets/options/articles/exclusive-hedging-nvidia-chip-costs-124531718.html",
-    "src": "Benzinga Prediction Markets",
+    "t": 1798730956,
+    "title": "Micron Is Staring Down Its Longest Losing Streak of 2026 While Analysts Defend It—I’m Buying",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-staring-down-longest-losing-152916525.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798719892,
-    "title": "Hyperscale Data Installs Nvidia B300 Servers at Michigan Data Center",
-    "url": "https://finance.yahoo.com/technology/articles/hyperscale-data-installs-nvidia-b300-122452890.html",
-    "src": "MT Newswires",
-    "tag": null,
+    "t": 1798730594,
+    "title": "Samsung Made Almost as Much as Nvidia Last Quarter",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/samsung-made-almost-much-nvidia-152314169.html",
+    "src": "24/7 Wall St.",
+    "tag": "תוצאות",
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "REGN": {
   "next": 1801229400,
@@ -383,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "SN": {
   "next": 1802266200,
@@ -417,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "SOL": {
   "news": [
@@ -446,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "TSLA": {
   "next": 1801083600,
@@ -455,6 +480,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798728748,
+    "title": "3 US Auto Stocks to Watch After Trump's 15-Year Chinese Car Ban",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/3-us-auto-stocks-watch-145228273.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798723943,
     "title": "Tesla 2027 valuation stress test: momentum rebuilds but premium remains demanding",
@@ -470,17 +503,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798691580,
-    "title": "Jeff Bezos-backed Tesla rival gives buyers a July 2027 problem",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/jeff-bezos-backed-tesla-rival-043300820.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  },
  "XRP": {
   "news": [
@@ -509,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798727452
+  "news_at": 1798731940
  }
 }
