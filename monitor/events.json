@@ -7,12 +7,12 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798654029,
-    "title": "Intel Reportedly Eyes Acquiring Chip Startup RosaicLabs To Boost CPU Sales",
-    "url": "https://finance.yahoo.com/technology/articles/intel-reportedly-eyes-acquiring-chip-180709761.html",
-    "src": "Stocktwits",
-    "tag": "רכישה או מיזוג",
-    "look": true
+    "t": 1798720200,
+    "title": "Purpose Investments Inc. Announces 2026 Final Annual Capital Gain and Income Distributions for Purpose Mutual Fund Trusts",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/purpose-investments-inc-announces-2026-123000991.html",
+    "src": "GlobeNewswire",
+    "tag": null,
+    "look": false
    },
    {
     "t": 1798714800,
@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "BNB": {
   "news": [
@@ -112,10 +112,18 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798719720,
+    "title": "Strategy vs. Riot Platforms: Which Bitcoin Stock Has the Edge in 2027?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/strategy-vs-riot-platforms-bitcoin-122200947.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798718625,
     "title": "Five U.S. agencies warn on the math that protects Bitcoin",
@@ -131,17 +139,9 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798714965,
-    "title": "Bitcoin just hit a 26-day high",
-    "url": "https://www.thestreet.com/crypto/markets/bitcoin-just-hit-a-26-day-high?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "CRL": {
   "next": 1802871000,
@@ -150,6 +150,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798722467,
+    "title": "Argus Adjusts Price Target on Charles River Laboratories International to $380 From $330",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/argus-adjusts-price-target-charles-130747687.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   },
    {
     "t": 1798686723,
     "title": "Charles River Laboratories (CRL) Stock Looks Fairly Valued Despite Preclinical CRO Growth Forecast",
@@ -165,17 +173,9 @@
     "src": "Simply Wall St.",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798650558,
-    "title": "Charles River Laboratories International (CRL), What Is Driving The Attention Now?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-international-crl-170918917.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "NBIS": {
   "next": 1802352600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "NOK": {
   "next": 1801143000,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "NVDA": {
   "next": 1803502800,
@@ -350,31 +350,31 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798718400,
-    "title": "SuperQ Quantum to Be Featured at CES 2027 Foundry; Unveiling Next-Generation Hardware, Software and Commercial Partnerships",
-    "url": "https://finance.yahoo.com/technology/ai/articles/superq-quantum-featured-ces-2027-120000392.html",
-    "src": "TMX Newsfile",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798717500,
-    "title": "Hyperscale Data's Alliance Cloud Services Announces Existing Neocloud Customer Has Completed First Installation of NVIDIA B300 Servers at Michigan Data Center",
-    "url": "https://finance.yahoo.com/technology/ai/articles/hyperscale-datas-alliance-cloud-services-114500938.html",
-    "src": "PR Newswire",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798714800,
-    "title": "Nvidia lost the stock market crown. History says that usually ends in a rebound: Chart of the Day",
-    "url": "https://finance.yahoo.com/markets/article/nvidia-lost-the-stock-market-crown-history-says-that-usually-ends-in-a-rebound-chart-of-the-day-110000278.html",
+    "t": 1798723142,
+    "title": "Growth stocks got punched in the mouth in 2026. Don't count them out.",
+    "url": "https://finance.yahoo.com/markets/article/growth-stocks-got-punched-in-the-mouth-in-2026-dont-count-them-out-131902149.html",
     "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798721131,
+    "title": "EXCLUSIVE: Hedging Nvidia Chip Costs on Kalshi Is ‘Pure Gambling,’ AI Cloud CEO Says",
+    "url": "https://finance.yahoo.com/markets/options/articles/exclusive-hedging-nvidia-chip-costs-124531718.html",
+    "src": "Benzinga Prediction Markets",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798719892,
+    "title": "Hyperscale Data Installs Nvidia B300 Servers at Michigan Data Center",
+    "url": "https://finance.yahoo.com/technology/articles/hyperscale-data-installs-nvidia-b300-122452890.html",
+    "src": "MT Newswires",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798720235
+  "news_at": 1798723838
  }
 }
