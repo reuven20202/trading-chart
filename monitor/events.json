@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "BNB": {
   "news": [
@@ -112,10 +112,18 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798744740,
+    "title": "CryptoQuant Sees $99,000 Bitcoin in 2027, but Key Factors Could Shape Its Path",
+    "url": "https://www.cryptoprowl.com/releases/cryptoquant-sees-99000-bitcoin-in-2027-but-key-factors-could-shape-its-path-8591?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798742581,
     "title": "Bitcoin Plunged 42% In 2026. Then Crypto Thieves Stole A Record $10 Billion, And AI Could Make Things Worse In 2027.",
@@ -131,17 +139,9 @@
     "src": "nypost.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798734272,
-    "title": "Bitcoin gets some year-end relief after a historically brutal 2026",
-    "url": "https://finance.yahoo.com/markets/crypto/article/bitcoin-gets-some-year-end-relief-after-a-historically-brutal-2026-162432554.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "CRL": {
   "next": 1802871000,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "HOOD": {
   "next": 1802293200,
@@ -222,23 +222,23 @@
     "look": true
    },
    {
+    "t": 1798747948,
+    "title": "Beyond Nvidia and Anthropic: 6 stocks to keep on your radar in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/beyond-nvidia-anthropic-6-stocks-201228939.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798725377,
     "title": "The stock market's easy-money era is over, and investors need a new game plan for 2027",
     "url": "https://finance.yahoo.com/markets/article/the-stock-markets-easy-money-era-is-over-and-investors-need-a-new-game-plan-for-2027-135617097.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798714833,
-    "title": "Bernstein Adjusts Price Target on Robinhood Markets to $125 From $160",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/bernstein-adjusts-price-target-robinhood-110033333.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
-    "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "NBIS": {
   "next": 1802352600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "NOK": {
   "next": 1801143000,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "NVDA": {
   "next": 1803502800,
@@ -350,6 +350,14 @@
   "dates_at": 1798665339,
   "news": [
    {
+    "t": 1798747948,
+    "title": "Beyond Nvidia and Anthropic: 6 stocks to keep on your radar in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/beyond-nvidia-anthropic-6-stocks-201228939.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798743780,
     "title": "Wall Street veteran warns Anthropic stock investors about Nvidia",
     "url": "https://finance.yahoo.com/technology/ai/articles/wall-street-veteran-warns-anthropic-190300198.html",
@@ -358,23 +366,15 @@
     "look": false
    },
    {
-    "t": 1798744021,
-    "title": "The Stock Market Repeats a Pattern Not Seen in 27 Years. History Says This Could Come Next.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-repeats-pattern-not-190701158.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798743302,
-    "title": "Is Nvidia Still the Best AI Stock to Own?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-still-best-ai-stock-185502159.html",
+    "t": 1798747682,
+    "title": "Rocket Lab's Biggest Business Isn't Rockets",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-labs-biggest-business-isnt-200802684.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "TSLA": {
   "next": 1801083600,
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798745436
+  "news_at": 1798749036
  }
 }
