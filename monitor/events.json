@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "BNB": {
   "news": [
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798704259,
+    "title": "Bitcoin Was The ‘Biggest Loser’ Of 2026, Says Early Uber Investor Jason Calacanis — Doesn't See Another Record High Ever Again",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-was-the-biggest-loser-of-2026-says-early-uber-investor-jason-calacanis/cN3G60DRaXs?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798700579,
     "title": "Bitcoin tops $51,000 as quantum-security compromise fuels year-end rally",
@@ -139,17 +147,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798687023,
-    "title": "Bitcoin Climbs To 26-Day High As Developers Draw The Line On Quantum Security",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-climbs-to-26-day-high-quantum-security-upgrade/cN3Gst3RaX9?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "CRL": {
   "next": 1802871000,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "DOGE": {
   "news": [
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "NVDA": {
   "next": 1803502800,
@@ -357,6 +357,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798705875,
+    "title": "Nvidia's Business Strength, Trump Support And Mounting Probes — Wall Street's 2027 Price Targets Show A 167% Chasm",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidias-business-strength-trump-support-083115826.html",
+    "src": "Stocktwits",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
    {
     "t": 1798697601,
     "title": "Cash, Bribes And Restricted Nvidia Chips: Super Micro Lawsuit Lifts Lid On Alleged $2.5 Billion China Smuggling Scheme",
@@ -372,17 +380,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798693200,
-    "title": "VanEck Reveals 6 Stocks To Watch For 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/vaneck-reveals-6-stocks-watch-050000400.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798703139
+  "news_at": 1798707641
  }
 }
