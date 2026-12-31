@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798686051
+  "news_at": 1798690539
  },
  "BNB": {
   "news": [
@@ -167,23 +167,23 @@
     "look": false
    },
    {
+    "t": 1798686723,
+    "title": "Charles River Laboratories (CRL) Stock Looks Fairly Valued Despite Preclinical CRO Growth Forecast",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-crl-stock-031203815.html",
+    "src": "Simply Wall St.",
+    "tag": "תחזית",
+    "look": false
+   },
+   {
     "t": 1798654020,
     "title": "Strong Revenue Growth Could Be A Game Changer For Charles River Laboratories International (CRL)",
     "url": "https://finance.yahoo.com/healthcare/articles/strong-revenue-growth-could-game-180700610.html",
     "src": "Simply Wall St.",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798650558,
-    "title": "Charles River Laboratories International (CRL), What Is Driving The Attention Now?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-international-crl-170918917.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798686051
+  "news_at": 1798690539
  },
  "DOGE": {
   "news": [
