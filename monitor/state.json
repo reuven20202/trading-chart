@@ -297,7 +297,7 @@
  },
  "NVDA|2026-12-28T18:37:09+00:00|1": {
   "hit": [],
-  "near": false,
+  "near": true,
   "sc": {
    "entry": 134.0,
    "entry_op": "below",
