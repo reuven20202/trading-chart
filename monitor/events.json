@@ -4,7 +4,7 @@
   "sure": false,
   "last": 1793653200,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798732536,
@@ -38,7 +38,7 @@
   "sure": false,
   "last": 1793739600,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798664908,
@@ -72,7 +72,7 @@
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798530301,
@@ -143,12 +143,46 @@
   ],
   "news_at": 1798749036
  },
+ "CDW": {
+  "next": 1801661400,
+  "sure": false,
+  "last": 1793799000,
+  "fund": false,
+  "dates_at": 1798752634,
+  "news": [
+   {
+    "t": 1798562581,
+    "title": "CDW's Earnings Recap: 3 Things to Remember",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cdws-earnings-recap-3-things-164301166.html",
+    "src": "Motley Fool",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
+    "t": 1798551480,
+    "title": "CDW's Rising Backlog: Does Order Momentum Signal a Stronger 2027?",
+    "url": "https://finance.yahoo.com/technology/articles/cdws-rising-backlog-does-order-133800342.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798320624,
+    "title": "Why Morgan Stanley Singled Out CDW (CDW) for 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-morgan-stanley-singled-cdw-213024209.html",
+    "src": "Insider Monkey",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798752634
+ },
  "CRL": {
   "next": 1802871000,
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798722467,
@@ -211,7 +245,7 @@
   "sure": false,
   "last": 1793131200,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798575181,
@@ -245,7 +279,7 @@
   "sure": false,
   "last": 1793912400,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798694988,
@@ -279,7 +313,7 @@
   "sure": false,
   "last": 1794490200,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798722458,
@@ -313,7 +347,7 @@
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798538471,
@@ -347,7 +381,7 @@
   "sure": false,
   "last": 1794949200,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798747948,
@@ -381,7 +415,7 @@
   "sure": true,
   "last": null,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798648729,
@@ -415,7 +449,7 @@
   "sure": false,
   "last": 1793799000,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798475025,
@@ -478,7 +512,7 @@
   "sure": false,
   "last": 1792612800,
   "fund": false,
-  "dates_at": 1798665339,
+  "dates_at": 1798752634,
   "news": [
    {
     "t": 1798738487,
