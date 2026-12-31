@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
-    "t": 1798648808,
-    "title": "Arista Stock Prices In Growth Management Expects To Slow",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-stock-prices-growth-management-164008061.html",
-    "src": "Trefis",
+    "t": 1798742196,
+    "title": "Arista Is Up 74% in 2026 at Record Highs: Take Profits, or Buy More?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-74-2026-record-highs-183636433.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798647902,
-    "title": "Your Arista Gain Now Depends On Beating Forecasts",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-gain-now-depends-beating-162502404.html",
-    "src": "Trefis",
-    "tag": "תחזית",
+    "t": 1798742146,
+    "title": "Arista Networks vs. ServiceNow: Which Technology Stock Is a Better Buy for 2027?",
+    "url": "https://finance.yahoo.com/technology/articles/arista-networks-vs-servicenow-technology-183546388.html",
+    "src": "Motley Fool",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "BNB": {
   "news": [
@@ -112,10 +112,26 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798742581,
+    "title": "Bitcoin Plunged 42% In 2026. Then Crypto Thieves Stole A Record $10 Billion, And AI Could Make Things Worse In 2027.",
+    "url": "https://www.ibtimes.com/crypto-hacks-binance-theft-losses-2026-3811467?.tsrc=rss",
+    "src": "ibtimes.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798740043,
+    "title": "Crypto hackers stole record $10B in 2026 as AI fears, rising rates weigh on Bitcoin",
+    "url": "https://nypost.com/2026/12/31/business/crypto-hackers-stole-record-10b-in-2026-as-ai-fears-weigh-on-bitcoin/?.tsrc=rss",
+    "src": "nypost.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798734272,
     "title": "Bitcoin gets some year-end relief after a historically brutal 2026",
@@ -123,25 +139,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798732863,
-    "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
-    "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026?.tsrc=rss",
-    "src": "decrypt.co",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798731000,
-    "title": "How MicroStrategy, BlackRock and Tesla handled Bitcoin crash in 2026",
-    "url": "https://www.thestreet.com/crypto/markets/how-microstrategy-blackrock-and-tesla-handled-bitcoin-crash-in-2026?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "CRL": {
   "next": 1802871000,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "NBIS": {
   "next": 1802352600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "NOK": {
   "next": 1801143000,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "NVDA": {
   "next": 1803502800,
@@ -350,31 +350,31 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798739708,
-    "title": "Broadcom’s Reported $15.7B Oracle Deal Locks Out Nvidia—Buy the Custom Silicon Breakout",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-reported-15-7b-oracle-175508436.html",
-    "src": "24/7 Wall St.",
+    "t": 1798743780,
+    "title": "Wall Street veteran warns Anthropic stock investors about Nvidia",
+    "url": "https://finance.yahoo.com/technology/ai/articles/wall-street-veteran-warns-anthropic-190300198.html",
+    "src": "TheStreet",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798739702,
-    "title": "The Stock Market Just Did Something Unprecedented at the End of 2026, and History Says It's Clear What Comes Next for Stocks in 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-just-did-something-175502749.html",
+    "t": 1798744021,
+    "title": "The Stock Market Repeats a Pattern Not Seen in 27 Years. History Says This Could Come Next.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-repeats-pattern-not-190701158.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798738327,
-    "title": "The Fed Now Lists an AI Spending Pullback as a Risk to the Economy, and Nvidia Stock Is Down 27%",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/fed-now-lists-ai-spending-173207448.html",
-    "src": "24/7 Wall St.",
+    "t": 1798743302,
+    "title": "Is Nvidia Still the Best AI Stock to Own?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-still-best-ai-stock-185502159.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "TSLA": {
   "next": 1801083600,
@@ -489,23 +489,23 @@
     "look": true
    },
    {
-    "t": 1798739704,
-    "title": "Sector Update: Consumer",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-175504852.html",
-    "src": "MT Newswires",
+    "t": 1798743918,
+    "title": "Tesla debuts Optimus V3 in action",
+    "url": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798735327,
-    "title": "Musk: “Next Few Years Will Be Big for Giga Berlin.” Tesla’s European Rebound Has to Fill It",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/musk-next-few-years-big-164207141.html",
+    "t": 1798741204,
+    "title": "Musk Calls Cybercab “a Gamechanger.” Gary Marcus’s No Highways and 50 MPH Cap Say It’s Still Early",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/musk-calls-cybercab-gamechanger-gary-182004660.html",
     "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798740939
+  "news_at": 1798745436
  }
 }
