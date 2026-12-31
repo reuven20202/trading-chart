@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "ANET": {
   "next": 1802206800,
@@ -40,6 +40,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798664908,
+    "title": "The Highest-Rated Data Center Stock for 2027 Might Surprise You",
+    "url": "https://finance.yahoo.com/technology/articles/highest-rated-data-center-stock-210828884.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798648808,
     "title": "Arista Stock Prices In Growth Management Expects To Slow",
@@ -55,17 +63,9 @@
     "src": "Trefis",
     "tag": "תחזית",
     "look": false
-   },
-   {
-    "t": 1798559707,
-    "title": "What Would Make Super Micro Stock A Buy?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-stock-buy-155507825.html",
-    "src": "Trefis",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,26 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798687023,
+    "title": "Bitcoin Climbs To 26-Day High As Developers Draw The Line On Quantum Security",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-climbs-to-26-day-high-quantum-security-upgrade/cN3Gst3RaX9?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798685401,
+    "title": "Bitcoin Just Recovered Above $50,000. Here’s Why",
+    "url": "https://beincrypto.com/crypto-liquidations-bitcoin-shorts-51000/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798672020,
     "title": "AsiaStrategy Opens Door to Merger With Bitcoin Lender SALT",
@@ -131,25 +147,9 @@
     "src": "cryptoprowl.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798658649,
-    "title": "Binance Research's 2026 review finds a new kind of Bitcoin cycle",
-    "url": "https://www.thestreet.com/crypto/markets/binance-researchs-2026-review-finds-a-new-kind-of-bitcoin-cycle?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798679086,
-    "title": "Cipher Digital Is No Longer Just A Bitcoin Miner",
-    "url": "https://www.trefis.com/stock/cifr/articles/639815/cipher-digital-is-no-longer-just-a-bitcoin-miner/2026-12-30?.tsrc=rss",
-    "src": "trefis.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "NVDA": {
   "next": 1803502800,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798684238
+  "news_at": 1798687852
  }
 }
