@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "NVDA": {
   "next": 1803502800,
@@ -357,6 +357,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798697220,
+    "title": "Michael Burry sends a strong signal to Nvidia stock investors",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-sends-strong-signal-060700169.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798693200,
     "title": "VanEck Reveals 6 Stocks To Watch For 2027",
@@ -372,17 +380,9 @@
     "src": "TheStreet",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798678800,
-    "title": "LG ELECTRONICS TO UNVEIL LG ONSPIRE AT CES 2027, PUTTING AI AT THE HEART OF THE VEHICLE",
-    "url": "https://finance.yahoo.com/technology/ai/articles/lg-electronics-unveil-lg-onspire-010000475.html",
-    "src": "PR Newswire",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798695938
+  "news_at": 1798699538
  }
 }
