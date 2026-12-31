@@ -7,6 +7,14 @@
   "dates_at": 1798665339,
   "news": [
    {
+    "t": 1798732536,
+    "title": "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
+    "url": "https://finance.yahoo.com/markets/article/ai-was-supposed-to-kill-cybersecurity-stocks-now-theyre-2026s-top-ai-trade-155536391.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798729247,
     "title": "Verizon hiking prices on 11 cellphone plans starting next week — some families could pay $240 more a year",
     "url": "https://finance.yahoo.com/technology/articles/verizon-hiking-prices-11-cellphone-150047370.html",
@@ -21,17 +29,9 @@
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798720200,
-    "title": "Purpose Investments Inc. Announces 2026 Final Annual Capital Gain and Income Distributions for Purpose Mutual Fund Trusts",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/purpose-investments-inc-announces-2026-123000991.html",
-    "src": "GlobeNewswire",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "BNB": {
   "news": [
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "BTC": {
   "news": [
@@ -125,23 +125,23 @@
     "look": true
    },
    {
-    "t": 1798731000,
-    "title": "How MicroStrategy, BlackRock and Tesla handled Bitcoin crash in 2026",
-    "url": "https://www.thestreet.com/crypto/markets/how-microstrategy-blackrock-and-tesla-handled-bitcoin-crash-in-2026?.tsrc=rss",
-    "src": "thestreet.com",
+    "t": 1798734272,
+    "title": "Bitcoin gets some year-end relief after a historically brutal 2026",
+    "url": "https://finance.yahoo.com/markets/crypto/article/bitcoin-gets-some-year-end-relief-after-a-historically-brutal-2026-162432554.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798729441,
-    "title": "Two Record Streaks Are Sending a Crucial Signal for Bitcoin in 2027",
-    "url": "https://beincrypto.com/wall-street-record-streaks-bitcoin-outlook-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
+    "t": 1798732863,
+    "title": "How AI and Quantum Fears Crashed Bitcoin in 2026",
+    "url": "https://decrypt.co/385788/how-ai-quantum-fears-crashed-bitcoin-2026?.tsrc=rss",
+    "src": "decrypt.co",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "CRL": {
   "next": 1802871000,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "IREN": {
   "next": 1801774800,
@@ -264,15 +264,15 @@
     "look": false
    },
    {
-    "t": 1798728669,
-    "title": "‘I Have Considerable Skin in the Game,’ Says TeraWulf CEO Paul Prager After Selling 500,000 Shares. The Stock Is Down 18% in a Month",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/considerable-skin-game-says-terawulf-145109022.html",
-    "src": "24/7 Wall St.",
+    "t": 1798731919,
+    "title": "IREN Challenges Texas Decision Over 150 MW Power Expansion",
+    "url": "https://finance.yahoo.com/energy/articles/iren-challenges-texas-decision-over-154519695.html",
+    "src": "GuruFocus.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "NBIS": {
   "next": 1802352600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "NOK": {
   "next": 1801143000,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "NVDA": {
   "next": 1803502800,
@@ -350,31 +350,31 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798727632,
-    "title": "FTSE 100 beats Wall Street as Nvidia scandal roils tech sector",
-    "url": "https://finance.yahoo.com/markets/world-indices/articles/ftse-100-beats-wall-street-143352897.html",
-    "src": "The Telegraph",
+    "t": 1798735321,
+    "title": "The 4 Best Dividend Stocks to Buy for 2027 With Yields Above 5%",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/4-best-dividend-stocks-buy-164201982.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798730956,
-    "title": "Micron Is Staring Down Its Longest Losing Streak of 2026 While Analysts Defend It—I’m Buying",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-staring-down-longest-losing-152916525.html",
-    "src": "24/7 Wall St.",
+    "t": 1798734652,
+    "title": "Strategy Increased NVIDIA Corp. (NVDA) Exposure as GPU and Software Moat Expands",
+    "url": "https://finance.yahoo.com/technology/ai/articles/strategy-increased-nvidia-corp-nvda-163052555.html",
+    "src": "Insider Monkey",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798730594,
-    "title": "Samsung Made Almost as Much as Nvidia Last Quarter",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/samsung-made-almost-much-nvidia-152314169.html",
-    "src": "24/7 Wall St.",
-    "tag": "תוצאות",
+    "t": 1798734604,
+    "title": "Apple Near Its High: Too Late To Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-near-high-too-buy-163004120.html",
+    "src": "Trefis",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "SN": {
   "next": 1802266200,
@@ -426,23 +426,23 @@
     "look": false
    },
    {
-    "t": 1798129800,
-    "title": "SharkNinja sell-off over FDA mask inquiry presents buying opportunity, says Jefferies",
-    "url": "https://finance.yahoo.com/healthcare/articles/sharkninja-sell-off-over-fda-163000393.html",
-    "src": "Proactive",
-    "tag": null,
-    "look": false
-   },
-   {
     "t": 1798667405,
     "title": "SharkNinja, Inc. (SN) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
     "url": "https://finance.yahoo.com/markets/stocks/articles/sharkninja-inc-sn-sees-more-215005561.html",
     "src": "Zacks",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798320630,
+    "title": "5 Stocks Hedge Funds Sold Too Soon in 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-hedge-funds-sold-213030855.html",
+    "src": "Insider Monkey",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "TSLA": {
   "next": 1801083600,
@@ -497,15 +497,15 @@
     "look": false
    },
    {
-    "t": 1798718580,
-    "title": "Elon Musk’s Optimus has a customer problem Tesla can’t fix yet",
-    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-optimus-customer-problem-120300237.html",
-    "src": "TheStreet",
+    "t": 1798735327,
+    "title": "Musk: “Next Few Years Will Be Big for Giga Berlin.” Tesla’s European Rebound Has to Fill It",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/musk-next-few-years-big-164207141.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798731940
+  "news_at": 1798736440
  }
 }
