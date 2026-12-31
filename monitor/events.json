@@ -7,6 +7,14 @@
   "dates_at": 1798665339,
   "news": [
    {
+    "t": 1798725600,
+    "title": "What Apple needs to do — and not just say — about AI in 2027",
+    "url": "https://finance.yahoo.com/technology/article/what-apple-needs-to-do--and-not-just-say--about-ai-in-2027-140000496.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798720200,
     "title": "Purpose Investments Inc. Announces 2026 Final Annual Capital Gain and Income Distributions for Purpose Mutual Fund Trusts",
     "url": "https://finance.yahoo.com/markets/stocks/articles/purpose-investments-inc-announces-2026-123000991.html",
@@ -21,17 +29,9 @@
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798707656,
-    "title": "Apple Insider Sold Shares Worth $853,715, According to a Recent SEC Filing",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-insider-sold-shares-worth-090056760.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "BNB": {
   "news": [
@@ -112,10 +112,26 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798724580,
+    "title": "Bitcoin Briefly Tops $51,000 as Short Sellers Get Squeezed, Zcash and Dash Rally",
+    "url": "https://www.cryptoprowl.com/releases/bitcoin-briefly-tops-51000-as-short-sellers-get-squeezed-zcash-and-dash-rally-8584?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1798725600,
+    "title": "Eric Trump lost $970M as Bitcoin crashed 45% — and portfolios heavy on crypto faced the same brutal wipeout",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/eric-trump-lost-970m-bitcoin-140000537.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798719720,
     "title": "Strategy vs. Riot Platforms: Which Bitcoin Stock Has the Edge in 2027?",
@@ -123,25 +139,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798718625,
-    "title": "Five U.S. agencies warn on the math that protects Bitcoin",
-    "url": "https://www.thestreet.com/crypto/artificial-intelligence/five-u-s-agencies-warn-on-the-math-that-protects-bitcoin?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798718536,
-    "title": "Bitcoin Faces Its First Back-to-Back Annual Losses — Can 2027 Undo the Damage?",
-    "url": "https://www.ccn.com/news/crypto/bitcoin-back-to-back-annual-losses-2027-undo-damage/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "CRL": {
   "next": 1802871000,
@@ -149,33 +149,8 @@
   "last": 1793799000,
   "fund": false,
   "dates_at": 1798665339,
-  "news": [
-   {
-    "t": 1798722467,
-    "title": "Argus Adjusts Price Target on Charles River Laboratories International to $380 From $330",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/argus-adjusts-price-target-charles-130747687.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
-    "look": false
-   },
-   {
-    "t": 1798686723,
-    "title": "Charles River Laboratories (CRL) Stock Looks Fairly Valued Despite Preclinical CRO Growth Forecast",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-crl-stock-031203815.html",
-    "src": "Simply Wall St.",
-    "tag": "תחזית",
-    "look": false
-   },
-   {
-    "t": 1798654020,
-    "title": "Strong Revenue Growth Could Be A Game Changer For Charles River Laboratories International (CRL)",
-    "url": "https://finance.yahoo.com/healthcare/articles/strong-revenue-growth-could-game-180700610.html",
-    "src": "Simply Wall St.",
-    "tag": "תוצאות",
-    "look": false
-   }
-  ],
-  "news_at": 1798723838
+  "news": [],
+  "news_at": 1798727452
  },
  "DOGE": {
   "news": [
@@ -204,7 +179,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "HOOD": {
   "next": 1802293200,
@@ -222,23 +197,23 @@
     "look": true
    },
    {
+    "t": 1798725377,
+    "title": "The stock market's easy-money era is over, and investors need a new game plan for 2027",
+    "url": "https://finance.yahoo.com/markets/article/the-stock-markets-easy-money-era-is-over-and-investors-need-a-new-game-plan-for-2027-135617097.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798714833,
     "title": "Bernstein Adjusts Price Target on Robinhood Markets to $125 From $160",
     "url": "https://finance.yahoo.com/markets/stocks/articles/bernstein-adjusts-price-target-robinhood-110033333.html",
     "src": "MT Newswires",
     "tag": "אנליסטים",
     "look": false
-   },
-   {
-    "t": 1798497004,
-    "title": "'Nice looking guy' Robinhood's Vlad Tenev Gets Trump's Praise as CEO Calls Trump Accounts 'Most Powerful' Charitable Giving Vehicle",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nice-looking-guy-robinhoods-vlad-223004258.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +247,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "NBIS": {
   "next": 1802352600,
@@ -281,6 +256,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798722458,
+    "title": "Leopold Aschenbrenner Sold Every Nebius Share but Held $333 Million in Call Options at Sept. 30. It’s Down 63% Since",
+    "url": "https://finance.yahoo.com/markets/options/articles/leopold-aschenbrenner-sold-every-nebius-130738265.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798648956,
     "title": "Nebius Is Worth $27 Billion and Wants to Spend Up to $45 Billion Next Year. Buy or Sell?",
@@ -296,17 +279,9 @@
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798639140,
-    "title": "Nebius' Q3 Growth Was Strong, but Can Capacity Keep Pace in 2027?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/nebius-q3-growth-strong-capacity-135900322.html",
-    "src": "Zacks",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "NOK": {
   "next": 1801143000,
@@ -340,7 +315,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "NVDA": {
   "next": 1803502800,
@@ -374,7 +349,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +383,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +417,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "SOL": {
   "news": [
@@ -471,7 +446,7 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "TSLA": {
   "next": 1801083600,
@@ -480,6 +455,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798723943,
+    "title": "Tesla 2027 valuation stress test: momentum rebuilds but premium remains demanding",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-2027-valuation-stress-test-133223944.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798718580,
     "title": "Elon Musk’s Optimus has a customer problem Tesla can’t fix yet",
@@ -495,17 +478,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798677420,
-    "title": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-nvidia-post-misses-003700652.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  },
  "XRP": {
   "news": [
@@ -534,6 +509,6 @@
     "look": false
    }
   ],
-  "news_at": 1798723838
+  "news_at": 1798727452
  }
 }
