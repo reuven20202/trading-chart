@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "BNB": {
   "news": [
@@ -112,10 +112,26 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798718625,
+    "title": "Five U.S. agencies warn on the math that protects Bitcoin",
+    "url": "https://www.thestreet.com/crypto/artificial-intelligence/five-u-s-agencies-warn-on-the-math-that-protects-bitcoin?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798718536,
+    "title": "Bitcoin Faces Its First Back-to-Back Annual Losses — Can 2027 Undo the Damage?",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-back-to-back-annual-losses-2027-undo-damage/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798714965,
     "title": "Bitcoin just hit a 26-day high",
@@ -123,25 +139,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798714937,
-    "title": "Russia’s Largest Bank Opens Bitcoin and Ethereum Trading — Is Sberbank Bringing Crypto to the Masses?",
-    "url": "https://www.ccn.com/news/crypto/russia-sberbank-bitcoin-ethereum-trading/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798713915,
-    "title": "Bitcoin Climbs Back Above $51,000 Hours After Fed Minutes Point to More Rate Hikes",
-    "url": "https://unchainedcrypto.com/bitcoin-climbs-back-above-51000-hours-after-fed-minutes-point-to-more-rate-hikes/?.tsrc=rss",
-    "src": "unchainedcrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "CRL": {
   "next": 1802871000,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "NBIS": {
   "next": 1802352600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "NOK": {
   "next": 1801143000,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "NVDA": {
   "next": 1803502800,
@@ -350,20 +350,20 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798705875,
-    "title": "Nvidia's Business Strength, Trump Support And Mounting Probes — Wall Street's 2027 Price Targets Show A 167% Chasm",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidias-business-strength-trump-support-083115826.html",
-    "src": "Stocktwits",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
+    "t": 1798718400,
+    "title": "SuperQ Quantum to Be Featured at CES 2027 Foundry; Unveiling Next-Generation Hardware, Software and Commercial Partnerships",
+    "url": "https://finance.yahoo.com/technology/ai/articles/superq-quantum-featured-ces-2027-120000392.html",
+    "src": "TMX Newsfile",
+    "tag": null,
+    "look": false
    },
    {
-    "t": 1798697601,
-    "title": "Cash, Bribes And Restricted Nvidia Chips: Super Micro Lawsuit Lifts Lid On Alleged $2.5 Billion China Smuggling Scheme",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cash-bribes-restricted-nvidia-chips-061321451.html",
-    "src": "Benzinga",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
+    "t": 1798717500,
+    "title": "Hyperscale Data's Alliance Cloud Services Announces Existing Neocloud Customer Has Completed First Installation of NVIDIA B300 Servers at Michigan Data Center",
+    "url": "https://finance.yahoo.com/technology/ai/articles/hyperscale-datas-alliance-cloud-services-114500938.html",
+    "src": "PR Newswire",
+    "tag": null,
+    "look": false
    },
    {
     "t": 1798714800,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "TSLA": {
   "next": 1801083600,
@@ -480,6 +480,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798718580,
+    "title": "Elon Musk’s Optimus has a customer problem Tesla can’t fix yet",
+    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-optimus-customer-problem-120300237.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798691580,
     "title": "Jeff Bezos-backed Tesla rival gives buyers a July 2027 problem",
@@ -495,17 +503,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798674636,
-    "title": "Longtime Tesla Skeptic Says Years Of Underperformance Are Fueling His Newfound Bull Case",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/longtime-tesla-skeptic-says-years-235036886.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798716635
+  "news_at": 1798720235
  }
 }
