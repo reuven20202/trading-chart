@@ -15,23 +15,23 @@
     "look": true
    },
    {
+    "t": 1798714800,
+    "title": "6 predictions for 2027: Volatility, Fed woes, OpenAI booming, and more",
+    "url": "https://finance.yahoo.com/technology/article/6-predictions-for-2027-volatility-fed-woes-openai-booming-and-more-110000659.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798707656,
     "title": "Apple Insider Sold Shares Worth $853,715, According to a Recent SEC Filing",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-insider-sold-shares-worth-090056760.html",
     "src": "MT Newswires",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798671071,
-    "title": "Your Apple iPhone upgrade may soon get more expensive",
-    "url": "https://finance.yahoo.com/technology/articles/apple-iphone-upgrade-may-soon-225111282.html",
-    "src": "TheStreet",
-    "tag": "אנליסטים",
-    "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "BNB": {
   "news": [
@@ -110,46 +110,38 @@
     "src": "cryptoprowl.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798110502,
-    "title": "Binance, KGI Financial and BNB Chain agree on digital asset collaboration",
-    "url": "https://www.electronicpaymentsinternational.com/news/binance-kgi-financial-and-bnb-chain-agree-on-digital-asset-collaboration/?.tsrc=rss",
-    "src": "electronicpaymentsinternational.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "BTC": {
   "news": [
    {
-    "t": 1798708944,
-    "title": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch",
-    "url": "https://beincrypto.com/wall-street-bitcoin-etf-outflows-2026/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
+    "t": 1798714965,
+    "title": "Bitcoin just hit a 26-day high",
+    "url": "https://www.thestreet.com/crypto/markets/bitcoin-just-hit-a-26-day-high?.tsrc=rss",
+    "src": "thestreet.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798708392,
-    "title": "Coinbase CEO Sees Bitcoin At $400,000 By 2030 — Now His Own Strategist Warns The Rally Could Take Years",
-    "url": "https://stocktwits.com/news-articles/markets/equity/coinbase-ceo-sees-bitcoin-at-400-000-by-2030-now-his-own-strategist-warns-the-rally-could-take-years/cN3bRaZRaXH?.tsrc=rss",
-    "src": "stocktwits.com",
+    "t": 1798714937,
+    "title": "Russia’s Largest Bank Opens Bitcoin and Ethereum Trading — Is Sberbank Bringing Crypto to the Masses?",
+    "url": "https://www.ccn.com/news/crypto/russia-sberbank-bitcoin-ethereum-trading/?.tsrc=rss",
+    "src": "ccn.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798704259,
-    "title": "Bitcoin Was The ‘Biggest Loser’ Of 2026, Says Early Uber Investor Jason Calacanis — Doesn't See Another Record High Ever Again",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/bitcoin-was-the-biggest-loser-of-2026-says-early-uber-investor-jason-calacanis/cN3G60DRaXs?.tsrc=rss",
-    "src": "stocktwits.com",
+    "t": 1798713915,
+    "title": "Bitcoin Climbs Back Above $51,000 Hours After Fed Minutes Point to More Rate Hikes",
+    "url": "https://unchainedcrypto.com/bitcoin-climbs-back-above-51000-hours-after-fed-minutes-point-to-more-rate-hikes/?.tsrc=rss",
+    "src": "unchainedcrypto.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "CRL": {
   "next": 1802871000,
@@ -158,14 +150,6 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
-   {
-    "t": 1798109339,
-    "title": "Is Charles River Laboratories Stock Outperforming the Nasdaq?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-stock-outperforming-104859273.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
-   },
    {
     "t": 1798686723,
     "title": "Charles River Laboratories (CRL) Stock Looks Fairly Valued Despite Preclinical CRO Growth Forecast",
@@ -181,9 +165,17 @@
     "src": "Simply Wall St.",
     "tag": "תוצאות",
     "look": false
+   },
+   {
+    "t": 1798650558,
+    "title": "Charles River Laboratories International (CRL), What Is Driving The Attention Now?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-international-crl-170918917.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "DOGE": {
   "news": [
@@ -212,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "HOOD": {
   "next": 1802293200,
@@ -230,23 +222,23 @@
     "look": true
    },
    {
+    "t": 1798714833,
+    "title": "Bernstein Adjusts Price Target on Robinhood Markets to $125 From $160",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bernstein-adjusts-price-target-robinhood-110033333.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
     "t": 1798497004,
     "title": "'Nice looking guy' Robinhood's Vlad Tenev Gets Trump's Praise as CEO Calls Trump Accounts 'Most Powerful' Charitable Giving Vehicle",
     "url": "https://finance.yahoo.com/markets/stocks/articles/nice-looking-guy-robinhoods-vlad-223004258.html",
     "src": "Benzinga",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798447620,
-    "title": "Few people trust AI with their money. Finance apps are pushing it anyway",
-    "url": "https://finance.yahoo.com/technology/ai/articles/few-people-trust-ai-money-084700934.html",
-    "src": "Fortune",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "NVDA": {
   "next": 1803502800,
@@ -374,15 +366,15 @@
     "look": true
    },
    {
-    "t": 1798697220,
-    "title": "Michael Burry sends a strong signal to Nvidia stock investors",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-sends-strong-signal-060700169.html",
-    "src": "TheStreet",
+    "t": 1798714800,
+    "title": "Nvidia lost the stock market crown. History says that usually ends in a rebound: Chart of the Day",
+    "url": "https://finance.yahoo.com/markets/article/nvidia-lost-the-stock-market-crown-history-says-that-usually-ends-in-a-rebound-chart-of-the-day-110000278.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "SOL": {
   "news": [
@@ -479,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  },
  "XRP": {
   "news": [
@@ -542,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798712156
+  "news_at": 1798716635
  }
 }
