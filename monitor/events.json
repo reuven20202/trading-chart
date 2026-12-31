@@ -15,23 +15,23 @@
     "look": true
    },
    {
+    "t": 1798707656,
+    "title": "Apple Insider Sold Shares Worth $853,715, According to a Recent SEC Filing",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-insider-sold-shares-worth-090056760.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798671071,
     "title": "Your Apple iPhone upgrade may soon get more expensive",
     "url": "https://finance.yahoo.com/technology/articles/apple-iphone-upgrade-may-soon-225111282.html",
     "src": "TheStreet",
     "tag": "אנליסטים",
     "look": false
-   },
-   {
-    "t": 1798652947,
-    "title": "Apple's memory costs are surging — why that's a warning for Micron and Samsung",
-    "url": "https://finance.yahoo.com/markets/article/apples-memory-costs-are-surging--why-thats-a-warning-for-micron-and-samsung-174907768.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "BNB": {
   "news": [
@@ -120,10 +120,26 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798708944,
+    "title": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch",
+    "url": "https://beincrypto.com/wall-street-bitcoin-etf-outflows-2026/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798708392,
+    "title": "Coinbase CEO Sees Bitcoin At $400,000 By 2030 — Now His Own Strategist Warns The Rally Could Take Years",
+    "url": "https://stocktwits.com/news-articles/markets/equity/coinbase-ceo-sees-bitcoin-at-400-000-by-2030-now-his-own-strategist-warns-the-rally-could-take-years/cN3bRaZRaXH?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798704259,
     "title": "Bitcoin Was The ‘Biggest Loser’ Of 2026, Says Early Uber Investor Jason Calacanis — Doesn't See Another Record High Ever Again",
@@ -131,25 +147,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798700579,
-    "title": "Bitcoin tops $51,000 as quantum-security compromise fuels year-end rally",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-tops-51-000-quantum-070259379.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798694988,
-    "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
-    "url": "https://stocktwits.com/news-articles/markets/equity/iren-ceo-touts-microsoft-nvidia-wins-bitcoin-mining-era-winds-down-investors-worried/cN3GwOMRaXj?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "CRL": {
   "next": 1802871000,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "DOGE": {
   "news": [
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "NVDA": {
   "next": 1803502800,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,10 +513,18 @@
     "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798709369,
+    "title": "XRP to $70.56? Ripple’s $30B Tokenization Bet Gets a Year-End Reality Check",
+    "url": "https://www.ccn.com/news/crypto/xrp-70-56-ripples-30b-tokenization-year-end-reality-check/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798628836,
     "title": "Plan to Destroy $23B XRP Revives David Schwartz’s Warning as Analyst Eyes $42",
@@ -532,16 +540,8 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798552036,
-    "title": "Bitcoin to $190K, Ethereum to $8,200 and XRP to $15.61? Analyst Who Warned of Crash Maps Next Bull Run",
-    "url": "https://www.ccn.com/news/crypto/bitcoin-ethereum-xrp-analyst-maps-next-crypto-bull-run/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798707641
+  "news_at": 1798712156
  }
 }
