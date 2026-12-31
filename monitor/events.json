@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "BTC": {
   "news": [
@@ -141,15 +141,15 @@
     "look": false
    },
    {
-    "t": 1798655025,
-    "title": "Bitcoin is headed for its first back-to-back losing years ever: ' The depths of despair'",
-    "url": "https://finance.yahoo.com/markets/article/bitcoin-is-headed-for-its-first-back-to-back-losing-years-ever--the-depths-of-despair-182345963.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
+    "t": 1798679086,
+    "title": "Cipher Digital Is No Longer Just A Bitcoin Miner",
+    "url": "https://www.trefis.com/stock/cifr/articles/639815/cipher-digital-is-no-longer-just-a-bitcoin-miner/2026-12-30?.tsrc=rss",
+    "src": "trefis.com",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "NVDA": {
   "next": 1803502800,
@@ -357,6 +357,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798681020,
+    "title": "Nvidia-linked stock hits 52-week high despite declining revenue",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-linked-stock-hits-52-013700151.html",
+    "src": "TheStreet",
+    "tag": "תוצאות",
+    "look": false
+   },
    {
     "t": 1798678800,
     "title": "LG ELECTRONICS TO UNVEIL LG ONSPIRE AT CES 2027, PUTTING AI AT THE HEART OF THE VEHICLE",
@@ -372,17 +380,9 @@
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798669980,
-    "title": "Micron stock has a 2027 pricing problem",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-2027-pricing-problem-223300507.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798679740
+  "news_at": 1798684238
  }
 }
