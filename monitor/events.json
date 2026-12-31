@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "BNB": {
   "news": [
@@ -112,18 +112,10 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "BTC": {
   "news": [
-   {
-    "t": 1798724580,
-    "title": "Bitcoin Briefly Tops $51,000 as Short Sellers Get Squeezed, Zcash and Dash Rally",
-    "url": "https://www.cryptoprowl.com/releases/bitcoin-briefly-tops-51000-as-short-sellers-get-squeezed-zcash-and-dash-rally-8584?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
    {
     "t": 1798734272,
     "title": "Bitcoin gets some year-end relief after a historically brutal 2026",
@@ -139,9 +131,17 @@
     "src": "decrypt.co",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798731000,
+    "title": "How MicroStrategy, BlackRock and Tesla handled Bitcoin crash in 2026",
+    "url": "https://www.thestreet.com/crypto/markets/how-microstrategy-blackrock-and-tesla-handled-bitcoin-crash-in-2026?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "CRL": {
   "next": 1802871000,
@@ -175,7 +175,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "DOGE": {
   "news": [
@@ -204,7 +204,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "HOOD": {
   "next": 1802293200,
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "IREN": {
   "next": 1801774800,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "NBIS": {
   "next": 1802352600,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "NOK": {
   "next": 1801143000,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "NVDA": {
   "next": 1803502800,
@@ -350,31 +350,31 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798735321,
-    "title": "The 4 Best Dividend Stocks to Buy for 2027 With Yields Above 5%",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/4-best-dividend-stocks-buy-164201982.html",
+    "t": 1798739708,
+    "title": "Broadcom’s Reported $15.7B Oracle Deal Locks Out Nvidia—Buy the Custom Silicon Breakout",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/broadcom-reported-15-7b-oracle-175508436.html",
+    "src": "24/7 Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798739702,
+    "title": "The Stock Market Just Did Something Unprecedented at the End of 2026, and History Says It's Clear What Comes Next for Stocks in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-just-did-something-175502749.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798734652,
-    "title": "Strategy Increased NVIDIA Corp. (NVDA) Exposure as GPU and Software Moat Expands",
-    "url": "https://finance.yahoo.com/technology/ai/articles/strategy-increased-nvidia-corp-nvda-163052555.html",
-    "src": "Insider Monkey",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798734604,
-    "title": "Apple Near Its High: Too Late To Buy?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-near-high-too-buy-163004120.html",
-    "src": "Trefis",
+    "t": 1798738327,
+    "title": "The Fed Now Lists an AI Spending Pullback as a Risk to the Economy, and Nvidia Stock Is Down 27%",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/fed-now-lists-ai-spending-173207448.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "REGN": {
   "next": 1801229400,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "SN": {
   "next": 1802266200,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "SOL": {
   "news": [
@@ -471,7 +471,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "TSLA": {
   "next": 1801083600,
@@ -481,18 +481,18 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798728748,
-    "title": "3 US Auto Stocks to Watch After Trump's 15-Year Chinese Car Ban",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/3-us-auto-stocks-watch-145228273.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
+    "t": 1798738487,
+    "title": "Ford Cut Its Recalls In 2026 And Still Had More Than Any Other Automaker",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/ford-cut-recalls-2026-still-173447651.html",
+    "src": "Stocktwits",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
    },
    {
-    "t": 1798723943,
-    "title": "Tesla 2027 valuation stress test: momentum rebuilds but premium remains demanding",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-2027-valuation-stress-test-133223944.html",
-    "src": "Investing.com",
+    "t": 1798739704,
+    "title": "Sector Update: Consumer",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/sector-consumer-175504852.html",
+    "src": "MT Newswires",
     "tag": null,
     "look": false
    },
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  },
  "XRP": {
   "news": [
@@ -534,6 +534,6 @@
     "look": false
    }
   ],
-  "news_at": 1798736440
+  "news_at": 1798740939
  }
 }
