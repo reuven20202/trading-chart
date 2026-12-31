@@ -149,8 +149,33 @@
   "last": 1793799000,
   "fund": false,
   "dates_at": 1798752634,
-  "news": [],
-  "news_at": 1798756256
+  "news": [
+   {
+    "t": 1798562581,
+    "title": "CDW's Earnings Recap: 3 Things to Remember",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cdws-earnings-recap-3-things-164301166.html",
+    "src": "Motley Fool",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
+    "t": 1798551480,
+    "title": "CDW's Rising Backlog: Does Order Momentum Signal a Stronger 2027?",
+    "url": "https://finance.yahoo.com/technology/articles/cdws-rising-backlog-does-order-133800342.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798320624,
+    "title": "Why Morgan Stanley Singled Out CDW (CDW) for 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/why-morgan-stanley-singled-cdw-213024209.html",
+    "src": "Insider Monkey",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798760733
  },
  "CRL": {
   "next": 1802871000,
