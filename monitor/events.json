@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798694988,
+    "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
+    "url": "https://stocktwits.com/news-articles/markets/equity/iren-ceo-touts-microsoft-nvidia-wins-bitcoin-mining-era-winds-down-investors-worried/cN3GwOMRaXj?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798687023,
     "title": "Bitcoin Climbs To 26-Day High As Developers Draw The Line On Quantum Security",
@@ -139,17 +147,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798685401,
-    "title": "Bitcoin Just Recovered Above $50,000. Here’s Why",
-    "url": "https://beincrypto.com/crypto-liquidations-bitcoin-shorts-51000/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "IREN": {
   "next": 1801774800,
@@ -255,6 +255,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798694988,
+    "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-co-ceo-touts-microsoft-052948807.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798666000,
     "title": "What to Know About the M&A Rumors Impacting IREN Stock Today",
@@ -270,17 +278,9 @@
     "src": "Barchart",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798654146,
-    "title": "CleanSpark Is Down 75% From Its June High. What Will It Take to Get Back to $19?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cleanspark-down-75-june-high-180906441.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "NVDA": {
   "next": 1803502800,
@@ -357,6 +357,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798693200,
+    "title": "VanEck Reveals 6 Stocks To Watch For 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/vaneck-reveals-6-stocks-watch-050000400.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798681020,
     "title": "Nvidia-linked stock hits 52-week high despite declining revenue",
@@ -372,17 +380,9 @@
     "src": "PR Newswire",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798677420,
-    "title": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-nvidia-post-misses-003700652.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798692338
+  "news_at": 1798695938
  }
 }
