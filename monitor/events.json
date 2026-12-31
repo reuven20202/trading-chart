@@ -7,31 +7,31 @@
   "dates_at": 1798752634,
   "news": [
    {
+    "t": 1798750020,
+    "title": "Apple’s $249 AirPods may be causing an unexpected iPhone problem",
+    "url": "https://finance.yahoo.com/technology/articles/apple-249-airpods-may-causing-204700654.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798745408,
+    "title": "Congresswoman Bought and Sold Millions in Stocks Since 2019 and She’s Only Just Now Sharing What She Traded",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/congresswoman-bought-sold-millions-stocks-193008474.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798732536,
     "title": "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
     "url": "https://finance.yahoo.com/markets/article/ai-was-supposed-to-kill-cybersecurity-stocks-now-theyre-2026s-top-ai-trade-155536391.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798729247,
-    "title": "Verizon hiking prices on 11 cellphone plans starting next week — some families could pay $240 more a year",
-    "url": "https://finance.yahoo.com/technology/articles/verizon-hiking-prices-11-cellphone-150047370.html",
-    "src": "NY Post",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798725600,
-    "title": "What Apple needs to do — and not just say — about AI in 2027",
-    "url": "https://finance.yahoo.com/technology/article/what-apple-needs-to-do--and-not-just-say--about-ai-in-2027-140000496.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
+    "t": 1798751305,
+    "title": "Arista (ANET) Stock Could Be 29% Above Fair Value On Cash Flow",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-anet-stock-could-29-210825085.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798742196,
     "title": "Arista Is Up 74% in 2026 at Record Highs: Take Profits, or Buy More?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/arista-74-2026-record-highs-183636433.html",
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798742146,
-    "title": "Arista Networks vs. ServiceNow: Which Technology Stock Is a Better Buy for 2027?",
-    "url": "https://finance.yahoo.com/technology/articles/arista-networks-vs-servicenow-technology-183546388.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "BNB": {
   "news": [
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "BTC": {
   "news": [
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "IREN": {
   "next": 1801774800,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "NVDA": {
   "next": 1803502800,
@@ -384,31 +384,31 @@
   "dates_at": 1798752634,
   "news": [
    {
-    "t": 1798747948,
-    "title": "Beyond Nvidia and Anthropic: 6 stocks to keep on your radar in 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/beyond-nvidia-anthropic-6-stocks-201228939.html",
+    "t": 1798753094,
+    "title": "Nvidia closes 2026 down 28%, erases $1.3 trillion in value",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-closes-2026-down-28-213814032.html",
     "src": "Investing.com",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798743780,
-    "title": "Wall Street veteran warns Anthropic stock investors about Nvidia",
-    "url": "https://finance.yahoo.com/technology/ai/articles/wall-street-veteran-warns-anthropic-190300198.html",
-    "src": "TheStreet",
+    "t": 1798750840,
+    "title": "Nvidia Stock Ends Its Worst Year Since 2022 With a $95 Warning",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-ends-worst-since-210040918.html",
+    "src": "BeInCrypto",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798747682,
-    "title": "Rocket Lab's Biggest Business Isn't Rockets",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/rocket-labs-biggest-business-isnt-200802684.html",
-    "src": "Motley Fool",
+    "t": 1798749720,
+    "title": "/C O R R E C T I O N - SimForge, Inc/",
+    "url": "https://finance.yahoo.com/technology/ai/articles/tum-simforge-open-source-munich-135800976.html",
+    "src": "PR Newswire",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "REGN": {
   "next": 1801229400,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "SN": {
   "next": 1802266200,
@@ -476,7 +476,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "SOL": {
   "news": [
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "TSLA": {
   "next": 1801083600,
@@ -523,23 +523,23 @@
     "look": true
    },
    {
+    "t": 1798751062,
+    "title": "Tesla stock suffers second-worst annual decline of all time",
+    "url": "https://finance.yahoo.com/technology/article/tesla-stock-suffers-second-worst-annual-decline-of-all-time-210422619.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798743918,
     "title": "Tesla debuts Optimus V3 in action",
     "url": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798741204,
-    "title": "Musk Calls Cybercab “a Gamechanger.” Gary Marcus’s No Highways and 50 MPH Cap Say It’s Still Early",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/musk-calls-cybercab-gamechanger-gary-182004660.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  },
  "XRP": {
   "news": [
@@ -568,6 +568,6 @@
     "look": false
    }
   ],
-  "news_at": 1798749036
+  "news_at": 1798753552
  }
 }
