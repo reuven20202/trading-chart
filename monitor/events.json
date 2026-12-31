@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798698638
+  "news_at": 1798703139
  },
  "BNB": {
   "news": [
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798700579,
+    "title": "Bitcoin tops $51,000 as quantum-security compromise fuels year-end rally",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-tops-51-000-quantum-070259379.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798694988,
     "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
@@ -139,17 +147,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798686969,
-    "title": "Why These 2 Altcoins Beat Bitcoin in 2026",
-    "url": "https://beincrypto.com/tokens-beat-bitcoin-2026-grayscale/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "CRL": {
   "next": 1802871000,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798698638
+  "news_at": 1798703139
  },
  "DOGE": {
   "news": [
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "NVDA": {
   "next": 1803502800,
@@ -357,6 +357,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798697601,
+    "title": "Cash, Bribes And Restricted Nvidia Chips: Super Micro Lawsuit Lifts Lid On Alleged $2.5 Billion China Smuggling Scheme",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cash-bribes-restricted-nvidia-chips-061321451.html",
+    "src": "Benzinga",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
    {
     "t": 1798697220,
     "title": "Michael Burry sends a strong signal to Nvidia stock investors",
@@ -372,17 +380,9 @@
     "src": "BeInCrypto",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798681020,
-    "title": "Nvidia-linked stock hits 52-week high despite declining revenue",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-linked-stock-hits-52-013700151.html",
-    "src": "TheStreet",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "TSLA": {
   "next": 1801083600,
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798699538
+  "news_at": 1798703139
  }
 }
