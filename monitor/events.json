@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
+    "t": 1798752027,
+    "title": "Bad Timing for Meta: Its AI Chief Says AI Will Beat Humans “at Building Businesses” Before Zuckerberg Testifies",
+    "url": "https://finance.yahoo.com/technology/ai/articles/bad-timing-meta-ai-chief-212027146.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798751305,
     "title": "Arista (ANET) Stock Could Be 29% Above Fair Value On Cash Flow",
     "url": "https://finance.yahoo.com/markets/stocks/articles/arista-anet-stock-could-29-210825085.html",
     "src": "Simply Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798742196,
-    "title": "Arista Is Up 74% in 2026 at Record Highs: Take Profits, or Buy More?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/arista-74-2026-record-highs-183636433.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "BNB": {
   "news": [
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "BTC": {
   "news": [
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "CDW": {
   "next": 1801661400,
@@ -184,7 +184,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "DOGE": {
   "news": [
@@ -213,7 +213,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "HOOD": {
   "next": 1802293200,
@@ -247,7 +247,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "IREN": {
   "next": 1801774800,
@@ -281,7 +281,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "NBIS": {
   "next": 1802352600,
@@ -315,7 +315,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "NOK": {
   "next": 1801143000,
@@ -349,7 +349,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "NVDA": {
   "next": 1803502800,
@@ -383,7 +383,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "REGN": {
   "next": 1801229400,
@@ -417,7 +417,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "SN": {
   "next": 1802266200,
@@ -451,7 +451,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "SOL": {
   "news": [
@@ -480,7 +480,7 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "TSLA": {
   "next": 1801083600,
@@ -498,23 +498,23 @@
     "look": true
    },
    {
+    "t": 1798753568,
+    "title": "Tesla’s new Gen 3 Optimus robot can play soccer. Can it work a full shift?",
+    "url": "https://finance.yahoo.com/technology/ai/articles/tesla-gen-3-optimus-robot-214608550.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798751062,
     "title": "Tesla stock suffers second-worst annual decline of all time",
     "url": "https://finance.yahoo.com/technology/article/tesla-stock-suffers-second-worst-annual-decline-of-all-time-210422619.html",
     "src": "Yahoo Finance",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798743918,
-    "title": "Tesla debuts Optimus V3 in action",
-    "url": "https://finance.yahoo.com/technology/article/tesla-debuts-optimus-v3-in-action-190518232.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  },
  "XRP": {
   "news": [
@@ -543,6 +543,6 @@
     "look": false
    }
   ],
-  "news_at": 1798753552
+  "news_at": 1798757297
  }
 }
