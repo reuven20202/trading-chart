@@ -3,7 +3,7 @@
  "cik": 320193,
  "company": "Apple Inc.",
  "source": "SEC EDGAR XBRL company facts",
- "fetched": "2026-12-30T18:30+00:00",
+ "fetched": "2026-12-31T18:51+00:00",
  "quarters": [
   {
    "end": "2024-12-28",
@@ -98,7 +98,7 @@
   "buy_value_usd": 0,
   "open_market_sells": 38,
   "sellers": 8,
-  "sell_value_usd": 170016466,
+  "sell_value_usd": 170063685,
   "largest_buys": [],
   "note": "Sales are often planned (10b5-1) or for taxes; purchases with own money are the stronger signal."
  }

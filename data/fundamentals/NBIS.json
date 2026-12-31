@@ -3,7 +3,7 @@
  "cik": 1513845,
  "company": "NEBIUS GROUP\u00a0N.V.",
  "source": "SEC EDGAR XBRL company facts",
- "fetched": "2026-12-30T19:40+00:00",
+ "fetched": "2026-12-31T18:51+00:00",
  "quarters": [],
  "ttm": {
   "revenue": null,
@@ -12,13 +12,13 @@
  },
  "insiders": {
   "days": 90,
-  "form4_checked": 19,
+  "form4_checked": 18,
   "open_market_buys": 11,
   "buyers": 1,
   "buy_value_usd": 330441,
-  "open_market_sells": 48,
+  "open_market_sells": 47,
   "sellers": 7,
-  "sell_value_usd": 142094758,
+  "sell_value_usd": 142083008,
   "largest_buys": [
    {
     "date": "2026-10-26",
