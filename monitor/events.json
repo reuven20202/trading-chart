@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "BTC": {
   "news": [
@@ -133,23 +133,23 @@
     "look": false
    },
    {
+    "t": 1798686969,
+    "title": "Why These 2 Altcoins Beat Bitcoin in 2026",
+    "url": "https://beincrypto.com/tokens-beat-bitcoin-2026-grayscale/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798685401,
     "title": "Bitcoin Just Recovered Above $50,000. Here’s Why",
     "url": "https://beincrypto.com/crypto-liquidations-bitcoin-shorts-51000/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798672020,
-    "title": "AsiaStrategy Opens Door to Merger With Bitcoin Lender SALT",
-    "url": "https://www.cryptoprowl.com/releases/asiastrategy-opens-door-to-merger-with-bitcoin-lender-salt-8580?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "IREN": {
   "next": 1801774800,
@@ -255,6 +255,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798666000,
+    "title": "What to Know About the M&A Rumors Impacting IREN Stock Today",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/know-m-rumors-impacting-iren-212640832.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798495706,
     "title": "This Beaten-Down NeoCloud Stock Could Triple by 2027. Microsoft and Nvidia Are Pouring Billions Into Its AI Future.",
@@ -270,17 +278,9 @@
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798649693,
-    "title": "Cipher Digital Is Down 79% From Its June High. What Will It Take to Get Back to $30?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cipher-digital-down-79-june-165453065.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "NVDA": {
   "next": 1803502800,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "TSLA": {
   "next": 1801083600,
@@ -488,6 +488,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798691580,
+    "title": "Jeff Bezos-backed Tesla rival gives buyers a July 2027 problem",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/jeff-bezos-backed-tesla-rival-043300820.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798677420,
     "title": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
@@ -503,17 +511,9 @@
     "src": "Stocktwits",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798673788,
-    "title": "Bad Timing for Tesla: Its Door Handle Probe Now Covers 3.7 Million Vehicles Across 5 Models",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/bad-timing-tesla-door-handle-233628607.html",
-    "src": "TIKR",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798687852
+  "news_at": 1798692338
  }
 }
