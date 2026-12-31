@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "NVDA": {
   "next": 1803502800,
@@ -358,31 +358,31 @@
   "dates_at": 1798665339,
   "news": [
    {
+    "t": 1798678800,
+    "title": "LG ELECTRONICS TO UNVEIL LG ONSPIRE AT CES 2027, PUTTING AI AT THE HEART OF THE VEHICLE",
+    "url": "https://finance.yahoo.com/technology/ai/articles/lg-electronics-unveil-lg-onspire-010000475.html",
+    "src": "PR Newswire",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798677420,
+    "title": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-nvidia-post-misses-003700652.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798669980,
     "title": "Micron stock has a 2027 pricing problem",
     "url": "https://finance.yahoo.com/markets/stocks/articles/micron-stock-2027-pricing-problem-223300507.html",
     "src": "TheStreet",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798666503,
-    "title": "Longtime fund manager offers blunt market opinion for 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/longtime-fund-manager-offers-blunt-213503139.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798672839,
-    "title": "Musk: Sun-Powered AI Could Be “Quadrillions More Than Human.” SpaceX’s Valuation Rides on Putting It in Orbit",
-    "url": "https://finance.yahoo.com/technology/ai/articles/musk-sun-powered-ai-could-232039817.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "TSLA": {
   "next": 1801083600,
@@ -488,6 +488,14 @@
   "fund": false,
   "dates_at": 1798665339,
   "news": [
+   {
+    "t": 1798677420,
+    "title": "Elon Musk’s Nvidia post misses a big 2027 stock warning",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/elon-musk-nvidia-post-misses-003700652.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798674636,
     "title": "Longtime Tesla Skeptic Says Years Of Underperformance Are Fueling His Newfound Bull Case",
@@ -503,17 +511,9 @@
     "src": "TIKR",
     "tag": "חקירה, תביעה או אזהרה",
     "look": false
-   },
-   {
-    "t": 1798672861,
-    "title": "The Biggest Stock Market Losers of 2026 Could Be 2027's Winners. Here Are 3 to Watch.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/biggest-stock-market-losers-2026-232101442.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798676140
+  "news_at": 1798679740
  }
 }
