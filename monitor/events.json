@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "BIIB": {
   "next": 1801747800,
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798672020,
+    "title": "AsiaStrategy Opens Door to Merger With Bitcoin Lender SALT",
+    "url": "https://www.cryptoprowl.com/releases/asiastrategy-opens-door-to-merger-with-bitcoin-lender-salt-8580?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798658649,
     "title": "Binance Research's 2026 review finds a new kind of Bitcoin cycle",
@@ -139,17 +147,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798670222,
-    "title": "Crypto Market Today, Dec. 30: Bitcoin Holds Above $48,000 as the Fed Signals More Pain Ahead",
-    "url": "https://www.fool.com/coverage/stock-market-today/2026/12/30/crypto-market-today-dec-30-bitcoin-holds-above-usd48-000-as-the-fed-signals-more-pain-ahead/?.tsrc=rss",
-    "src": "fool.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "CRL": {
   "next": 1802871000,
@@ -212,7 +212,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "HOOD": {
   "next": 1802293200,
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "IREN": {
   "next": 1801774800,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "NBIS": {
   "next": 1802352600,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "NOK": {
   "next": 1801143000,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "NVDA": {
   "next": 1803502800,
@@ -374,15 +374,15 @@
     "look": false
    },
    {
-    "t": 1798670641,
-    "title": "This Dividend Stock Is About to Join an Exclusive Club. History Says It's a Buy Before It Does.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/dividend-stock-join-exclusive-club-224401231.html",
-    "src": "Motley Fool",
+    "t": 1798672839,
+    "title": "Musk: Sun-Powered AI Could Be “Quadrillions More Than Human.” SpaceX’s Valuation Rides on Putting It in Orbit",
+    "url": "https://finance.yahoo.com/technology/ai/articles/musk-sun-powered-ai-could-232039817.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "REGN": {
   "next": 1801229400,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "SN": {
   "next": 1802266200,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "SOL": {
   "news": [
@@ -479,7 +479,7 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "TSLA": {
   "next": 1801083600,
@@ -489,31 +489,31 @@
   "dates_at": 1798665339,
   "news": [
    {
-    "t": 1798650180,
-    "title": "Elon Musk’s Tesla has a problem customers may not see coming",
-    "url": "https://finance.yahoo.com/technology/articles/elon-musk-tesla-problem-customers-170300857.html",
-    "src": "TheStreet",
+    "t": 1798674636,
+    "title": "Longtime Tesla Skeptic Says Years Of Underperformance Are Fueling His Newfound Bull Case",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/longtime-tesla-skeptic-says-years-235036886.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798650039,
-    "title": "What Owning a Tesla Actually Costs After 100K Miles",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/owning-tesla-actually-costs-100k-170039642.html",
-    "src": "MoneyLion",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798664116,
-    "title": "Musk: Tesla vs Other Cars Is “Like Smartphone vs Flip Phone.” Near-Record Sales Say Tesla’s Car Business Is Back",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/musk-tesla-vs-other-cars-205516921.html",
+    "t": 1798673788,
+    "title": "Bad Timing for Tesla: Its Door Handle Probe Now Covers 3.7 Million Vehicles Across 5 Models",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bad-timing-tesla-door-handle-233628607.html",
     "src": "TIKR",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": false
+   },
+   {
+    "t": 1798672861,
+    "title": "The Biggest Stock Market Losers of 2026 Could Be 2027's Winners. Here Are 3 to Watch.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/biggest-stock-market-losers-2026-232101442.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798671656
+  "news_at": 1798676140
  }
 }

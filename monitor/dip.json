@@ -41,8 +41,8 @@
   "rising": true
  },
  "crypto": {
-  "day": "2026-12-29",
-  "order_day": "2026-12-30",
+  "day": "2026-12-30",
+  "order_day": "2026-12-31",
   "checked": 14,
   "failed": false,
   "strong": 0,
