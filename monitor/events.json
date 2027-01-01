@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "BNB": {
   "news": [
@@ -112,10 +112,26 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798826463,
+    "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
+    "url": "https://decrypt.co/385838/satoshi-era-wallets-waking-up-who-moved-bitcoin-2026?.tsrc=rss",
+    "src": "decrypt.co",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798823303,
+    "title": "Is Strategy (MSTR) A Bargain After Bitcoin’s 45% Slide?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/strategy-mstr-bargain-bitcoin-45-170823895.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798820786,
     "title": "Bitcoin ends 2026 down 43.7%, its worst year since 2022",
@@ -123,25 +139,9 @@
     "src": "cryptonews.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798819200,
-    "title": "92-year-old burger chain thanks Bitcoin for its strongest 2026 quarter",
-    "url": "https://www.thestreet.com/crypto/markets/92-year-old-burger-chain-thanks-bitcoin-for-its-strongest-2026-quarter?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798812361,
-    "title": "Inflation didn't stop cash beating Bitcoin",
-    "url": "https://www.thestreet.com/crypto/markets/inflation-didnt-stop-cash-beating-bitcoin?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "CDW": {
   "next": 1801661400,
@@ -183,33 +183,8 @@
   "last": 1793799000,
   "fund": false,
   "dates_at": 1798752634,
-  "news": [
-   {
-    "t": 1798722467,
-    "title": "Argus Adjusts Price Target on Charles River Laboratories International to $380 From $330",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/argus-adjusts-price-target-charles-130747687.html",
-    "src": "MT Newswires",
-    "tag": "אנליסטים",
-    "look": false
-   },
-   {
-    "t": 1798818002,
-    "title": "GMRS vs. CRL: Which Stock Is the Better Value Option?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/gmrs-vs-crl-stock-better-154002877.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798686723,
-    "title": "Charles River Laboratories (CRL) Stock Looks Fairly Valued Despite Preclinical CRO Growth Forecast",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-crl-stock-031203815.html",
-    "src": "Simply Wall St.",
-    "tag": "תחזית",
-    "look": false
-   }
-  ],
-  "news_at": 1798823734
+  "news": [],
+  "news_at": 1798827335
  },
  "DOGE": {
   "news": [
@@ -238,7 +213,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +247,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "IREN": {
   "next": 1801774800,
@@ -280,33 +255,8 @@
   "last": 1793912400,
   "fund": false,
   "dates_at": 1798752634,
-  "news": [
-   {
-    "t": 1798747459,
-    "title": "What to Know About the Texas Grid Dispute Pressuring IREN Stock Heading into 2027",
-    "url": "https://finance.yahoo.com/technology/ai/articles/know-texas-grid-dispute-pressuring-200419909.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798694988,
-    "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-co-ceo-touts-microsoft-052948807.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798821449,
-    "title": "Applied Digital Is Down 23% in a Month. What Will It Take to Get APLD Stock Back to $13?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/applied-digital-down-23-month-163729792.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798823734
+  "news": [],
+  "news_at": 1798827335
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +290,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "NOK": {
   "next": 1801143000,
@@ -348,33 +298,8 @@
   "last": null,
   "fund": false,
   "dates_at": 1798752634,
-  "news": [
-   {
-    "t": 1798538471,
-    "title": "BlackBerry, Nokia, Rumble– How Three Forgotten Stocks Won Back Retail In 2026",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/blackberry-nokia-rumble-three-forgotten-100111212.html",
-    "src": "Stocktwits",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798625510,
-    "title": "George Soros, Ken Fisher and 17 Other Big Funds Bought Nokia Last Quarter, While 6 Sold. Who’s Right?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/george-soros-ken-fisher-17-101150944.html",
-    "src": "TIKR",
-    "tag": "תוצאות",
-    "look": false
-   },
-   {
-    "t": 1798555320,
-    "title": "Can Viasat Capitalize on Rising Demand for Defense Connectivity?",
-    "url": "https://finance.yahoo.com/technology/articles/viasat-capitalize-rising-demand-defense-144200715.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798823734
+  "news": [],
+  "news_at": 1798827335
  },
  "NVDA": {
   "next": 1803502800,
@@ -384,31 +309,31 @@
   "dates_at": 1798752634,
   "news": [
    {
-    "t": 1798813875,
-    "title": "US chip curbs on China set to become law, risking renewed trade tensions",
-    "url": "https://finance.yahoo.com/news/us-chip-curbs-china-set-143115081.html",
-    "src": "Reuters",
+    "t": 1798825429,
+    "title": "Trump’s Best Big Stock Buy of 2026 Nearly Tripled",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/trump-best-big-stock-buy-174349925.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798822202,
-    "title": "3 Reasons to Buy Viking Therapeutics Before 2027 -- and 1 Reason to Wait",
-    "url": "https://finance.yahoo.com/healthcare/articles/3-reasons-buy-viking-therapeutics-165002789.html",
+    "t": 1798824002,
+    "title": "3 Quantum Computing Stocks That Could Help Make You a Fortune",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/3-quantum-computing-stocks-could-172002294.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798821302,
-    "title": "I'm Picking the Best Stock in Every Sector for 2027. Here's My Top Communications Services Stock.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/im-picking-best-stock-every-163502395.html",
-    "src": "Motley Fool",
+    "t": 1798823338,
+    "title": "3 Rare Earth Stocks as US Supply Chains Shift Away From China",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/3-rare-earth-stocks-us-170858900.html",
+    "src": "Simply Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "REGN": {
   "next": 1801229400,
@@ -417,6 +342,14 @@
   "fund": false,
   "dates_at": 1798752634,
   "news": [
+   {
+    "t": 1798819803,
+    "title": "Will Regeneron (REGN) Beat Estimates Again in Its Next Earnings Report?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/regeneron-regn-beat-estimates-again-161003567.html",
+    "src": "Zacks",
+    "tag": "תוצאות",
+    "look": false
+   },
    {
     "t": 1798648729,
     "title": "Where Could Regeneron Stock Be In A Year?",
@@ -434,7 +367,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "SN": {
   "next": 1802266200,
@@ -468,7 +401,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "SOL": {
   "news": [
@@ -497,7 +430,7 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "TSLA": {
   "next": 1801083600,
@@ -515,23 +448,23 @@
     "look": false
    },
    {
-    "t": 1798753568,
-    "title": "Tesla’s new Gen 3 Optimus robot can play soccer. Can it work a full shift?",
-    "url": "https://finance.yahoo.com/technology/ai/articles/tesla-gen-3-optimus-robot-214608550.html",
-    "src": "Investing.com",
+    "t": 1798826192,
+    "title": "Robots Will Have “10 Times the Memory” of Today’s Self-Driving Cars, Says Micron’s CEO. That’s Micron’s Next Wave",
+    "url": "https://finance.yahoo.com/technology/articles/robots-10-times-memory-today-175632077.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798821769,
-    "title": "Rivian Lost 35% in 2026. Now Its Q4 Deliveries Have to Beat a Record by 31%",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/rivian-lost-35-2026-now-164249685.html",
-    "src": "TIKR",
-    "tag": "תוצאות",
+    "t": 1798825802,
+    "title": "Tesla Is About to Do Something It Hasn't Done in 3 Years. Is the Stock a Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-something-hasnt-done-3-175002449.html",
+    "src": "Motley Fool",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  },
  "XRP": {
   "news": [
@@ -560,6 +493,6 @@
     "look": false
    }
   ],
-  "news_at": 1798823734
+  "news_at": 1798827335
  }
 }
