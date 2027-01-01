@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "BNB": {
   "news": [
@@ -112,10 +112,26 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798795936,
+    "title": "Bitcoin vs. Ethereum vs. XRP: What $100 Invested Every New Year Since 2018 Is Worth Today",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-ethereum-xrp-100-invested-new-year-since-2018-today/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798795346,
+    "title": "Bitcoin pinned below $50k as 2027 heralds more rate pain",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-pinned-below-50k-2027-092226352.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798783075,
     "title": "Bitcoin and Ethereum in January 2027: 4 Dates to Watch",
@@ -123,25 +139,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798778836,
-    "title": "Could AI Crack Bitcoin's Oldest Mystery in 2027? Franklin Crypto Says Yes",
-    "url": "https://beincrypto.com/franklin-crypto-ai-unmask-satoshi-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798772400,
-    "title": "Peter Schiff Tells Bitcoin Holders to Stop Hoping but His Own Pick Fell Just as Far",
-    "url": "https://beincrypto.com/peter-schiff-bitcoin-silver-crash/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "IREN": {
   "next": 1801774800,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "NVDA": {
   "next": 1803502800,
@@ -408,7 +408,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "REGN": {
   "next": 1801229400,
@@ -434,7 +434,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "SN": {
   "next": 1802266200,
@@ -468,7 +468,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "SOL": {
   "news": [
@@ -497,7 +497,7 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "TSLA": {
   "next": 1801083600,
@@ -531,10 +531,18 @@
     "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798795936,
+    "title": "Bitcoin vs. Ethereum vs. XRP: What $100 Invested Every New Year Since 2018 Is Worth Today",
+    "url": "https://www.ccn.com/news/crypto/bitcoin-ethereum-xrp-100-invested-new-year-since-2018-today/?.tsrc=rss",
+    "src": "ccn.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798709369,
     "title": "XRP to $70.56? Ripple’s $30B Tokenization Bet Gets a Year-End Reality Check",
@@ -550,16 +558,8 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798585260,
-    "title": "If you invested $1,000 in XRP last year, here's what it's worth now",
-    "url": "https://www.thestreet.com/crypto/investing/if-you-invested-1000-in-xrp-last-year-heres-what-its-worth-now?.tsrc=rss",
-    "src": "thestreet.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798794035
+  "news_at": 1798798534
  }
 }
