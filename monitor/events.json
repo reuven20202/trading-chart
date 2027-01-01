@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "BNB": {
   "news": [
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "BTC": {
   "news": [
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "IREN": {
   "next": 1801774800,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "NVDA": {
   "next": 1803502800,
@@ -383,6 +383,14 @@
   "fund": false,
   "dates_at": 1798752634,
   "news": [
+   {
+    "t": 1798770605,
+    "title": "Broadcom, Marvell or Google? Michael Burry Picks a Winner on Nvidia’s Fall",
+    "url": "https://finance.yahoo.com/technology/ai/articles/broadcom-marvell-google-michael-burry-023005191.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798767004,
     "title": "Michael Burry Thinks AI’s Biggest Boom Is Already Over — Nvidia Is at the Center of His Warning",
@@ -398,17 +406,9 @@
     "src": "Investing.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798750840,
-    "title": "Nvidia Stock Ends Its Worst Year Since 2022 With a $95 Warning",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-ends-worst-since-210040918.html",
-    "src": "BeInCrypto",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "REGN": {
   "next": 1801229400,
@@ -434,7 +434,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "SN": {
   "next": 1802266200,
@@ -468,7 +468,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "SOL": {
   "news": [
@@ -497,7 +497,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "TSLA": {
   "next": 1801083600,
@@ -507,12 +507,12 @@
   "dates_at": 1798752634,
   "news": [
    {
-    "t": 1798738487,
-    "title": "Ford Cut Its Recalls In 2026 And Still Had More Than Any Other Automaker",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/ford-cut-recalls-2026-still-173447651.html",
-    "src": "Stocktwits",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
+    "t": 1798776420,
+    "title": "China just handed Tesla a battery problem",
+    "url": "https://finance.yahoo.com/energy/articles/china-just-handed-tesla-battery-040700122.html",
+    "src": "TheStreet",
+    "tag": null,
+    "look": false
    },
    {
     "t": 1798753568,
@@ -531,7 +531,7 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  },
  "XRP": {
   "news": [
@@ -560,6 +560,6 @@
     "look": false
    }
   ],
-  "news_at": 1798773335
+  "news_at": 1798777838
  }
 }
