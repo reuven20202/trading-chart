@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "BNB": {
   "news": [
@@ -112,10 +112,18 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798772400,
+    "title": "Peter Schiff Tells Bitcoin Holders to Stop Hoping but His Own Pick Fell Just as Far",
+    "url": "https://beincrypto.com/peter-schiff-bitcoin-silver-crash/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798744740,
     "title": "CryptoQuant Sees $99,000 Bitcoin in 2027, but Key Factors Could Shape Its Path",
@@ -131,17 +139,9 @@
     "src": "ibtimes.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798740043,
-    "title": "Crypto hackers stole record $10B in 2026 as AI fears, rising rates weigh on Bitcoin",
-    "url": "https://nypost.com/2026/12/31/business/crypto-hackers-stole-record-10b-in-2026-as-ai-fears-weigh-on-bitcoin/?.tsrc=rss",
-    "src": "nypost.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "IREN": {
   "next": 1801774800,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "NVDA": {
   "next": 1803502800,
@@ -383,6 +383,14 @@
   "fund": false,
   "dates_at": 1798752634,
   "news": [
+   {
+    "t": 1798767004,
+    "title": "Michael Burry Thinks AI’s Biggest Boom Is Already Over — Nvidia Is at the Center of His Warning",
+    "url": "https://finance.yahoo.com/technology/ai/articles/michael-burry-thinks-ai-biggest-013004675.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798753094,
     "title": "Nvidia closes 2026 down 28%, erases $1.3 trillion in value",
@@ -398,17 +406,9 @@
     "src": "BeInCrypto",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798768621,
-    "title": "Quanta Services' $63.7 Billion Backlog, Explained",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/quanta-services-63-7-billion-015701898.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "REGN": {
   "next": 1801229400,
@@ -434,7 +434,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "SN": {
   "next": 1802266200,
@@ -468,7 +468,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "SOL": {
   "news": [
@@ -497,7 +497,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "TSLA": {
   "next": 1801083600,
@@ -531,7 +531,7 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  },
  "XRP": {
   "news": [
@@ -560,6 +560,6 @@
     "look": false
    }
   ],
-  "news_at": 1798769734
+  "news_at": 1798773335
  }
 }
