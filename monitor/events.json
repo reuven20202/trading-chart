@@ -7,10 +7,10 @@
   "dates_at": 1798839035,
   "news": [
    {
-    "t": 1798750020,
-    "title": "Apple’s $249 AirPods may be causing an unexpected iPhone problem",
-    "url": "https://finance.yahoo.com/technology/articles/apple-249-airpods-may-causing-204700654.html",
-    "src": "TheStreet",
+    "t": 1798824584,
+    "title": "Apple Stock Is Treading Water - But This AAPL Play Has Made Serious Money",
+    "url": "https://finance.yahoo.com/markets/options/articles/apple-stock-treading-water-aapl-172944165.html",
+    "src": "Barchart",
     "tag": null,
     "look": false
    },
@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "BNB": {
   "news": [
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "CDW": {
   "next": 1801661400,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "HOOD": {
   "next": 1802293200,
@@ -254,8 +254,33 @@
   "last": 1793131200,
   "fund": false,
   "dates_at": 1798839035,
-  "news": [],
-  "news_at": 1798843536
+  "news": [
+   {
+    "t": 1798575181,
+    "title": "Judge temporarily halts stock perpetuals, finding Trump's CFTC likely overstepped",
+    "url": "https://finance.yahoo.com/markets/stocks/article/judge-temporarily-halts-stock-perpetuals-finding-trumps-cftc-likely-overstepped-201301713.html",
+    "src": "Yahoo Finance",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": true
+   },
+   {
+    "t": 1798747948,
+    "title": "Beyond Nvidia and Anthropic: 6 stocks to keep on your radar in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/beyond-nvidia-anthropic-6-stocks-201228939.html",
+    "src": "Investing.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798725377,
+    "title": "The stock market's easy-money era is over, and investors need a new game plan for 2027",
+    "url": "https://finance.yahoo.com/markets/article/the-stock-markets-easy-money-era-is-over-and-investors-need-a-new-game-plan-for-2027-135617097.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798847153
  },
  "IREN": {
   "next": 1801774800,
@@ -289,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "NBIS": {
   "next": 1802352600,
@@ -323,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "NOK": {
   "next": 1801143000,
@@ -357,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "NVDA": {
   "next": 1803502800,
@@ -391,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "REGN": {
   "next": 1801229400,
@@ -425,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "SN": {
   "next": 1802266200,
@@ -459,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "SOL": {
   "news": [
@@ -488,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "TSLA": {
   "next": 1801083600,
@@ -522,7 +547,7 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  },
  "XRP": {
   "news": [
@@ -551,6 +576,6 @@
     "look": false
    }
   ],
-  "news_at": 1798843536
+  "news_at": 1798847153
  }
 }
