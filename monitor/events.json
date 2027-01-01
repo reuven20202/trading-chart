@@ -15,23 +15,23 @@
     "look": false
    },
    {
-    "t": 1798745408,
-    "title": "Congresswoman Bought and Sold Millions in Stocks Since 2019 and She’s Only Just Now Sharing What She Traded",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/congresswoman-bought-sold-millions-stocks-193008474.html",
-    "src": "Benzinga",
-    "tag": null,
-    "look": false
-   },
-   {
     "t": 1798825543,
     "title": "Everyone Is Chasing Flashy AI While Apple Collects a Toll on Two Billion Devices—I’m Still Buying",
     "url": "https://finance.yahoo.com/markets/stocks/articles/everyone-chasing-flashy-ai-while-174543812.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798819664,
+    "title": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-surged-139-2026-ai-160744867.html",
+    "src": "24/7 Wall St.",
+    "tag": "תוצאות",
+    "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "BNB": {
   "news": [
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "BTC": {
   "news": [
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "IREN": {
   "next": 1801774800,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "NVDA": {
   "next": 1803502800,
@@ -384,31 +384,31 @@
   "dates_at": 1798752634,
   "news": [
    {
+    "t": 1798830008,
+    "title": "EXCLUSIVE: ‘It’s Been All Nvidia’ — but AI Customers Are Starting to Ask for Alternatives, Cloud CEO Says",
+    "url": "https://finance.yahoo.com/technology/ai/articles/exclusive-nvidia-ai-customers-starting-190008788.html",
+    "src": "Benzinga",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798826400,
+    "title": "How Much Risk is AI Market Concentration Posing?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/much-risk-ai-market-concentration-180000925.html",
+    "src": "Kiplinger",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798830901,
     "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
     "url": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798830301,
-    "title": "How to Invest in Rare Earths in 2027: 3 Stocks to Know",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/invest-rare-earths-2027-3-190501118.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798830301,
-    "title": "Uranium Fell From $136 a Pound to $18 After Its Last Boom. Here's What Happened to Cameco Shareholders.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/uranium-fell-136-pound-18-190501859.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "REGN": {
   "next": 1801229400,
@@ -442,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "SN": {
   "next": 1802266200,
@@ -476,7 +476,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "SOL": {
   "news": [
@@ -505,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "TSLA": {
   "next": 1801083600,
@@ -539,7 +539,7 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  },
  "XRP": {
   "news": [
@@ -568,6 +568,6 @@
     "look": false
    }
   ],
-  "news_at": 1798831834
+  "news_at": 1798835436
  }
 }
