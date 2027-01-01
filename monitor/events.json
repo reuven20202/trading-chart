@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798732536,
-    "title": "AI was supposed to kill cybersecurity stocks. Now they're 2026's top AI trade.",
-    "url": "https://finance.yahoo.com/markets/article/ai-was-supposed-to-kill-cybersecurity-stocks-now-theyre-2026s-top-ai-trade-155536391.html",
-    "src": "Yahoo Finance",
+    "t": 1798745238,
+    "title": "Apple Is Paying Up for Memory Chips. Here’s Why Its Services Business Matters More Than Ever.",
+    "url": "https://finance.yahoo.com/technology/articles/apple-paying-memory-chips-why-192718899.html",
+    "src": "Barchart",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "BNB": {
   "news": [
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "BTC": {
   "news": [
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "IREN": {
   "next": 1801774800,
@@ -282,18 +282,18 @@
   "dates_at": 1798752634,
   "news": [
    {
-    "t": 1798694988,
-    "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-co-ceo-touts-microsoft-052948807.html",
-    "src": "Stocktwits",
+    "t": 1798747459,
+    "title": "What to Know About the Texas Grid Dispute Pressuring IREN Stock Heading into 2027",
+    "url": "https://finance.yahoo.com/technology/ai/articles/know-texas-grid-dispute-pressuring-200419909.html",
+    "src": "Barchart",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798666000,
-    "title": "What to Know About the M&A Rumors Impacting IREN Stock Today",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/know-m-rumors-impacting-iren-212640832.html",
-    "src": "Barchart",
+    "t": 1798694988,
+    "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-co-ceo-touts-microsoft-052948807.html",
+    "src": "Stocktwits",
     "tag": null,
     "look": false
    },
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "NVDA": {
   "next": 1803502800,
@@ -400,15 +400,15 @@
     "look": false
    },
    {
-    "t": 1798749720,
-    "title": "/C O R R E C T I O N - SimForge, Inc/",
-    "url": "https://finance.yahoo.com/technology/ai/articles/tum-simforge-open-source-munich-135800976.html",
-    "src": "PR Newswire",
+    "t": 1798768621,
+    "title": "Quanta Services' $63.7 Billion Backlog, Explained",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/quanta-services-63-7-billion-015701898.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "REGN": {
   "next": 1801229400,
@@ -432,17 +432,9 @@
     "src": "Trefis",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798164895,
-    "title": "Airbnb (ABNB) Could Become More Than a Booking Platform. Here’s Why Wall Street Sees Upside",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/airbnb-abnb-could-become-more-021455724.html",
-    "src": "Insider Monkey",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "SN": {
   "next": 1802266200,
@@ -476,7 +468,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "SOL": {
   "news": [
@@ -505,7 +497,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "TSLA": {
   "next": 1801083600,
@@ -539,7 +531,7 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  },
  "XRP": {
   "news": [
@@ -568,6 +560,6 @@
     "look": false
    }
   ],
-  "news_at": 1798765235
+  "news_at": 1798769734
  }
 }
