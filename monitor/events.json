@@ -23,15 +23,15 @@
     "look": false
    },
    {
-    "t": 1798745238,
-    "title": "Apple Is Paying Up for Memory Chips. Here’s Why Its Services Business Matters More Than Ever.",
-    "url": "https://finance.yahoo.com/technology/articles/apple-paying-memory-chips-why-192718899.html",
-    "src": "Barchart",
+    "t": 1798825543,
+    "title": "Everyone Is Chasing Flashy AI While Apple Collects a Toll on Two Billion Devices—I’m Still Buying",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/everyone-chasing-flashy-ai-while-174543812.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "BNB": {
   "news": [
@@ -112,10 +112,18 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798828380,
+    "title": "Bitcoin Starts 2027 Below $50K as ETFs Post Record $7.29B Annual Outflows",
+    "url": "https://www.cryptoprowl.com/releases/bitcoin-starts-2027-below-50k-as-etfs-post-record-729b-annual-outflows-8595?.tsrc=rss",
+    "src": "cryptoprowl.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798826463,
     "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
@@ -131,17 +139,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798820786,
-    "title": "Bitcoin ends 2026 down 43.7%, its worst year since 2022",
-    "url": "https://cryptonews.com/news/bitcoin-ends-2026-down-43-percent-worst-year-since-2022/?.tsrc=rss",
-    "src": "cryptonews.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "CDW": {
   "next": 1801661400,
@@ -183,8 +183,33 @@
   "last": 1793799000,
   "fund": false,
   "dates_at": 1798752634,
-  "news": [],
-  "news_at": 1798827335
+  "news": [
+   {
+    "t": 1798722467,
+    "title": "Argus Adjusts Price Target on Charles River Laboratories International to $380 From $330",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/argus-adjusts-price-target-charles-130747687.html",
+    "src": "MT Newswires",
+    "tag": "אנליסטים",
+    "look": false
+   },
+   {
+    "t": 1798818002,
+    "title": "GMRS vs. CRL: Which Stock Is the Better Value Option?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/gmrs-vs-crl-stock-better-154002877.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798686723,
+    "title": "Charles River Laboratories (CRL) Stock Looks Fairly Valued Despite Preclinical CRO Growth Forecast",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-crl-stock-031203815.html",
+    "src": "Simply Wall St.",
+    "tag": "תחזית",
+    "look": false
+   }
+  ],
+  "news_at": 1798831834
  },
  "DOGE": {
   "news": [
@@ -213,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "HOOD": {
   "next": 1802293200,
@@ -247,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "IREN": {
   "next": 1801774800,
@@ -255,8 +280,33 @@
   "last": 1793912400,
   "fund": false,
   "dates_at": 1798752634,
-  "news": [],
-  "news_at": 1798827335
+  "news": [
+   {
+    "t": 1798747459,
+    "title": "What to Know About the Texas Grid Dispute Pressuring IREN Stock Heading into 2027",
+    "url": "https://finance.yahoo.com/technology/ai/articles/know-texas-grid-dispute-pressuring-200419909.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798694988,
+    "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down — So Why Are Investors Still Worried?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/iren-co-ceo-touts-microsoft-052948807.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798826802,
+    "title": "IREN (IREN) Challenges 150 MW Texas Grid Ruling With Formal Complaint",
+    "url": "https://finance.yahoo.com/energy/articles/iren-iren-challenges-150-mw-180642250.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798831834
  },
  "NBIS": {
   "next": 1802352600,
@@ -290,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "NOK": {
   "next": 1801143000,
@@ -298,8 +348,33 @@
   "last": null,
   "fund": false,
   "dates_at": 1798752634,
-  "news": [],
-  "news_at": 1798827335
+  "news": [
+   {
+    "t": 1798538471,
+    "title": "BlackBerry, Nokia, Rumble– How Three Forgotten Stocks Won Back Retail In 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/blackberry-nokia-rumble-three-forgotten-100111212.html",
+    "src": "Stocktwits",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798625510,
+    "title": "George Soros, Ken Fisher and 17 Other Big Funds Bought Nokia Last Quarter, While 6 Sold. Who’s Right?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/george-soros-ken-fisher-17-101150944.html",
+    "src": "TIKR",
+    "tag": "תוצאות",
+    "look": false
+   },
+   {
+    "t": 1798555320,
+    "title": "Can Viasat Capitalize on Rising Demand for Defense Connectivity?",
+    "url": "https://finance.yahoo.com/technology/articles/viasat-capitalize-rising-demand-defense-144200715.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798831834
  },
  "NVDA": {
   "next": 1803502800,
@@ -309,31 +384,31 @@
   "dates_at": 1798752634,
   "news": [
    {
-    "t": 1798825429,
-    "title": "Trump’s Best Big Stock Buy of 2026 Nearly Tripled",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/trump-best-big-stock-buy-174349925.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798824002,
-    "title": "3 Quantum Computing Stocks That Could Help Make You a Fortune",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/3-quantum-computing-stocks-could-172002294.html",
+    "t": 1798830901,
+    "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798823338,
-    "title": "3 Rare Earth Stocks as US Supply Chains Shift Away From China",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/3-rare-earth-stocks-us-170858900.html",
-    "src": "Simply Wall St.",
+    "t": 1798830301,
+    "title": "How to Invest in Rare Earths in 2027: 3 Stocks to Know",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/invest-rare-earths-2027-3-190501118.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798830301,
+    "title": "Uranium Fell From $136 a Pound to $18 After Its Last Boom. Here's What Happened to Cameco Shareholders.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/uranium-fell-136-pound-18-190501859.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "REGN": {
   "next": 1801229400,
@@ -367,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "SN": {
   "next": 1802266200,
@@ -401,7 +476,7 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "SOL": {
   "news": [
@@ -430,7 +505,7 @@
     "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "TSLA": {
   "next": 1801083600,
@@ -440,9 +515,17 @@
   "dates_at": 1798752634,
   "news": [
    {
-    "t": 1798776420,
-    "title": "China just handed Tesla a battery problem",
-    "url": "https://finance.yahoo.com/energy/articles/china-just-handed-tesla-battery-040700122.html",
+    "t": 1798830531,
+    "title": "Tesla Stock Had Its Worst Year Since 2022, Despite Growing Sales. Why?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-had-worst-since-190851585.html",
+    "src": "BeInCrypto",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798830180,
+    "title": "Tesla faces a looming test that could redefine its future",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-faces-looming-test-could-190300554.html",
     "src": "TheStreet",
     "tag": null,
     "look": false
@@ -454,20 +537,20 @@
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798825802,
-    "title": "Tesla Is About to Do Something It Hasn't Done in 3 Years. Is the Stock a Buy?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-something-hasnt-done-3-175002449.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  },
  "XRP": {
   "news": [
+   {
+    "t": 1798829243,
+    "title": "Why Ripple’s $752 Million XRP Unlock Took Nearly 12 Hours",
+    "url": "https://beincrypto.com/xrp-escrow-unlock-delay-ripple-outsiders/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798795936,
     "title": "Bitcoin vs. Ethereum vs. XRP: What $100 Invested Every New Year Since 2018 Is Worth Today",
@@ -483,16 +566,8 @@
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798628836,
-    "title": "Plan to Destroy $23B XRP Revives David Schwartz’s Warning as Analyst Eyes $42",
-    "url": "https://www.ccn.com/news/crypto/xrp-plan-burn-ripples-23-billion-stash-revives-david-schwartz/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798827335
+  "news_at": 1798831834
  }
 }
