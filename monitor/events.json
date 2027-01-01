@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "BNB": {
   "news": [
@@ -112,10 +112,18 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798801517,
+    "title": "Bitcoin Is Struggling To Hold $50,000. But The 'Godfather Of Crypto' Says It Could Hit $1 Million By 2037.",
+    "url": "https://www.ibtimes.com/michael-terpin-bitcoin-million-2037-3811386?.tsrc=rss",
+    "src": "ibtimes.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798795936,
     "title": "Bitcoin vs. Ethereum vs. XRP: What $100 Invested Every New Year Since 2018 Is Worth Today",
@@ -131,17 +139,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798783075,
-    "title": "Bitcoin and Ethereum in January 2027: 4 Dates to Watch",
-    "url": "https://beincrypto.com/january-2027-dates-bitcoin-ethereum/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "IREN": {
   "next": 1801774800,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "NVDA": {
   "next": 1803502800,
@@ -400,15 +400,15 @@
     "look": false
    },
    {
-    "t": 1798792022,
-    "title": "Prediction: What a $10,000 Investment in Micron Right Now Could Be Worth by the End of 2027 in a Best-Case and Worst-Case Scenario",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/prediction-10-000-investment-micron-082702751.html",
+    "t": 1798800361,
+    "title": "4 Financial Stocks to Buy That Cost Less Than $100 Combined",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/4-financial-stocks-buy-cost-104601684.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "REGN": {
   "next": 1801229400,
@@ -434,7 +434,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "SN": {
   "next": 1802266200,
@@ -468,7 +468,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "SOL": {
   "news": [
@@ -497,7 +497,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "TSLA": {
   "next": 1801083600,
@@ -531,7 +531,7 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  },
  "XRP": {
   "news": [
@@ -560,6 +560,6 @@
     "look": false
    }
   ],
-  "news_at": 1798798534
+  "news_at": 1798803037
  }
 }
