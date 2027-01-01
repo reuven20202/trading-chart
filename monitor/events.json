@@ -15,23 +15,23 @@
     "look": false
    },
    {
+    "t": 1798837605,
+    "title": "Apple (AAPL) Stock Could Be 31% Overvalued After Memory Cost Warning",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-210645981.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798825543,
     "title": "Everyone Is Chasing Flashy AI While Apple Collects a Toll on Two Billion Devices—I’m Still Buying",
     "url": "https://finance.yahoo.com/markets/stocks/articles/everyone-chasing-flashy-ai-while-174543812.html",
     "src": "24/7 Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798819664,
-    "title": "Micron Surged 139% in 2026 as AI Demand Delivered Record Revenue and Sold Out Its High-Bandwidth Memory for 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/micron-surged-139-2026-ai-160744867.html",
-    "src": "24/7 Wall St.",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,10 +99,18 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "BNB": {
   "news": [
+   {
+    "t": 1798838295,
+    "title": "Binance Wallet suspends crucial service after third-party security incident",
+    "url": "https://www.thestreet.com/crypto/markets/binance-wallet-suspends-crucial-service-after-third-party-security-incident?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798508700,
     "title": "CZ's YZi Labs Buys Nearly 483,000 BNB Standard Shares, SEC Filing Shows",
@@ -112,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "BTC": {
   "news": [
@@ -141,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "DOGE": {
   "news": [
@@ -238,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "IREN": {
   "next": 1801774800,
@@ -306,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "NVDA": {
   "next": 1803502800,
@@ -400,15 +408,15 @@
     "look": false
    },
    {
-    "t": 1798830901,
-    "title": "The Worst-Performing \"Magnificent Seven\" Stock of 2026 Could Be the List's Best in  2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/worst-performing-magnificent-seven-stock-191501465.html",
+    "t": 1798839301,
+    "title": "What Warren Buffett's Investing Philosophy Can Teach Stock Buyers in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffetts-investing-philosophy-teach-213501928.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "REGN": {
   "next": 1801229400,
@@ -442,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "SN": {
   "next": 1802266200,
@@ -476,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "SOL": {
   "news": [
@@ -505,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "TSLA": {
   "next": 1801083600,
@@ -539,7 +547,7 @@
     "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  },
  "XRP": {
   "news": [
@@ -552,22 +560,22 @@
     "look": false
    },
    {
+    "t": 1798819763,
+    "title": "XRP Forecast 2027: Back to the Sideways Consolidation as Crypto Regulation in the U.S. Stalls",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/xrp-forecast-2027-back-sideways-160923276.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798795936,
     "title": "Bitcoin vs. Ethereum vs. XRP: What $100 Invested Every New Year Since 2018 Is Worth Today",
     "url": "https://www.ccn.com/news/crypto/bitcoin-ethereum-xrp-100-invested-new-year-since-2018-today/?.tsrc=rss",
     "src": "ccn.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798709369,
-    "title": "XRP to $70.56? Ripple’s $30B Tokenization Bet Gets a Year-End Reality Check",
-    "url": "https://www.ccn.com/news/crypto/xrp-70-56-ripples-30b-tokenization-year-end-reality-check/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798835436
+  "news_at": 1798839934
  }
 }
