@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "BNB": {
   "news": [
@@ -112,7 +112,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "BTC": {
   "news": [
@@ -141,7 +141,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "CDW": {
   "next": 1801661400,
@@ -209,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "IREN": {
   "next": 1801774800,
@@ -306,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "NBIS": {
   "next": 1802352600,
@@ -316,31 +316,31 @@
   "dates_at": 1798752634,
   "news": [
    {
+    "t": 1798817305,
+    "title": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore”",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/big-short-steve-eisman-warned-152825950.html",
+    "src": "24/7 Wall St.",
+    "tag": "חקירה, תביעה או אזהרה",
+    "look": false
+   },
+   {
+    "t": 1798816074,
+    "title": "Is Nebius Group (NBIS) Undervalued Following Its Sharp Slide And Ongoing Funding Questions?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-group-nbis-undervalued-following-150754660.html",
+    "src": "Simply Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798722458,
     "title": "Leopold Aschenbrenner Sold Every Nebius Share but Held $333 Million in Call Options at Sept. 30. It’s Down 63% Since",
     "url": "https://finance.yahoo.com/markets/options/articles/leopold-aschenbrenner-sold-every-nebius-130738265.html",
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798648956,
-    "title": "Nebius Is Worth $27 Billion and Wants to Spend Up to $45 Billion Next Year. Buy or Sell?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nebius-worth-27-billion-wants-164236665.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798646023,
-    "title": "Is Cantor Fitzgerald Wrong to Give Up on Nebius? Wall Street Still Sees $218",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cantor-fitzgerald-wrong-nebius-wall-155343502.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "NVDA": {
   "next": 1803502800,
@@ -392,23 +392,23 @@
     "look": false
    },
    {
-    "t": 1798808400,
-    "title": "Nvidia, Tesla, Anthropic, and crypto taught me 5 investing lessons for the New Year",
-    "url": "https://finance.yahoo.com/markets/article/nvidia-tesla-anthropic-and-crypto-taught-me-5-investing-lessons-for-the-new-year-130000861.html",
-    "src": "Yahoo Finance",
+    "t": 1798816835,
+    "title": "Grok 5 “Feels Underappreciated by the Market,” per Gavin Baker. That’s Great News for Nvidia",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/grok-5-feels-underappreciated-market-152035899.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798813367,
-    "title": "A Congressman on the Panel Investigating Nvidia Just Sold Nvidia Stock",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/congressman-panel-investigating-nvidia-just-142247904.html",
-    "src": "24/7 Wall St.",
-    "tag": "חקירה, תביעה או אזהרה",
+    "t": 1798816802,
+    "title": "Your Child Now Owns 2 Shares of SpaceX. Should You Buy More for Them?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/child-now-owns-2-shares-152002752.html",
+    "src": "Motley Fool",
+    "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "REGN": {
   "next": 1801229400,
@@ -434,7 +434,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "SN": {
   "next": 1802266200,
@@ -468,7 +468,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "SOL": {
   "news": [
@@ -497,7 +497,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "TSLA": {
   "next": 1801083600,
@@ -531,7 +531,7 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  },
  "XRP": {
   "news": [
@@ -560,6 +560,6 @@
     "look": false
    }
   ],
-  "news_at": 1798814756
+  "news_at": 1798819249
  }
 }
