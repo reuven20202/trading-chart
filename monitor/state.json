@@ -348,6 +348,59 @@
   },
   "status": "cancelled"
  },
+ "XRP|2027-01-01T10:58:24+00:00|0": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 0.835,
+   "entry_op": "above",
+   "entry_tf": "1d",
+   "key": "XRP",
+   "kind": "crypto",
+   "past": {
+    "all": 40,
+    "n": 31,
+    "stop": 0.745,
+    "target": 1.05,
+    "win": 39
+   },
+   "published": "2027-01-01T10:58:24+00:00",
+   "side": "bull",
+   "stop": 0.745,
+   "style": "long",
+   "symbol": "XRP-USD",
+   "targets": [
+    0.94,
+    1.05,
+    1.18
+   ],
+   "title": "\u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05d4\u05de\u05e9\u05d5\u05dc\u05e9 \u05de\u05e2\u05dc 0.835 (\u05d4\u05ea\u05e0\u05d2\u05d3\u05d5\u05ea \u05e1\u05d5\u05e3 \u05d3\u05e6\u05de\u05d1\u05e8)"
+  },
+  "status": "waiting"
+ },
+ "XRP|2027-01-01T10:58:24+00:00|1": {
+  "hit": [],
+  "near": false,
+  "sc": {
+   "entry": 0.68,
+   "entry_op": "below",
+   "entry_tf": "1d",
+   "key": "XRP",
+   "kind": "crypto",
+   "past": null,
+   "published": "2027-01-01T10:58:24+00:00",
+   "side": "bear",
+   "stop": 0.76,
+   "style": "long",
+   "symbol": "XRP-USD",
+   "targets": [
+    0.6,
+    0.52
+   ],
+   "title": "\u05e9\u05d1\u05d9\u05e8\u05ea \u05d4\u05ea\u05de\u05d9\u05db\u05d4 \u05d4\u05e9\u05d1\u05d5\u05e2\u05d9\u05ea 0.70 \u05d5\u05e9\u05e4\u05dc \u05d3\u05e6\u05de\u05d1\u05e8 0.684"
+  },
+  "status": "waiting"
+ },
  "_rang": {
   "f5b20067996fca55": "2026-12-25T09:30+00:00"
  }
