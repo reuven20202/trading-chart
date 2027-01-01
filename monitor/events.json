@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "BNB": {
   "news": [
@@ -112,10 +112,26 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798820786,
+    "title": "Bitcoin ends 2026 down 43.7%, its worst year since 2022",
+    "url": "https://cryptonews.com/news/bitcoin-ends-2026-down-43-percent-worst-year-since-2022/?.tsrc=rss",
+    "src": "cryptonews.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798819200,
+    "title": "92-year-old burger chain thanks Bitcoin for its strongest 2026 quarter",
+    "url": "https://www.thestreet.com/crypto/markets/92-year-old-burger-chain-thanks-bitcoin-for-its-strongest-2026-quarter?.tsrc=rss",
+    "src": "thestreet.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798812361,
     "title": "Inflation didn't stop cash beating Bitcoin",
@@ -123,25 +139,9 @@
     "src": "thestreet.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798804224,
-    "title": "When Will Bitcoin Recover? Two Reports Point to the Same Month",
-    "url": "https://beincrypto.com/bitcoin-bottom-zone-recovery-months-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798801517,
-    "title": "Bitcoin Is Struggling To Hold $50,000. But The 'Godfather Of Crypto' Says It Could Hit $1 Million By 2037.",
-    "url": "https://www.ibtimes.com/michael-terpin-bitcoin-million-2037-3811386?.tsrc=rss",
-    "src": "ibtimes.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "CDW": {
   "next": 1801661400,
@@ -193,23 +193,23 @@
     "look": false
    },
    {
+    "t": 1798818002,
+    "title": "GMRS vs. CRL: Which Stock Is the Better Value Option?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/gmrs-vs-crl-stock-better-154002877.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798686723,
     "title": "Charles River Laboratories (CRL) Stock Looks Fairly Valued Despite Preclinical CRO Growth Forecast",
     "url": "https://finance.yahoo.com/markets/stocks/articles/charles-river-laboratories-crl-stock-031203815.html",
     "src": "Simply Wall St.",
     "tag": "תחזית",
     "look": false
-   },
-   {
-    "t": 1798654020,
-    "title": "Strong Revenue Growth Could Be A Game Changer For Charles River Laboratories International (CRL)",
-    "url": "https://finance.yahoo.com/healthcare/articles/strong-revenue-growth-could-game-180700610.html",
-    "src": "Simply Wall St.",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "DOGE": {
   "news": [
@@ -238,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "HOOD": {
   "next": 1802293200,
@@ -272,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "IREN": {
   "next": 1801774800,
@@ -298,15 +298,15 @@
     "look": false
    },
    {
-    "t": 1798731919,
-    "title": "IREN Challenges Texas Decision Over 150 MW Power Expansion",
-    "url": "https://finance.yahoo.com/energy/articles/iren-challenges-texas-decision-over-154519695.html",
-    "src": "GuruFocus.com",
+    "t": 1798821449,
+    "title": "Applied Digital Is Down 23% in a Month. What Will It Take to Get APLD Stock Back to $13?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/applied-digital-down-23-month-163729792.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "NBIS": {
   "next": 1802352600,
@@ -340,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "NOK": {
   "next": 1801143000,
@@ -374,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "NVDA": {
   "next": 1803502800,
@@ -392,23 +392,23 @@
     "look": false
    },
    {
-    "t": 1798816835,
-    "title": "Grok 5 “Feels Underappreciated by the Market,” per Gavin Baker. That’s Great News for Nvidia",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/grok-5-feels-underappreciated-market-152035899.html",
-    "src": "TIKR",
+    "t": 1798822202,
+    "title": "3 Reasons to Buy Viking Therapeutics Before 2027 -- and 1 Reason to Wait",
+    "url": "https://finance.yahoo.com/healthcare/articles/3-reasons-buy-viking-therapeutics-165002789.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798816802,
-    "title": "Your Child Now Owns 2 Shares of SpaceX. Should You Buy More for Them?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/child-now-owns-2-shares-152002752.html",
+    "t": 1798821302,
+    "title": "I'm Picking the Best Stock in Every Sector for 2027. Here's My Top Communications Services Stock.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/im-picking-best-stock-every-163502395.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "REGN": {
   "next": 1801229400,
@@ -434,7 +434,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "SN": {
   "next": 1802266200,
@@ -468,7 +468,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "SOL": {
   "news": [
@@ -497,7 +497,7 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "TSLA": {
   "next": 1801083600,
@@ -523,15 +523,15 @@
     "look": false
    },
    {
-    "t": 1798751062,
-    "title": "Tesla stock suffers second-worst annual decline of all time",
-    "url": "https://finance.yahoo.com/technology/article/tesla-stock-suffers-second-worst-annual-decline-of-all-time-210422619.html",
-    "src": "Yahoo Finance",
-    "tag": null,
+    "t": 1798821769,
+    "title": "Rivian Lost 35% in 2026. Now Its Q4 Deliveries Have to Beat a Record by 31%",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/rivian-lost-35-2026-now-164249685.html",
+    "src": "TIKR",
+    "tag": "תוצאות",
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  },
  "XRP": {
   "news": [
@@ -560,6 +560,6 @@
     "look": false
    }
   ],
-  "news_at": 1798819249
+  "news_at": 1798823734
  }
 }
