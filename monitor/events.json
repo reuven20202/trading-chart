@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "BIIB": {
   "next": 1801747800,
@@ -73,33 +73,8 @@
   "last": null,
   "fund": false,
   "dates_at": 1798839035,
-  "news": [
-   {
-    "t": 1798530301,
-    "title": "Eisai and Biogen roll out Leqembi in China",
-    "url": "https://finance.yahoo.com/news/eisai-biogen-roll-leqembi-china-074501694.html",
-    "src": "Pharmaceutical Technology",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798450205,
-    "title": "Biogen, Eisai Launch At-Home LEQEMBI Treatment in China",
-    "url": "https://finance.yahoo.com/healthcare/articles/biogen-eisai-launch-home-leqembi-093005642.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798414200,
-    "title": "LEQEMBI® (lecanemab) Subcutaneous Formulation Launched in China as an Initiation Treatment for Early Alzheimer’s Disease",
-    "url": "https://finance.yahoo.com/healthcare/articles/leqembi-lecanemab-subcutaneous-formulation-launched-233000828.html",
-    "src": "GlobeNewswire",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798880433
+  "news": [],
+  "news_at": 1798884035
  },
  "BNB": {
   "news": [
@@ -120,10 +95,18 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798880400,
+    "title": "Bitcoin founder’s £40bn hoard threatened by quantum advances",
+    "url": "https://uk.finance.yahoo.com/news/bitcoin-founder-40bn-hoard-threatened-090000590.html?.tsrc=rss",
+    "src": "uk.finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798875841,
     "title": "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'",
@@ -139,17 +122,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798846583,
-    "title": "US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery",
-    "url": "https://beincrypto.com/bitcoin-price-crash-us-israel-iran-strikes-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
-    "src": "beincrypto.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +158,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +192,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "DOGE": {
   "news": [
@@ -246,7 +221,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +255,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +289,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +323,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +357,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "NVDA": {
   "next": 1803502800,
@@ -416,7 +391,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +425,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "SN": {
   "next": 1802266200,
@@ -484,7 +459,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "SOL": {
   "news": [
@@ -513,7 +488,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "TSLA": {
   "next": 1801083600,
@@ -547,7 +522,7 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  },
  "XRP": {
   "news": [
@@ -576,6 +551,6 @@
     "look": false
    }
   ],
-  "news_at": 1798880433
+  "news_at": 1798884035
  }
 }
