@@ -15,23 +15,23 @@
     "look": false
    },
    {
+    "t": 1798895921,
+    "title": "Apple Reportedly Swallowed a 30% Memory Price Hike From Samsung",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-reportedly-swallowed-30-memory-131841219.html",
+    "src": "24/7 Wall St.",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798891801,
     "title": "Apple Is The World’s Largest Company By a Long Shot. Will It Stay That Way in 2027?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-world-largest-company-long-121001077.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798849164,
-    "title": "Corning Will “Triple Production” at Harrodsburg and Grow Its Workforce 50%, Says Its CEO",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/corning-triple-production-harrodsburg-grow-001924644.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "ANET": {
   "next": 1802206800,
@@ -49,23 +49,23 @@
     "look": false
    },
    {
+    "t": 1798891698,
+    "title": "Celestica Fell 24% in 2026 While Arista Networks Rose 74%: Which Is the Better Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/celestica-fell-24-2026-while-120818388.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798753504,
     "title": "Arista Networks (ANET) Dips More Than Broader Market: What You Should Know",
     "url": "https://finance.yahoo.com/markets/stocks/articles/arista-networks-anet-dips-more-214504756.html",
     "src": "Zacks",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798752027,
-    "title": "Bad Timing for Meta: Its AI Chief Says AI Will Beat Humans “at Building Businesses” Before Zuckerberg Testifies",
-    "url": "https://finance.yahoo.com/technology/ai/articles/bad-timing-meta-ai-chief-212027146.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "BNB": {
   "news": [
@@ -120,15 +120,23 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "BTC": {
   "news": [
    {
+    "t": 1798896199,
+    "title": "Bitcoin ETF Selling Falls 75%. Is a Relief Coming?",
+    "url": "https://beincrypto.com/bitcoin-etf-outflows-drop-85000-resistance/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798880400,
     "title": "Bitcoin founder’s £40bn hoard threatened by quantum advances",
-    "url": "https://www.telegraph.co.uk/business/2027/01/02/bitcoin-founders-40bn-hoard-threatened-by-quantum-advances/?.tsrc=rss",
-    "src": "telegraph.co.uk",
+    "url": "https://uk.finance.yahoo.com/news/bitcoin-founder-40bn-hoard-threatened-090000590.html?.tsrc=rss",
+    "src": "uk.finance.yahoo.com",
     "tag": null,
     "look": false
    },
@@ -139,17 +147,9 @@
     "src": "stocktwits.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798848066,
-    "title": "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'",
-    "url": "https://finance.yahoo.com/technology/ai/articles/quantum-computing-big-bad-wolf-000106101.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "NVDA": {
   "next": 1803502800,
@@ -392,31 +392,31 @@
   "dates_at": 1798839035,
   "news": [
    {
-    "t": 1798873772,
-    "title": "Elon Musk's Grok 5 Could Trigger AI Compute Boom, Gavin Baker Says — 'Scaling Laws' Are Back",
-    "url": "https://finance.yahoo.com/technology/ai/articles/elon-musks-grok-5-could-070932370.html",
-    "src": "Stocktwits",
+    "t": 1798894800,
+    "title": "The stock market's biggest blind spot could be geopolitics, not AI",
+    "url": "https://finance.yahoo.com/markets/article/the-stock-markets-biggest-blind-spot-could-be-geopolitics-not-ai-130000653.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798889402,
-    "title": "2 Cybersecurity Stocks That Might be Better Buys Than CrowdStrike and Palo Alto Networks in 2027",
-    "url": "https://finance.yahoo.com/technology/ai/articles/2-cybersecurity-stocks-might-better-113002310.html",
+    "t": 1798895101,
+    "title": "MP Materials at $42: Buy Now, or Wait for a Better Price?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-42-buy-now-130501281.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798889162,
-    "title": "Japan Doubles Down on a New International Space Station",
-    "url": "https://finance.yahoo.com/technology/articles/japan-doubles-down-international-space-112602779.html",
+    "t": 1798894202,
+    "title": "Breakfast News: Themes to Watch in 2027",
+    "url": "https://finance.yahoo.com/technology/ai/articles/breakfast-news-themes-watch-2027-125002627.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "SN": {
   "next": 1802266200,
@@ -458,33 +458,8 @@
   "last": 1793799000,
   "fund": false,
   "dates_at": 1798839035,
-  "news": [
-   {
-    "t": 1798475025,
-    "title": "Dear SharkNinja Stock Fans, Keep an Eye on This FDA Review",
-    "url": "https://finance.yahoo.com/healthcare/articles/dear-sharkninja-stock-fans-keep-162345667.html",
-    "src": "Barchart",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798667405,
-    "title": "SharkNinja, Inc. (SN) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/sharkninja-inc-sn-sees-more-215005561.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798320630,
-    "title": "5 Stocks Hedge Funds Sold Too Soon in 2026",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-hedge-funds-sold-213030855.html",
-    "src": "Insider Monkey",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798893035
+  "news": [],
+  "news_at": 1798896648
  },
  "SOL": {
   "news": [
@@ -513,7 +488,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "TSLA": {
   "next": 1801083600,
@@ -547,7 +522,7 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  },
  "XRP": {
   "news": [
@@ -576,6 +551,6 @@
     "look": false
    }
   ],
-  "news_at": 1798893035
+  "news_at": 1798896648
  }
 }
