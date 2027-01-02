@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "BNB": {
   "news": [
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "BTC": {
   "news": [
@@ -143,13 +143,13 @@
    {
     "t": 1798880400,
     "title": "Bitcoin founder’s £40bn hoard threatened by quantum advances",
-    "url": "https://uk.finance.yahoo.com/news/bitcoin-founder-40bn-hoard-threatened-090000590.html?.tsrc=rss",
-    "src": "uk.finance.yahoo.com",
+    "url": "https://www.telegraph.co.uk/business/2027/01/02/bitcoin-founders-40bn-hoard-threatened-by-quantum-advances/?.tsrc=rss",
+    "src": "telegraph.co.uk",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "IREN": {
   "next": 1801774800,
@@ -306,15 +306,15 @@
     "look": false
    },
    {
-    "t": 1798894376,
-    "title": "5 Crypto and AI Data Center Stocks Fell 45%+ in 2026. Which Could Rebound in 2027?",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/5-crypto-ai-data-center-125256554.html",
-    "src": "TIKR",
+    "t": 1798909440,
+    "title": "This Bitcoin Mining Company Has a Surprising New AI Opportunity",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/bitcoin-mining-company-surprising-ai-170400537.html",
+    "src": "24/7 Wall St.",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "NVDA": {
   "next": 1803502800,
@@ -392,6 +392,14 @@
   "dates_at": 1798839035,
   "news": [
    {
+    "t": 1798910030,
+    "title": "US restricts China's access to AI chips following Nvidia scandal",
+    "url": "https://finance.yahoo.com/news/us-chip-curbs-china-set-143115081.html",
+    "src": "Reuters",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798907925,
     "title": "Chip export bill becomes law, boxing in Nvidia and other tech companies",
     "url": "https://finance.yahoo.com/economy/article/chip-export-bill-becomes-law-boxing-in-nvidia-and-other-tech-companies-163845493.html",
@@ -400,23 +408,15 @@
     "look": false
    },
    {
-    "t": 1798894800,
-    "title": "The stock market's biggest blind spot could be geopolitics, not AI",
-    "url": "https://finance.yahoo.com/markets/article/the-stock-markets-biggest-blind-spot-could-be-geopolitics-not-ai-130000653.html",
-    "src": "Yahoo Finance",
+    "t": 1798912202,
+    "title": "AbbVie Stock Trades Near Its Record High. Is It Still a Buy Above $295? Here's My Honest Take",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/abbvie-stock-trades-near-record-175002029.html",
+    "src": "Motley Fool",
     "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798908726,
-    "title": "Chips Warn 2028 Could Be “a Down Year for Earnings,” per Cameron Dawson",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/chips-warn-2028-could-down-165206043.html",
-    "src": "TIKR",
-    "tag": "תוצאות",
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "SN": {
   "next": 1802266200,
@@ -484,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "SOL": {
   "news": [
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798910133
+  "news_at": 1798913734
  }
 }
