@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "BIIB": {
   "next": 1801747800,
@@ -73,8 +73,33 @@
   "last": null,
   "fund": false,
   "dates_at": 1798839035,
-  "news": [],
-  "news_at": 1798905635
+  "news": [
+   {
+    "t": 1798530301,
+    "title": "Eisai and Biogen roll out Leqembi in China",
+    "url": "https://finance.yahoo.com/news/eisai-biogen-roll-leqembi-china-074501694.html",
+    "src": "Pharmaceutical Technology",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798450205,
+    "title": "Biogen, Eisai Launch At-Home LEQEMBI Treatment in China",
+    "url": "https://finance.yahoo.com/healthcare/articles/biogen-eisai-launch-home-leqembi-093005642.html",
+    "src": "MT Newswires",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798414200,
+    "title": "LEQEMBI® (lecanemab) Subcutaneous Formulation Launched in China as an Initiation Treatment for Early Alzheimer’s Disease",
+    "url": "https://finance.yahoo.com/healthcare/articles/leqembi-lecanemab-subcutaneous-formulation-launched-233000828.html",
+    "src": "GlobeNewswire",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798910133
  },
  "BNB": {
   "news": [
@@ -95,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798906584,
+    "title": "Bitcoin falls to $46,100, lowest since December 22, as US and Israel strike Iran",
+    "url": "https://cryptonews.com/news/bitcoin-falls-46100-lowest-since-december-22-us-israel-strike-iran/?.tsrc=rss",
+    "src": "cryptonews.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798896199,
     "title": "Bitcoin ETF Selling Falls 75%. Is a Relief Coming?",
@@ -114,17 +147,9 @@
     "src": "uk.finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798875841,
-    "title": "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'",
-    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/peter-schiff-bitcoin-new-year-plunge-2027-btc-another-disastrous-year/cAuXs76RaWW?.tsrc=rss",
-    "src": "stocktwits.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "CDW": {
   "next": 1801661400,
@@ -158,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "CRL": {
   "next": 1802871000,
@@ -192,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "DOGE": {
   "news": [
@@ -221,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "HOOD": {
   "next": 1802293200,
@@ -255,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "IREN": {
   "next": 1801774800,
@@ -289,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "NBIS": {
   "next": 1802352600,
@@ -323,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "NOK": {
   "next": 1801143000,
@@ -357,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "NVDA": {
   "next": 1803502800,
@@ -367,6 +392,14 @@
   "dates_at": 1798839035,
   "news": [
    {
+    "t": 1798907925,
+    "title": "Chip export bill becomes law, boxing in Nvidia and other tech companies",
+    "url": "https://finance.yahoo.com/economy/article/chip-export-bill-becomes-law-boxing-in-nvidia-and-other-tech-companies-163845493.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798894800,
     "title": "The stock market's biggest blind spot could be geopolitics, not AI",
     "url": "https://finance.yahoo.com/markets/article/the-stock-markets-biggest-blind-spot-could-be-geopolitics-not-ai-130000653.html",
@@ -375,23 +408,15 @@
     "look": false
    },
    {
-    "t": 1798904565,
-    "title": "Every Dollar of AI Capex Brings “a Five, Six Dollar Multiply,” per Dan Ives. Nvidia Isn’t the Only Winner",
-    "url": "https://finance.yahoo.com/technology/ai/articles/every-dollar-ai-capex-brings-154245566.html",
+    "t": 1798908726,
+    "title": "Chips Warn 2028 Could Be “a Down Year for Earnings,” per Cameron Dawson",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/chips-warn-2028-could-down-165206043.html",
     "src": "TIKR",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798902781,
-    "title": "Amazon and Nvidia Stock Both Came Back From Drops of About 90%. Can The Trade Desk Do It Too?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-nvidia-stock-both-came-151301042.html",
-    "src": "Motley Fool",
-    "tag": null,
+    "tag": "תוצאות",
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "REGN": {
   "next": 1801229400,
@@ -425,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "SN": {
   "next": 1802266200,
@@ -459,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "SOL": {
   "news": [
@@ -488,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "TSLA": {
   "next": 1801083600,
@@ -497,6 +522,14 @@
   "fund": false,
   "dates_at": 1798839035,
   "news": [
+   {
+    "t": 1798909018,
+    "title": "Tesla says sold record number of vehicles worldwide in 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-says-sold-record-number-165658762.html",
+    "src": "AFP",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798901536,
     "title": "Tesla posted record annual vehicle sales after 2 years of declines",
@@ -512,17 +545,9 @@
     "src": "Reuters",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798898880,
-    "title": "Tesla Fourth Quarter 2026 Production, Deliveries & Deployments",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-fourth-quarter-2026-production-140800611.html",
-    "src": "Business Wire",
-    "tag": "תוצאות",
-    "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  },
  "XRP": {
   "news": [
@@ -551,6 +576,6 @@
     "look": false
    }
   ],
-  "news_at": 1798905635
+  "news_at": 1798910133
  }
 }
