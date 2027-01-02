@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "BIIB": {
   "next": 1801747800,
@@ -73,33 +73,8 @@
   "last": null,
   "fund": false,
   "dates_at": 1798839035,
-  "news": [
-   {
-    "t": 1798530301,
-    "title": "Eisai and Biogen roll out Leqembi in China",
-    "url": "https://finance.yahoo.com/news/eisai-biogen-roll-leqembi-china-074501694.html",
-    "src": "Pharmaceutical Technology",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798450205,
-    "title": "Biogen, Eisai Launch At-Home LEQEMBI Treatment in China",
-    "url": "https://finance.yahoo.com/healthcare/articles/biogen-eisai-launch-home-leqembi-093005642.html",
-    "src": "MT Newswires",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798414200,
-    "title": "LEQEMBI® (lecanemab) Subcutaneous Formulation Launched in China as an Initiation Treatment for Early Alzheimer’s Disease",
-    "url": "https://finance.yahoo.com/healthcare/articles/leqembi-lecanemab-subcutaneous-formulation-launched-233000828.html",
-    "src": "GlobeNewswire",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798901134
+  "news": [],
+  "news_at": 1798905635
  },
  "BNB": {
   "news": [
@@ -120,7 +95,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "BTC": {
   "news": [
@@ -149,7 +124,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +158,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +192,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "DOGE": {
   "news": [
@@ -246,7 +221,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +255,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +289,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "NBIS": {
   "next": 1802352600,
@@ -323,6 +298,14 @@
   "fund": false,
   "dates_at": 1798839035,
   "news": [
+   {
+    "t": 1798902401,
+    "title": "CoreWeave Fell 28% in 2026 While Nebius Rose 3%: Which Is the Better Buy?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/coreweave-fell-28-2026-while-150641912.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798817305,
     "title": "“Big Short” Steve Eisman Warned CoreWeave Could Go Bankrupt—Brad Gerstner Just Called It “Too Cheap to Ignore”",
@@ -338,17 +321,9 @@
     "src": "Simply Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798722458,
-    "title": "Leopold Aschenbrenner Sold Every Nebius Share but Held $333 Million in Call Options at Sept. 30. It’s Down 63% Since",
-    "url": "https://finance.yahoo.com/markets/options/articles/leopold-aschenbrenner-sold-every-nebius-130738265.html",
-    "src": "TIKR",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +357,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "NVDA": {
   "next": 1803502800,
@@ -390,8 +365,33 @@
   "last": 1794949200,
   "fund": false,
   "dates_at": 1798839035,
-  "news": [],
-  "news_at": 1798901134
+  "news": [
+   {
+    "t": 1798894800,
+    "title": "The stock market's biggest blind spot could be geopolitics, not AI",
+    "url": "https://finance.yahoo.com/markets/article/the-stock-markets-biggest-blind-spot-could-be-geopolitics-not-ai-130000653.html",
+    "src": "Yahoo Finance",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798904565,
+    "title": "Every Dollar of AI Capex Brings “a Five, Six Dollar Multiply,” per Dan Ives. Nvidia Isn’t the Only Winner",
+    "url": "https://finance.yahoo.com/technology/ai/articles/every-dollar-ai-capex-brings-154245566.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798902781,
+    "title": "Amazon and Nvidia Stock Both Came Back From Drops of About 90%. Can The Trade Desk Do It Too?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-nvidia-stock-both-came-151301042.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798905635
  },
  "REGN": {
   "next": 1801229400,
@@ -425,7 +425,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "SN": {
   "next": 1802266200,
@@ -459,7 +459,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "SOL": {
   "news": [
@@ -488,7 +488,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "TSLA": {
   "next": 1801083600,
@@ -498,7 +498,7 @@
   "dates_at": 1798839035,
   "news": [
    {
-    "t": 1798900068,
+    "t": 1798901536,
     "title": "Tesla posted record annual vehicle sales after 2 years of declines",
     "url": "https://finance.yahoo.com/technology/article/tesla-posted-record-annual-vehicle-sales-after-2-years-of-declines-142748261.html",
     "src": "Yahoo Finance",
@@ -522,7 +522,7 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  },
  "XRP": {
   "news": [
@@ -551,6 +551,6 @@
     "look": false
    }
   ],
-  "news_at": 1798901134
+  "news_at": 1798905635
  }
 }
