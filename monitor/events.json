@@ -15,23 +15,23 @@
     "look": false
    },
    {
+    "t": 1798891801,
+    "title": "Apple Is The World’s Largest Company By a Long Shot. Will It Stay That Way in 2027?",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-world-largest-company-long-121001077.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798849164,
     "title": "Corning Will “Triple Production” at Harrodsburg and Grow Its Workforce 50%, Says Its CEO",
     "url": "https://finance.yahoo.com/markets/stocks/articles/corning-triple-production-harrodsburg-grow-001924644.html",
     "src": "TIKR",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798837605,
-    "title": "Apple (AAPL) Stock Could Be 31% Overvalued After Memory Cost Warning",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-210645981.html",
-    "src": "Simply Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "BNB": {
   "news": [
@@ -120,15 +120,15 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "BTC": {
   "news": [
    {
     "t": 1798880400,
     "title": "Bitcoin founder’s £40bn hoard threatened by quantum advances",
-    "url": "https://uk.finance.yahoo.com/news/bitcoin-founder-40bn-hoard-threatened-090000590.html?.tsrc=rss",
-    "src": "uk.finance.yahoo.com",
+    "url": "https://www.telegraph.co.uk/business/2027/01/02/bitcoin-founders-40bn-hoard-threatened-by-quantum-advances/?.tsrc=rss",
+    "src": "telegraph.co.uk",
     "tag": null,
     "look": false
    },
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "NVDA": {
   "next": 1803502800,
@@ -400,23 +400,23 @@
     "look": false
    },
    {
-    "t": 1798867954,
-    "title": "US restricts China's access to AI chips following Nvidia scandal",
-    "url": "https://finance.yahoo.com/news/us-chip-curbs-china-set-143115081.html",
-    "src": "Reuters",
+    "t": 1798889402,
+    "title": "2 Cybersecurity Stocks That Might be Better Buys Than CrowdStrike and Palo Alto Networks in 2027",
+    "url": "https://finance.yahoo.com/technology/ai/articles/2-cybersecurity-stocks-might-better-113002310.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798856220,
-    "title": "Cathie Wood dumped Nvidia stock for $1 billion tech bet in 2026",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-dumped-nvidia-stock-021700842.html",
-    "src": "TheStreet",
+    "t": 1798889162,
+    "title": "Japan Doubles Down on a New International Space Station",
+    "url": "https://finance.yahoo.com/technology/articles/japan-doubles-down-international-space-112602779.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "SN": {
   "next": 1802266200,
@@ -484,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "SOL": {
   "news": [
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "TSLA": {
   "next": 1801083600,
@@ -522,6 +522,14 @@
   "fund": false,
   "dates_at": 1798839035,
   "news": [
+   {
+    "t": 1798887600,
+    "title": "Musk needs new plan for Tesla after SpaceX mega-deal collapses",
+    "url": "https://finance.yahoo.com/technology/articles/musk-needs-plan-tesla-spacex-110000001.html",
+    "src": "The Telegraph",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798883762,
     "title": "Gary Black Compares Tesla Bulls To Titanic Captain, Says Robotaxi Success Isn't Enough To Save TSLA Stock — 'Never Saw The Giant Iceberg'",
@@ -537,17 +545,9 @@
     "src": "BeInCrypto",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798830180,
-    "title": "Tesla faces a looming test that could redefine its future",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-faces-looming-test-could-190300554.html",
-    "src": "TheStreet",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  },
  "XRP": {
   "news": [
@@ -576,6 +576,6 @@
     "look": false
    }
   ],
-  "news_at": 1798888555
+  "news_at": 1798893035
  }
 }
