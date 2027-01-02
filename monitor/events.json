@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "BNB": {
   "news": [
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "IREN": {
   "next": 1801774800,
@@ -306,15 +306,15 @@
     "look": false
    },
    {
-    "t": 1798826802,
-    "title": "IREN (IREN) Challenges 150 MW Texas Grid Ruling With Formal Complaint",
-    "url": "https://finance.yahoo.com/energy/articles/iren-iren-challenges-150-mw-180642250.html",
-    "src": "Simply Wall St.",
+    "t": 1798894376,
+    "title": "5 Crypto and AI Data Center Stocks Fell 45%+ in 2026. Which Could Rebound in 2027?",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/5-crypto-ai-data-center-125256554.html",
+    "src": "TIKR",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "NVDA": {
   "next": 1803502800,
@@ -390,33 +390,8 @@
   "last": 1794949200,
   "fund": false,
   "dates_at": 1798839035,
-  "news": [
-   {
-    "t": 1798894800,
-    "title": "The stock market's biggest blind spot could be geopolitics, not AI",
-    "url": "https://finance.yahoo.com/markets/article/the-stock-markets-biggest-blind-spot-could-be-geopolitics-not-ai-130000653.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798895101,
-    "title": "MP Materials at $42: Buy Now, or Wait for a Better Price?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/mp-materials-42-buy-now-130501281.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798894202,
-    "title": "Breakfast News: Themes to Watch in 2027",
-    "url": "https://finance.yahoo.com/technology/ai/articles/breakfast-news-themes-watch-2027-125002627.html",
-    "src": "Motley Fool",
-    "tag": null,
-    "look": false
-   }
-  ],
-  "news_at": 1798896648
+  "news": [],
+  "news_at": 1798901134
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +425,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "SN": {
   "next": 1802266200,
@@ -458,8 +433,33 @@
   "last": 1793799000,
   "fund": false,
   "dates_at": 1798839035,
-  "news": [],
-  "news_at": 1798896648
+  "news": [
+   {
+    "t": 1798475025,
+    "title": "Dear SharkNinja Stock Fans, Keep an Eye on This FDA Review",
+    "url": "https://finance.yahoo.com/healthcare/articles/dear-sharkninja-stock-fans-keep-162345667.html",
+    "src": "Barchart",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798667405,
+    "title": "SharkNinja, Inc. (SN) Sees a More Significant Dip Than Broader Market: Some Facts to Know",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/sharkninja-inc-sn-sees-more-215005561.html",
+    "src": "Zacks",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798320630,
+    "title": "5 Stocks Hedge Funds Sold Too Soon in 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-hedge-funds-sold-213030855.html",
+    "src": "Insider Monkey",
+    "tag": null,
+    "look": false
+   }
+  ],
+  "news_at": 1798901134
  },
  "SOL": {
   "news": [
@@ -488,7 +488,7 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "TSLA": {
   "next": 1801083600,
@@ -498,31 +498,31 @@
   "dates_at": 1798839035,
   "news": [
    {
-    "t": 1798887600,
-    "title": "Musk needs new plan for Tesla after SpaceX mega-deal collapses",
-    "url": "https://finance.yahoo.com/technology/articles/musk-needs-plan-tesla-spacex-110000001.html",
-    "src": "The Telegraph",
+    "t": 1798900068,
+    "title": "Tesla posted record annual vehicle sales after 2 years of declines",
+    "url": "https://finance.yahoo.com/technology/article/tesla-posted-record-annual-vehicle-sales-after-2-years-of-declines-142748261.html",
+    "src": "Yahoo Finance",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798883762,
-    "title": "Gary Black Compares Tesla Bulls To Titanic Captain, Says Robotaxi Success Isn't Enough To Save TSLA Stock — 'Never Saw The Giant Iceberg'",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/gary-black-compares-tesla-bulls-095602243.html",
-    "src": "Stocktwits",
-    "tag": null,
+    "t": 1798899699,
+    "title": "Tesla beats quarterly delivery estimates",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-beats-quarterly-delivery-estimates-142139040.html",
+    "src": "Reuters",
+    "tag": "תוצאות",
     "look": false
    },
    {
-    "t": 1798830531,
-    "title": "Tesla Stock Had Its Worst Year Since 2022, Despite Growing Sales. Why?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-stock-had-worst-since-190851585.html",
-    "src": "BeInCrypto",
-    "tag": null,
+    "t": 1798898880,
+    "title": "Tesla Fourth Quarter 2026 Production, Deliveries & Deployments",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-fourth-quarter-2026-production-140800611.html",
+    "src": "Business Wire",
+    "tag": "תוצאות",
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  },
  "XRP": {
   "news": [
@@ -551,6 +551,6 @@
     "look": false
    }
   ],
-  "news_at": 1798896648
+  "news_at": 1798901134
  }
 }
