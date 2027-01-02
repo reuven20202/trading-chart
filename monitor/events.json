@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "BNB": {
   "news": [
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "NVDA": {
   "next": 1803502800,
@@ -392,18 +392,18 @@
   "dates_at": 1798839035,
   "news": [
    {
-    "t": 1798856220,
-    "title": "Cathie Wood dumped Nvidia stock for $1 billion tech bet in 2026",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-dumped-nvidia-stock-021700842.html",
-    "src": "TheStreet",
+    "t": 1798867954,
+    "title": "US restricts China's access to AI chips following Nvidia scandal",
+    "url": "https://finance.yahoo.com/news/us-chip-curbs-china-set-143115081.html",
+    "src": "Reuters",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798842776,
-    "title": "US chip curbs on China set to become law, risking renewed trade tensions",
-    "url": "https://finance.yahoo.com/news/us-chip-curbs-china-set-143115081.html",
-    "src": "Reuters",
+    "t": 1798856220,
+    "title": "Cathie Wood dumped Nvidia stock for $1 billion tech bet in 2026",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/cathie-wood-dumped-nvidia-stock-021700842.html",
+    "src": "TheStreet",
     "tag": null,
     "look": false
    },
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "SN": {
   "next": 1802266200,
@@ -484,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "SOL": {
   "news": [
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "TSLA": {
   "next": 1801083600,
@@ -547,7 +547,7 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  },
  "XRP": {
   "news": [
@@ -576,6 +576,6 @@
     "look": false
    }
   ],
-  "news_at": 1798867835
+  "news_at": 1798871451
  }
 }
