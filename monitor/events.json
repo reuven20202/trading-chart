@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "BNB": {
   "news": [
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798923600,
+    "title": "Bitcoin Price Outlook for 2027: Will The Bull Market Return?",
+    "url": "https://beincrypto.com/bitcoin-price-prediction-for-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798906584,
     "title": "Bitcoin falls to $46,100, lowest since December 22, as US and Israel strike Iran",
@@ -139,17 +147,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798880400,
-    "title": "Bitcoin founder’s £40bn hoard threatened by quantum advances",
-    "url": "https://www.telegraph.co.uk/business/2027/01/02/bitcoin-founders-40bn-hoard-threatened-by-quantum-advances/?.tsrc=rss",
-    "src": "telegraph.co.uk",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "CDW": {
   "next": 1801661400,
@@ -173,17 +173,9 @@
     "src": "Zacks",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798320624,
-    "title": "Why Morgan Stanley Singled Out CDW (CDW) for 2027",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/why-morgan-stanley-singled-cdw-213024209.html",
-    "src": "Insider Monkey",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +209,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "DOGE": {
   "news": [
@@ -246,7 +238,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +272,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +306,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +340,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +374,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "NVDA": {
   "next": 1803502800,
@@ -392,31 +384,31 @@
   "dates_at": 1798925435,
   "news": [
    {
-    "t": 1798910030,
-    "title": "US restricts China's access to AI chips following Nvidia scandal",
-    "url": "https://finance.yahoo.com/news/us-chip-curbs-china-set-143115081.html",
-    "src": "Reuters",
+    "t": 1798925522,
+    "title": "Anthropic Stock Doesn't Need 1,000% Growth",
+    "url": "https://finance.yahoo.com/technology/ai/articles/anthropic-stock-doesnt-1-000-213202071.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798907925,
-    "title": "Chip export bill becomes law, boxing in Nvidia and other tech companies",
-    "url": "https://finance.yahoo.com/economy/article/chip-export-bill-becomes-law-boxing-in-nvidia-and-other-tech-companies-163845493.html",
-    "src": "Yahoo Finance",
+    "t": 1798924802,
+    "title": "Down 25% or More in 2026, 3 AI Stocks I Expect to Rebound Big in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/down-25-more-2026-3-212002062.html",
+    "src": "Motley Fool",
     "tag": null,
     "look": false
    },
    {
-    "t": 1798921381,
-    "title": "Nvidia Stock Has Been Cut in Half Before. Here's What Happened to $1,000 Invested During Its 2022 Crash.",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-stock-cut-half-heres-202301538.html",
+    "t": 1798924142,
+    "title": "Want $1,000 a Month in Passive Dividend Income? This Brilliant ETF Can Help Get You There.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/want-1-000-month-passive-210902045.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +442,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "SN": {
   "next": 1802266200,
@@ -474,17 +466,9 @@
     "src": "Zacks",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798320630,
-    "title": "5 Stocks Hedge Funds Sold Too Soon in 2026",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/5-stocks-hedge-funds-sold-213030855.html",
-    "src": "Insider Monkey",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "SOL": {
   "news": [
@@ -513,7 +497,7 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  },
  "XRP": {
   "news": [
@@ -542,6 +526,6 @@
     "look": false
    }
   ],
-  "news_at": 1798921840
+  "news_at": 1798926334
  }
 }
