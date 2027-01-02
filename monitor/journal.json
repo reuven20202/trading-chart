@@ -690,5 +690,17 @@
   "stop": 137.0,
   "t1": 160.0,
   "outcome": "cancelled"
+ },
+ {
+  "id": "XRP|2027-01-01T10:58:24+00:00|0",
+  "key": "XRP",
+  "kind": "crypto",
+  "side": "bull",
+  "tf": "1d",
+  "published": "2027-01-01T10:58:24+00:00",
+  "entry": 0.835,
+  "stop": 0.745,
+  "t1": 0.94,
+  "outcome": "cancelled"
  }
 ]
