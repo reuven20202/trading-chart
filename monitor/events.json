@@ -15,23 +15,23 @@
     "look": false
    },
    {
+    "t": 1798849164,
+    "title": "Corning Will “Triple Production” at Harrodsburg and Grow Its Workforce 50%, Says Its CEO",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/corning-triple-production-harrodsburg-grow-001924644.html",
+    "src": "TIKR",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798837605,
     "title": "Apple (AAPL) Stock Could Be 31% Overvalued After Memory Cost Warning",
     "url": "https://finance.yahoo.com/markets/stocks/articles/apple-aapl-stock-could-31-210645981.html",
     "src": "Simply Wall St.",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798825543,
-    "title": "Everyone Is Chasing Flashy AI While Apple Collects a Toll on Two Billion Devices—I’m Still Buying",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/everyone-chasing-flashy-ai-while-174543812.html",
-    "src": "24/7 Wall St.",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "BNB": {
   "news": [
@@ -120,10 +120,26 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798846583,
+    "title": "US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery",
+    "url": "https://beincrypto.com/bitcoin-price-crash-us-israel-iran-strikes-2027/?utm_source=yahoo&utm_medium=syndication&.tsrc=rss",
+    "src": "beincrypto.com",
+    "tag": null,
+    "look": false
+   },
+   {
+    "t": 1798831039,
+    "title": "Bitcoin Price Prediction: Bullish Pattern Sets Stage for Breakout Above $50K",
+    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-price-prediction-bullish-pattern-191719811.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798828380,
     "title": "Bitcoin Starts 2027 Below $50K as ETFs Post Record $7.29B Annual Outflows",
@@ -131,25 +147,9 @@
     "src": "cryptoprowl.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798826463,
-    "title": "Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026",
-    "url": "https://decrypt.co/385838/satoshi-era-wallets-waking-up-who-moved-bitcoin-2026?.tsrc=rss",
-    "src": "decrypt.co",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798823303,
-    "title": "Is Strategy (MSTR) A Bargain After Bitcoin’s 45% Slide?",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/strategy-mstr-bargain-bitcoin-45-170823895.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "CDW": {
   "next": 1801661400,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "NVDA": {
   "next": 1803502800,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "SN": {
   "next": 1802266200,
@@ -484,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "SOL": {
   "news": [
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "TSLA": {
   "next": 1801083600,
@@ -547,7 +547,7 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  },
  "XRP": {
   "news": [
@@ -576,6 +576,6 @@
     "look": false
    }
   ],
-  "news_at": 1798847153
+  "news_at": 1798851634
  }
 }
