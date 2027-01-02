@@ -515,40 +515,6 @@
   ],
   "news_at": 1798910133
  },
- "TSLA": {
-  "next": 1801083600,
-  "sure": false,
-  "last": 1792612800,
-  "fund": false,
-  "dates_at": 1798839035,
-  "news": [
-   {
-    "t": 1798909018,
-    "title": "Tesla says sold record number of vehicles worldwide in 2026",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-says-sold-record-number-165658762.html",
-    "src": "AFP",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798901536,
-    "title": "Tesla posted record annual vehicle sales after 2 years of declines",
-    "url": "https://finance.yahoo.com/technology/article/tesla-posted-record-annual-vehicle-sales-after-2-years-of-declines-142748261.html",
-    "src": "Yahoo Finance",
-    "tag": null,
-    "look": false
-   },
-   {
-    "t": 1798899699,
-    "title": "Tesla beats quarterly delivery estimates",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-beats-quarterly-delivery-estimates-142139040.html",
-    "src": "Reuters",
-    "tag": "תוצאות",
-    "look": false
-   }
-  ],
-  "news_at": 1798910133
- },
  "XRP": {
   "news": [
    {

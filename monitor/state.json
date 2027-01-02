@@ -320,36 +320,6 @@
   },
   "status": "waiting"
  },
- "TSLA|2026-12-19T17:27:25+00:00|0": {
-  "hit": [],
-  "near": true,
-  "sc": {
-   "entry": 396.0,
-   "entry_op": "above",
-   "entry_tf": "1d",
-   "key": "TSLA",
-   "kind": "stock",
-   "past": {
-    "all": 26,
-    "n": 47,
-    "stop": 384.5,
-    "target": 431.7,
-    "win": 36,
-    "win_paid": 36
-   },
-   "published": "2026-12-19T17:27:25+00:00",
-   "side": "bull",
-   "stop": 384.5,
-   "symbol": "TSLA",
-   "targets": [
-    412.0,
-    431.7,
-    445.6
-   ],
-   "title": "\u05ea\u05e8\u05d7\u05d9\u05e9 \u05e9\u05d5\u05e8\u05d9: \u05e4\u05e8\u05d9\u05e6\u05d4 \u05de\u05e2\u05dc 396"
-  },
-  "status": "cancelled"
- },
  "XRP|2027-01-01T10:58:24+00:00|0": {
   "hit": [],
   "near": false,
