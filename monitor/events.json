@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "BNB": {
   "news": [
@@ -120,7 +120,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "BTC": {
   "news": [
@@ -149,7 +149,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "NOK": {
   "next": 1801143000,
@@ -366,23 +366,23 @@
     "look": false
    },
    {
+    "t": 1798915748,
+    "title": "Nokia vs. Verizon: Choosing Which Telecom Stock to Buy in 2027",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/nokia-vs-verizon-choosing-telecom-184908484.html",
+    "src": "Motley Fool",
+    "tag": null,
+    "look": false
+   },
+   {
     "t": 1798625510,
     "title": "George Soros, Ken Fisher and 17 Other Big Funds Bought Nokia Last Quarter, While 6 Sold. Who’s Right?",
     "url": "https://finance.yahoo.com/markets/stocks/articles/george-soros-ken-fisher-17-101150944.html",
     "src": "TIKR",
     "tag": "תוצאות",
     "look": false
-   },
-   {
-    "t": 1798555320,
-    "title": "Can Viasat Capitalize on Rising Demand for Defense Connectivity?",
-    "url": "https://finance.yahoo.com/technology/articles/viasat-capitalize-rising-demand-defense-144200715.html",
-    "src": "Zacks",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "NVDA": {
   "next": 1803502800,
@@ -408,15 +408,15 @@
     "look": false
    },
    {
-    "t": 1798912202,
-    "title": "AbbVie Stock Trades Near Its Record High. Is It Still a Buy Above $295? Here's My Honest Take",
-    "url": "https://finance.yahoo.com/markets/stocks/articles/abbvie-stock-trades-near-record-175002029.html",
+    "t": 1798916641,
+    "title": "Should You Buy SpaceX Stock in 2027? Here's What Wall Street Says.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/buy-spacex-stock-2027-heres-190401438.html",
     "src": "Motley Fool",
     "tag": null,
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "SN": {
   "next": 1802266200,
@@ -484,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "SOL": {
   "news": [
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  },
  "XRP": {
   "news": [
@@ -542,6 +542,6 @@
     "look": false
    }
   ],
-  "news_at": 1798913734
+  "news_at": 1798917334
  }
 }
