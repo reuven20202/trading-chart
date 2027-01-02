@@ -81,7 +81,9 @@
   "status": "cancelled"
  },
  "DOGE|2026-12-24T11:03:50+00:00|1": {
-  "hit": [],
+  "hit": [
+   0.0432
+  ],
   "near": true,
   "sc": {
    "entry": 0.0469,
@@ -403,5 +405,6 @@
  },
  "_rang": {
   "f5b20067996fca55": "2026-12-25T09:30+00:00"
- }
+ },
+ "_sealed": "U2FsdGVkX1+sfvhvTJGSM3DrGKLS6W/etXnMGQMlxYOLs/IcXujY3384gvqpyvvVnSvJSvriMPIiMUMgaZzJAbMHgb5g3qjBRpKOIt5en41SHX1F6EwT1asGDKkSTTbGkAsGAXgDay+m+e3VaIgmZ2qnq9GTxSB2p5+sB8ZH5oGQ5NrMJal7dBzQbIYgOgFl/bnuO58m3RUp0H5LMf8ABsm013Pc5N2061nvcgZ7NocAKPYFohJ8q+jUcXEzvLz9Z+siRlknoowCy6RXpWS3WBw+CGpCuZXX8IdVzgM+mYaYmM7vAFvI6nf9EvKGgTc8GaGn1b6DRxrMPcX7BG3KbUopwkhagpFse5BghKD38JkauPdudr+hxVTRngHVvWZH2pvo+V5jQ7qSNJzXrkb+sQ=="
 }
