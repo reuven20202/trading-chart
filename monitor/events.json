@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "BNB": {
   "news": [
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798848066,
+    "title": "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'",
+    "url": "https://finance.yahoo.com/technology/ai/articles/quantum-computing-big-bad-wolf-000106101.html?.tsrc=rss",
+    "src": "finance.yahoo.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798846583,
     "title": "US-Israel Strikes on Iran Wipe Out Bitcoin’s New Year Recovery",
@@ -139,17 +147,9 @@
     "src": "finance.yahoo.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798828380,
-    "title": "Bitcoin Starts 2027 Below $50K as ETFs Post Record $7.29B Annual Outflows",
-    "url": "https://www.cryptoprowl.com/releases/bitcoin-starts-2027-below-50k-as-etfs-post-record-729b-annual-outflows-8595?.tsrc=rss",
-    "src": "cryptoprowl.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798850735
+  "news_at": 1798855235
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "NVDA": {
   "next": 1803502800,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "SN": {
   "next": 1802266200,
@@ -484,7 +484,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "SOL": {
   "news": [
@@ -513,7 +513,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "TSLA": {
   "next": 1801083600,
@@ -547,7 +547,7 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  },
  "XRP": {
   "news": [
@@ -576,6 +576,6 @@
     "look": false
    }
   ],
-  "news_at": 1798851634
+  "news_at": 1798855235
  }
 }
