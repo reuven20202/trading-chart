@@ -31,7 +31,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "ANET": {
   "next": 1802206800,
@@ -65,7 +65,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "BIIB": {
   "next": 1801747800,
@@ -99,7 +99,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "BNB": {
   "news": [
@@ -120,10 +120,18 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "BTC": {
   "news": [
+   {
+    "t": 1798875841,
+    "title": "Peter Schiff Says Bitcoin's New Year's Plunge Is An 'Ominous Start' To 2027, Warns BTC Could Be Headed For 'Another Disastrous Year'",
+    "url": "https://stocktwits.com/news-articles/markets/cryptocurrency/peter-schiff-bitcoin-new-year-plunge-2027-btc-another-disastrous-year/cAuXs76RaWW?.tsrc=rss",
+    "src": "stocktwits.com",
+    "tag": null,
+    "look": false
+   },
    {
     "t": 1798848066,
     "title": "Is Quantum Computing the 'Big Bad Wolf' Threatening Bitcoin and Cybersecurity? D-Wave CEO Says It's 'Actually the Solution'",
@@ -139,17 +147,9 @@
     "src": "beincrypto.com",
     "tag": null,
     "look": false
-   },
-   {
-    "t": 1798831039,
-    "title": "Bitcoin Price Prediction: Bullish Pattern Sets Stage for Breakout Above $50K",
-    "url": "https://finance.yahoo.com/markets/crypto/articles/bitcoin-price-prediction-bullish-pattern-191719811.html?.tsrc=rss",
-    "src": "finance.yahoo.com",
-    "tag": null,
-    "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "CDW": {
   "next": 1801661400,
@@ -183,7 +183,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "CRL": {
   "next": 1802871000,
@@ -217,7 +217,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "DOGE": {
   "news": [
@@ -246,7 +246,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "HOOD": {
   "next": 1802293200,
@@ -280,7 +280,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "IREN": {
   "next": 1801774800,
@@ -314,7 +314,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "NBIS": {
   "next": 1802352600,
@@ -348,7 +348,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "NOK": {
   "next": 1801143000,
@@ -382,7 +382,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "NVDA": {
   "next": 1803502800,
@@ -416,7 +416,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "REGN": {
   "next": 1801229400,
@@ -450,7 +450,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "SN": {
   "next": 1802266200,
@@ -484,18 +484,10 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "SOL": {
   "news": [
-   {
-    "t": 1798642936,
-    "title": "Coinbase Confirms $87.5M Solana Exploit — Hackers Began Testing the Attack 19 Months Ago",
-    "url": "https://www.ccn.com/news/crypto/coinbase-87-million-solana-exploit-christmas-day-hack/?.tsrc=rss",
-    "src": "ccn.com",
-    "tag": "חקירה, תביעה או אזהרה",
-    "look": true
-   },
    {
     "t": 1798666680,
     "title": "SOL Strategies Sells Another 20,408 SOL, Cutting Treasury to 282,000 SOL",
@@ -511,9 +503,17 @@
     "src": "decrypt.co",
     "tag": null,
     "look": false
+   },
+   {
+    "t": 1798878002,
+    "title": "Solana Has Skyrocketed in Value Before. Is Tokenization the Next Big Catalyst for a Massive Price Move?",
+    "url": "https://www.fool.com/investing/2027/01/02/solana-has-skyrocketed-in-value-before-is-tokenization-the-next-big-catalyst/?.tsrc=rss",
+    "src": "fool.com",
+    "tag": null,
+    "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "TSLA": {
   "next": 1801083600,
@@ -547,7 +547,7 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  },
  "XRP": {
   "news": [
@@ -576,6 +576,6 @@
     "look": false
    }
   ],
-  "news_at": 1798875935
+  "news_at": 1798880433
  }
 }
